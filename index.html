@@ -4,32 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>QuestPM Decks</title>
+<title>QuestPM Decks — HTMLスライド一覧</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#111;background:#fff}
-  header{background:#12336E;color:#fff;padding:56px 8vw 48px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#111;background:#fff}
+  header{background:linear-gradient(135deg,#1B4488 0%,#12336E 55%,#0B2450 100%);color:#fff;padding:56px 8vw 48px}
   header .brand{font-size:13px;font-weight:700;letter-spacing:.3em;color:#B9CBE8}
-  header h1{margin:14px 0 0;font-size:34px;font-weight:900}
-  main{padding:40px 8vw 64px;max-width:880px}
-  .deck{display:block;border:1px solid #E3E3E3;border-radius:14px;padding:22px 26px;margin-bottom:16px;
-    text-decoration:none;color:#111}
+  header h1{margin-top:14px;font-size:34px;font-weight:900}
+  header .sub{margin-top:10px;font-size:15px;color:#D7E2F2;line-height:1.7}
+  main{padding:40px 8vw 72px;max-width:920px}
+  .count{font-size:13px;font-weight:700;letter-spacing:.14em;color:#5A5A5A;margin-bottom:18px}
+  .deck{display:block;border:1px solid #E3E3E3;border-radius:14px;padding:24px 28px;margin-bottom:16px;
+    text-decoration:none;color:#111;transition:border-color .2s,background .2s}
   .deck:hover{border-color:#12336E;background:#F7F8FA}
-  .deck .t{font-size:20px;font-weight:900;color:#12336E}
-  .deck .d{margin-top:6px;font-size:14px;color:#5A5A5A;line-height:1.7}
+  .deck .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:#5A5A5A;font-weight:500}
+  .deck .cat{border:1px solid #12336E;color:#12336E;border-radius:999px;padding:2px 12px;font-weight:700;font-size:12px}
+  .deck .t{margin-top:10px;font-size:21px;font-weight:900;color:#12336E;line-height:1.5}
+  .deck .d{margin-top:7px;font-size:14px;color:#5A5A5A;line-height:1.75}
+  .deck .open{margin-top:14px;font-size:14px;font-weight:700;color:#12336E}
+  footer{padding:0 8vw 48px;font-size:13px;color:#9AA3B2}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">QUESTPM CONSULTING</div>
-  <h1>HTMLスライド</h1>
+  <h1>HTMLスライド一覧</h1>
+  <div class="sub">セッション要約と講演スライド。矢印キー／クリックで送り、URLの #番号 で直接移動できます。</div>
 </header>
 <main>
+  <div class="count">全 1 件</div>
   <a class="deck" href="first-10-customers-deck.html">
+    <div class="meta"><span>2026-12-22</span><span class="cat">GTM</span><span>13枚</span></div>
     <div class="t">最初の10顧客は、広告ではなく会話から来る</div>
-    <div class="d">Real Wisdom 要約（Founder Institute セッション、2026-12-22）。矢印キー／クリックで送り、URLの #番号 で直接移動できます。</div>
+    <div class="d">How to Get Your First 10 Customers Without a Marketing Team or Budget — Mohammed Moussa × Hashem Zahran ／ Founder Institute セッション要約（Real Wisdom）</div>
+    <div class="open">開く →</div>
   </a>
 </main>
+<footer>QuestPM Consulting</footer>
 </body>
 </html>
