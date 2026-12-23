@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>作るのが安くなった。判断の値段が上がった。 — Real Wisdom Latest 101件</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.talk{display:inline-block;border:1px solid var(--navy);color:#fff;background:var(--navy);border-radius:2cqw;padding:.3cqw 1.1cqw;font-size:1cqw;font-weight:700;margin-left:.8cqw;vertical-align:middle}
+.src{font-size:1.02cqw;color:#9AA3B2;font-weight:500;margin-top:1cqw;line-height:1.6}
+.bignum{font-size:3.6cqw;font-weight:900;color:var(--navy);line-height:1.2}
+.applist{columns:3;column-gap:2.4cqw;font-size:.82cqw;line-height:1.55;color:var(--gray);font-weight:500;margin-top:1.6cqw}
+.applist b{color:var(--navy)}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LATEST DIGEST</div>
+<h1>作るのが安くなった。<br>判断の値段が上がった。</h1>
+<div class="sub-en">Real Wisdom「最新」101件を、QuestPMの判断材料に変える</div>
+<div class="speaker">2026-12-08〜12-22 追加分（AI 36／GTM 15／Product 15／VC 14／Leadership 11／Ravi 10）<br>2026-12-22 作成</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:3.45%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="このデッキの読み方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">HOW TO USE</div><h2>101件を、判断の型に圧縮した</h2><div class="lead">各スライドは「主張 → 数字・実話 → QuestPMとして変える判断」の順。</div><div class="cards c3"><div class="card hl"><div class="ct">🎤 トーク素材</div><div class="cb">この印の数字・実話は、他の講演・相談でそのまま使える。出典セッション名つき。</div></div><div class="card"><div class="ct">判断ルール</div><div class="cb">下部の帯が、クライアント会議で実際に変える行動。読むだけで終わらせないための1行。</div></div><div class="card"><div class="ct">付録</div><div class="cb">最後に101件の全タイトル。気になったものだけReal Wisdom本体で読む。</div></div></div><div class="summary-bar">全部読む必要はない。帯の判断ルールだけ拾えば、101件分の使い道は回収できる。</div></div>
+<div class="chrome-section">HOW TO USE</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:6.9%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="全体の結論は3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">CONCLUSION</div><h2>3つの流れが、全カテゴリで重なった</h2><div class="cards c3"><div class="card hl"><div class="ct">1. 実行は安く、選択は高く</div><div class="cb">AIで試作・素材・コードは量産できる。足りないのは「何を作り、何を止めるか」を決める人。</div></div><div class="card"><div class="ct">2. 平均でなく、階層と二値で測る</div><div class="cb">eval合格率、滞在時間、四半期達成率。平均の緑の裏で、利用・金額・大口顧客が赤になる。</div></div><div class="card"><div class="ct">3. 好意は証拠でない</div><div class="cb">無料利用、待機リスト、「好き」という声。証拠は払った・申し込んだ・紹介した、という行動だけ。</div></div></div><div class="summary-bar">QuestPMの売りは実行量ではない。止める・選ぶ・測り方を変える判断である。</div></div>
+<div class="chrome-section">結論</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:10.34%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="精度90%を、誰が採点したか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">AI 1/4</div><h2>モデル選定より先に、自社の評価セットを作る</h2><div class="lead">公開ベンチマークは自社業務の良否を測れない。難しいケースを人が採点して残すと、評価が資産になる。</div><div class="cards c3"><div class="card hl"><div class="ct">汎用judgeは約50% 🎤</div><div class="cb">LLM-as-judgeは作り込まないとコイン投げ並み。単一エラー用に作り込むと76.5%、本番目安は人間ラベル一致95%以上。</div></div><div class="card"><div class="ct">DoorDash 43%→90% 🎤</div><div class="cb">AI分析の初期精度43%から展開時90%へ。上がったのはモデルでなく、評価と改善の回し方。</div></div><div class="card"><div class="ct">失敗ゼロ30回でも10%</div><div class="cb">有害回答が30回ゼロでも真の失敗率は最大約10%と両立。1%未満と言うには約300回必要。</div></div></div><div class="summary-bar">判断ルール：「精度90%」と言われたら、誰が何件採点し、失敗率の上限をどう示したか聞くまで導入を決めない。</div><div class="src">出典：Build your first AI Eval with a LLM-as-judge／Set Executive Expectations for AI Analytics（Sean / Hai）／Planning User Research for AI（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">AI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:13.79%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="責任者1名・権限上限・停止手順">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">AI 2/4</div><h2>エージェント導入の前提は、所有者の個人名</h2><div class="lead">答えるだけでなく行動する。所有者不明のまま権限を広げると、事故の上限が決まる。</div><div class="cards c3"><div class="card hl"><div class="ct">68%が自信、82%が未知を発見 🎤</div><div class="cb">全エージェントを把握できると自信を持つ企業68%。一方82%が過去1年にIT部門の知らないエージェントを発見。</div></div><div class="card"><div class="ct">「25ドル未満は自動返金」</div><div class="cb">プロンプトだけで守らせると20回中15〜20回しか成功しない。金額上限は決定的なチェックで止める。</div></div><div class="card"><div class="ct">禁止しても消えない</div><div class="cb">重要業務でのAI利用を認めたがらない人が52%。禁止は利用を見えない場所へ移すだけ。</div></div></div><div class="summary-bar">判断ルール：1体を選び、所有者の個人名・書き込み上限・暴走時の停止手順を答えられなければ権限を広げない。</div><div class="src">出典：Do One Thing: Where to Start Securing AI Agents（Josh Woodruff）／Build an AI Agent Governance Framework／Drive AI Transformation with Psychological Safety（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">AI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:17.24%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="5トークンの問いに、33,000トークン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">AI 3/4</div><h2>コストは「完了タスク単価」で測る</h2><div class="lead">請求の大半はユーザー入力でなく、毎回再送されるツール定義・履歴・過去のツール結果。</div><div class="cards c3"><div class="card hl"><div class="ct">7,000倍超 🎤</div><div class="cb">「where is my refund」5トークンに対し1ターン全体は約33,000〜36,000トークン、約3.7セント。入力の87%がキャッシュ読み取りで、なければ約3倍。</div></div><div class="card"><div class="ct">bot原価 −82% 🎤</div><div class="cb">サポートbot 1回$0.051→キャッシュで$0.0225→モデル振り分けで$0.0092。AI粗利約53% vs SaaS 80〜90%。</div></div><div class="card"><div class="ct">40%超が中止見通し</div><div class="cb">エージェント型AIプロジェクトの40%超が2027年末までに中止されるというGartner見通し（2セッションが紹介）。</div></div></div><div class="summary-bar">判断ルール：usageログがない会社では最適化を始めない。KPIは「完了タスク当たりコスト×品質の下限×遅延」のセットで見る。</div><div class="src">出典：Where the tokens go（Nikalina Ogorodova）／Pricing and Unit Economics of AI Features（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">AI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:20.69%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="堀はモデルでなく、データと痛み">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">AI 4/4</div><h2>「時間を節約します」だけの提案は作り直させる</h2><div class="lead">払う理由は娯楽・お金の価値・信頼。データを持たないAIアプリは、他社のフィーチャーに留まる。</div><div class="cards c3"><div class="card hl"><div class="ct">売上$5Mの会社を$650Mで買収 🎤</div><div class="cb">ブラウザ会社をPalo Alto Networksが約6.5億ドルで買収した例。入口への支払いであって、売上への支払いではない。</div></div><div class="card"><div class="ct">6週間で年換算$100M 🎤</div><div class="cb">OpenAIの新製品はpilot開始から6週間未満で年換算1億ドル超。ただしrun rateで、構築はpilotの数か月前から。数字の読み方ごと教材になる。</div></div><div class="card"><div class="ct">checkerが足りない</div><div class="cb">日常PRは90%自動承認が目標。悪いPRが多ければagentを、悪いPRが通ればcheckerを直す。</div></div></div><div class="summary-bar">判断ルール：AI製品の審査では、モデル性能表より先に独自データ・ユーザー信号・販売チャネル・払う理由を確認する。</div><div class="src">出典：Building AI-Native Organization（Howie Xu）／Lessons from Building a $100M Product in Six Weeks at OpenAI（Brian Yang）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">AI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:24.14%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="ジュニア64%減、シニア11%増">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">PRODUCT 1/4</div><h2>作る人より、決める経験者に需要が移った</h2><div class="lead">AIで画面も試作も作れる。価値は「何を作るか、なぜ大事か、良いか分かる」ことに移る。</div><div class="cards c3"><div class="card hl"><div class="ct">デザイン求人の階層差 🎤</div><div class="cb">ジュニア64%減、ミドル13%減、シニア／リード約11%増。下落はChatGPT登場前から始まっていた。</div></div><div class="card"><div class="ct">2年→2か月 🎤</div><div class="cb">大企業機能開発が約2年から約2か月に。YouTube Labsは課題定義約1時間・試作テスト約5日・開発約30日で2か月未満に発売。</div></div><div class="card"><div class="ct">間違った問題を速く出荷</div><div class="cb">問題定義が間違っていれば、速く作れるほど間違った解を速く出す。</div></div></div><div class="summary-bar">判断ルール：試作を持ってこられたら、画面の出来でなく「一番弱い前提」「誰が払い、なぜ払うか」を先に聞く。</div><div class="src">出典：AI Can Design（Alison Eyo）／How AI is Changing Processes（Erin Essex）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">PRODUCT</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:27.59%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="AI指標は4階層、各1つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">PRODUCT 2/4</div><h2>evalが緑でも、誰も使わなければ失敗</h2><div class="lead">平均して1つの数字にしない。変化が隠れる。</div><div class="cards c3"><div class="card hl"><div class="ct">4指標だけ</div><div class="cb">システム：eval合格率90%以上／タスク：受入率40%以上／プロダクト：2週目再利用率50%／ビジネス：完了タスクあたり推論コスト15セント未満（例示目標）。</div></div><div class="card"><div class="ct">実入力20件中4件不合格 🎤</div><div class="cb">ドイツ家具店サポートボットは、ミュンヘン宛に正しい2〜4日でなく7〜10営業日と回答。実入力で測って初めて見える。</div></div><div class="card"><div class="ct">滞在時間の意味が反転</div><div class="cb">従来は長いほど良い。AIでは良い答えに速く着くほど良い。</div></div></div><div class="summary-bar">判断ルール：AI PoCは契約前に4指標を決める。下位が緑でも利用と金額が赤なら、継続を疑う。</div><div class="src">出典：AI metrics that matter（Valerio Zanini）／Eval Hands-on Case Study（Ofe、Delivery Hero）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">PRODUCT</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:31.03%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="日常の不満を1年直してARR $24M">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">PRODUCT 3/4</div><h2>良いPMかは、本人の正しさでなく周囲の判断で測る</h2><div class="lead">Directorに上げる理由は、その人が部屋にいると部屋の判断が良くなるから。</div><div class="cards c3"><div class="card hl"><div class="ct">moments of resentment 🎤</div><div class="cb">Dropboxで遅いページや面倒なアップロードなど「諦めて受け入れていた日常の不満」を1年かけて直し、解約の流れを反転させARRを$24M押し上げた。</div></div><div class="card"><div class="ct">不在テスト</div><div class="cb">1〜2週間休んだとき、判断が止まるか、悪くなるか、良く決まるか。結論は違っても同じ推論なら、考え方を移せた証拠。</div></div><div class="card"><div class="ct">反証できない確信は好み</div><div class="cb">データと直感が食い違ったら、データが見えないもの・考えを変える証拠・検証方法の3つを先に決める。</div></div></div><div class="summary-bar">判断ルール：PM組織の相談では「本人がいない会議で、チームは良い判断をするか」を聞く。新機能の前に、日常の不満を直す選択肢を金額で比べる。</div><div class="src">出典：Your BEST Product Manager Might Be the WRONG Person to Promote（Kevin Sung）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">PRODUCT</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:34.48%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="バックログは金額と約束で切る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">PRODUCT 4/4</div><h2>CEO案件でも、6回磨いたことは価値の証明にならない</h2><div class="lead">残す項目は「どの会社目標を、誰の行動変化で、金額いくら動かすか」を言えるものだけ。</div><div class="cards c3"><div class="card hl"><div class="ct">診断は3数字から</div><div class="cb">総件数、最古項目の日数、6か月未更新比率。まず棚卸しの物差しを出す。</div></div><div class="card"><div class="ct">資金は段階解禁</div><div class="cb">一括でなく段階的に出し、届かなければ止める条件を資金を出す前に書く。</div></div><div class="card"><div class="ct">AIに渡す3門</div><div class="cb">Should（やるべきか）・Can（できるか）・Worth（金と注意に見合うか）。出力をやり直さず確認できないものは後回し。</div></div></div><div class="summary-bar">判断ルール：数字で負ける施策は、競合対応など理由を明示した場合だけ通す。</div><div class="src">出典：Declare Backlog Bankruptcy for 2027（Dave Borzillo）／The CFO-Ready Product Roadmap（Elena Luneva）／Problems Worth Solving with AI（Anshumani / Satyajit）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">PRODUCT</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:37.93%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="300→60→30→10">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">GTM 1/4</div><h2>最初の顧客は、名前を挙げられる相手への有料検証で作る</h2><div class="lead">広告は既にある牽引力を増幅する。牽引力を作らない。</div><div class="cards c3"><div class="card hl"><div class="ct">変換の算数 🎤</div><div class="cb">300人に当たる→60返信（20%）→30面談→10有償顧客。ICPテストは「今日、その相手を20社名指しできるか」。</div></div><div class="card"><div class="ct">90日で切る</div><div class="cb">90日回して牽引力がなければICPを切る。営業・有料広告はARR $1Mを超えてから。</div></div><div class="card"><div class="ct">初日から課金</div><div class="cb">無料トライアルは解約率が高く、カード入力自体が信頼の信号。$1でも価格を出す。</div></div></div><div class="summary-bar">判断ルール：20社名指しできない提案は市場調査に戻す。無償パイロットは原則断り、小さい有料提案で確かめる。</div><div class="src">出典：How to Get Your First 10 Customers（Mohammed Moussa）／How to Get Your First 100 Paying Customers（Zane Abdins）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">GTM</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:41.38%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="調査の最後は、二択を出す">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">GTM 2/4</div><h2>顧客調査は「発見」で終えず、経営にトレードオフを決めさせる</h2><div class="lead">既存顧客の満足談を集めても獲得は増えない。見込み客・失注先を多めに聞く。</div><div class="cards c3"><div class="card hl"><div class="ct">年300〜500件 🎤</div><div class="cb">Intuit時代に年300〜500件の顧客会話、大半が見込み客。目安は10人×45〜60分、同じ拒否反応が3〜5人続けば仮説を見直す。</div></div><div class="card"><div class="ct">深く読む人は5%未満</div><div class="cb">共有資料を深く読む人は5%未満という推定。発見一覧は読まれない前提で書く。</div></div><div class="card"><div class="ct">冒頭15秒</div><div class="cb">短い話は冒頭15秒で注意を取れないと見続けてもらえない。</div></div></div><div class="summary-bar">判断ルール：調査報告の最終ページは「売上計画比か、顧客数計画比か」のような二択にする。評価は払った・申し込んだ・紹介した行動で数える。</div><div class="src">出典：Build a Customer Insight Case Leadership Will Act On（Langley Barth）／The Neuroscience of Storytelling（Paul Zak）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">GTM</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:44.83%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="引用の9割超は、自社サイト外">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">GTM 3/4</div><h2>AI検索では順位でなく、推薦に入る確率で測る</h2><div class="lead">買い手はChatGPT等で候補を絞る。第三者掲載と事実の明確さが本体になる。</div><div class="cards c3"><div class="card hl"><div class="ct">30%→50%超 🎤</div><div class="cb">大きな購買判断にAIを使う意思決定者は2025年約30%から50%超へ（G2調査、1,000人超）。引用の9割超は自社サイト外から来る。</div></div><div class="card"><div class="ct">同じ質問を10回</div><div class="cb">同じプロンプトを5〜10回実行して出現率を見る。クロール結果のうち引用約1/4、ブランド言及約1/8。</div></div><div class="card"><div class="ct">作る側の詰まり</div><div class="cb">人が1日30本のPRを作る状態では、詰まるのは「知って使われる」側。機能100個の週次メールは届かない。</div></div></div><div class="summary-bar">判断ルール：QuestPMも、AI推薦は同一質問10回の出現率と紹介文の正確さで測る。第三者記事・登壇・事例を営業資産として積む。</div><div class="src">出典：How to measure and win AI search visibility（Kevin Indig）／From Ship to Adopted（Sam）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">GTM</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:48.28%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="価格の前に、原価を測る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">GTM 4/4</div><h2>AI機能は使うたび原価がかかる。定額無制限を売らない</h2><div class="lead">導入効果はトップ層に偏る。チーム目標は中間層が動かないと届かない。</div><div class="cards c3"><div class="card hl"><div class="ct">粗利53% vs 80〜90% 🎤</div><div class="cb">古典SaaS粗利80〜90%に対しAI製品約53%。Intercom Fin $0.99/解決、Salesforce $2/アクションという値付け例。</div></div><div class="card"><div class="ct">案件の38%が30日以上停滞</div><div class="cb">営業AIの事例では提案後案件の38%が30日以上停滞。トップ営業はAIをプロスペクティングに使う確率が約2倍。</div></div><div class="card"><div class="ct">文脈パック＋狭い業務</div><div class="cb">声・用語・対象・禁止事項を渡し、2〜3の狭い動作に絞り、人間確認点を置く。</div></div></div><div class="summary-bar">判断ルール：価格相談では1回あたり原価と重い利用者の分布を先に出させる。営業AIは中間層の変化で評価する。</div><div class="src">出典：Pricing and Unit Economics of AI Features／Make AI Pay Off for Your Salespeople（David McCann）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">GTM</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:51.72%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="調達は変曲点で。MVPは証拠でない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">VC 1/3</div><h2>使う人の熱意と、払う人の承認は別物</h2><div class="lead">市場適合・仮説検証・KPI・ユニットエコノミクスがなければ変曲点ではない。</div><div class="cards c3"><div class="card hl"><div class="ct">調達額は評価額の25〜33%</div><div class="cb">パネルの目安。評価額の最大化は次ラウンドを苦しくする。「Series A is dead」という発言もあった。</div></div><div class="card"><div class="ct">予算保有者と話したか</div><div class="cb">利用者でなくCFO等の予算保有者と話し、価格モデルがその予算構造に合うか。</div></div><div class="card"><div class="ct">2027年に残るか</div><div class="cb">モデルが2倍良くなったら、この会社の何が残るか。答えが画面とプロンプトだけなら止める。</div></div></div><div class="summary-bar">判断ルール：途中指標が「次に何を決めるか」を変えないなら、調達・拡大の根拠にしない。</div><div class="src">出典：Venture Capital Panel: 2026 in Review, 2027／10 Tips for Building a Successful Startup（Snell & Wilmer配布資料）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">VC</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:55.17%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="「強く確信」が60%と90%に割れた">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">VC 2/3</div><h2>判断は結果でなく過程で磨く。確信は確率に直す</h2><div class="lead">冪乗則の世界では、単発の当たり外れで人を評価できない。</div><div class="cards c3"><div class="card hl"><div class="ct">40社中1〜2社 🎤</div><div class="cb">40社中1〜2社の判断でファンドの歴史的評価が決まりうる。確信を表す言葉20〜25個を集めて確率を書かせたら、「強く確信」が60%と90%に割れた。</div></div><div class="card"><div class="ct">議論前に書く</div><div class="cb">各自が評価と確率を先に書く。合意点でなく、意見が割れた点に時間を使う。</div></div><div class="card"><div class="ct">中央値のVCの見方</div><div class="cb">汎用モデルの答えは「中央値のVCの見方」で、それでは儲からない。AIには見送る理由の順位付けを出させる。</div></div></div><div class="summary-bar">判断ルール：KPIには「これが起きたら止める」という反証条件と、判断した理由の記録をセットにする。</div><div class="src">出典：How to Make Decisions Like a VC（Annie Duke、Brett Berson）／How VCs Are Using AI to Make the Call（Jorge Torres、Jacob Mullins）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">VC</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:58.62%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="夕方の棚卸し、2〜3時間→15分">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">VC 3/3</div><h2>AIは要約でなく、反論と下書きまで閉じる</h2><div class="lead">ピッチ資料を要約させると、創業者の主張が返ってくるだけ。</div><div class="cards c3"><div class="card hl"><div class="ct">逐語録→下書き→承認 🎤</div><div class="cb">Zapier CEOは日次振り返りワークフローで夕方の棚卸しが2〜3時間から15分に。Zapier MCPは約9,000ツールと接続。</div></div><div class="card"><div class="ct">分散は30〜50件</div><div class="cb">エンジェルの分散効果は30〜50件を5〜7年かけて積むと出てくる。1件額は失っても痛くない額から逆算する。</div></div><div class="card"><div class="ct">調整誤りは倍率で増幅</div><div class="cb">addbackが1万ドルずれると5倍倍率で評価額が5万ドルずれる。大口1社が売上の60〜70%を占めた例示企業は、その顧客の大量解雇で翌年売上が落ちた。</div></div></div><div class="summary-bar">判断ルール：実験予算は「1件額×試行件数×期間」で枠を決め、1件の成否で担当者を評価しない。顧客集中はQuestPM自身も試算して持つ。</div><div class="src">出典：How Zapier's CEO Turns Nonstop Meetings Into Finished Work（Wade Foster）／Write your first Angel Check（Cheryl Kellond）／Pre-LOI Financial Due Diligence（Nate Smieja）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">VC</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:62.07%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="理由を言えなければ、署名しない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">LEADERSHIP 1/3</div><h2>危険なのはAIが間違うことより、自分の考えに見えること</h2><div class="lead">同じデータでも、結論の向き次第で人の判断は動く。平均の改善の裏で大口顧客の満足度低下が同居しうる。</div><div class="cards c3"><div class="card hl"><div class="ct">両メモを作らせる</div><div class="cb">経営会議の前に、同じデータで展開案と停止案の両方を書かせる。</div></div><div class="card"><div class="ct">選択肢2つは罠</div><div class="cb">選択肢0〜1個では選べず、2個は「罠」、3個以上で初めて選べる。問題を「欠如」で書くと解決策が1つに固定される。</div></div><div class="card"><div class="ct">委譲は戻し条件まで</div><div class="cb">任せる仕事には「どの条件になったら戻すか」を一文で付ける。条件に触れていない判断は、気に入らなくても覆さない。</div></div></div><div class="summary-bar">判断ルール：最終判断者が根拠とリスクを自分の言葉で言えなければ、その場では決めない。</div><div class="src">出典：Test If You'd Make the Same Call Without AI（Irena Palamani Xhurxhi）／Signals and Levers（Elisabeth Hendrickson、Joel Tosi）／Hand off decisions that stay handed off（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">LEADERSHIP</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:65.52%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="沈黙は同意ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">LEADERSHIP 2/3</div><h2>相手の働き方で、伝え方の順番を変える</h2><div class="lead">強みは相手のパターン次第で弱みに誤読される。</div><div class="cards c3"><div class="card hl"><div class="ct">チーム人数は約50%増</div><div class="cb">リーダー1人あたり平均チーム人数は2024年の11人弱から2025年に12人超へ、2013年比で約50%増（Gallupの数字として紹介）。</div></div><div class="card"><div class="ct">順番を変える</div><div class="cb">現場影響を気にする相手には影響を、定義を気にする相手には定義と抜けを、目標型には目標と締切を先に出す。</div></div><div class="card"><div class="ct">説明2割、実課題8割</div><div class="cb">ワークショップは説明2割、クライアントの実課題で作る8割。未完成の案を「first pancake」と呼び、10%段階でも持ち寄る。</div></div></div><div class="summary-bar">判断ルール：静かな相手には期限を示して考えを聞く。質問の前に目的を一言添える。</div><div class="src">出典：Move From Doing the Work to Leading It（Leslie Ferry）／The teaching playbook behind James Gray's AI courses／Build, Scale, Lead（Kalina Bryant、Brianne Shalley）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">LEADERSHIP</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:68.97%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="週1回投稿する人は1%未満">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">LEADERSHIP 3/3</div><h2>外の評判と、見える判断が仕事を連れてくる</h2><div class="lead">社内だけの評判は、会社を出ると持っていけない。仕事は自分では語らない。</div><div class="cards c3"><div class="card hl"><div class="ct">いいね4つ、うち1つは母親 🎤</div><div class="cb">登壇者は投稿初期、1本に約2時間悩んでいいね4つ。LinkedInで週1回以上投稿する人は1%未満。</div></div><div class="card"><div class="ct">自己紹介の一文</div><div class="cb">「誰に、何の成果を、なぜ自分が、他と何が違うか」で点検する。</div></div><div class="card"><div class="ct">紹介経路を分散</div><div class="cb">紹介経路を1社・1人に依存させない。投稿本数を決めて回し、1本の反応で止めない。</div></div></div><div class="summary-bar">判断ルール：QuestPMの発信は、苦労と判断を言葉にする。反応の薄さで止めない。</div><div class="src">出典：Grow Your Influence Beyond Your Team／How to Be Seen as a Leader When You Don't Have the Title（William Arruda）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">LEADERSHIP</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:72.41%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="CUDAで原価50%増、時価総額85%下落">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">RAVI MEHTA 1/3</div><h2>四半期目標を達成しても、会社が強くなるとは限らない</h2><div class="lead">NVIDIAは2006年にCUDAを全GeForceチップに入れ、チップ原価は約50%増えた。2012年にAlexNetがGeForceカード2枚でImageNetに大差で勝った。</div><div class="cards c3"><div class="card hl"><div class="ct">代償込みの賭け 🎤</div><div class="cb">時価総額は2007年後半から2008年後半に85%下落。それでも賭けを続けた先に、AI時代の入口があった。</div></div><div class="card"><div class="ct">30万件超を削除</div><div class="cb">Airbnbは2023年以降、基準に満たない30万件超の掲載を削除した。数字を落としてでも基準を守る判断。</div></div><div class="card"><div class="ct">6要素で見る</div><div class="cb">投資判断は確率・インパクト・遅延・コスト・可逆性・二次効果で見る。</div></div></div><div class="summary-bar">判断ルール：KPIレビューでは達成率の前に「過去1年の大きな勝ち3つは、次に何を可能にしたか」を聞く。</div><div class="src">出典：Ravi Mehta Week 9: Strategic Impact（エッセイ記載）（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">RAVI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:75.86%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="フィルター変更で売上影響$100M">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">RAVI MEHTA 2/3</div><h2>新しい部屋を足す前に、玄関と静かな諦めを見る</h2><div class="lead">Tripadvisorでホテル検索フィルターをアイコン中心に変えたらコンバージョンが20%下がり、展開すれば1億ドルの売上影響が見込まれた。</div><div class="cards c3"><div class="card hl"><div class="ct">玄関が金額を消す 🎤</div><div class="cb">既存の価値が見つけやすく、理解でき、完了できるかを先に棚卸しする。</div></div><div class="card"><div class="ct">Diggの5日後</div><div class="cb">月間1,840万訪問者の時期に大規模リデザインし、5日後にユーザーがトップページを競合Redditへのリンクで埋めた。</div></div><div class="card"><div class="ct">バグ報告がない≠満足</div><div class="cb">KPIには発見率、完了までの確認・修正時間、静かに離れた人の数を入れる。</div></div></div><div class="summary-bar">判断ルール：機能一覧の前に、玄関の棚卸し。約束は理解できている範囲まで具体化し、願望の数字と信じられる道筋を分けて書く。</div><div class="src">出典：Ravi Mehta Week 6: User Experience Design（自己申告）／Week 3: Product Quality／Week 7: Business Outcome Ownership（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">RAVI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:79.31%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="社内で決めない判断は、顧客が決める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">RAVI MEHTA 3/3</div><h2>説明が付くことと、原因が分かることは違う</h2><div class="lead">登録増・活性化減・継続横ばいの会議では、理論ごとに作るものが変わり、結論は「もう1つレポートを」になる。</div><div class="cards c3"><div class="card hl"><div class="ct">競合する理論を並べる</div><div class="cb">レポート追加の前に、理論ごとに次に作るものと反証条件を書く。顧客には「使いますか」でなく「最後にいつ、何をしたか」を聞く。</div></div><div class="card"><div class="ct">Valveの車輪付き机</div><div class="cb">人が寄ってきたくなる理由を作る。Half-Life Episode 3は「何を前に進めるのか分からない」として見送られ、後にVR版として実現した。</div></div><div class="card"><div class="ct">Inclusionは全員合意でない</div><div class="cb">全員の視点を理解した上で1人が鋭く決め、全員がcommitすること。視点を聞く場と決める場を分ける。</div></div></div><div class="summary-bar">判断ルール：意思決定の場に「名前は出るが会ったことがない人」がいないか点検する。</div><div class="src">出典：Ravi Mehta Week 4: Fluency with Data／Week 5: Voice of the Customer／Week 10: Stakeholder Inclusion（数値は登壇者発言・未検証）</div></div>
+<div class="chrome-section">RAVI</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:82.76%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="トークで使える数字（上）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">🎤 TALK-READY NUMBERS 1/2</div><h2>そのまま話せる数字・実話</h2><div class="lead">出典セッション名を添えて使う。数値は登壇者発言・未検証。</div><div class="cards c2"><div class="card hl"><div class="ct">300→60→30→10</div><div class="cb">300人に当たる→60返信→30面談→10有償顧客。ICPは20社名指しできるまで狭める。（First 10 Customers／Moussa）</div></div><div class="card"><div class="ct">5トークン→33,000トークン</div><div class="cb">「where is my refund」の裏で1ターン約33,000〜36,000トークン、7,000倍超。（Where the tokens go／Ogorodova）</div></div><div class="card"><div class="ct">68%が自信、82%が未知を発見</div><div class="cb">把握に自信を持つ企業68%、未知のエージェントを発見した企業82%。（Securing AI Agents／Woodruff）</div></div><div class="card"><div class="ct">ジュニア64%減、シニア11%増</div><div class="cb">デザイン求人の階層差。作る人より決める経験者へ。（AI Can Design／Eyo）</div></div><div class="card"><div class="ct">日常の不満を1年直してARR $24M</div><div class="cb">Dropboxのmoments of resentment改善。（Kevin Sung回）</div></div><div class="card"><div class="ct">CUDA原価50%増、時価総額85%下落</div><div class="cb">その後AlexNetがカード2枚で優勝。四半期目標と戦略的賭けの違い。（Ravi Week 9）</div></div></div></div>
+<div class="chrome-section">TALK MATERIAL</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:86.21%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="トークで使える数字（下）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">🎤 TALK-READY NUMBERS 2/2</div><h2>そのまま話せる数字・実話</h2><div class="lead">出典セッション名を添えて使う。数値は登壇者発言・未検証。</div><div class="cards c2"><div class="card hl"><div class="ct">引用の9割超は自社外</div><div class="cb">大きな購買判断にAIを使う意思決定者は約30%→50%超。（AI search visibility／Indig、G2調査引用）</div></div><div class="card"><div class="ct">「強く確信」が60%と90%に割れた</div><div class="cb">確信の言葉を確率に直す必要性。（Make Decisions Like a VC／Duke、Berson）</div></div><div class="card"><div class="ct">夕方の棚卸し2〜3時間→15分</div><div class="cb">逐語録から下書きまで閉じる設計の効果。（Zapier CEO／Foster）</div></div><div class="card"><div class="ct">フィルター変更で売上影響$100M</div><div class="cb">コンバージョン20%減。玄関の使いにくさが先に金額を消す。（Ravi Week 6）</div></div><div class="card"><div class="ct">AI粗利53%、bot原価−82%</div><div class="cb">$0.051→$0.0092。価格の前に原価を測る。（Pricing and Unit Economics of AI Features）</div></div><div class="card"><div class="ct">いいね4つ、うち1つは母親</div><div class="cb">週1回投稿する人は1%未満。発信を止めない話の入口。（Grow Your Influence）</div></div></div></div>
+<div class="chrome-section">TALK MATERIAL</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:89.66%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="判断ルール7つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">JUDGMENT RULES</div><h2>101件から残す、QuestPMの判断ルール</h2><div class="cards c2"><div class="card hl"><div class="ct">1. 精度の採点者を聞く</div><div class="cb">「精度90%」は、誰が何件採点したか聞くまで導入を決めない。</div></div><div class="card"><div class="ct">2. 所有者の個人名</div><div class="cb">エージェントは責任者1名・権限上限・停止手順が答えられるまで広げない。</div></div><div class="card"><div class="ct">3. 平均で報告させない</div><div class="cb">階層ごと・二値で測る。下位が緑でも利用と金額が赤なら継続を疑う。</div></div><div class="card"><div class="ct">4. 20社名指し</div><div class="cb">名指しできない提案は市場調査に戻す。無償パイロットより小さい有料検証。</div></div><div class="card"><div class="ct">5. 調査の最後は二択</div><div class="cb">発見一覧でなく、経営が決めるトレードオフを出す。</div></div><div class="card"><div class="ct">6. 確信は確率に</div><div class="cb">議論前に各自が確率を書き、反証条件と理由を記録する。</div></div><div class="card"><div class="ct">7. 玄関を先に直す</div><div class="cb">新機能の前に、既存の価値が見つけやすく完了できるか棚卸しする。</div></div></div><div class="summary-bar">作るのが安くなった分、止める・選ぶ・測り方を変える判断に値段が付く。</div></div>
+<div class="chrome-section">JUDGMENT RULES</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:93.1%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="付録：全タイトル（1/2）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">APPENDIX</div><h2>対象101件の全タイトル（1/2）</h2><div class="lead">気になったものだけ、Real Wisdom本体で読む。</div><div class="applist"><b>AI（36件）</b><br>・Where the tokens go: cut your LLM bill, keep the quality<br>・Build a Claude Code Crew for Your Daily Brief in 30 Min<br>・Build a Multi-Agent System From Scratch<br>・How to build Real-World RAG &amp; Agentic AI systems<br>・Build a Data Storytelling Agent with Claude<br>・Pick the AI bet worth funding in 2027<br>・Circuit Launch Unboxed &amp; Brew Review: Year-End Robotics Hurrah<br>・Will AI Kill Hollywood or Reinvent It? | The Gen AI Show<br>・Do One Thing: Where to Start Securing AI Agents<br>・Gain 2027&#x27;s Fastest-Growing AI Skill: Agent Orchestration<br>・How to delegate more to AI in 2027 with a personal OS<br>・Build an Evolving LLM Cost-Accuracy Frontier<br>・Build an AI Agent Governance Framework<br>・Build an AI Agent That Remembers You<br>・Five AI Bets You Should Be Making For Your 2027 BA Roadmap<br>・Trace Analytics For Evals at Scale<br>・Secure Your AI Agents: See a Malicious Skill in Action<br>・How to automate your work in 2027<br>・Multi-Crew AI Systems in Enterprise Environments<br>・2027: The Year of Consumer Agents — Henry (KAYON) × Shu (Gen)<br>・2027 Cybersecurity&#x27;s Year of Mayhem — Pramod Gosavi × Junbu<br>・Building AI-Native Organization and Products Inside a Public Company — Howie Xu × Qingyun Cao<br>・Lessons from Building a $100M Product in Six Weeks at OpenAI<br>・Build a multi-agent workflow in Claude Cowork<br>・Trace AI Agents in Production<br>・Build your first AI Eval with a LLM-as-judge<br>・How to Evaluate AI Agents: From Traces to Release Decisions<br>・Ontology Layer and Guardrails for Enterprises (Live Build)<br>・AI Engineering Buildcamp Demo Day Cohort 4<br>・Beyond AI Slop: A Harness for Your Voice, Taste &amp; Judgment<br>・Design Agent-Ready API Specs From Your Product Context<br>・Set Executive Expectations for AI Analytics<br>・20/20 Vision: Is This the Moment for Smart Glasses?<br>・From AI Agent Prototypes to Industry-Grade AI Products<br>・Build a Team of AI Agents in Claude Cowork, No Code<br>・Gen AI Show - predictions for cybersecurity in 2027<br><br><b>Product（15件）</b><br>・AI Can Design. So What Makes a Designer Valuable in 2027?<br>・AI metrics that matter<br>・Your BEST Product Manager Might Be the WRONG Person to Promote | Kevin Sung (Life360 VP Product)<br>・Declare Backlog Bankruptcy for 2027<br>・The PM Role in 2027: What Changes in the Next 12 Months<br>・Agentic Coding for PMs<br>・Decide what to build next, like a Product Leader<br>・How AI is Changing Processes: What You Need to Know<br>・The CFO-Ready Product Roadmap: Fund Your 2027 Bets<br>・Roadmapping in the AI era<br>・Planning User Research for AI<br>・How to Become a One-Person AI PMO<br>・Problems Worth Solving with AI (and Your Bigger Roadmap)<br>・Run Your Product Team on AI Agents<br>・How AI Work as a PM (part 4): Eval Hands-on Case Study<br><br><b>GTM（15件）</b><br>・How to Get Your First 10 Customers Without a Marketing Team or Budget (Founder Institute)<br>・Build a Customer Insight Case Leadership Will Act On<br>・From Ship to Adopted: GTM Agents for AI-Native PMs<br>・Build your AI Marketing Roadmap for 2027<br>・Give AI a Blueprint: Customer Education That Drives Adoption<br>・How to Get Your First 100 Paying Customers in the AI Era<br>・How to measure and win AI search visibility<br>・How to Be Unforgettable: The Neuroscience of Storytelling<br>・AI Marketing 2027: What Works, What&#x27;s Dead and Your AI Agent<br>・CMOs: Do you trust how AI is talking about your company?<br>・Make Better Marketing Decisions with AI Virtual Customers<br>・Pricing and Unit Economics of AI Features<br>・10 Ways to Find Companies that Want to Buy from You Now<br>・Automate Keyword Research in Claude<br>・Make AI Pay Off for Your Salespeople<br><br></div></div>
+<div class="chrome-section">APPENDIX</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:96.55%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+<section class="slide content" data-title="付録：全タイトル（2/2）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのが安くなった。判断の値段が上がった。</div>
+<div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">APPENDIX</div><h2>対象101件の全タイトル（2/2）</h2><div class="lead">気になったものだけ、Real Wisdom本体で読む。</div><div class="applist"><b>VC（14件）</b><br>・10 Tips for Building a Successful Startup (Snell &amp; Wilmer handout)<br>・Venture Capital Panel: 2026 in Review, What to Expect in 2027<br>・Claude for Board Members: Course Preview and Live Q&amp;A<br>・How Zapier&#x27;s CEO Turns Nonstop Meetings Into Finished Work<br>・How VCs Are Using AI to Make the Call<br>・Write your first Angel Check with Confidence<br>・Waves -&gt; Moats: How New Value becomes Lasting Value<br>・From Thesis to First Check in One Hour<br>・How LP and Angel Investors Track Portfolio Performance<br>・How Tech Leaders Start Angel &amp; LP Investing<br>・Introduction to AI for Investors<br>・Pre-LOI Financial Due Diligence for Small Business Buyers<br>・Becoming The Best Emerging VC Fund Manager in the AI Era<br>・How to Make Decisions Like a VC<br><br><b>Leadership（11件）</b><br>・Move From Doing the Work to Leading It<br>・Grow Your Influence Beyond Your Team<br>・Test If You&#x27;d Make the Same Call Without AI<br>・Signals and Levers: Fundamentals of Strategy<br>・5 Prompts Every People Leader Should Steal<br>・Hand off decisions that stay handed off<br>・Build, Scale, Lead: Marketing Growth, Influence &amp; Impact<br>・How to Influence a Boss Who Undermines You<br>・The teaching playbook behind James Gray&#x27;s AI courses<br>・Drive AI Transformation with Psychological Safety<br>・How to Be Seen as a Leader When You Don&#x27;t Have the Title<br><br><b>Ravi（10件）</b><br>・Ravi Mehta Week 10: Stakeholder Inclusion<br>・Ravi Mehta Week 9: Strategic Impact<br>・Ravi Mehta Week 8: Product Vision &amp; Roadmapping<br>・Ravi Mehta Week 7: Business Outcome Ownership<br>・Ravi Mehta Week 6: User Experience Design<br>・Ravi Mehta Week 5: Voice of the Customer<br>・Ravi Mehta Week 4: Fluency with Data<br>・Ravi Mehta Week 3: Product Quality<br>・Ravi Mehta Week 2: Product Delivery<br>・Ravi Mehta Week 1: Product Definition<br><br></div></div>
+<div class="chrome-section">APPENDIX</div>
+<div class="chrome-note">数値は登壇者発言・未検証。出典セッション名を各スライドに明記</div>
+<div class="progress"><div class="fill" style="width:100.0%"></div><div class="tick" style="left:25%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:75%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">←</button><span class="counter" id="counter"></span><span class="ntitle" id="ntitle"></span><button id="next">→</button><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">このデッキの読み方</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">全体の結論は3つ</div></button><button class="item" data-i="3"><div class="no">4 ／ 承</div><div class="ti">精度90%を、誰が採点したか</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">責任者1名・権限上限・停止手順</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">5トークンの問いに、33,000トークン</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">堀はモデルでなく、データと痛み</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">ジュニア64%減、シニア11%増</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">AI指標は4階層、各1つ</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">日常の不満を1年直してARR $24M</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">バックログは金額と約束で切る</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">300→60→30→10</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">調査の最後は、二択を出す</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">引用の9割超は、自社サイト外</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">価格の前に、原価を測る</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">調達は変曲点で。MVPは証拠でない</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">「強く確信」が60%と90%に割れた</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">夕方の棚卸し、2〜3時間→15分</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">理由を言えなければ、署名しない</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">沈黙は同意ではない</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">週1回投稿する人は1%未満</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">CUDAで原価50%増、時価総額85%下落</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">フィルター変更で売上影響$100M</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">社内で決めない判断は、顧客が決める</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">トークで使える数字（上）</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">トークで使える数字（下）</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">判断ルール7つ</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">付録：全タイトル（1/2）</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">付録：全タイトル（2/2）</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body></html>
