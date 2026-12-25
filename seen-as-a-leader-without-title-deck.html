@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>肩書きがなくても、リーダーに見える人がいる — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>肩書きがなくても、<br>リーダーに見える人がいる</h1>
+<div class="sub-en">How to Be Seen as a Leader When You Don't Have the Title</div>
+<div class="speaker">William Arruda（Forbesコラムニスト）<br>2026-12-08 Mavenセッション（09:00–09:30 PT、約38分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:4.17%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="空席が増えている">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>🎤 今が「リーダーに見える」最大の好機。空席が増えている</h2><div class="lead">ベビーブーマーの退職で席が空き、AI導入局面では中間管理職が多く削減された。残ったマネージャーの部下数は平均8人から12人に増え、マネージャーと部下の間にリーダーシップの空白が生まれている。</div><div class="funnel"><div class="fstep"><div class="num">8人</div><div class="lab">以前の部下数</div><div class="sub">マネージャー1人当たり平均</div></div><div class="farrow"><div class="a">→</div><div class="t">1.5倍</div></div><div class="fstep last"><div class="num">12人</div><div class="lab">現在の部下数</div><div class="sub">空白を埋める人が要る</div></div></div><div class="judge">QuestPMの判断：組織図の空白は、肩書きのない人にとっての市場。顧問先では「誰がこの空白を埋めているか」を聞くと、実質のリーダーが見える。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:8.33%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="信頼は過去最低">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>🎤 リーダーシップへの信頼は21%。過去最低</h2><div class="lead">Gallup調査として講師が提示。AIを巡る混乱、コミュニケーション不足、矛盾するメッセージで、従業員は行き詰まりを感じている。欠けているのは信頼そのもの。</div><div class="bars"><div class="bar-row"><div class="bar-lab">自社のリーダーシップを信頼する従業員<br>Gallup調査（講師提示）</div><div class="bar-track"><div class="bar-fill" style="width:21%"></div></div><div class="bar-val">21%</div></div><div class="bar-row"><div class="bar-lab">人間の上司よりAIマネージャーを好む<br>米国のオフィスワーカー（講師提示）</div><div class="bar-track"><div class="bar-fill mid" style="width:38%"></div></div><div class="bar-val">38%</div></div></div><div class="judge">QuestPMの判断：38%は「AIが優れている」ではなく「上司を信頼できない／恐れている」の裏返し。AI導入の助言では、ツールより先に信頼の欠落を測る。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:12.50%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="職場の状態">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>信頼・忠誠心・エンゲージメントは低下。孤独・燃え尽き・ストレスは上昇</h2><div class="lead">講師がGallup等の調査として提示した職場の現在地。静かな退職（quiet quitting）は再び増加。一方で離職はAI以前ほど速くない——転職先で新人になった直後にAI削減に遭う恐怖から、人は留まる。</div><div class="cards c3"><div class="card hl"><div class="ct">下がっているもの</div><div class="cb">信頼、忠誠心、エンゲージメント。チームの士気も多くの職場で低いとされた。</div></div><div class="card"><div class="ct">上がっているもの</div><div class="cb">静かな退職、孤独、燃え尽き、ストレス。変化は混乱・恐怖・麻痺を生む。</div></div><div class="card"><div class="ct">だから要るもの</div><div class="cb">深い感情レベルで人とつながり、動機づけできる「より人間的な」リーダー。技術が進むほど需要が増す。</div></div></div><div class="judge">QuestPMの判断：KPI中心の管理から、動機づけと鼓舞へ。リーダーシップの重心移動は、AI導入で「人を動かす側」の価値が上がる話として顧問先に接続できる。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.67%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="参加者が求めたもの">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>参加者の持ち帰り希望が、このテーマの需要を示す</h2><div class="lead">冒頭のチャットで挙がった希望：エグゼクティブ・プレゼンス、リーダーシップ・ブランディング、思考への影響力、ビジネス状況の読み方、後期キャリアでのリーダー像、断定的なリーダーシップ、プロのように見せる話し方、干渉せずに率いる方法、競争の中で専門家と見られる方法、独立して働く中で見られる方法、マネージャーにならずに率いる方法、動的なチームの率い方。</div><div class="cards c3"><div class="card hl"><div class="ct">共通項は「見られ方」</div><div class="cb">能力そのものより、能力が周囲にどう認識されるかへの関心が並ぶ。</div></div><div class="card"><div class="ct">変化の同時多発</div><div class="cb">職場では史上最大規模の変化が同時進行中。変化が多いほどリーダーシップが要る。</div></div><div class="card"><div class="ct">若い世代は率いたがらない</div><div class="cb">Gen ZとGen Xではリーダーシップへの関心が以前より低下。逆に、率いる側の機会は増える。</div></div></div><div class="judge">QuestPMの判断：「見られ方」は虚栄ではなく、意思決定者に届くかどうかの問題。顧問・Fractional CPOの立ち位置そのものがこのテーマだ。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.83%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Forbes 843本の1位">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 定義</div><h2>Forbes記事843本で最も読まれたのは「リーダーとマネージャーの違い」</h2><div class="lead">講師William ArrudaはForbesコラムニスト。843本の記事の中で閲覧数が最も多い（数百万ビュー）のが、リーダーとマネージャーの違いを論じた記事で、本人も予想しなかったという。</div><div class="cards c3"><div class="card hl"><div class="ct">843本</div><div class="cb">Forbesコラムの記事数（講師の自己申告）。その頂点がこのテーマ。</div></div><div class="card"><div class="ct">数百万ビュー・1位</div><div class="cb">最も人気の記事は「リーダーとマネージャーの違い」。需要の大きさの証拠として提示された。</div></div><div class="card"><div class="ct">違いの核心</div><div class="cb">マネジメントはプロジェクトを完了させること。リーダーシップは方向・動機・支援を与え、人を成功させる一式のスキル・マインドセット・行動。</div></div></div><div class="judge">QuestPMの判断：「管理」と「率いる」を混同した組織は、進捗管理はできても人は動かない。顧問先の会議体を見ればどちらに偏っているか分かる。</div></div>
+<div class="chrome-section">承 — 定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="リーダーシップでないもの">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 定義</div><h2>リーダーシップでないもの：肩書き・組織図の箱・昇進・角部屋</h2><div class="lead">参加者の回答：マイクロマネジメント、指示してやらせること、タスクの割り当て、いじめ、みんなの親友になること、人気取り、恐怖による管理、1つのスタイルだけ。</div><div class="cards c3"><div class="card hl"><div class="ct">肩書きではない</div><div class="cb">役職・昇進・組織図の枠・角部屋（corner office）。付随物がなくても示せる。</div></div><div class="card"><div class="ct">管理ではない</div><div class="cb">プロジェクトを完了させる管理と、人を鼓舞して動かすリーダーシップは別物。</div></div><div class="card"><div class="ct">人気ではない</div><div class="cb">全員の親友になることでも、好かれることでもない。聞きたくない直接のフィードバックも含む。</div></div></div><div class="judge">QuestPMの判断：肩書きの有無で人を測る組織では、実質のリーダーが評価されない。評価制度の助言では「影響の証拠」を別に置く。</div></div>
+<div class="chrome-section">承 — 定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:29.17%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="リーダーシップとは">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 定義</div><h2>🎤 “Leadership is influence in service of purpose.”</h2><div class="lead">参加者の言葉を講師が引用した定義。ほかに挙がった要素：聞くこと、手本になること、良い影響、ビジョン設定、チームのエンパワーメント、不確実性を蒸留する能力、手本で率いて人を育てること、全ての視点を聞くこと、士気を上げること、権力と権限の使い方、優しさ、真正性（authenticity）、鼓舞。</div><div class="cards c3"><div class="card hl"><div class="ct">不確実性の蒸留</div><div class="cb">AI、ハイブリッド環境、史上最多の世代が同時に働く職場で、最も重要な能力の一つとされた。</div></div><div class="card"><div class="ct">影響力＝目的のため</div><div class="cb">影響は自己顕示ではなく目的への奉仕。定義の軸がここにある。</div></div><div class="card"><div class="ct">真正性</div><div class="cb">自分の価値観に反して働くと疲弊し、誰の役にも立たなくなる、と後段でも繰り返された。</div></div></div><div class="judge">QuestPMの判断：「不確実性を蒸留する」は顧問の仕事の定義そのもの。経営層が買うのは答えではなく、判断できる形に絞られた不確実性だ。</div></div>
+<div class="chrome-section">承 — 定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="スキル・マインドセット・行動">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3要素</div><h2>リーダーシップは3要素：スキル・マインドセット・行動</h2><div class="lead">この3つが、組織内の人々に影響を与え、感銘を与え、共通のビジョンと目的の達成を助ける。混同されやすいので定義を分ける。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">マインドセット＝なぜ</div><div class="rd">信念体系・態度。状況の見方を形づくり、利害関係者に影響する価値ある意思決定を支える</div></div><div class="row"><div class="n">2</div><div class="rt">スキル＝発達した能力</div><div class="rd">Excelではない。信頼、感情知性、コミュニケーション、傾聴、コーチングなど。信頼自体はスキルではなく、その下に説明責任・倫理性・可視性などのスキル群がある</div></div><div class="row"><div class="n">3</div><div class="rt">行動＝スキルの実行</div><div class="rd">スキルを行動に移して初めて、他者はそれを見て理解し「この人はリーダーだ」と他者に伝えられる</div></div></div><div class="judge">QuestPMの判断：研修でスキルだけ教えても行動が変わらなければ評判は変わらない。育成の助言では3要素のどれが欠けているかを先に特定する。</div></div>
+<div class="chrome-section">承 — 3要素</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:37.50%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="9ボックス">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3要素</div><h2>考える・行動する・見られる——9ボックスで整理する</h2><div class="lead">講師が最も役立つとする整理。左列の3つ（考える／行動する／見られる）に、3要素が対応する。どれか1つ欠けると、リーダーとは認識されない。</div><table><tr><th>段階</th><th>対応する要素</th><th>中身</th></tr><tr><td><b>考える（Think）</b></td><td>マインドセット</td><td>可能性を見る。全員にチームでの居場所と固有の価値がある。変化は学びと成長を促す力。「変化は恐怖」という習慣を書き換える</td></tr><tr><td><b>行動する（Act）</b></td><td>スキル＋行動</td><td>リーダーのスキルを実際に適用する。持っていても使わなければ、他者は経験できない</td></tr><tr><td><b>見られる（Be seen）</b></td><td>評判</td><td>スキルと行動の一貫した発揮が評判を作る。会議・メール・廊下の会話の全てで繰り返す。最も注意が要る場所</td></tr></table><div class="judge">QuestPMの判断：多くの人は「考える・行動する」で止まり、「見られる」を設計していない。後継者計画では上位層が常に次を探している——見えなければ候補に入らない。</div></div>
+<div class="chrome-section">承 — 3要素</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:41.67%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="会議こそ見せ場">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 見せ場</div><h2>🎤 見られる場所は会議。招かれている時点で価値提供が期待されている</h2><div class="lead">影響を与え、感銘を与えたい相手がそこにいる。関係が築かれる場所でもある。Slackやメールでも可能だが効果は劣る、とされた。</div><div class="cards c3"><div class="card hl"><div class="ct">会議</div><div class="cb">最も強力な見せ場。招待されている＝何らかの入力・価値が期待されている。</div></div><div class="card"><div class="ct">メール・Slack</div><div class="cb">可能だが効果は小さい。文字だけでは行動の一貫性が伝わりにくい。</div></div><div class="card"><div class="ct">廊下の会話</div><div class="cb">日常の小さな接点の積み重ねが「いつも全体像を見ている」「いつも的確な質問をする」という評判になる。</div></div></div><div class="judge">QuestPMの判断：顧問先の会議体設計は、そのまま「誰がリーダーに見えるか」の設計。発言の機会配分が評判の配分になる。</div></div>
+<div class="chrome-section">転 — 見せ場</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:45.83%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Sophia：好奇心">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>事例Sophia：確信ではなく好奇心で「彼女がいると意思決定が良くなる」</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">考える</div><div class="rd">全ての答えを持たなくても価値を加えられる</div></div><div class="row"><div class="n">2</div><div class="rt">行動する</div><div class="rd">意思決定の場で思慮深い質問をし、静かで遠慮がちな人の入力を特に招き、全員の貢献を認める</div></div><div class="row"><div class="n">3</div><div class="rt">見られる</div><div class="rd">「Sophiaが部屋にいると意思決定が良くなる」という評判</div></div></div><div class="judge">QuestPMの判断：答えを持つ人ではなく、意思決定の質を上げる人。顧問が会議で取るべき姿勢はまさにこれで、専門家の独演とは逆だ。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Ian：職務範囲を超える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>事例Ian：職務範囲を超えて「全体像を見て物事を動かす人」</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">考える</div><div class="rd">自分の責任は役割の境界を超えて広がる。目の前のプロジェクトだけでなく、チーム・会社全体との接続を見る</div></div><div class="row"><div class="n">2</div><div class="rt">行動する</div><div class="rd">2部門間に繰り返し起きる問題を特定し、関係者を集めて解決の議論をファシリテートする</div></div><div class="row"><div class="n">3</div><div class="rt">見られる</div><div class="rd">「Ianは全体像を見て、物事を動かす」という評判</div></div></div><div class="judge">QuestPMの判断：部門間の継ぎ目は、誰の職務でもないからこそリーダーシップの空席。顧問先では「繰り返す部門間問題」の棚卸しが介入の入口になる。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:54.17%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Gita：変化を教える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>事例Gita：新しいAIツールを早く学び、他者に教えて「変化を安心して進められる人」</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">考える</div><div class="rd">変化は学びへの招待であり、機会である</div></div><div class="row"><div class="n">2</div><div class="rt">行動する</div><div class="rd">新しいAIツールを速く深く学ぶだけでなく、主要テクニックとベストプラクティスを他者に教え、共有する</div></div><div class="row"><div class="n">3</div><div class="rt">見られる</div><div class="rd">「彼女は自信を持って変化を進める手助けをしてくれる」という評判</div></div></div><div class="judge">QuestPMの判断：学ぶだけは一人仕事。教えることで可視化され、評判になる。AI導入の助言では「社内のGita」を作る設計が定着率を決める。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:58.33%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="逆算の演習">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 宿題</div><h2>宿題は逆算：いない部屋で何と言われたいかから決める</h2><div class="lead">事例とは逆の順序で答える演習。2027年をどうするか考える年末が好機、とされた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">見られる</div><div class="rd">自分がいない部屋で、同僚に何と言われたいか</div></div><div class="row"><div class="n">2</div><div class="rt">行動する</div><div class="rd">その評判を得るために、一貫して示すべき行動は何か</div></div><div class="row"><div class="n">3</div><div class="rt">考える</div><div class="rd">その行動を本物として示すために、採用すべきマインドセットは何か</div></div></div><div class="judge">QuestPMの判断：評判から逆算する順序が肝。クライアント先での評判設計、経営層への提案前の自己点検にそのまま使える。</div></div>
+<div class="chrome-section">転 — 宿題</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:62.50%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="脅威に感じる上司">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&A</div><h2>Q&A：脅威に感じる上司には、その人の成功を助ける姿勢を示し続ける</h2><div class="lead">「その上司にとってのNo.1の味方」になる。その人を成功させるためにやっていること、チームの一員である喜び、その人から学んだリーダーシップを繰り返し認め、感謝を示す。信頼され、「自分の職を狙っている」と思われなくなれば落ち着く。必要なら、非難ではなく「脅威ではない」と伝える繊細な会話も。</div><div class="cards c3"><div class="card hl"><div class="ct">繰り返し示す</div><div class="cb">一度ではなく、感謝と承認を繰り返して信頼を作る。</div></div><div class="card"><div class="ct">狙いは職ではない</div><div class="cb">リーダーシップの席はあちこちにある。相手の職を奪う話ではないと伝わることが要。</div></div><div class="card"><div class="ct">会話は最後の手</div><div class="cb">まず行動で示し、それでも必要なら直接話す。</div></div></div><div class="judge">QuestPMの判断：経営層への提案でも同じ構造。提案が相手の成功にどうつながるかを先に示すと、防御が解ける。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="ネガティブ思考のリフレーム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&A</div><h2>Q&A：リフレームの前に、なぜその思考を持つのかを掘る</h2><div class="lead">例：「変化は怖い」対「変化は機会・学び・成長」。まず恐怖の正体を特定し、消す方法を考える。コース受講かもしれないし、AIが多くのことを担う分、自分はより人間的な仕事に集中できる機会と捉え直すことかもしれない。</div><div class="cards c3"><div class="card hl"><div class="ct">「この計画は最悪だ」への処方</div><div class="cb">全体を切り捨てず、良い要素・直す要素・捨てる要素に分ける。仮に80%が良くなくても、残りには前進の価値がある。計画を作った人への承認も忘れない。</div></div><div class="card"><div class="ct">恐怖の特定が先</div><div class="cb">リフレームは言い換えではなく、原因の除去。</div></div><div class="card"><div class="ct">AI時代の捉え直し</div><div class="cb">AIが担うほど、人間にしかできない仕事の機会が増える。</div></div></div><div class="judge">QuestPMの判断：「全部ダメ」と言わない分解は、顧問のレビュー作法そのもの。良い部分の承認が、直す部分の受容を生む。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.83%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="他者からのネガティブ評価">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&A</div><h2>Q&A：他者のネガティブな評価は、まず実在するか確かめる</h2><div class="lead">講師の25年の経験では、人は思うほど他者にネガティブに思われておらず、相手が持っていない考えを勝手に帰属させがち。次に、全員が同じ評価か、ばらばらかを見る。全員を満足させることはできない。</div><div class="cards c3"><div class="card hl"><div class="ct">25年の経験則</div><div class="cb">ネガティブな評価は想像より少ない。まず実在を検証する。</div></div><div class="card"><div class="ct">知覚と現実のずれ</div><div class="cb">例：「優柔不断」という評判は、実は協働的な意思決定で皆の意見を聞いているだけかもしれない。その場合は意思決定の方法を表に出して説明する。</div></div><div class="card"><div class="ct">知覚は管理対象</div><div class="cb">現実でなくても知覚は管理しなければならない。自分のやり方の理由を明示的に伝える。</div></div></div><div class="judge">QuestPMの判断：評判の問題は「実態」か「知覚」かで処方が真逆になる。顧問先の360度評価の読み方にも使える切り分けだ。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="バスに投げる上司">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&A</div><h2>Q&A：部下をバスの下に投げる上司とは、最終的には離れる判断も</h2><div class="lead">繰り返されるなら会話が必要。非難ではなく「こう感じている」「関係をこう改善したい」と伝える。それでも変わらなければ悪い習慣であり、「人は悪い会社を離れるのではなく、悪いマネージャーを離れる」。組織内の別の機会か、組織を移るかの判断になる。</div><div class="cards c3"><div class="card hl"><div class="ct">まず会話</div><div class="cb">告発ではなく、感情と改善案を伝える話し合い。</div></div><div class="card"><div class="ct">変わらない相手</div><div class="cb">その上司が永遠に居座る場合もある。自分が離れる選択肢を現実に置く。</div></div><div class="card"><div class="ct">価値観の明確化</div><div class="cb">後述の価値観演習が、離れる／留まるの判断軸になる。</div></div></div><div class="judge">QuestPMの判断：「悪いマネージャーを離れる」は21%・38%の数字と一本の線でつながる。離職対策は制度より上司の行動だ。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:79.17%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="価値観の演習">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&A</div><h2>Q&A：価値観は「自分を狂わせるもの」から逆算して名づける</h2><div class="lead">列への割り込み、ドアを押さえても礼を言わない——他人より強く腹が立つことは、自分の価値観が侵害されているサイン。共感の欠如か、礼儀の欠如か、軽視か、と名づけていく演習が提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">組織選びの3条件</div><div class="cb">①価値観が多少なりとも合う組織 ②自分固有の価値ある貢献があると信じられる役割 ③その貢献に自信を持てること。その上で小さく試し、まず信頼を築く。</div></div><div class="card"><div class="ct">大組織はリーダーを消費する</div><div class="cb">小組織のマネージャー職と大企業のリーダー職の比較では、大組織がリーダーを消耗させ得るとされた。マネージャーは多方面の圧力でむしろ大変、とも。</div></div><div class="card"><div class="ct">真正性のコスト</div><div class="cb">価値観に反して働くと疲弊し、イライラし、自分に腹が立つ。誰の役にも立たなくなる。</div></div></div><div class="judge">QuestPMの判断：「腹が立つことの棚卸し」は、経営者・幹部の価値観言語化に使える簡易ワーク。採用・配置の助言の前段に置ける。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:83.33%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="顧問としての使い方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問としての使い方</div><h2>顧問としての使い方：肩書きなしの影響力は、Fractional CPOの仕事そのもの</h2><div class="cards c2"><div class="card hl"><div class="ct">評判の逆算を設計する</div><div class="cb">「いない部屋で何と言われたいか」から行動とマインドセットを決める演習を、クライアント先での自分の評判設計と、幹部の育成助言の両方に使う。</div></div><div class="card hl"><div class="ct">会議を見せ場として設計する</div><div class="cb">会議は評判の生産現場。誰が発言し、誰の質問が意思決定を良くするかで、組織の実質リーダーが決まる。</div></div><div class="card"><div class="ct">AI導入と人間的リーダーシップ</div><div class="cb">信頼21%、AIマネージャー選好38%の世界では、AI導入の成否は「より人間的なリーダーシップ」を担う人の有無で決まる。Gita型の社内伝道師を作る。</div></div><div class="card"><div class="ct">脅威にさせない進め方</div><div class="cb">上司・経営層の成功を助ける姿勢と感謝の反復は、提案を通す技術であると同時に信頼の作り方。</div></div></div><div class="judge">QuestPMの判断：このセッションは自己啓発ではなく、顧問の営業資産の設計図。「見られる」まで設計して初めて、影響力は仕事になる。</div></div>
+<div class="chrome-section">結 — 顧問としての使い方</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:87.50%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と一文</h2><div class="cards c3"><div class="card hl"><div class="ct">21%</div><div class="cb">自社のリーダーシップを信頼する従業員（Gallup調査として講師提示）。過去最低。</div></div><div class="card hl"><div class="ct">38%</div><div class="cb">人間の上司よりAIマネージャーを好む米国のオフィスワーカー（講師提示）。</div></div><div class="card hl"><div class="ct">8人 → 12人</div><div class="cb">マネージャー1人当たりの部下数の平均。空白がリーダーシップの需要を作る。</div></div><div class="card"><div class="ct">843本の1位</div><div class="cb">Forbes記事843本で最も読まれたのは「リーダーとマネージャーの違い」（数百万ビュー）。</div></div><div class="card"><div class="ct">“influence in service of purpose”</div><div class="cb">リーダーシップは目的に奉仕する影響力（参加者の言葉を講師が引用）。</div></div><div class="card"><div class="ct">“Learning without action…”</div><div class="cb">学びだけでは結果は出ない。締めの一文。</div></div></div><div class="judge">QuestPMの判断：数字は講師提示の統計として引用し、出典（Gallup等）と提示者を添える。21%と38%の対は経営層に刺さる。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:91.67%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">21%</td><td>自社のリーダーシップを信頼する従業員。Gallup調査として講師提示、過去最低</td></tr><tr><td class="num">38%</td><td>人間の上司よりAIマネージャーを好む米国のオフィスワーカー（講師提示）</td></tr><tr><td class="num">8人 → 12人</td><td>マネージャー1人当たりの部下数の平均（以前→現在）。中間管理職削減と退職による空白</td></tr><tr><td class="num">843本／数百万ビュー／1位</td><td>講師のForbes記事数と、最も読まれた「リーダーとマネージャーの違い」</td></tr><tr><td class="num">3要素／3段階／9ボックス</td><td>スキル・マインドセット・行動／考える・行動する・見られる</td></tr><tr><td class="num">6つ</td><td>講師が挙げた「リーダーシップで起きている6つのこと」（信頼危機、率いたがらない世代など）</td></tr><tr><td class="num">25年</td><td>講師がこの仕事をしてきた年数。他者のネガティブ評価は想像より少ない、の根拠</td></tr><tr><td class="num">80%</td><td>仮の例：計画の80%が良くなくても、良い要素を切り分けて承認する</td></tr><tr><td class="num">20%引き／無料1on1</td><td>本コース案内：コードleader20で20%引き。初の試みとして無料の1対1コーチング（2027年の戦略策定）</td></tr><tr><td class="num">約38分／8分超過</td><td>セッション長（2026-12-08 09:00–09:30 PT予定）。Q&Aで8分遅れて終了</td></tr></table><div class="judge">QuestPMの判断：統計は講師提示として扱い、引用時は提示者と調査名を添える。構造の数字（3要素・9ボックス）はそのまま道具として使える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:95.83%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">肩書きがなくても、リーダーに見える人がいる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">学びだけでは、結果は出ない。<br>見られる場所で、繰り返す。</div>
+<div class="rule"></div>
+<div class="support">“Learning without action does not deliver results.”<br>いない部屋で何と言われたいかを決め、会議で一貫して示す。それが肩書きなしのリーダーシップ。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-08、William Arruda）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.83%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">空席が増えている</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">信頼は過去最低</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">職場の状態</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">参加者が求めたもの</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">Forbes 843本の1位</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">リーダーシップでないもの</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">リーダーシップとは</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">スキル・マインドセット・行動</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">9ボックス</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">会議こそ見せ場</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">Sophia：好奇心</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">Ian：職務範囲を超える</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Gita：変化を教える</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">逆算の演習</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">脅威に感じる上司</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">ネガティブ思考のリフレーム</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">他者からのネガティブ評価</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">バスに投げる上司</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">価値観の演習</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">顧問としての使い方</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">トーク素材</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

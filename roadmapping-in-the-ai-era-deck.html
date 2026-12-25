@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>作るコストは崩れた。決めるコストは崩れていない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>作るコストは崩れた。<br>決めるコストは<br>崩れていない</h1>
+<div class="sub-en">Roadmapping in the AI era</div>
+<div class="speaker">登壇者名は録画字幕で確認できず<br>2026-12-10 08:30–09:00 PT Mavenセッション（約33分、RECORDING-ONLY）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:4.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Q2にAIチャットボットを">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「Q2のロードマップにAIチャットボットを入れて」</h2><div class="lead">よくある場面。利害関係者が解決策を持ってくる。入れるか、押し返すか、調べるか。AIなら明日、金曜までに試作品が作れる。それで判断は楽になるのか、難しくなるのか。</div>
+<div class="flow"><div class="fbox">要求<small>「AIチャットボットが要る」</small></div><div class="plus">→</div><div class="fbox">明日〜金曜<small>試作品は作れる</small></div><div class="plus">→</div><div class="fbox">判断<small>入れる／入れないは別問題</small></div></div>
+<div class="judge">QuestPMの判断：試作品が速いことは、採用の理由にならない。顧問先では「作れるか」ではなく「誰のどの問題が、どれだけ変わるか」を最初に聞く。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:8.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="見直す3点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>見直すのは3点。速さ、起点、優先順位の物差し</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">AIの速さに合わせる</div><div class="rd">周期が短くなる。向こう3四半期分のロードマップに、まだ意味があるのか</div></div>
+<div class="row"><div class="n">2</div><div class="rt">解決策でなく問題から</div><div class="rd">解決策はAIで速く変わる。問題から始めれば、試して確かめて計画を直せる</div></div>
+<div class="row"><div class="n">3</div><div class="rt">コストが移ったら並べ替える</div><div class="rd">作るのが速く安くなったら、見るべきは影響・成果・リスクに移る</div></div>
+</div><div class="judge">QuestPMの判断：3点目はKPIの話そのもの。作るコストが下がると、測る対象は「作った量」から「変えた結果と、引き受けたリスク」へ移る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:12.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="4つの仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — ロードマップの仕事</div><h2>ロードマップの仕事は4つ。AIで重さが変わる</h2><div class="lead">方向と選択は重くなり、調整はそのまま、順序は軽くなる。</div>
+<div class="cards c2">
+<div class="card hl"><div class="ct">① 方向 — 重くなる</div><div class="cb">どの問題が大事で、なぜか。速く作れる分、間違ったものを速く作れる。速いチームは悪い賭けへ速く流れる。</div></div>
+<div class="card hl"><div class="ct">② 選択 — 重くなる</div><div class="cb">何をやるか。特に何をやらないか、今はやらないか。作るのが簡単になると選択肢が増え、断るものを明示する必要が増す。</div></div>
+<div class="card"><div class="ct">③ 調整 — 変わらない</div><div class="cb">自チーム内だけでなく、営業・マーケティング・サポートとの調整。AIを使うかどうかによらず要る。</div></div>
+<div class="card"><div class="ct">④ 順序 — 軽くなる</div><div class="cb">何をどの順で、誰が作るか。小さく戻せる仕事では、試して確かめて直せるので順序の重要度は下がる。道具は全員が同じものを持つ。</div></div>
+</div><div class="judge">QuestPMの判断：顧問先のロードマップ会議で「順序の議論」ばかり長いなら、それは④に時間を使い過ぎ。①方向と②やらないことを先に決める。</div></div>
+<div class="chrome-section">起 — ロードマップの仕事</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:16.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="容量の配分表なら要らない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — ロードマップの仕事</div><h2>🎤 開発容量を配る表だったなら、存在理由が消える</h2><div class="lead">ロードマップが「エンジニアの時間を配分し、絞る」ためだけの道具だったなら、AIで容量が指数関数的に増える今、その理由は失われる。</div>
+<div class="cards c3">
+<div class="card"><div class="ct">旧：容量が希少</div><div class="cb">作れる量が限られるから、何をいつ作るかを配分する表が要った。</div></div>
+<div class="card hl"><div class="ct">今：容量が増える</div><div class="cb">作れる量は増える。希少になるのは、作るべきかを決める判断と、作った後を引き受ける責任。</div></div>
+<div class="card"><div class="ct">残る仕事</div><div class="cb">方向、やらないことの明示、他部門との調整。順序は戻せる仕事では後回しでよい。</div></div>
+</div><div class="judge">QuestPMの判断：「開発リソースが足りないから優先順位を」と言う会社ほど、実は判断の希少性に気づいていない。問いは容量から判断へ移った。</div></div>
+<div class="chrome-section">起 — ロードマップの仕事</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="要求→日付→後付けの理由">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 旧来の作り方</div><h2>旧来の順序：要求に日付を付け、理由は後から書く</h2>
+<div class="timeline">
+<div class="tstep"><div class="dot">1</div><div class="tt">利害関係者が<br>解決策を提案</div><div class="td">要求として来る</div></div>
+<div class="tstep"><div class="dot">2</div><div class="tt">日付付きで<br>ロードマップへ</div><div class="td">先に載る</div></div>
+<div class="tstep"><div class="dot">3</div><div class="tt">PMが後付けで<br>正当化</div><div class="td">なぜ大事かを書く</div></div>
+<div class="tstep end"><div class="dot">4</div><div class="tt">成功＝出荷</div><div class="td">出したから利害関係者が満足</div></div>
+</div><div class="small">AIで速く作れると、1年で出せる悪い賭けの数も増える。20年かけて避けてきた「機能工場」に、AIのせいで戻る危険がある。</div>
+<div class="judge">QuestPMの判断：🎤「機能工場への逆戻り」は経営層に刺さる言い方。速さの投資が、間違ったものの量産に変わっていないかを見る。</div></div>
+<div class="chrome-section">承 — 旧来の作り方</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:24.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="予測可能性の罠">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 旧来の作り方</div><h2>ロードマップは予測可能性の道具。そこに罠がある</h2><div class="lead">組織は「何がいつ出るか」「来月・来四半期の計画」を知りたがる。だから未検証のアイデアにも日付を付けざるを得なくなる。</div>
+<div class="cards c3">
+<div class="card"><div class="ct">未検証でも日付が要る</div><div class="cb">試していない、確かめていない案も、表に載せるために日付を持つ。</div></div>
+<div class="card hl"><div class="ct">日付を外すと信頼が減る</div><div class="cb">数か月〜数四半期分を前もって決め、それに合わせる責任を負う。外すたびに利害関係者との信頼が削れる。</div></div>
+<div class="card"><div class="ct">これは反パターン</div><div class="cb">約束すべきでないものに約束の形を与えることが、問題の本体。</div></div>
+</div><div class="judge">QuestPMの判断：日付の約束は「戻せない約束」だけに限定する。未検証の案に日付を付ける会議は、信頼を前借りしている。</div></div>
+<div class="chrome-section">承 — 旧来の作り方</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:28.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="検証後にだけ約束する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 成果で約束する</div><h2>約束するのは成果。機能は検証後にだけ約束する</h2><div class="lead">成果とは、利用者と事業に何が変わるか、どんな新しい行動を支えるか。成果で見れば、解く問題は分かるが、効く案はまだ分からない。多くの案は途中で捨てられる。</div>
+<div class="flow"><div class="fbox">問題と成果<small>約束する</small></div><div class="plus">→</div><div class="fbox">複数の案<small>試して捨てる</small></div><div class="plus">→</div><div class="fbox">検証済みの案<small>ここで初めて作ると約束</small></div></div>
+<div class="judge">QuestPMの判断：KPI本の「測る前に何をやらないか」と同じ構造。成果の約束と機能の約束を分けないと、捨てるべき案を捨てられなくなる。</div></div>
+<div class="chrome-section">承 — 成果で約束する</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:32.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="3つの形式と、その落とし穴">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの形式</div><h2>形式は3つ。どれも使い方を間違えると同じになる</h2>
+<table><tr><th>形式</th><th>答える問い</th><th>落とし穴</th></tr>
+<tr><td><b>機能ベース</b></td><td>何がいつ出るか</td><td>未検証の機能が並ぶ。出荷で成功を測る、出力駆動になる</td></tr>
+<tr><td><b>Now / Next / Later</b></td><td>何に確信があるか</td><td>各列を四半期や期間として扱うと、見た目だけ変えた機能ベースに戻る</td></tr>
+<tr><td><b>成果ベース</b></td><td>どんな価値を届けるか</td><td>目標は固定、解決策は変えられる。不確実性が高いときに有効</td></tr></table>
+<div class="small">AIの世界では、速く作って出せる分、試して確かめるのも速くしなければならない。機能ベースを前もって約束するやり方は合わなくなる。</div>
+<div class="judge">QuestPMの判断：形式の名前を変えても中身が日付の約束なら同じ。顧問先では表の列が「確信度」か「期間」かを確認する。</div></div>
+<div class="chrome-section">承 — 3つの形式</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:36.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Nowは確信度で分ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの形式</div><h2>Now / Next / Laterは、確信度で分ける</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">Now — 確信が高い</div><div class="cb">今解いている問題。検証を経て、作ると決めたもの。</div></div>
+<div class="card"><div class="ct">Next — 確信が下がる</div><div class="cb">次に試す候補。やるかどうかはまだ決めていない。</div></div>
+<div class="card"><div class="ct">Later — さらに下がる</div><div class="cb">後で決める。日付の約束ではない。</div></div>
+</div><div class="small">新規開発で不確実性が高いときに有効だった形式。AI時代は、検証後に約束できるこの形が合う、というのが講師の主張。</div>
+<div class="judge">QuestPMの判断：列の定義を「いつ」から「どれだけ確かか」に変えるだけで、会議の議論が日程調整から証拠の確認に変わる。</div></div>
+<div class="chrome-section">承 — 3つの形式</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="四半期先まで計画する意味">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの時計</div><h2>🎤 答えは「層ごとに時計を変える」</h2><div class="lead">四半期先まで計画する意味はあるか。答えはイエスでもノーでもなく、層ごとに違う速さで回すこと。</div>
+<table><tr><th>層</th><th>回す速さ</th><th>中身</th></tr>
+<tr><td><b>問題と成果</b></td><td class="num">四半期</td><td>解きたい問題、届けたい成果</td></tr>
+<tr><td><b>具体的な解決策</b></td><td class="num">週単位〜スプリント内</td><td>1週間、1スプリントの中で複数案を試せる</td></tr>
+<tr><td><b>長い約束</b></td><td class="num">必要に応じて</td><td>契約、規制、発売など、期間に縛られないもの</td></tr></table>
+<div class="judge">QuestPMの判断：1枚の表に1つの時計しかないのが旧来の欠陥。成果は遅く、解決策は速く、約束は相手の都合で。時計を分けるのが設計。</div></div>
+<div class="chrome-section">承 — 3つの時計</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:44.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="行き先も優先順位も動く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — AIで変わること</div><h2>旧来の前提：できることは安定している。AIでは両方動く</h2><div class="lead">旧来は、解決策のリストも行き先もほぼ安定し、優先順位だけが少し変わる前提だった。AIでは解決策も行き先も丸ごと変わり得て、優先順位も当然変わる。</div>
+<div class="cards c2">
+<div class="card"><div class="ct">旧：要求から始める</div><div class="cb">「チャットボットを作れ」→ 仕様を書き、見積もる → ロードマップに載せ、計画を示す → 選択を守る証拠を後から集める。機能と日付が表に入る。</div></div>
+<div class="card hl"><div class="ct">新：問題から始める</div><div class="cb">「顧客の回答待ちが長すぎる」→ まず粗い試作品を2〜3案作る → 実際の反応から証拠を集め、案を選ぶ → 検証できてから、問題・成果・見直し日を表に入れる。</div></div>
+</div><div class="judge">QuestPMの判断：順序の逆転が本体。証拠を集めてから載せるか、載せてから証拠を集めるか。後者は捨てられない。</div></div>
+<div class="chrome-section">転 — AIで変わること</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:48.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Uber：20分で6案、その日のうちに検証">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例（未検証・二次引用）</div><h2>🎤 PMが20分で6つの案を作り、その日のうちに顧客で検証</h2><div class="lead">講師がUberの記事を引用した事例。一次資料はこのセッションでは確認できていない。数字は講師の主張として扱う。</div>
+<div class="funnel"><div class="fstep"><div class="num">6案</div><div class="lab">1つの問題に</div><div class="sub">バイブコーディングで試作品</div></div><div class="farrow"><div class="a">→</div><div class="t">20分</div></div><div class="fstep"><div class="num">同日</div><div class="lab">顧客で検証</div><div class="sub">6案すべてに反応を取る</div></div><div class="farrow"><div class="a">→</div><div class="t">選ぶ</div></div><div class="fstep last"><div class="num">1案</div><div class="lab">効くものを特定</div><div class="sub">検証後に決める</div></div></div>
+<div class="small">⚠️ 未検証：Uber記事の二次引用。引用して話すときは「Uberの事例として紹介されていた」と出所の距離を明示する。</div>
+<div class="judge">QuestPMの判断：数字の強さは「6案×20分×同日検証」の組み合わせ。1案を磨く速さではなく、捨てる案を増やす速さとして語る。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:52.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="試作品先行か、要件書先行か">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>試作品が常に正解ではない。使い分けの基準がある</h2><div class="lead">Uber記事の続きとして紹介された基準。試作品は決定そのものではない。</div>
+<div class="cards c2">
+<div class="card hl"><div class="ct">試作品先行が合う</div><div class="cb">問題が曖昧、馴染みがない。試して確かめることが多い。速い試作品で問題自体を絞り込める。</div></div>
+<div class="card"><div class="ct">要件書（PRD）先行が合う</div><div class="cb">噛み合う部品が多い。領域のリスクが高い、コンプライアンスや安全に敏感な環境。</div></div>
+</div><div class="summary-bar">どちらから始めても、先に問題文を書く。書かないと解決策に惚れて、解く問題を忘れる。</div>
+<div class="judge">QuestPMの判断：🎤「問題文を先に書く」は顧問の現場で今日から使える一手。試作品の速さが増すほど、問題文の有無が差になる。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:56.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Anthropic Claude Codeチーム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例（未検証・講師主張）</div><h2>長期ロードマップをやめ、短いスプリントとside quest</h2><div class="lead">講師の主張。一次資料はこのセッションでは確認できていない。</div>
+<div class="cards c3">
+<div class="card hl"><div class="ct">長期計画をやめた</div><div class="cb">ロードマップと長期計画から離れた、とされる。</div></div>
+<div class="card"><div class="ct">短いスプリント</div><div class="cb">短い周期で回し、速い検証を支える。</div></div>
+<div class="card"><div class="ct">side quest</div><div class="cb">チームと個人が新しい案や機能を試す余地を認める。試作品先行を支え、新モデルにも対応する。</div></div>
+</div><div class="small">⚠️ 未検証：講師主張のみ。Anthropicの公式発表として語らない。</div>
+<div class="judge">QuestPMの判断：side questは「やらないこと」を決めた上での自由。方向と選択が固いから、脇道を許せる。順序を緩める条件として語る。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="3層ロードマップ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 新しい形</div><h2>ロードマップを続けるなら、3層に分ける</h2>
+<table><tr><th>層</th><th>中身</th><th>見直しの速さ</th></tr>
+<tr><td><b>① 方向</b></td><td>解く問題と届ける成果。全員を同じ問題に揃える</td><td class="num">四半期ごと</td></tr>
+<tr><td><b>② 賭け（bets）</b></td><td>試している実験・試作品・解決策</td><td class="num">2週間ごと、可能ならもっと速く</td></tr>
+<tr><td><b>③ 約束（commitments）</b></td><td>顧客・パートナー・規制当局に約束した日付、市場の日付</td><td class="num">日付に合わせて追跡</td></tr></table>
+<div class="small">AIが作る速さを支えながら、速い変化にも対応するための形、という提案。</div>
+<div class="judge">QuestPMの判断：🎤 顧問先の表をこの3層に組み替えるだけで、「全部が約束に見える」問題が消える。②賭けには見直し日、③約束には相手の名前を書く。</div></div>
+<div class="chrome-section">転 — 新しい形</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:64.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Product Journey Map">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 代替案</div><h2>代替案：顧客の歩みに沿って「作らないもの」を決める</h2><div class="lead">AIで速く大量に作れるようになると、何を作る意味があるか選ぶのが難しくなる。価値あるものに焦点を当て、雑音を避けるための道具。ロードマップと併用も、置き換えもできる。</div>
+<div class="cards c2">
+<div class="card"><div class="ct">講師の実例①</div><div class="cb">モバイルアプリのProduct Journey Map（写真で紹介、画像はこのデッキに転載しない）。</div></div>
+<div class="card hl"><div class="ct">講師の実例②</div><div class="cb">2,000万ドル規模のSalesforce導入。規模によらず使える、という主張。</div></div>
+</div><div class="small">⚠️ 2,000万ドルは講師自身の仕事の主張で、第三者検証なし。</div>
+<div class="judge">QuestPMの判断：規模の違う2例を並べるのは「小さい製品専用の手法ではない」という主張。引用時は講師の実例として距離を取る。</div></div>
+<div class="chrome-section">転 — 代替案</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:68.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="青い線の引き方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 代替案</div><h2>鍵は2つの情報と、1本の青い線</h2><div class="lead">顧客の歩みの各段階に、支えるために要る機能を並べる。機能のリストは長くなってよい。先に作るものを決めるために、2つの情報を足す。</div>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">利用者の歩みを並べる</div><div class="rd">顧客ジャーニーマップなどから、製品を使う歩みの段階を持ってくる</div></div>
+<div class="row"><div class="n">2</div><div class="rt">各段階に機能候補を並べる</div><div class="rd">その段階で顧客を支えるために要る機能を列挙する</div></div>
+<div class="row"><div class="n">3</div><div class="rt">2つの情報で優先順位を付ける</div><div class="rd">①優先する利用者像（全員が同じ重さではない） ②確かめるべき中核の仮説</div></div>
+<div class="row"><div class="n">4</div><div class="rt">青い線を引く</div><div class="rd">優先する利用者に要り、仮説の検証に要る機能を線の上へ。それ以外は線の下へ。線の上だけ作り、利用者で確かめる</div></div>
+</div><div class="small">青い線を2本引けば、Now / Next / Laterの3段にもなる。利用者像と仮説に焦点が当たった形。</div>
+<div class="judge">QuestPMの判断：🎤 青い線は「やらないこと」の可視化。線の下を消さずに残すから、断る議論が「今は下」で済む。</div></div>
+<div class="chrome-section">転 — 代替案</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:72.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="チャットボットの歩みで見る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 代替案</div><h2>具体例：チャットボットの歩みと、線の上／下</h2>
+<table><tr><th>歩みの段階</th><th>線の上（先に作る）</th><th>線の下（後でよい）</th></tr>
+<tr><td><b>質問する</b></td><td>チャットの入口を1つ</td><td>音声入力など</td></tr>
+<tr><td><b>回答を得る</b></td><td>担当者が承認するAIの下書き</td><td>多言語対応など</td></tr>
+<tr><td><b>問題が解決する</b></td><td colspan="2">歩みは「質問 → 回答 → 解決 → フォローアップ」の4段階</td></tr></table>
+<div class="small">仮説の検証に要るものを上へ、まだ大事でないものを下へ。後で取り組むものとして残す。</div>
+<div class="judge">QuestPMの判断：「入口を1つ」「承認付き下書き」は、仮説検証に要る最小の形。顧問先では線の下に何が並んでいるかを見ると、欲張り具合が分かる。</div></div>
+<div class="chrome-section">転 — 代替案</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:76.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="ロードマップとJourney Mapの使い分け">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 代替案</div><h2>並べる軸が違う。答える問いも違う</h2>
+<table><tr><th></th><th>ロードマップ</th><th>Product Journey Map</th></tr>
+<tr><td><b>並べる軸</b></td><td>時間、または優先順位</td><td>利用者の歩み</td></tr>
+<tr><td><b>主な用途</b></td><td>計画を伝える。全員の認識を揃える</td><td>作らないものを決める。焦点を作る</td></tr>
+<tr><td><b>答える問い</b></td><td>何を、いつまでにやるか</td><td>利用者が次の一歩を進めるか。案を検証できるか</td></tr></table>
+<div class="judge">QuestPMの判断：どちらか一方の選択ではない。計画を伝える道具と、作らないものを決める道具は、仕事が違う。</div></div>
+<div class="chrome-section">転 — 代替案</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="4つの物差しと、戻せるかどうか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 判断の物差し</div><h2>🎤 安く戻せるものは試す。戻せないものは遅くする</h2><div class="lead">機能やロードマップの項目を考えるとき、見るのは4つ。</div>
+<div class="cards c2">
+<div class="card"><div class="ct">① 工数</div><div class="cb">どれだけの手間がかかるか。</div></div>
+<div class="card"><div class="ct">② 影響</div><div class="cb">顧客と事業への影響。</div></div>
+<div class="card hl"><div class="ct">③ リスクと、戻せるか</div><div class="cb">間違っていたら何が起きるか。取り消せるか、取り消せないか。</div></div>
+<div class="card"><div class="ct">④ 確信度</div><div class="cb">正しいと言える証拠がどれだけあるか。</div></div>
+</div><div class="summary-bar">安くて戻せるなら試す。取り消すのが高くつくなら、遅くして計画を立て、選択肢を考える。</div>
+<div class="judge">QuestPMの判断：③が分かれ目。戻せる仕事に重い承認を課す会社と、戻せない約束を軽くする会社、両方ある。物差しは戻せるかどうか。</div></div>
+<div class="chrome-section">結 — 判断の物差し</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:84.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="「もっと詳しく」と言われたら">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 現場の質問</div><h2>利害関係者が詳しいロードマップを求めたら、まず「なぜ」</h2><div class="lead">質疑応答より。成果ベースでは足りず、正確な機能を知りたいと言われる場面。</div>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">なぜ詳しさが要るのか聞く</div><div class="rd">厳密な日付が要るのか、営業・マーケティング・納品と同期したいのか。理由が分からなければ、良い情報は出せない</div></div>
+<div class="row"><div class="n">2</div><div class="rt">問題と成果から始める</div><div class="rd">顧客のために解く問題、生み出す成果を透明にする</div></div>
+<div class="row"><div class="n">3</div><div class="rt">両方の道具を使う</div><div class="rd">成果ベースのロードマップ＋Product Journey Mapで、実際に作る機能の計画も示す。計画は共有し、更新し続ける</div></div>
+</div><div class="judge">QuestPMの判断：「詳しく」はたいてい同期の不安。日付を増やす前に、相手が合わせたい相手と日付を特定する。</div></div>
+<div class="chrome-section">結 — 現場の質問</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:88.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字一覧">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの数字、全部</h2>
+<table><tr><th>数字</th><th>中身</th><th>確かさ</th></tr>
+<tr><td class="num">約33分／08:30–09:00 PT</td><td>2026-12-10 Mavenセッション、RECORDING-ONLY</td><td>要約に明記</td></tr>
+<tr><td class="num">Q2／明日〜金曜</td><td>チャットボット要求の期限と、試作品が作れる速さ</td><td>講師の例え話</td></tr>
+<tr><td class="num">3点／4つの仕事／3形式</td><td>見直す点、ロードマップの仕事、形式の数</td><td>講師の枠組み</td></tr>
+<tr><td class="num">3四半期／来月・来四半期</td><td>旧来の計画期間の例</td><td>講師の例え話</td></tr>
+<tr><td class="num">20年</td><td>機能工場を避けてきた期間</td><td>講師の言い方</td></tr>
+<tr><td class="num">四半期／週〜スプリント内</td><td>問題・成果の時計と、解決策の時計</td><td>講師の提案</td></tr>
+<tr><td class="num">2〜3案</td><td>問題に対してまず作る粗い試作品の数</td><td>講師の提案</td></tr>
+<tr><td class="num">6案／20分／同日</td><td>Uber事例：案の数、作成時間、顧客検証</td><td>⚠️ 二次引用・未検証</td></tr>
+<tr><td class="num">四半期／2週間ごと</td><td>3層のうち方向の見直しと、賭けの検証周期</td><td>講師の提案</td></tr>
+<tr><td class="num">2,000万ドル</td><td>Salesforce導入のProduct Journey Map実例</td><td>⚠️ 講師の主張</td></tr>
+<tr><td class="num">2つの情報／青い線1〜2本</td><td>利用者像と中核仮説。線2本でNow/Next/Later</td><td>講師の手法</td></tr>
+<tr><td class="num">4段階／入口1つ</td><td>チャットボットの歩みと、線の上の入口</td><td>講師の具体例</td></tr>
+<tr><td class="num">4つの物差し</td><td>工数・影響・リスク（戻せるか）・確信度</td><td>講師の枠組み</td></tr></table>
+<div class="small">登壇者名は録画字幕で確認できず。Anthropic Claude Codeチームの事例（短いスプリント、side quest）は数字なしの講師主張で、未検証。終盤にコース案内が少しある。</div>
+<div class="judge">QuestPMの判断：このセッションは実測データの話ではなく、枠組みの話。数字は例え話と提案の周期が中心で、事例2件は未検証。その前提で使う。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:92.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える言い方</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">作るコストは崩れた</div><div class="cb">「作るべきか決めるコストと、作った後を引き受けるコストは崩れていない」</div></div>
+<div class="card hl"><div class="ct">6案・20分・同日検証</div><div class="cb">Uber事例として紹介。捨てる案を増やす速さ。⚠️ 二次引用・未検証と添える</div></div>
+<div class="card hl"><div class="ct">安く戻せるものは試す</div><div class="cb">「戻せないものは遅くする」。工数・影響・リスク・確信度の4物差し</div></div>
+<div class="card"><div class="ct">機能工場への逆戻り</div><div class="cb">20年避けてきた形に、AIの速さで戻る危険</div></div>
+<div class="card"><div class="ct">容量の配分表</div><div class="cb">容量が増える今、配分表としてのロードマップは存在理由を失う</div></div>
+<div class="card"><div class="ct">3層と3つの時計</div><div class="cb">方向は四半期、賭けは2週間、約束は相手の日付</div></div>
+</div><div class="judge">QuestPMの判断：一番強いのは冒頭の一文。事例の数字は未検証なので、一文の主張を支える例として距離を取って使う。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:96.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るコストは崩れた。決めるコストは崩れていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">何を約束する気があるか。<br>そして、どれだけ確かか。</div>
+<div class="rule"></div>
+<div class="support">“the cost of generating software has collapsed, but the cost of deciding what deserves to exist and the cost of owning it afterward have not.”<br>方向と、やらないことを決める。安く戻せるものは試し、戻せないものは遅くする。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション「Roadmapping in the AI era」（2026-12-10、登壇者名は字幕で確認できず）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:44.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">Q2にAIチャットボットを</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">見直す3点</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">4つの仕事</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">容量の配分表なら要らない</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">要求→日付→後付けの理由</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">予測可能性の罠</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">検証後にだけ約束する</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">3つの形式と、その落とし穴</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">Nowは確信度で分ける</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">四半期先まで計画する意味</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">行き先も優先順位も動く</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">Uber：20分で6案、その日のうちに検証</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">試作品先行か、要件書先行か</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">Anthropic Claude Codeチーム</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">3層ロードマップ</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">Product Journey Map</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">青い線の引き方</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">チャットボットの歩みで見る</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">ロードマップとJourney Mapの使い分け</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">4つの物差しと、戻せるかどうか</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">「もっと詳しく」と言われたら</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字一覧</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

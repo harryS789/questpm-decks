@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>同じ月3万通で、片方は最悪級、片方は$1M超 — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>同じ月3万通、片方は最悪級<br>片方は$1M超のパイプライン</h1>
+<div class="sub-en">Run GTM as a System: From Guesswork to Predictable Pipeline</div>
+<div class="speaker">Pawel Nical（RevOps／GTMアドバイザー、RevTech）<br>2026-12-21 Mavenセッション（本編45分＋Q&amp;A約25分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:3.23%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="同じ基盤、逆の結果">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 同じ月30,000通。片方は最悪級、片方は3か月未満で$1M超</h2>
+<div class="lead">同時期に受けた2社の依頼はほぼ同じ——「大規模コールドメール基盤を作ってほしい」。技術もプロセスのベストプラクティスもほぼ同じで、結果だけが正反対になった。数字は講師申告、事例Bの金額は未検証。</div>
+<div class="funnel"><div class="fstep"><div class="num">30,000通/月</div><div class="lab">事例A：記帳自動化SaaS</div><div class="sub">結果は講師経験でも最悪級<br>返信率は未提示</div></div><div class="farrow"><div class="a">vs</div><div class="t">同じ技術</div></div><div class="fstep"><div class="num">30,000〜40,000</div><div class="lab">通/月・事例B：レストラン音声AI</div><div class="sub">約100ドメイン・250メールボックス</div></div><div class="farrow"><div class="a">→</div><div class="t">3か月未満</div></div><div class="fstep last"><div class="num">$1M超</div><div class="lab">パイプライン（講師申告・未検証）</div><div class="sub">署名済み売上$100K超</div></div></div>
+<div class="judge">QuestPMの判断：差は送信量でもツールでもない。市場と痛みが絞れているか——戦略の有無が、同じ基盤を資産にも浪費にもする。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:6.45%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の経歴と実績">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>現場のRevOps責任者から、独立アドバイザーへ</h2>
+<div class="lead">経歴・実績はいずれも本人申告。顧問として「戦略を考えない顧客を切った」経験まで含めて語る点が、このセッションの重み。</div>
+<div class="cards c3"><div class="card"><div class="ct">fintech／cybersecurity SaaS</div><div class="cb">Head of RevOps。sales operationsと経営コンサルティングの経験も。率いたRevOpsチームは最大9人で、Revenue Systems Managementというチームを持っていた。</div></div><div class="card hl"><div class="ct">2023年に独立</div><div class="cb">RevOps・GTMアドバイザーに。Clayソリューションパートナーとして世界で20社超のRevOps変革に関与（本人申告）。</div></div><div class="card"><div class="ct">RevTech共同創業者</div><div class="cb">GTMエンジニア・RevOps人材のエコシステムを運営。本セッションはMaven「Accelerate Your Career in 2027」シリーズの45分ライトニングレッスンで、2027年1〜2月のワークショップ告知を含む。</div></div></div>
+<div class="judge">QuestPMの判断：「ツールを売る人」ではなく「上流を直す顧問」の立場からの証言。QuestPMの助言の型としてそのまま参照できる。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:9.68%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="systema＝共に立つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — システムとは</div><h2>「システム」はツール群ではない。「共に立つ」こと</h2>
+<div class="lead">冒頭ポール「自社GTMは体系的か」には「まったくない」「1機能だけ」「2〜3機能」「完全に体系的」が混在。機能ごとに成熟度が違うのが通常の姿だ。</div>
+<div class="cards c3"><div class="card"><div class="ct">ジェンガ型テックスタック</div><div class="cb">購入順に積み上がり、他部門は目的を知らず使わない。1つ抜くと崩れる、不安定な塔。</div></div><div class="card hl"><div class="ct">システム型</div><div class="cb">事業ロジックと目的を持ち、誰が何のためにどのツールを使うかまで含む。全体が「共に立つ」。</div></div><div class="card"><div class="ct">語源 systema</div><div class="cb">ギリシャ語で「共に立つ」。部分の寄せ集めではなく、全体の事業ロジックと人の役割までがシステム。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先で最初に聞くべきは「どのツールを使っていますか」ではなく「誰が何のために使っていますか」。</div></div>
+<div class="chrome-section">起 — システムとは</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:12.90%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="部門の摩擦は顧客に伝わる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — システムとは</div><h2>部門間の摩擦は、顧客が買うときの摩擦になる</h2>
+<div class="lead">Winning by Designのモデル紹介。sales ops／marketing ops／CS opsが分かれていた時代から、収益の流れ全体を1つのシステムとして見るためにRevOpsが生まれた。</div>
+<div class="cards c3"><div class="card"><div class="ct">社内の摩擦</div><div class="cb">マーケ・営業・CSが別々に動くと、引き継ぎのたびに情報と責任が落ちる。</div></div><div class="card hl"><div class="ct">顧客側の摩擦</div><div class="cb">その摩擦は顧客体験に伝わり、「買いづらさ」になる。運用の卓越性は顧客満足と売上に直結する。</div></div><div class="card"><div class="ct">予測可能性の条件</div><div class="cb">推測の積み重ねではパイプラインは予測できない。左から右へ流れる設計があって初めて予測できる。</div></div></div>
+<div class="judge">QuestPMの判断：KPI本の「責任の空白」と同じ構造。部門KPIが全部緑でも、顧客の購買体験が赤なら売上は出ない。</div></div>
+<div class="chrome-section">起 — システムとは</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:16.13%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="GTMは後ろから読む">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 市場が先</div><h2>🎤 “You shouldn't start with the word go-to in GTM. You should start with the word market.”</h2>
+<div class="lead">市場がルールを決める——競合、勝率、機会の大きさ、小さなセグメントか巨大なTAMか。市場を理解する前に動きを設計するのは、地図なしの推測だ。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">規模</div><div class="rd">小さい市場か大きい市場かで、戦略・プロセス・チームの動きが全部変わる</div></div><div class="row"><div class="n">2</div><div class="rt">セグメント</div><div class="rd">地理・業種・痛みで切る。市場全体が均一なことはない</div></div><div class="row"><div class="n">3</div><div class="rt">潜在機会の集中</div><div class="rd">金鉱の比喩：掘る場所を間違えれば何年掘っても金は出ない</div></div><div class="row"><div class="n">4</div><div class="rt">競合・障害</div><div class="rd">強すぎる競合の区域では勝ち目がない。先行者優位の残る場所を探す</div></div><div class="row"><div class="n">5</div><div class="rt">既存顧客の占有</div><div class="rd">他社製品が入っている場所では、差別化された価値提案が要る</div></div></div>
+<div class="judge">QuestPMの判断：「go-to」の前に「market」。QuestPMでも、施策の相談を受けたらまず市場の地図があるかを聞く。</div></div>
+<div class="chrome-section">承 — 市場が先</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:19.35%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="戦略→プロセス→テクノロジー">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 市場が先</div><h2>戦略は方向、プロセスは経路、テクノロジーは加速装置</h2>
+<div class="lead">市場の地図（market intelligence）ができて初めて動きを設計する。方向が間違えば、加速するほど無駄が増える。</div>
+<div class="flow"><div class="fbox">市場<small>地図を読む</small></div><div class="plus">→</div><div class="fbox">戦略<small>方向と集中</small></div><div class="plus">→</div><div class="fbox">プロセス<small>経路とチャネル</small></div><div class="plus">→</div><div class="fbox">テクノロジー<small>加速装置</small></div></div>
+<div class="pills"><span class="pill fill">🎤 “Technology accelerates any process and strategy you have in place.”</span></div>
+<div class="judge">QuestPMの判断：ツール導入の相談は「どの方向を、どの経路で加速したいのか」に言い換えてから受ける。順序を飛ばすとジェンガが増えるだけ。</div></div>
+<div class="chrome-section">承 — 市場が先</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:22.58%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="事例A：全業種が対象">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 2事例</div><h2>事例A：記帳自動化SaaS——「対象はほぼ全業種」</h2>
+<div class="lead">米国市場。記帳が必要な会社は数百万社規模に見える。だが「どの業種にも売れる」は、差別化も戦略も作れないということだった。</div>
+<div class="cards c3"><div class="card"><div class="ct">誰が買うのか</div><div class="cb">「みんな」。eコマースも伝統的企業も。営業は全員と話し、インバウンドは多かった。</div></div><div class="card hl"><div class="ct">絞り込みの攻防</div><div class="cb">講師は5〜10業種へ絞った。顧客側は20〜30業種を希望した。</div></div><div class="card"><div class="ct">検証の不在</div><div class="cb">業種・痛みの検証を一度もやっていない。現場からも洞察が出てこなかった。GTM成熟度が低かった。</div></div></div>
+<div class="judge">QuestPMの判断：水平SaaSほど、業種と痛みを意図的に絞る規律が要る。「売れる範囲」と「攻める範囲」は別物。</div></div>
+<div class="chrome-section">承 — 2事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:25.81%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="事例B：予約システム導入済み店舗">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 2事例</div><h2>事例B：レストラン音声AI——痛みが具体的だった</h2>
+<div class="lead">予約システム導入済みの店舗に絞り、電話予約の自動化という具体的な痛みを解いた。既存の仕組みに組み込めるから、説得のコストが低い。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">検証済みのPMF</div><div class="cb">音声AIが電話予約を自動化し、スタッフは接客に集中できる。実在する痛みへの解だった。</div></div><div class="card"><div class="ct">既存プロセスに接続</div><div class="cb">予約システムは導入済み・手作業は電話。新しい仕組みを売るのではなく、今の流れの時間を削る。</div></div><div class="card"><div class="ct">現場で検証済みの型</div><div class="cb">SDR／AEがすでに試して効いていた痛みと訴求を、スケールさせる仕事だった。</div></div></div>
+<div class="judge">QuestPMの判断：顧問の仕事は「効く型を発明する」より「現場で効いている型を見つけて、同じ条件の範囲で広げる」ことが多い。</div></div>
+<div class="chrome-section">承 — 2事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:29.03%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="outbound calibration grid">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 枠組み</div><h2>アウトバウンドは6区分で設計する</h2>
+<div class="lead">講師の枠組み「outbound calibration grid」：目的（探索かパイプライン生成か）×当て方（1対多／1対少数／1対1）。セグメントごとにこの格子で決める。</div>
+<table><tr><th>目的＼当て方</th><th>1対多（数百〜数千社）</th><th>1対少数（クラスター）</th><th>1対1（アカウント単位）</th></tr><tr><td><b>探索</b></td><td class="num">広く試して学ぶ</td><td>深く聞いて学ぶ（推奨の入口）</td><td>—</td></tr><tr><td><b>パイプライン生成</b></td><td class="num">検証済みの型を大規模展開</td><td>クラスター単位で展開</td><td>高額アカウントを深く攻める</td></tr></table>
+<div class="judge">QuestPMの判断：施策の前に「今は探索か、活用か」を合意する。探索なのにパイプラインを約束すると信頼を失う。</div></div>
+<div class="chrome-section">承 — 枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:32.26%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="Winning by Designの物差し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 枠組み</div><h2>案件数と単価で、当て方は決まる</h2>
+<div class="lead">Winning by DesignのGTMモデル：年間の獲得案件数と年間契約額（ACV）で動きを分ける。講師の格子の横軸はここから来ている。</div>
+<div class="cards c3"><div class="card"><div class="ct">年数百千件の小額案件</div><div class="cb">プロダクト主導（PLG）。人海戦術ではコストが合わない。</div></div><div class="card hl"><div class="ct">年$500K級の指名アカウント</div><div class="cb">10〜100社しかなくても、1対1の深い当て方が妥当。</div></div><div class="card"><div class="ct">中間はクラスター</div><div class="cb">セグメント単位でメッセージを変える1対少数。アカウントベースの当て方。</div></div></div>
+<div class="judge">QuestPMの判断：「何社に当たるか」は気合いではなく単価と案件数の算数。QuestPMの大企業開拓は1対少数／1対1が本筋。</div></div>
+<div class="chrome-section">承 — 枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:35.48%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="探索と活用を混同しない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 枠組み</div><h2>探索段階で、3か月のパイプラインを期待するな</h2>
+<div class="lead">『The Invincible Company』のExplore–Exploit連続体が縦軸の源。新規セグメント／新規チャネル／PMF探索中は、仮説の検証が仕事だ。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">探索の成果は学習</div><div class="cb">再現性のある結果が出るまで、スケール（活用）には進めない。</div></div><div class="card"><div class="ct">期待値管理の失敗</div><div class="cb">探索なのに売上を約束すると、顧問も社内担当も「なぜ商談がないのか」の説明に追われる。講師自身も経験した。</div></div><div class="card"><div class="ct">3か月の物差し</div><div class="cb">探索段階では3か月で十分なパイプラインや売上を期待すべきでない、と講師は明言。</div></div></div>
+<div class="judge">QuestPMの判断：QuestPMの米国Pull活動は今「探索」と明示し、学習指標で測る。即売上を物差しにすると判断を誤る。</div></div>
+<div class="chrome-section">承 — 枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:38.71%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="ポールと、顧客の押し切り">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例Aの結末</div><h2>正解は「探索×1対少数」。顧客は大規模送信を押し切った</h2>
+<div class="lead">事例Aのポールでは回答の約50%が集まった時点で「探索×1対多」が優勢、「探索×1対少数」も並んだ。1対1を選んだ参加者はいなかった。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">講師の推奨</div><div class="rd">探索×1対少数。クラスターで深く聞き、CSやインバウンドの実績から痛みを掘る</div></div><div class="row"><div class="n">2</div><div class="rt">顧客の要求</div><div class="rd">「結果を見せろ、大規模にやれ」。パイプライン生成×1対多を要求</div></div><div class="row"><div class="n">3</div><div class="rt">講師の対応</div><div class="rd">A/Bテストの探索を組み込みながらも、大規模基盤を構築してしまった</div></div></div>
+<div class="judge">QuestPMの判断：顧問が正しくても、顧客の期待値管理に失敗すれば施策は暴走する。入口での合意が勝負。</div></div>
+<div class="chrome-section">転 — 事例Aの結末</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:41.94%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="良いアカウントを燃やす">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例Aの結末</div><h2>🎤 未検証の価値提案で月30,000通——良いアカウントを燃やした</h2>
+<div class="lead">何が響くか分からないまま多業種へ送信。結果は講師経験でも最悪級に悪かった（本人申告、具体的返信率は未提示）。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">燃焼の不可逆性</div><div class="cb">良いアカウントに刺さらない訴求を当てると、その将来機会まで失う。市場は有限の資源。</div></div><div class="card"><div class="ct">技術は無罪</div><div class="cb">同じベストプラクティス、同じ技術・プロセス層でも結果は出なかった。PMFが弱く、代替品・競合も多かった。</div></div><div class="card"><div class="ct">基盤コストの浪費</div><div class="cb">大規模送信基盤は高くついたが、正当化できなかった。戦略なき基盤投資の典型。</div></div></div>
+<div class="judge">QuestPMの判断：「止める判断」の材料：市場を燃やす前に小さなクラスターで試し、返信の質で継続／停止を決める。</div></div>
+<div class="chrome-section">転 — 事例Aの結末</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:45.16%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="事例Bは大規模展開が正解だった">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例Bの結末</div><h2>🎤 約100ドメイン・250メールボックスで、3か月未満$1M超</h2>
+<div class="lead">ポールでも「パイプライン生成×1対多」が多数派で正解。最初は1対少数で小さく始め、基盤のウォームアップと並行して初月内に1対多へ拡大した。</div>
+<table><tr><th>項目</th><th>数字</th><th>条件</th></tr><tr><td><b>送信基盤</b></td><td class="num">約100ドメイン／250メールボックス</td><td>月30,000〜40,000通</td></tr><tr><td><b>パイプライン</b></td><td class="num">$1M超</td><td>3か月未満、講師申告・未検証</td></tr><tr><td><b>署名済み売上</b></td><td class="num">$100K超</td><td>同上</td></tr><tr><td><b>対象市場</b></td><td class="num">数万アカウント</td><td>特定予約プラットフォーム連携の単独店舗など</td></tr></table>
+<div class="judge">QuestPMの判断：大規模送信そのものが悪いのではない。検証済みの型があるときだけ、規模は武器になる。</div></div>
+<div class="chrome-section">転 — 事例Bの結末</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:48.39%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="3か月で切るか、半年続くか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 2事例の結末</div><h2>事例Aは3か月で終了、事例Bは半年超＋アップセル</h2>
+<div class="lead">講師申告。事例Aは更新を希望されても講師側が断った——戦略を考える意思のない経営陣とは、技術をいくら積んでも結果が出ないからだ。</div>
+<div class="cards c3"><div class="card"><div class="ct">事例A：3か月で終了</div><div class="cb">「もっとやれ」の圧力だけが残り、前進の道が見えなかった。顧問側から契約を更新しなかった。</div></div><div class="card hl"><div class="ct">事例B：半年超継続</div><div class="cb">3か月時点でアップセル。結果が出る関係は、顧問の単価も社内担当の昇進も決める。</div></div><div class="card"><div class="ct">差の源泉</div><div class="cb">依頼内容も技術層もほぼ同じ。市場理解と戦略の適合（market–motion fit）だけが違った。</div></div></div>
+<div class="judge">QuestPMの判断：「戦略を考えない顧客」は、売上ではなく燃焼で終わる。受ける前にICPの答えで見分ける（後述）。</div></div>
+<div class="chrome-section">転 — 2事例の結末</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:51.61%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="戦略の誤りは下流全部を狂わせる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 下流への波及</div><h2>多業種は、プロセスもデータ取得も業種ごとに違う</h2>
+<div class="lead">事例Aではeコマース／SaaS／伝統的企業でデータ取得のプロセス自体が異なり、1つのプロセス・同じ技術を適用できなかった。資源が薄く広がった。</div>
+<div class="cards c3"><div class="card"><div class="ct">事例A：分散</div><div class="cb">仮説未検証のまま多業種へ拡大。プロセスが業種ごとに分裂し、どれも磨けない。</div></div><div class="card hl"><div class="ct">事例B：集中→拡張</div><div class="cb">1つの痛みで再現性を確認してから、別セグメント・別予約プラットフォームへ自信を持って拡張した。</div></div><div class="card"><div class="ct">予測可能性の正体</div><div class="cb">戦略→プロセス→技術の順に決めるから、下流の数字が予測できる。逆順は混乱を生む。</div></div></div>
+<div class="judge">QuestPMの判断：効いている型は、対象セグメントと痛みが同じ範囲でのみスケールする。横展開は再現性の確認の後。</div></div>
+<div class="chrome-section">転 — 下流への波及</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:54.84%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="ツールは同じ。問題は上流">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 技術層</div><h2>Clay＋Instantly／Smartlead——両事例でほぼ同じ技術層</h2>
+<div class="lead">データ拡充・検証にClay（enrichment、メール検証、waterfall）、送信にInstantlyまたはSmartlead、システム可視化にPuzzle（puzzleapp.io）を推奨。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">Clay</div><div class="rd">データ拡充・メール検証・見つけにくいデータの取得</div></div><div class="row"><div class="n">2</div><div class="rt">Instantly／Smartlead</div><div class="rd">コールドメール基盤とウォームアップ、キャンペーン送信</div></div><div class="row"><div class="n">3</div><div class="rt">Puzzle</div><div class="rd">人・ワークフロー・ツールを層として地図化し、意図を持って設計する</div></div><div class="row"><div class="n">4</div><div class="rt">診断の順序</div><div class="rd">ツールや個人を責める前に、戦略→プロセスの順に上流を見る</div></div></div>
+<div class="judge">QuestPMの判断：「どのツールを替えるか」から入る相談は、たいてい上流の問題を隠している。まず戦略とプロセスを点検する。</div></div>
+<div class="chrome-section">転 — 技術層</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:58.06%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="1対少数と1対多の境界">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 数字の目安</div><h2>🎤 1対少数＝通常10〜20社、最大50〜100社</h2>
+<div class="lead">Q&amp;Aでの講師経験の目安。単位は業種ではなくアカウント（会社）数。セグメントごとに格子を当てる。</div>
+<table><tr><th>当て方</th><th>アカウント数の目安</th><th>使い方</th></tr><tr><td><b>1対少数</b></td><td class="num">通常10〜20社、最大50〜100社、まれに数百社</td><td>例：75社×5クラスター、各クラスターで訴求を変える</td></tr><tr><td><b>1対多</b></td><td class="num">数百〜数千社</td><td>数千社以上なら大規模に学習・反復できる</td></tr><tr><td><b>境界の判断</b></td><td class="num">数百社ならクラスター化、数千社なら1対多</td><td>1,000社未満は燃焼を避けて分割するのが講師の好み</td></tr></table>
+<div class="judge">QuestPMの判断：QuestPMの日本大企業開拓は、数百社への一斉アプローチではなく、10〜20社単位のクラスター設計が本筋。</div></div>
+<div class="chrome-section">結 — 数字の目安</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:61.29%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="市場の大きさで学習回数が決まる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 数字の目安</div><h2>20,000社なら2週間・1,000社単位でA/B比較ができる</h2>
+<div class="lead">事例Bの対象市場：特定予約プラットフォーム連携企業は約150,000社、単独店舗は20,000〜30,000社（講師申告）。絞ってもなお数万社残った。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">単独店舗 約20,000社</div><div class="cb">2週間・1,000アカウント単位のキャンペーンで、訴求A/Bの統計的比較が可能だった。</div></div><div class="card"><div class="ct">5〜15店舗グループ 約500社</div><div class="cb">米国の一部地域では約500社しかない。一斉送信すると学習前に400〜500社を燃やす。</div></div><div class="card"><div class="ct">クラスター 50→75→100社</div><div class="cb">市場の半分に触れる前に2〜3回の学習・改善機会が得られる。</div></div></div>
+<div class="judge">QuestPMの判断：キャンペーン規模は「送れる量」ではなく「学習回数を残せる量」で決める。分母を先に数える。</div></div>
+<div class="chrome-section">結 — 数字の目安</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:64.52%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="小さい市場では、会社数より中身を掘る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 小さい市場</div><h2>Fortune 500は500社でも、社内に20部門ある</h2>
+<div class="lead">対象が小さいほど、アカウント数ではなく部門・購買委員会・役割（意思決定者／推進者／阻止者／影響者）まで理解する必要がある。</div>
+<div class="cards c3"><div class="card"><div class="ct">Fortune 500向け事例</div><div class="cb">500社×20部門。部門ごとに売れる先があり、購買委員会単位の理解が要る。</div></div><div class="card hl"><div class="ct">cybersecurity前職</div><div class="cb">不正防止のニッチ市場で、ある地域の対象は約50社。イベントやフォーラム（Merchant Risk Council等）で接点を作った。</div></div><div class="card"><div class="ct">25店舗超グループ</div><div class="cb">単独店舗30〜40社分の価値があり得るため、自動化対象から外して手作業で当たった。50店舗・数百店舗チェーンも同様に1対1。</div></div></div>
+<div class="judge">QuestPMの判断：NEC類似の大企業開拓は、メール量ではなく購買委員会の地図と複数チャネル（紹介・登壇・イベント）で勝負する。</div></div>
+<div class="chrome-section">結 — 小さい市場</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:67.74%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="セグメントとICPは別物">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — ICP</div><h2>🎤 ICP＝セグメント内の上位10〜20%。仮説は1〜3個まで</h2>
+<div class="lead">市場セグメントを切った後、その中の高ポテンシャル顧客の上位10〜20%がICP。同じレストラン市場でも、単独店舗は1対多、25店舗超グループは1対1と、セグメントごとに戦略が違った。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">ICP仮説は1〜3個</div><div class="cb">3個超はICPではなく未検証のアイデア。「ICPが10個ある」会社はうまくいかなかった。</div></div><div class="card"><div class="ct">1つ効いたら次へ</div><div class="cb">強い仮説から順に検証し、再現したら次のセグメントへ広げる。</div></div><div class="card"><div class="ct">QuestPMへの適用</div><div class="cb">日本大企業の海外拠点、米国進出創業者、経営企画——同時に増やしすぎない。</div></div></div>
+<div class="judge">QuestPMの判断：KPI本の読者像も同じ規律で絞る。経営者・事業責任者・PM・経営企画の中で、まず誰のどの痛みかを決める。</div></div>
+<div class="chrome-section">結 — ICP</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:70.97%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="探索→活用の判定は返信の質で">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 判定指標</div><h2>開封率は信頼できない。返信からパイプラインまでを見る</h2>
+<div class="lead">事例BではSDRの実績（返信・正の返信）をベンチマークに、プログラム型アウトバウンドが活用段階に入れるかを判定した。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">返信数</div><div class="rd">まず測れる有形の指標。探索では痛みへの共鳴の証拠</div></div><div class="row"><div class="n">2</div><div class="rt">正／負返信比率</div><div class="rd">訴求が刺さっているかの質の指標</div></div><div class="row"><div class="n">3</div><div class="rt">商談化率</div><div class="rd">返信から面談への転換</div></div><div class="row"><div class="n">4</div><div class="rt">パイプライン転換率</div><div class="rd">最終的にはここ。社内実績・業界ベンチマークと比較</div></div><div class="row"><div class="n">5</div><div class="rt">開封率は除外</div><div class="rd">Outlook／Googleの対策で信頼できなくなった、と講師は明言</div></div></div>
+<div class="judge">QuestPMの判断：創業者向け自己紹介の効果も、接続リクエスト数ではなく正の返信→面談→具体課題の提示→パイプラインで測る。</div></div>
+<div class="chrome-section">結 — 判定指標</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:74.19%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="水平SaaSと垂直SaaSはGTMが違う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 水平と垂直</div><h2>🎤「月30,000通送れ」は投資家向けの数字だった</h2>
+<div class="lead">事例Aは水平SaaS、事例Bは垂直SaaS。水平型は広告・インバウンドが効いていた——探して来た人はすでに痛みを持っているからだ。</div>
+<div class="cards c3"><div class="card"><div class="ct">インバウンドの罠</div><div class="cb">来た人は痛み自覚済み。アウトバウンドは痛みの自覚がない相手に当てる、別の競技。</div></div><div class="card hl"><div class="ct">差別化の種はあった</div><div class="cb">複雑な記帳が必要で、自社連携があり競合にない業種——という分析を経営陣が拒んだ。</div></div><div class="card"><div class="ct">規模の最適化</div><div class="cb">変換するか分からないものを拡大し、騒音だけを大きくしていた。期待値管理とGTMリーダーシップの問題。</div></div></div>
+<div class="judge">QuestPMの判断：「送った量」「やった感」はKPIではない。変換の証拠がない規模拡大は、市場燃焼と同義。</div></div>
+<div class="chrome-section">結 — 水平と垂直</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:77.42%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="最重要ディスカバリー質問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 診断質問</div><h2>🎤 “My favorite discovery question ... is: what is your ICP?”</h2>
+<div class="lead">答えの具体性で、顧客のGTM成熟度と顧問としての相性まで分かる。講師はこの答えで「自分にとってのICPか」を判定する。</div>
+<div class="cards c3"><div class="card"><div class="ct">危険信号</div><div class="cb">「ICPは欧州の全テック企業」。自信満々にセグメント条件をICPと呼ぶ会社も同様に苦労する。</div></div><div class="card hl"><div class="ct">良い信号</div><div class="cb">「まだ検証中。痛みとシグナルは見えてきた。マーケと営業で分析した文書を送る」——学ぶ姿勢がある。</div></div><div class="card"><div class="ct">現場は知っている</div><div class="cb">SDR／AE／CS・創業者は、効いているがスケールしていない型を知っている。まずそこを聞く。</div></div></div>
+<div class="judge">QuestPMの判断：QuestPMの初回面談でも同じ質問を置く。答えが具体的でない顧客には、施策ではなく探索の設計から提案する。</div></div>
+<div class="chrome-section">結 — 診断質問</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:80.65%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMの月曜の設計図">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの適用</div><h2>探索と明示し、クラスターで学び、燃やさない</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">段階を明示</div><div class="rd">米国Pull活動は「探索」。創業者密度の高い部屋での反応を学習指標で測る</div></div><div class="row"><div class="n">2</div><div class="rt">ICPは1〜3個</div><div class="rd">各ICPで「痛み・既存の仕組み・購買委員会・接点チャネル」を1枚に</div></div><div class="row"><div class="n">3</div><div class="rt">当て方を分ける</div><div class="rd">大企業は1対少数／1対1（10〜20社単位）、広い市場だけ1対多</div></div><div class="row"><div class="n">4</div><div class="rt">順序を守る</div><div class="rd">戦略→プロセス→ツール。既存の接点・紹介・登壇・note／Xがどの段階を加速するか地図化</div></div><div class="row"><div class="n">5</div><div class="rt">止める基準</div><div class="rd">小さなクラスターで試し、正の返信の質で継続／停止を決める</div></div></div>
+<div class="judge">QuestPMの判断：このセッションは、QuestPM自身のGTM設計図としても、顧問先への診断フレームとしても使える。</div></div>
+<div class="chrome-section">結 — QuestPMへの適用</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:83.87%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と言葉</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">30,000通 vs $1M超</div><div class="cb">同じ基盤・同じ技術で最悪級と$1M超（講師申告・未検証）。差は市場理解だけ。</div></div><div class="card hl"><div class="ct">5〜10業種 vs 20〜30業種</div><div class="cb">絞る顧問と広げる顧客。絞り込みの攻防が結果を決めた。</div></div><div class="card hl"><div class="ct">ICPは上位10〜20%</div><div class="cb">仮説は1〜3個、3個超は未検証のアイデア。</div></div><div class="card"><div class="ct">500社を燃やすな</div><div class="cb">5〜15店舗グループ約500社。一斉送信は学習前に市場を燃やす。50→75→100のクラスターで学ぶ。</div></div><div class="card"><div class="ct">25店舗超＝単独30〜40社分</div><div class="cb">価値の大きいアカウントは自動化から外して手作業で当たる。</div></div><div class="card"><div class="ct">“Market to go.”</div><div class="cb">GTMを後ろから読む。市場が先、動きは後。</div></div></div>
+<div class="judge">QuestPMの判断：数字は講師申告の事例値。引用時は「講師申告」と条件（絞った市場・検証済みの痛み）を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:87.10%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（上）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td><b>45分＋Q&amp;A約25分／15人</b></td><td>本編ライトニングレッスン、Q&amp;Aに残った人数</td></tr><tr><td><b>2023年独立／20社超／最大9人</b></td><td>独立年、Clayパートナーとしての関与社数、率いたRevOpsチーム（本人申告）</td></tr><tr><td><b>5〜10業種 vs 20〜30業種</b></td><td>事例Aの絞り込み：講師提案 vs 顧客希望</td></tr><tr><td><b>月30,000通／最悪級</b></td><td>事例Aの送信基盤と結果（本人申告、返信率未提示）</td></tr><tr><td><b>約100ドメイン・250メールボックス／月30,000〜40,000通</b></td><td>事例Bの送信基盤</td></tr><tr><td><b>3か月未満で$1M超／$100K超</b></td><td>事例Bのパイプライン／署名済み売上（講師申告・未検証）</td></tr><tr><td><b>3か月終了 vs 半年超・3か月でアップセル</b></td><td>事例A／事例Bの契約の結末（講師申告）</td></tr><tr><td><b>約150,000社／単独20,000〜30,000社／約20,000社</b></td><td>予約プラットフォーム連携企業／単独店舗／キャンペーン対象</td></tr></table>
+<div class="judge">QuestPMの判断：前半は事例と基盤の数字。後半は目安・換算・定義の数字。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:90.32%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（下）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（続き）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td><b>2週間・1,000社単位</b></td><td>事例BのA/B比較キャンペーン</td></tr><tr><td><b>5〜15店舗で約500社／50→75→100社</b></td><td>小さいセグメントの規模とクラスター学習</td></tr><tr><td><b>1対少数：通常10〜20社、最大50〜100社／75社×5</b></td><td>講師経験の目安とクラスター例</td></tr><tr><td><b>年$500K級・10〜100社／年数百千件</b></td><td>Winning by Design例示：1対1／プロダクト主導</td></tr><tr><td><b>500社×20部門／約50社</b></td><td>Fortune 500向け事例／cybersecurityの地域対象</td></tr><tr><td><b>25店舗超＝単独30〜40社分／50店舗・数百店舗</b></td><td>手作業で当たる価値の換算と1対1の例</td></tr><tr><td><b>上位10〜20%／ICP仮説1〜3個</b></td><td>ICPの定義と上限。ポール約50%時点で探索×1対多が優勢</td></tr></table>
+<div class="judge">QuestPMの判断：全数字は講師申告・参加者投票・経験則の目安を含む。引用時は出所と条件を添え、事例金額は未検証と明示する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:93.55%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide content" data-title="引用と、このセッションの注意点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用と注意</div><h2>🎤 引用4つと、割り引いて聞く部分</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">“Market comes first, then the motion with which you go to it.”</div><div class="cb">市場が先、動きは後。market–motion fit。</div></div><div class="card hl"><div class="ct">“Technology accelerates any process and strategy you have in place.”</div><div class="cb">技術は既存の戦略とプロセスを加速するだけ。</div></div><div class="card hl"><div class="ct">“what is your ICP?”</div><div class="cb">最重要ディスカバリー質問。答えで成熟度と相性が分かる。</div></div><div class="card"><div class="ct">告知は全体の1割弱</div><div class="cb">RevTech／Mavenワークショップ（2027年1〜2月）の告知が冒頭と締め中心。事例数字は講師申告で未検証。</div></div><div class="card"><div class="ct">返信率は未提示</div><div class="cb">事例Aの「最悪級」は定性評価のみ。具体的な返信率・商談数は語られていない。</div></div><div class="card"><div class="ct">ASR字幕由来</div><div class="cb">固有名詞・数字の聞き取り誤りがあり得る。要約＋Transcriptの範囲で使用する。</div></div></div>
+<div class="judge">QuestPMの判断：引用は3つとも経営層に通る。ただし事例の金額を一般化しない——条件が揃ったときの話として語る。</div></div>
+<div class="chrome-section">結 — 引用と注意</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:96.77%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">同じ月3万通で、片方は最悪級、片方は$1M超</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">GTMは後ろから読む。<br>市場が先、動きは後。</div>
+<div class="rule"></div>
+<div class="support">“Market to go. Market comes first, then the motion with which you go to it.”<br>戦略→プロセス→テクノロジーの順で設計し、探索では学び、検証できてから規模を出す。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Pawel Nical）Real Wisdom要約＋Transcript／事例数字は講師申告</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:16.13%"></div><div class="tick" style="left:38.71%"></div><div class="tick" style="left:58.06%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">同じ基盤、逆の結果</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">登壇者の経歴と実績</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">systema＝共に立つ</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">部門の摩擦は顧客に伝わる</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">GTMは後ろから読む</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">戦略→プロセス→テクノロジー</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">事例A：全業種が対象</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">事例B：予約システム導入済み店舗</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">outbound calibration grid</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">Winning by Designの物差し</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">探索と活用を混同しない</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">ポールと、顧客の押し切り</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">良いアカウントを燃やす</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">事例Bは大規模展開が正解だった</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">3か月で切るか、半年続くか</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">戦略の誤りは下流全部を狂わせる</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">ツールは同じ。問題は上流</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">1対少数と1対多の境界</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">市場の大きさで学習回数が決まる</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">小さい市場では、会社数より中身を掘る</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">セグメントとICPは別物</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">探索→活用の判定は返信の質で</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">水平SaaSと垂直SaaSはGTMが違う</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">最重要ディスカバリー質問</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">QuestPMの月曜の設計図</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">全数字リスト（上）</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">全数字リスト（下）</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">引用と、このセッションの注意点</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

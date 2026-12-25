@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIで解く価値のある問題か — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">起</div>
+
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>AIで解く価値のある<br>問題か</h1>
+<div class="sub-en">Problems Worth Solving with AI (and Your Bigger Roadmap)</div>
+<div class="speaker">Anshumani ／ Satyajit（姓は字幕で確認できず名のみ）<br>2026-12-09 15:00–16:00 PT Mavenセッション（約58分・3回連続の2回目）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の経歴">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">起</div>
+
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>語るのは、決済AIとGoogle検索・YouTubeの現場経験者</h2>
+<div class="lead">前週は「AIプロダクトセンス」、今回は「AIで解く価値のある問題」、次週は「PMの未来」。数字は講師提示の公開事例が中心で、セッション内で一次確認はしていない（⚠で明示）。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">Anshumani</div><div class="cb">PM歴は成人人生の大半。ゲーム／メッセージング／ヘルスケア／教育／メディア配信を経て、Googleの決済で直近6年。うち直近3年はユーザー向けAIプロダクト。</div></div><div class="card"><div class="ct">Satyajit</div><div class="cb">PM歴19年超。検索7年、YouTubeは3回の在籍で計6年。直近3年半は応用AI研究と、デバイス／プラットフォーム／フォームファクターへのAI適用。</div></div><div class="card hl"><div class="ct">🎤 問いが2つある</div><div class="cb">①製品の中のAI：どの問題がAI向きか。②作り方のAI：速くなった分で、どれだけ野心的なロードマップを引けるか。混ぜない。</div></div></div>
+<div class="judge">QuestPMの判断：経歴の重さで鵜呑みにしない。枠組みは診断に使い、企業数字は引用前に一次確認する。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:6.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="「AIを入れろ」は危険信号">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">起</div>
+
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「AIを入れろ」は、問題文になっていない</h2>
+<div class="lead">「every problem looks like it's an AI problem, but most aren't.」上司や社内から「製品にAIを足せ」と言われた経験は、参加者の多くにあった。講師はこれを「うまくいかない危険信号」と呼ぶ。</div>
+<div class="cards c3"><div class="card"><div class="ct">AIの粉を振る</div><div class="cb">要らない所にチャットボットを足す。企業向けも消費者向けも、AIパイロットの失敗率は高い（具体率は提示なし）。</div></div><div class="card hl"><div class="ct">失敗は見分けられる</div><div class="cb">AI向きでない案件は、始める前にかなり見分けがつく。だから判定の枠組みが要る。</div></div><div class="card hl"><div class="ct">🎤 最初の質問</div><div class="cb">「AI」という語を使わずに問題文を言えるか。言えないなら、解くべき問題がまだ定まっていない。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先で「AIを入れたい」と言われたら、技術の前に問題文をAIなしで言い直させる。それが最初の仕事。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:10.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="3つの門と、野心的なロードマップ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">起</div>
+
+<div class="body"><div class="eyebrow">起 — 全体地図</div><h2>Shouldは門、CanとWorthは採点。余った時間は野心へ</h2>
+<div class="flow"><div class="fbox">Should<small>AIが要るか（門・0/1）</small></div><div class="plus">→</div><div class="fbox">Can<small>AIで解けるか（採点）</small></div><div class="plus">→</div><div class="fbox">Worth<small>解く価値があるか（採点）</small></div><div class="plus">→</div><div class="fbox">Bigger Roadmap<small>速くなった分を何に使うか</small></div></div>
+<div class="pills"><span class="pill fill">ShouldがNoなら即停止</span><span class="pill">Can・Worthは程度問題</span><span class="pill">答えは時間で変わる</span><span class="pill">効率化で終わらせない</span></div>
+<div class="judge">QuestPMの判断：この4段をそのままAI案件の診断表にする。効率化の話で終わる提案は、最後の段が欠けている。</div></div>
+<div class="chrome-section">起 — 全体地図</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:13.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Should：3つの質問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Should（門）</div><h2>Shouldは二値の門。1つでも落ちたらAIで作らない</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">AIなしで言えるか</div><div class="rd">問題文を「AI」という語なしで言えるか。言えるなら、たいていAIは要らない。規模が理由で初めてAIが要る形が正しい。</div></div><div class="row"><div class="n">2</div><div class="rt">決定的な解に負けないか</div><div class="rd">ルール／フォーム／フィルター／通常のプログラムで解けるなら、AIは要らない。10項目の合計を出すのにAIは要らない。</div></div><div class="row"><div class="n">3</div><div class="rt">正解が1つでないか</div><div class="rd">答えが複数あり得る、定性的な助言が要る、確率的な幅が価値になる。そういう問題がAI向き。</div></div></div>
+<div class="judge">QuestPMの判断：Shouldは採点でなく門。ここを通らない案件に、Can・Worthの議論を持ち込まない。</div></div>
+<div class="chrome-section">承 — Should</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="規模がAIを必要にする例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Should（門）</div><h2>🎤 問い合わせ1,000万件ならAI。10項目の合計なら不要</h2>
+<div class="lead">どちらも講師の仮定例。同じ「質問に答える」でも、規模と複雑さで判定が逆転する。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">AIが要る側</div><div class="cb">顧客問い合わせが1,000万件。製品が複雑で問いも複雑。人を雇って捌く形は規模に耐えない。問題文の最後に「だからAIが要る」が自然に付く。</div></div><div class="card"><div class="ct">AIが要らない側</div><div class="cb">ユーザーが出した10項目のリストの合計。予測可能で、決定的な計算で終わる。AIの粉は要らない。</div></div><div class="card hl"><div class="ct">🎤 判定のコツ</div><div class="cb">「AIでできるか」ではなく「AIなしの解と比べて、どこで破綻するか」を言う。破綻点が言えなければ門を通っていない。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先のAI案件は、まず「AIなしで解くと何が破綻するか」を1文で書かせる。書けない案件は止める。</div></div>
+<div class="chrome-section">承 — Should</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Can①：入力が雑多か">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Can（採点）</div><h2>Can① 入力が雑多なほどAI向き：クレジットカード明細の例</h2>
+<div class="lead">Canは門ではなく採点。観点は3つ：入力の雑多さ、出力の検証可能性、間違いのコスト。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">雑多な入力</div><div class="cb">銀行ごとに形式が違う。PDF、OCRしたPDF、CSVが混ざる。世界展開なら通貨も違い、銀行は数千行。読む・聞く・画像と文の混在が要る。</div></div><div class="card"><div class="ct">定量＋定性の出力</div><div class="cb">「いくら使ったか」だけでなく「どこに使っているか」の助言まで出す。判断が要る所でAIが効く。</div></div><div class="card"><div class="ct">構造を作れば伸びる</div><div class="cb">モデルが良くなるほど、入力側の構造設計が効く。決定的な処理との差が開く領域。</div></div></div>
+<div class="judge">QuestPMの判断：入力が整っている業務ほど、まず通常のプログラムを疑う。雑多さはAI投資の根拠になる。</div></div>
+<div class="chrome-section">承 — Can</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:23.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Can②：作り直さず検証できるか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Can（採点）</div><h2>🎤「Can someone check the output without redoing the work?」</h2>
+<div class="lead">検証するために全部やり直すなら、AIを使う意味がない。数字は講師の仮定例。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">検証できる形</div><div class="cb">明細分析なら「取引72件、合計はこれ」と出せば、件数と合計は明細で照合できる。作業自体が検証可能に設計されている。</div></div><div class="card"><div class="ct">検証できない形</div><div class="cb">社内Wikiを根拠にしたチャットボットが「支払いは72時間かかる」と答える。文書に「72時間」はどこにもない（質問は「24時間で払われるか」）。</div></div><div class="card hl"><div class="ct">🎤 効用</div><div class="cb">検証できれば直せる。検証できない出力は、間違いに気づく手段ごと失う。</div></div></div>
+<div class="judge">QuestPMの判断：「検証できるか」はKPI本の指標検証と直結する。出力の照合先（件数・合計・出典）を設計に入れる。</div></div>
+<div class="chrome-section">承 — Can</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Can③：間違いのコストに耐えられるか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Can（採点）</div><h2>Can③ 間違えたとき、誰が・いくらで気づくか</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">誰が捕まえるか</div><div class="rd">間違いをユーザーだけが見つけて報告する形は問題。出荷前に評価（evals）を回して自分で捕まえられるか。</div></div><div class="row"><div class="n">2</div><div class="rt">許される領域か</div><div class="rd">たいてい正しく、たまに間違えても誰も傷つかない領域なら出せる。間違いがユーザーを傷つける領域は、出してはいけない。</div></div><div class="row"><div class="n">3</div><div class="rt">🎤 順序</div><div class="rd">出力が検証でき、間違いのコストが耐えられる問題から始める。これが導入順序の原則。</div></div></div>
+<div class="judge">QuestPMの判断：AI案件の優先順位は「効果の大きさ」より先に「間違いのコストと検出者」で並べる。</div></div>
+<div class="chrome-section">承 — Can</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Worth①：利用者は任せたいか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Worth（採点）</div><h2>Worth① 摩擦を楽しむ人から、楽しみを取り上げていないか</h2>
+<div class="lead">Worthの観点も3つ：任せたいか、価値がコストを上回るか、自社の堀になるか。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">🎤 店を歩く楽しみ</div><div class="cb">「棚7番にあります」とAIに言われたくない。ぶらぶら見て回りたい。オンライン購入が伸びても、実店舗の買い物は消えていない。</div></div><div class="card"><div class="ct">任せたい人もいる</div><div class="cb">講師自身は「玄関まで届けてほしい」派。誰のために解くかで答えが逆になる。</div></div><div class="card hl"><div class="ct">相棒か、コンシェルジュか</div><div class="cb">一緒にやる相棒（companion）か、全部任せるコンシェルジュ（concierge）か。作る前に決める。</div></div></div>
+<div class="judge">QuestPMの判断：「自動化できる」は「任せたい」の代わりにならない。利用者が手放したい作業かを確認する。</div></div>
+<div class="chrome-section">承 — Worth</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Worth②③：価値＞コストか、堀になるか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — Worth（採点）</div><h2>Worth②③ 検証コスト込みで得か。モデルの薄い皮でないか</h2>
+<div class="cards c3"><div class="card"><div class="ct">価値がコストを上回るか</div><div class="cb">AIでやる方が高くつくなら意味がない。検証・手直しの手間まで含めたROIで見る。</div></div><div class="card hl"><div class="ct">自社の堀になるか</div><div class="cb">データや業務の蓄積が自社の堀を深くするか。それともモデルの上に薄い層を被せただけか。</div></div><div class="card hl"><div class="ct">🎤 ノート係の問い</div><div class="cb">ZoomにAIノートが標準搭載されるなら、Granolaは要るか。参加者の質問に講師は「両方に居場所がある。思ったより深い話」と答えた。</div></div></div>
+<div class="judge">QuestPMの判断：薄い皮の機能は、次のモデル更新で飲み込まれる。堀の説明ができないAI機能は投資を小さくする。</div></div>
+<div class="chrome-section">承 — Worth</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:36.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="CanとWorthの答えは時間で変わる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — 時間</div><h2>🎤 早すぎたKlarna、待って広げたIKEA（⚠講師提示・一次未確認）</h2>
+<table><tr><th>事例</th><th>数字</th><th>経緯（講師の提示）</th></tr><tr><td><b>Klarna</b></td><td class="num">約500人</td><td>AIでサポートを置き換えると大きく発表し、約500人を手放した。品質が足りず苦情が増え、多くを再雇用した。</td></tr><tr><td><b>IKEA</b></td><td class="num">66％</td><td>少し後に導入。サポートの66％をAIが処理。人は解雇せず、中小企業向け内装事業へ再訓練して移した。</td></tr><tr><td><b>違い</b></td><td class="num">—</td><td>IKEAは長く待ち、範囲を絞って導入した。煽り主導でなかった。人の行き先まで設計した。</td></tr></table>
+<div class="small">⚠ 500人・66％は講師が公開事例として提示した数字。セッション内で一次確認はしていない。引用前に要確認。</div>
+<div class="judge">QuestPMの判断：「今は解けない」と「永遠に解けない」は違う。導入時期の判断も含めて助言する。人の行き先設計が成否を分ける。</div></div>
+<div class="chrome-section">承 — 時間</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="IKEAの続き：余った人を新事業へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — 時間</div><h2>IKEA：数百ドルで内装コンサルタント（⚠講師提示・一次未確認）</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">新しい事業ライン</div><div class="cb">再訓練した人材で、中小企業向けの内装スタイリング事業を作った。講師によれば複数十億ドル規模の事業になった。</div></div><div class="card"><div class="ct">価格の提示</div><div class="cb">IKEAのサイトでは、数百ドルでオフィス設営のコンサルタントが付く、と講師は説明した。</div></div><div class="card hl"><div class="ct">🎤 教訓</div><div class="cb">AI化の価値は「人を減らした分」ではなく「人を何に回したか」で決まる。効率化の先の事業設計までが仕事。</div></div></div>
+<div class="small">⚠ 事業規模・価格は講師の提示。一次確認なしに経営層へ数字として出さない。</div>
+<div class="judge">QuestPMの判断：自動化提案には、浮いた人の次の仕事を必ずセットで書く。書けない提案はKlarna型の失敗に近づく。</div></div>
+<div class="chrome-section">承 — 時間</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:43.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="古いモデルの放置も損">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — 時間</div><h2>作って放置すると、半年前の解に縛られる</h2>
+<div class="cards c3"><div class="card"><div class="ct">早すぎる損</div><div class="cb">ツールがまだ足りない時期に入れると、品質も経済性も合わない。待つ判断が要る。</div></div><div class="card hl"><div class="ct">放置の損</div><div class="cb">作った当時は合っていても、モデルを更新しないと遅延・コスト・価値が古いまま。半年前に作った解に縛られる会社が多い。</div></div><div class="card"><div class="ct">業務側の変更</div><div class="cb">価値が出るには、会社側の業務プロセス変更が要る場合がある。プロセスを変えないと、導入の方が高くつく。</div></div></div>
+<div class="judge">QuestPMの判断：AI投資には更新周期を最初から入れる。「作って終わり」の予算は、半年で割高な解を抱える。</div></div>
+<div class="chrome-section">承 — 時間</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="モデル周期は42日（講師の見立て）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — モデル周期</div><h2>🎤 42日ごとに勢力図が入れ替わる（講師の経験則）</h2>
+<div class="lead">2025年半ばから2026年にかけての16〜18か月、各社のモデルは能力で並び、1社が抜け、他が追いつく周期が約42日（6週間＝1か月半）だった、という講師の見立て。コストも能力も含む。</div>
+<div class="funnel"><div class="fstep"><div class="num">42日</div><div class="lab">1周期</div><div class="sub">6週間</div></div><div class="farrow"><div class="a">→</div><div class="t">半年で</div></div><div class="fstep"><div class="num">4回</div><div class="lab">6か月ロードマップ内</div><div class="sub">前提が4回変わる</div></div><div class="farrow"><div class="a">→</div><div class="t">1年で</div></div><div class="fstep last"><div class="num">8回</div><div class="lab">年間の入れ替わり</div><div class="sub">小さな判定モデルも参入</div></div></div>
+<div class="small">小型の判定モデル（字幕ではJev）が、大型LLMの仕事を奪う例も挙げられた。ムーアの法則の18か月より速い倍増が、一部ベンチマークでは起きているという見立て。</div>
+<div class="judge">QuestPMの判断：半年計画は「前提が4回変わる計画」として書く。モデル名でなく、能力と単価の前提で書く。</div></div>
+<div class="chrome-section">承 — モデル周期</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="次のモデルが自社機能を飲み込む">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">承</div>
+
+<div class="body"><div class="eyebrow">承 — モデル周期</div><h2>🎤 2世代先を見て作る。能力が10％良くなったらどうなるか</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">ハーネスも飲まれる</div><div class="cb">周辺の作り込み（ハーネス）を増やすと、次のモデルがそのハーネスごと飲み込む。複数チームで実際に起きた。</div></div><div class="card"><div class="ct">作る期間に前提が変わる</div><div class="cb">作るのに3か月かかる間に次のモデルが出る。能力が10％良くなったときの出力像で設計し、差し替えられる形にする。</div></div><div class="card"><div class="ct">乗り換えは速い</div><div class="cb">消費者向けも開発者向けも、月単位でツールやモデル系統を丸ごと乗り換える人が多い。講師は「予想しなかった速さ」と述べた。</div></div></div>
+<div class="judge">QuestPMの判断：作り込みすぎない投資判断が助言の核。差し替え可能性と、飲み込まれたときの残り（データ・業務・顧客接点）を先に問う。</div></div>
+<div class="chrome-section">承 — モデル周期</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Software 1.0 / 2.0 / 3.0">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 作り方のAI</div><h2>仕様を書く時代から、ループを観る時代へ</h2>
+<div class="timeline">
+<div class="tstep"><div class="dot">1.0</div><div class="tt">仕様→コード</div><div class="td">振る舞いを定義し、コードに落とし、バグを直す。従来の作り方。</div></div>
+<div class="tstep"><div class="dot">2.0</div><div class="tt">データと境界を定義</div><div class="td">Karpathyが2017年に提唱。英語で振る舞いを指定し、評価セットとテストで確かめる。今の大半はここ。</div></div>
+<div class="tstep end"><div class="dot">3.0</div><div class="tt">ループを観る</div><div class="td">エージェント群が作り、利用を見て更新し続ける。人は味と方向を入れ、裁定者になる。定義は人により異なる。</div></div>
+</div>
+<div class="judge">QuestPMの判断：顧問先が今どの段階かを先に置く。2.0の組織に3.0の前提で助言しない。</div></div>
+<div class="chrome-section">転 — 作り方</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:56.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="個人は速く、チームは速くない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — チーム</div><h2>🎤「faster people do not lead to faster teams, not yet.」</h2>
+<div class="lead">講師の仮定例：Satyajitが5倍、Alanが7倍、Anshuが1.1倍なら、チームの効率は1.1倍。半年前までMVPだった人でも、やり方を変えなければ律速になる。</div>
+<div class="cards c3"><div class="card"><div class="ct">個人の伸び</div><div class="cb">コード量3倍のエンジニア、案を大量に出すデザイナー、戦略文書＋動く試作品まで出すPM。個人効率は上がっている。</div></div><div class="card hl"><div class="ct">渡し方が未設計</div><div class="cb">3人でどう受け渡し、どう働くかが決まっていないと崩れる。個人の速さはチームの速さにならない。</div></div><div class="card hl"><div class="ct">🎤 小さな組織の優位</div><div class="cb">1人会社や少人数が、大企業にできない量を出す例が出ている。渡し方の再設計が先に済んだ側が速い。</div></div></div>
+<div class="judge">QuestPMの判断：組織助言では個人のAI活用率より、受け渡しと働き方の設計を見る。律速は一番遅い人の道具でなく、未設計の接続部にある。</div></div>
+<div class="chrome-section">転 — チーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="チームで3〜5倍になった例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — チーム</div><h2>40〜50人が複数四半期かける仕事を、少人数で4か月</h2>
+<div class="lead">講師が今年参加した小さなチームの実例として提示（会社名・製品名はなし）。個人効率でなくチーム効率が理由、と強調した。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">3〜5倍のチーム</div><div class="cb">働き方を掴んだチームが3〜5倍の出力を出すと、勝負の質が変わる。</div></div><div class="card"><div class="ct">小さな集団が火を付ける</div><div class="cb">大組織でも、少人数の集団が5倍の出力と成果を出すと、周囲が「これしかない」と目覚める。成果が追いついた時が転換点。</div></div><div class="card"><div class="ct">AI先進の見せ方</div><div class="cb">「AI先進企業に見せる」ためだけの導入は、トークン消費競争になり何も変わらない。将来の効率のための布石として語る。</div></div></div>
+<div class="judge">QuestPMの判断：導入の物語は「先進性」でなく「成果」で語らせる。出力5倍でなく成果5倍が組織を動かす。</div></div>
+<div class="chrome-section">転 — チーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:63.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="余った時間を何に使うか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 時間の使い方</div><h2>🎤 できるからと本業外に手を出すと、判断の時間が消える</h2>
+<div class="cards c3"><div class="card"><div class="ct">燃え尽きの現実</div><div class="cb">AI導入後、かえって長く働き疲れている人が多い。遅れる恐怖と、まだ扱いにくい道具への時間投入が理由、と講師は見る。今は中間地点。</div></div><div class="card hl"><div class="ct">PMがバグ修正に没頭</div><div class="cb">優れたPMがエージェントでバグ修正を量産していた。だがそれは他の誰かにもできる。「来年を考える」仕事はその人にしかできない。</div></div><div class="card hl"><div class="ct">🎤 余白の使い道</div><div class="cb">P2の積み残し、製品の磨き込み、市場理解、社内の合意形成と布教。技術に吸い込まれず、ここへ回す規律が要る。</div></div></div>
+<div class="judge">QuestPMの判断：速くなった分を何に使うかを、経営層と先に決める。決めないと、目先の作業が全部吸い取る。</div></div>
+<div class="chrome-section">転 — 時間の使い方</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Duolingo：100コース12年、次の148は1年未満">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 野心的なロードマップ</div><h2>🎤 Duolingoの148コース（⚠講師提示・一次未確認）</h2>
+<div class="funnel"><div class="fstep"><div class="num">100</div><div class="lab">最初のコース数</div><div class="sub">作るのに12年</div></div><div class="farrow"><div class="a">→</div><div class="t">AI導入後</div></div><div class="fstep last"><div class="num">148</div><div class="lab">追加コース数</div><div class="sub">1年未満で作成</div></div></div>
+<div class="small">コース数そのものが利用者の定着を支えるプラットフォームでは、供給量の跳ね上がりが事業の跳ね上がりになる、という講師の説明。⚠数字は講師提示、一次未確認。</div>
+<div class="judge">QuestPMの判断：効率化の数字でなく「今まで出せなかった供給量」で語る。これが野心的なロードマップの型。</div></div>
+<div class="chrome-section">転 — 野心</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Airbnbの移行と、F1の比喩">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 野心的なロードマップ</div><h2>🎤 Airbnb：見積り1年半が6週間（⚠講師提示・一次未確認）</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">テスト移行</div><div class="cb">堅い技術組織のAirbnbが1年半と見積もったテスト移行を、6週間で終えた。見積もりに水増しはないはず、と講師は前置きした。</div></div><div class="card"><div class="ct">F1の比喩</div><div class="cb">車を作るのは1,000人のチーム、運転は1人。最高のドライバーでも悪い車では勝てず、逆も同じ。人とAIの結合が勝敗を決める。</div></div><div class="card hl"><div class="ct">🎤 問い直し</div><div class="cb">「4か月の仕事を2か月で」ではなく「今まで絶対にできなかった何ができるか」。148コースは後者の例。</div></div></div>
+<div class="small">⚠ Airbnbの数字は講師提示、一次未確認。F1は講師が今年シンガポールとマイアミのレースを現地観戦した上での比喩。</div>
+<div class="judge">QuestPMの判断：ロードマップ会議では、期間短縮の話と「新規に可能になること」の話を分けて出す。後者が経営層を動かす。</div></div>
+<div class="chrome-section">転 — 野心</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="容量が2倍・3倍になったら何を足すか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 野心的なロードマップ</div><h2>🎤「いつかリスト」か、大きな賭けか</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">somedayリスト</div><div class="rd">「いつかやりたい」積み残しを足す。P2バグ、長年の苦情、技術的負債。もうP2のまま放置しなくてよい。</div></div><div class="row"><div class="n">2</div><div class="rt">探索を増やす</div><div class="rd">仕様1本の代わりに試作品を3本作る。デザイナーが案を増やし、解き方自体を探る。</div></div><div class="row"><div class="n">3</div><div class="rt">不可能だった賭け</div><div class="rd">大きく大胆な目標（big, hairy, audacious goals）。可能になった今、その時間をどう守るかが問い。</div></div></div>
+<div class="small">講師は数学の未解決問題（2世紀解けなかった問題、リーマン予想、ナビエ–ストークス方程式）が解けたとも述べたが、これは講師の主張で未確認。事実として引用しない。</div>
+<div class="judge">QuestPMの判断：容量が増えたら何を足すかを、増える前に決めておく。決めていない組織は、増えた分を全部目先で消費する。</div></div>
+<div class="chrome-section">転 — 野心</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="Software 3.0の現場と、学び直し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 現場</div><h2>週1回の「はい／いいえ」会議と、自動修正エージェント</h2>
+<div class="cards c3"><div class="card"><div class="ct">3.0の実例（少数）</div><div class="cb">エージェント群がサポート要請と利用行動から機能を試作し、時に実験まで回す。チームは週1回集まり、提案に「はい／いいえ」を言う。該当は数チームのみ、大規模製品には未到達。</div></div><div class="card hl"><div class="ct">自動修正エージェント</div><div class="cb">講師のチームでは、バグが出るとエージェントが2つの修正経路を実際に作り、変更（CL）をレビュー待ちにする。人は方向の可否を決める。</div></div><div class="card hl"><div class="ct">🎤 学び直しが鍵</div><div class="cb">全PRに手作業レビュアー3人を付ける旧手順を捨て、エージェント群に読ませる。小さな会社・若い会社と、旧方式を捨てられる小チームが有利。</div></div></div>
+<div class="small">生産性が上がる一方で、機械の出力承認に1日を使い、人と話さず孤独になるという研究にも言及（数値提示なし）。人同士の接続をどう作るかは未解決。</div>
+<div class="judge">QuestPMの判断：手順の棚卸しが先。旧手順を残したままAIを足すと、速さでなく承認待ちが増える。</div></div>
+<div class="chrome-section">転 — 現場</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="本業に戻る：できることと、すべきこと">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">転</div>
+
+<div class="body"><div class="eyebrow">転 — 本業</div><h2>🎤「直せるから直す」を止める。職能の核に戻る</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">PMの核</div><div class="cb">何を作るかの判断、大きな問題の選定、指標を動かす一手。バグ修正やハーネス改善に時間を使うのは最善でない。</div></div><div class="card"><div class="ct">デザイナー／エンジニアの核</div><div class="cb">デザイナーは次の体験と喜び、エンジニアは規模対応とハーネスの改善。全員が全てをやる楽しさが、認知負荷と律速を生む。</div></div><div class="card"><div class="ct">専門と汎用の両立</div><div class="cb">T型の汎用PMも、成長・収益化の専門PMも居場所がある。職務の中身は変わり、分業は一部崩れて汎用化が進む、という見立て。</div></div></div>
+<div class="small">同僚の発言が6〜8か月後に正しかった例も紹介された。能力理解のばらつきは当面残るため、一緒に経験して揃えることが導入を速くする。</div>
+<div class="judge">QuestPMの判断：AIで職能の境界が溶けるほど、「自分にしかできない判断は何か」を言語化できる人が強い。</div></div>
+<div class="chrome-section">転 — 本業</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:83.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="顧問先で使う診断表">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">結</div>
+
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>AI案件の診断表：門1つ、採点6項目、最後に野心</h2>
+<table><tr><th>段</th><th>問うこと</th><th>落ちたら</th></tr><tr><td><b>Should（門）</b></td><td class="num">AIなしで問題文を言えるか／決定的な解で足りるか／正解は1つか</td><td>AIで作らない</td></tr><tr><td><b>Can（採点）</b></td><td class="num">入力は雑多か／作り直さず検証できるか／間違いのコストと検出者は誰か</td><td>検証できる所から始める</td></tr><tr><td><b>Worth（採点）</b></td><td class="num">任せたいか／検証込みで価値＞コストか／堀になるか、薄い皮か</td><td>投資を小さく、時期を待つ</td></tr><tr><td><b>時間</b></td><td class="num">42日周期で前提が変わる。2世代先に飲み込まれないか。更新予算はあるか</td><td>差し替え可能な形にする</td></tr><tr><td><b>野心</b></td><td class="num">容量2〜3倍で何を足すか。人の行き先はどこか</td><td>効率化で終わらせない</td></tr></table>
+<div class="judge">QuestPMの判断：診断の結論は「やる／やらない」でなく「今やる／待つ／範囲を絞る／人の行き先とセットでやる」まで出す。</div></div>
+<div class="chrome-section">結 — 診断表</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:86.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（1/2）：判定と事例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">結</div>
+
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字（1/2）：判定枠組みと企業事例</h2>
+<table style="font-size:.92cqw;margin-top:1.6cqw"><tr><th>項目</th><th>数字</th><th>文脈・確認状態</th></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>セッション</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2026-12-09 15:00–16:00 PT／約58分</td><td style="padding:.22cqw 1cqw;line-height:1.35">Maven。3回連続の2回目（前週AIプロダクトセンス、次週PMの未来）</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Anshumani</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">決済6年／AI製品3年</td><td style="padding:.22cqw 1cqw;line-height:1.35">Google決済の直近6年、うち直近3年がユーザー向けAI</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Satyajit</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">PM歴19年超</td><td style="padding:.22cqw 1cqw;line-height:1.35">検索7年、YouTube3回で計6年、応用AI直近3年半</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>判定枠組み</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">3つの門</td><td style="padding:.22cqw 1cqw;line-height:1.35">Should（門）・Can（採点）・Worth（採点）。各3つの観点</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>問い合わせ例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">1,000万件</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の仮定例。規模がAIを必要にする側</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>合計の例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">10項目</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の仮定例。決定的計算で足りる側</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>明細分析例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">銀行数千行／取引72件</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の仮定例。検証可能性の説明</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>幻覚の例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">24時間 vs 72時間</td><td style="padding:.22cqw 1cqw;line-height:1.35">文書にない「72時間」を答える仮定例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>買い物の例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">棚7番</td><td style="padding:.22cqw 1cqw;line-height:1.35">摩擦を楽しむ利用者の仮定例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Klarna</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">約500人</td><td style="padding:.22cqw 1cqw;line-height:1.35">⚠講師提示・一次未確認。再雇用したという提示</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>IKEA</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">66％／数百ドル</td><td style="padding:.22cqw 1cqw;line-height:1.35">⚠講師提示・一次未確認。複数十億ドル事業という主張も含む</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>放置の例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">半年前</td><td style="padding:.22cqw 1cqw;line-height:1.35">更新しない解に縛られる期間の例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>モデル周期</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">42日＝6週間</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の経験則。2025年半ば〜2026年の16〜18か月</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>周期の換算</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">半年4回／年8回</td><td style="padding:.22cqw 1cqw;line-height:1.35">6か月ロードマップ内の前提変化回数</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>ムーアの法則</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">18か月</td><td style="padding:.22cqw 1cqw;line-height:1.35">比較対象。一部ベンチマークはより速いという見立て</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>設計の問い</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2世代先／10％／3か月</td><td style="padding:.22cqw 1cqw;line-height:1.35">能力10％向上時の像で設計。構築3か月の間に次が出る</td></tr></table>
+<div class="small">⚠は講師が公開事例として提示し、セッション内で一次確認していない数字。仮定例は講師が説明用に置いた数字。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:90.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（2/2）：作り方と野心">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">結</div>
+
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字（2/2）：チームの速さと野心的なロードマップ</h2>
+<table style="font-size:.92cqw;margin-top:1.6cqw"><tr><th>項目</th><th>数字</th><th>文脈・確認状態</th></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Software 2.0</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2017年</td><td style="padding:.22cqw 1cqw;line-height:1.35">Karpathyの提唱年として提示</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>個人の伸び</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">コード3倍</td><td style="padding:.22cqw 1cqw;line-height:1.35">エンジニア出力の例として提示</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>チーム律速例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">5倍・7倍・1.1倍→1.1倍</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の仮定例。半年前までMVPだった人の例付き</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>チームの伸び</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">3〜5倍</td><td style="padding:.22cqw 1cqw;line-height:1.35">働き方を掴んだチームの出力</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>少人数チーム</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">40〜50人・複数四半期→4か月</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師参加チームの実例として提示（社名なし）</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>小さな集団</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">5倍</td><td style="padding:.22cqw 1cqw;line-height:1.35">大組織内の集団の出力・成果</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Duolingo</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">100コース12年→148コース1年未満</td><td style="padding:.22cqw 1cqw;line-height:1.35">⚠講師提示・一次未確認</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>Airbnb</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">1年半→6週間</td><td style="padding:.22cqw 1cqw;line-height:1.35">⚠講師提示・一次未確認。テスト移行</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>F1</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">1,000人：1人</td><td style="padding:.22cqw 1cqw;line-height:1.35">車を作るチームとドライバーの比喩</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>効率の言い換え</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">4か月→2か月／3か月→1か月</td><td style="padding:.22cqw 1cqw;line-height:1.35">期間短縮で語る場合の例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>容量の問い</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2倍・3倍／試作品3本</td><td style="padding:.22cqw 1cqw;line-height:1.35">何を足すかの問い。仕様1本との対比</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>未解決問題</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2世紀</td><td style="padding:.22cqw 1cqw;line-height:1.35">講師の主張（リーマン予想等）。未確認、引用しない</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>3.0の実例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">週1回／数チーム</td><td style="padding:.22cqw 1cqw;line-height:1.35">提案への可否会議。大規模製品には未到達</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>自動修正</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">2経路</td><td style="padding:.22cqw 1cqw;line-height:1.35">エージェントが作る修正案の数</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>旧手順の例</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">レビュアー3人</td><td style="padding:.22cqw 1cqw;line-height:1.35">全PRに手作業レビューを付ける例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>同僚の正しさ</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">6〜8か月後</td><td style="padding:.22cqw 1cqw;line-height:1.35">能力理解のばらつきの例</td></tr><tr><td style="padding:.22cqw 1cqw;line-height:1.35"><b>次週の予測</b></td><td class="num" style="padding:.22cqw 1cqw;line-height:1.35">12か月／10回中5回外す</td><td style="padding:.22cqw 1cqw;line-height:1.35">2027年のPM像。講師自身の的中率の見立て</td></tr></table>
+<div class="small">⚠は講師提示・一次未確認。数学の未解決問題の主張は未確認のため、事実として引用しない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:93.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">結</div>
+
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と問い</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">1,000万件 vs 10項目</div><div class="cb">規模と複雑さでAIの要否が逆転する。Shouldの門の説明にそのまま使える仮定例。</div></div><div class="card hl"><div class="ct">66％と人の行き先</div><div class="cb">IKEAは解雇せず内装事業へ。⚠講師提示・要一次確認。「自動化の価値は人の次の仕事で決まる」</div></div><div class="card hl"><div class="ct">42日周期</div><div class="cb">半年計画で前提が4回変わる。モデル名でなく能力と単価で計画を書く理由。講師の経験則として提示。</div></div><div class="card"><div class="ct">5倍・7倍・1.1倍</div><div class="cb">チームは1.1倍。個人の速さはチームの速さにならない。渡し方の再設計が先。</div></div><div class="card"><div class="ct">100コース12年→148</div><div class="cb">Duolingo。⚠講師提示・要一次確認。効率化でなく供給量の跳ね上がりで語る型。</div></div><div class="card"><div class="ct">1年半→6週間</div><div class="cb">Airbnbテスト移行。⚠講師提示・要一次確認。P2と技術的負債を片付ける野心の例。</div></div></div>
+<div class="judge">QuestPMの判断：企業数字は引用前に一次確認する。確認が取れるまでは「講師が提示した事例」として扱う。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIで解く価値のある問題か</div><div class="chrome-chapter">結</div>
+
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">速くなった分は、<br>野心的なロードマップに使う。</div>
+<div class="rule"></div>
+<div class="support">“every problem looks like it's an AI problem, but most aren't.”<br>Shouldの門を通し、CanとWorthを採点し、余った時間と人の行き先まで設計する。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anshumani／Satyajit）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:53.33%"></div><div class="tick" style="left:83.33%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">登壇者の経歴</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">「AIを入れろ」は危険信号</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">3つの門と、野心的なロードマップ</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">Should：3つの質問</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">規模がAIを必要にする例</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">Can①：入力が雑多か</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Can②：作り直さず検証できるか</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">Can③：間違いのコストに耐えられるか</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">Worth①：利用者は任せたいか</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">Worth②③：価値＞コストか、堀になるか</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">CanとWorthの答えは時間で変わる</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">IKEAの続き：余った人を新事業へ</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">古いモデルの放置も損</div></button><button class="item" data-i="14"><div class="no">15 ／ 承</div><div class="ti">モデル周期は42日（講師の見立て）</div></button><button class="item" data-i="15"><div class="no">16 ／ 承</div><div class="ti">次のモデルが自社機能を飲み込む</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">Software 1.0 / 2.0 / 3.0</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">個人は速く、チームは速くない</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">チームで3〜5倍になった例</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">余った時間を何に使うか</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">Duolingo：100コース12年、次の148は1年未満</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">Airbnbの移行と、F1の比喩</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">容量が2倍・3倍になったら何を足すか</div></button><button class="item" data-i="23"><div class="no">24 ／ 転</div><div class="ti">Software 3.0の現場と、学び直し</div></button><button class="item" data-i="24"><div class="no">25 ／ 転</div><div class="ti">本業に戻る：できることと、すべきこと</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">顧問先で使う診断表</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">全数字（1/2）：判定と事例</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">全数字（2/2）：作り方と野心</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

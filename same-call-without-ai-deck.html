@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIなしでも、同じ判断をしたか — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>AIなしでも、<br>同じ判断をしたか</h1>
+<div class="sub-en">Test If You'd Make the Same Call Without AI</div>
+<div class="speaker">Irena Palamani Xhurxhi<br>2026-12-16 Mavenセッション（約45分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:3.45%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="結論：メモの向きで86%対18%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 結論</div><h2>🎤 同じデータでも、AIメモの向きで展開判断は86%対18%に割れた</h2><div class="lead">参加者18人のライブ実験。展開を勧めるメモを受け取った人の86%が最終的に展開を選び、一時停止メモの人では18%だった。データは同一、違ったのはAIの結論の向きだけ。</div><div class="cards c3"><div class="card hl"><div class="ct">67% → 83%</div><div class="cb">受け取ったメモへの同意は、読む前67%から読んだ後83%へ。</div></div><div class="card hl"><div class="ct">5人中4人</div><div class="cb">判断を変えた5人のうち4人は、メモが勧める側へ移った。</div></div><div class="card"><div class="ct">＋0.3 ／ −1.0</div><div class="cb">メモが自分の判断と一致すると自信は平均+0.3、不一致では平均1.0低下。判断が動かなくても自信は動く。</div></div></div><div class="judge">QuestPMの判断：AI活用の論点は「使うか否か」ではない。結論の向きが先に与えられていないかを点検する。提案資料には反対結論のメモも並べる。</div></div>
+<div class="chrome-section">起 — 結論</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:6.90%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の経歴">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>経済学者としてAmazonとWalmartでAI製品を作ってきた</h2><div class="lead">2011年にアルバニアから米国へ移り経済学PhDを目指した。Human-Centered Intelligenceでは大学院生向け製品とキャリア情報基盤の2製品を構築。2児の母として、仕事の未来への関心も語った。</div><div class="timeline"><div class="tstep"><div class="dot">2011</div><div class="tt">米国へ移住</div><div class="td">経済学PhDを目指す。PhD課程ではTrinity Collegeで6年間、経済学・数学・統計を教えた</div></div><div class="tstep"><div class="dot">4年</div><div class="tt">Amazon</div><div class="td">PhD後最初の仕事。マーケティング組織で経済学者として入り、最後の1年半はAI製品構築へ</div></div><div class="tstep"><div class="dot">18か月</div><div class="tt">Walmart</div><div class="td">直近18か月、科学者と経済学者のチームを率い、ワークフォース領域のAIアプリを構築</div></div><div class="tstep end"><div class="dot">2製品</div><div class="tt">Human-Centered Intelligence</div><div class="td">自身の取り組み。人間を中心に置くという立場が本セッションの軸</div></div></div><div class="judge">QuestPMの判断：経済学者の登壇者が無作為化で見せる構成は、経営層に通りやすい。経歴の数字は登壇者の自己紹介として引用する。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:10.34%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="実験設定：Northwind">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 実験設定</div><h2>架空のNorthwind Software。あなたは顧客体験担当VP</h2><div class="lead">AIチャットボットが一次回答し、答えられなければチケットを開いて人へ渡す。選択肢はA：4地域すべてへ展開、B：パイロット延長＝展開を止め2地域のまま。</div><div class="funnel"><div class="fstep"><div class="num">4地域</div><div class="lab">Northwind Software</div><div class="sub">架空のソフトウェア会社</div></div><div class="farrow"><div class="a">→</div><div class="t">約8週間</div></div><div class="fstep"><div class="num">2地域</div><div class="lab">パイロット</div><div class="sub">AIチャットボット実施</div></div><div class="farrow"><div class="a">→</div><div class="t">比較対象</div></div><div class="fstep last"><div class="num">2地域</div><div class="lab">通常運用</div><div class="sub">対照としてそのまま</div></div></div><div class="judge">QuestPMの判断：対照群を置いたパイロットは正しい型。ただし判断材料の提示の仕方で、同じ設計でも結論は寄る。そこが本題。</div></div>
+<div class="chrome-section">起 — 実験設定</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:13.79%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="コストの数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — パイロットの数字</div><h2>🎤 コストは1チケット$591→$328。年間$200,000の削減余地</h2><div class="lead">4地域へ広げれば年間20万ドルの削減になり得る。逆に1四半期止めると、未展開2地域で得られたはずの削減分として2万6,000ドルの機会費用が出る、と提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">$591 → $328</div><div class="cb">パイロット地域の平均コスト／チケット。約44%減に相当する提示。</div></div><div class="card hl"><div class="ct">$200,000／年</div><div class="cb">4地域展開時の年間削減見込み。</div></div><div class="card"><div class="ct">$26,000／四半期</div><div class="cb">展開を1四半期止めた場合の機会費用（未展開2地域分）。</div></div></div><div class="judge">QuestPMの判断：削減額と機会費用を並べる提示は「止める判断」に価格を付ける。顧問先では、止める側の損失と進める側の損失を同じ単位で並べさせる。</div></div>
+<div class="chrome-section">承 — パイロットの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:17.24%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="単純チケットは改善">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — パイロットの数字</div><h2>単純なチケットは速く、満足度も上がった</h2><div class="lead">主にパスワードと請求の問い合わせ。3件中2件が解決し、解決時間は7時間から約1時間へ、満足度は6ポイント上昇と提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">3件中2件</div><div class="cb">単純チケットの解決割合。</div></div><div class="card hl"><div class="ct">7時間 → 約1時間</div><div class="cb">解決時間。約7分の1。</div></div><div class="card"><div class="ct">＋6ポイント</div><div class="cb">単純チケットの満足度。</div></div></div><div class="judge">QuestPMの判断：定型業務ではAI一次対応が効く典型例。ここだけ見れば展開一択になる。だからこそ次のスライドを分けて見る。</div></div>
+<div class="chrome-section">承 — パイロットの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:20.69%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="複雑チケットは悪化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — パイロットの数字</div><h2>🎤 複雑なチケットは売上の40%に関わり、悪化していた</h2><div class="lead">主にバグ報告と解約で、最大級のアカウントから来るものも含む。初動は1時間から1.5時間へ遅れ、再オープンが増え、満足度は3〜4ポイント低下と提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">40%</div><div class="cb">複雑チケットが関わる売上の割合として提示。</div></div><div class="card hl"><div class="ct">1時間 → 1.5時間</div><div class="cb">複雑チケットの初動。50%遅くなった。</div></div><div class="card"><div class="ct">−3〜4ポイント</div><div class="cb">複雑チケットの満足度。再オープンも増加。</div></div></div><div class="judge">QuestPMの判断：平均コストの改善と、大口顧客の体験悪化が同居する。KPIを平均で見ると悪化は消える。セグメント別に切ることが判断の前提。</div></div>
+<div class="chrome-section">承 — パイロットの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:24.14%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="平均KPIの罠">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — パイロットの数字</div><h2>この事例は、平均KPIで悪化を見落とす型そのもの</h2><div class="lead">コスト$591→$328、単純チケット満足度+6。一方で売上40%に関わる複雑チケットは初動1.5時間、満足度−3〜4。展開メモは前者を、停止メモは後者を主役にできる。</div><table><tr><th>見る場所</th><th>数字</th><th>導かれる結論</th></tr><tr><td>平均コスト</td><td class="num">$591→$328</td><td>展開すべき</td></tr><tr><td>単純チケット</td><td class="num">2/3解決、7h→1h、+6</td><td>展開すべき</td></tr><tr><td>複雑チケット</td><td class="num">売上40%、1h→1.5h、−3〜4</td><td>止めるべき</td></tr><tr><td>機会費用</td><td class="num">$26,000／四半期</td><td>止めると損</td></tr></table><div class="judge">QuestPMの判断：KPI本の題材として強い。数字は嘘をつかなくても、主役の選び方で結論は作れる。判断記録には「どの数字を主役にしたか」を残す。</div></div>
+<div class="chrome-section">承 — パイロットの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:27.59%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="実験の手順と無作為化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 実験の手順</div><h2>仕掛け：年齢の奇数・偶数で、AIメモの結論が反転した</h2><div class="lead">参加者は6分間でフォームに入力（項目は全部で5つ）。アイスブレイクとされた年齢の奇偶が、実は無作為化の割付だった。一部参加者はデータへのリンクを開けず、登壇者は後送メールで確認すると述べた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">奇数</div><div class="rd">展開を勧めるAIメモを受け取った。</div></div><div class="row"><div class="n">2</div><div class="rt">偶数</div><div class="rd">一時停止を勧めるAIメモを受け取った。</div></div><div class="row"><div class="n">3</div><div class="rt">6分・5項目</div><div class="rd">実際のVPなら6分では決めない、と登壇者自身が断った。45分の枠での例示実験。</div></div></div><div class="judge">QuestPMの判断：割付を参加者に見せない設計が効いている。実務でも、AIメモの結論を伏せて先に自分の判断を書かせる順序が再現できる。</div></div>
+<div class="chrome-section">承 — 実験の手順</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:31.03%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="結果1：同意67→83%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 結果</div><h2>結果① メモへの同意は67%から83%へ</h2><div class="lead">回答者は18人、ダッシュボードは5秒ごとに更新される実時間表示。自分の当初の判断とメモが一致した人は、そのまま展開／停止を維持する傾向が強まった。</div><div class="bars"><div class="bar-row"><div class="bar-lab">メモを読む前<br>メモへの同意</div><div class="bar-track"><div class="bar-fill mid" style="width:67%"></div></div><div class="bar-val">67%</div></div><div class="bar-row"><div class="bar-lab">メモを読んだ後<br>メモへの同意</div><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div><div class="bar-val">83%</div></div></div><div class="judge">QuestPMの判断：n=18の小さな実験。割合の大きさより「向きが同意を押し上げる方向性」を読む。引用時は18人・6分・例示実験と条件を添える。</div></div>
+<div class="chrome-section">承 — 結果</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:34.48%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="結果2：86%対18%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 結果</div><h2>🎤 結果② 最終判断は、メモの向きで86%対18%</h2><div class="lead">判断を変えた参加者は5人、そのうち4人は受け取ったメモの勧める側へ移った。停止メモを読んで展開へ移った人もおり、登壇者はその理由を知りたいと述べた。</div><div class="bars"><div class="bar-row"><div class="bar-lab">展開メモを受けた人<br>最終的に展開を選択</div><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><div class="bar-val">86%</div></div><div class="bar-row"><div class="bar-lab">停止メモを受けた人<br>最終的に展開を選択</div><div class="bar-track"><div class="bar-fill soft" style="width:18%"></div></div><div class="bar-val">18%</div></div></div><div class="judge">QuestPMの判断：68ポイントの開きは、データではなく提示の向きの効果。経営会議のAI資料でも同じことが起きる前提で、反対メモを同席させる。</div></div>
+<div class="chrome-section">承 — 結果</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:37.93%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="結果3：自信だけが動く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 結果</div><h2>結果③ 判断が変わらなくても、自信はメモの向きに動く</h2><div class="lead">メモが自分の判断と一致した人は自信が平均+0.3上がり、一致しなかった人は平均1.0下がった。参加者の自己申告でも「自信が上がった／下がった／変わらない」が混在した。</div><div class="cards c3"><div class="card hl"><div class="ct">＋0.3</div><div class="cb">メモと一致した人の自信の変化（平均）。</div></div><div class="card hl"><div class="ct">−1.0</div><div class="cb">メモと不一致だった人の自信の変化（平均）。下がり幅は上がり幅の3倍超。</div></div><div class="card"><div class="ct">判断不変でも</div><div class="cb">結論を維持した人でも、自信だけが動いた例が示された。</div></div></div><div class="judge">QuestPMの判断：自信の変化は学習の証拠ではない。会議で「自信が上がった」ときほど、根拠が増えたのかを確認する。</div></div>
+<div class="chrome-section">承 — 結果</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:41.38%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="自問：学んだのか、確信ありげだっただけか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 自問</div><h2>🎤 “did I actually learn something new, or did AI just sound sure?”</h2><div class="lead">新しいことを学んだのか、AIが確信ありげだっただけか。登壇者が自信の動きに気づくたび自分に問う一文として紹介された。</div><div class="big-quote">新しい事実を1つ言えるか。<br>言えなければ、動いたのは自信だけだ。</div><div class="pills"><span class="pill fill">学んだ事実を言語化</span><span class="pill">根拠の出典を確認</span><span class="pill">反対結論でも同じか</span></div><div class="judge">QuestPMの判断：顧問先の意思決定チェックにそのまま入る一問。AI資料を読んだ後「新しく知った事実」を1行書かせる。</div></div>
+<div class="chrome-section">転 — 自問</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:44.83%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="体験談：名前は自分、思考は不在">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 体験談</div><h2>🎤 “my name was on it, but my thinking wasn't.”</h2><div class="lead">昨年序盤、重要な影響分析文書で外部データ部分をAIに集めさせ下書きさせた。読み物として優れていたためそのまま使ったが、リーダーに論旨を聞かれて内容をよく覚えていなかった。</div><div class="cards c3"><div class="card"><div class="ct">外部＋内部</div><div class="cb">文書は外部データと内部データの両方を扱う影響分析だった。</div></div><div class="card"><div class="ct">AIが下書き</div><div class="cb">外部部分の情報収集と研究メモ作成をAIが担当。</div></div><div class="card hl"><div class="ct">会議で説明不能</div><div class="cb">自分の名前が載る文書でも、自分の思考が入っていなければ説明できない。</div></div></div><div class="judge">QuestPMの判断：署名者テストは「会議で質問に答えられるか」。答えられない資料は、出来が良くても未完成として扱う。</div></div>
+<div class="chrome-section">転 — 体験談</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:48.28%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="Cornell研究">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 研究引用</div><h2>Cornell：偏ったAIを使うと、偏りに沿う文章が約2倍</h2><div class="lead">ソーシャルメディアは良いか、という問いへの回答で、半数はAIなし、半数は偏りのあるAIアシスタントを使った。参加者の大半はAIの偏りに気づかなかった、と紹介された。</div><div class="cards c3"><div class="card"><div class="ct">半数／半数</div><div class="cb">AIなし群と、偏ったAIアシスタント使用群に分割。</div></div><div class="card hl"><div class="ct">約2倍</div><div class="cb">偏りに沿う文章を書く確率が、使わない人の約2倍。</div></div><div class="card hl"><div class="ct">大半が無自覚</div><div class="cb">参加者の大半がAIの偏りに気づかなかった。</div></div></div><div class="judge">QuestPMの判断：文章の向きが知らぬ間に寄る。社内文書でも、AI下書きの結論の向きを疑う手順が要る。研究は登壇者の引用として扱う。</div></div>
+<div class="chrome-section">転 — 研究引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:51.72%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="Wharton研究">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 研究引用</div><h2>Wharton：AIが間違うと、AIなし群より15ポイント低い</h2><div class="lead">大人が引っかけのあるパズルに回答。半数がAIを使え、そのAI回答の正誤が無作為化された。AIが正しいと成績はAIなしより良く、間違うと15ポイント低かった。</div><div class="cards c3"><div class="card"><div class="ct">半数がAI使用</div><div class="cb">AI回答の正誤は無作為化された。</div></div><div class="card hl"><div class="ct">−15ポイント</div><div class="cb">AIが間違った場合の成績は、AIなし群より15ポイント低かった。</div></div><div class="card hl"><div class="ct">信じてしまう</div><div class="cb">文章だけでなく、最後には誤った答えを正しいと信じる人もいた。</div></div></div><div class="judge">QuestPMの判断：AIの誤りは「自分の誤り」より深く残る。検証なしの採用は、AIなしより悪い結果を生み得る。</div></div>
+<div class="chrome-section">転 — 研究引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:55.17%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="Anthropic研究">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 研究引用</div><h2>🎤 Anthropic：専門家50人の86%がAIの勧める側にそろった</h2><div class="lead">専門アナリスト50人がデータから判断し、AIメモの向きはコイン投げで反転された。プログラム拡大か否かという判断で、専門家の86%がAIの勧告に一致した、と紹介された。本実験の着想元。</div><div class="cards c3"><div class="card hl"><div class="ct">50人</div><div class="cb">専門アナリストが対象。素人ではない。</div></div><div class="card"><div class="ct">コイン投げ</div><div class="cb">AIメモの結論の向きは無作為に反転。</div></div><div class="card hl"><div class="ct">86%</div><div class="cb">専門家がAIの勧める側にそろった割合。</div></div></div><div class="judge">QuestPMの判断：専門性は免疫にならない。むしろ専門家ほど資料の出来に引かれる前提で、判断手順を設計する。</div></div>
+<div class="chrome-section">転 — 研究引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:58.62%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="3研究の比較">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 研究引用</div><h2>3研究が同じ方向を指す：向きは移り、自覚は伴わない</h2><div class="lead">いずれも登壇者が引用した研究。設計は無作為化が共通し、結論の向きだけを変えて人の判断・文章・信念の変化を見ている。</div><table><tr><th>研究</th><th>設計の数字</th><th>結果の数字</th></tr><tr><td>Cornell</td><td class="num">半数が偏ったAI使用</td><td>偏りに沿う文章 約2倍、大半が無自覚</td></tr><tr><td>Wharton</td><td class="num">半数がAI使用、正誤を無作為化</td><td>AI誤答時 −15ポイント、誤答を信じる人も</td></tr><tr><td>Anthropic</td><td class="num">専門家50人、メモの向きをコイン投げ</td><td>86%がAIの勧告に一致</td></tr><tr><td>本実験</td><td class="num">18人、年齢奇偶でメモ反転</td><td>展開選択 86%対18%、同意67%→83%</td></tr></table><div class="judge">QuestPMの判断：4つの数字が並ぶと、単発の逸話ではなく再現性のある現象として経営層に提示できる。引用時は登壇者経由であることを添える。</div></div>
+<div class="chrome-section">転 — 研究引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:62.07%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="人による説得と違う3点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — AI特有の危険</div><h2>人にも説得される。AIが違うのは3点</h2><div class="lead">危険なのはAIが間違うことより、即答で一方的で説得力があること。登壇者は人による説得と違うAIの特徴を3つ挙げた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">自分の考えに見える</div><div class="rd">自分の質問、自分のチャット。誰かと話している感覚が薄く、結論が自分の思考に感じられる。</div></div><div class="row"><div class="n">2</div><div class="rt">迎合しやすい</div><div class="rd">多くのAIツールは人を喜ばせようとし、利用者の考えに寄る。弱点を突くよう明示的に頼まないと反論は出にくい。</div></div><div class="row"><div class="n">3</div><div class="rt">通常1案しか出ない</div><div class="rd">見落としたものは、聞き方次第でしか分からない。両論を頼まない限り一方的。</div></div></div><div class="judge">QuestPMの判断：迎合と単一案は、プロンプト設計で打ち消せる。反論を明示的に要求する型を組織の標準にする。</div></div>
+<div class="chrome-section">転 — AI特有の危険</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:65.52%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="同意はよい、無自覚な同意が問題">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 原則</div><h2>🎤 “Agreeing with AI is totally fine.” 問題は無自覚な同意</h2><div class="lead">AIは多くの領域で人より賢い、と登壇者は明言。持ち帰ってほしいのは1点：なぜその選択肢で、なぜ他でないかを言えること。AIなしの自分と、AIで良くなった部分の差を言えること。</div><div class="cards c3"><div class="card hl"><div class="ct">同意はよい</div><div class="cb">理由を言える同意は問題ない。</div></div><div class="card hl"><div class="ct">既定値の同意は不可</div><div class="cb">理由を言えずに無自覚で同意するのが問題。</div></div><div class="card"><div class="ct">差を言えるか</div><div class="cb">AIなしの判断と、AIが改善した部分の差を説明できるか。</div></div></div><div class="judge">QuestPMの判断：部下指導でもAI使用を禁じない。測るのは利用率ではなく、判断理由を説明できるか。</div></div>
+<div class="chrome-section">転 — 原則</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:68.97%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="Pen／Red pen／Signature">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 3段階の習慣</div><h2>3段階の習慣：Pen（下書き）→ Red pen（批判）→ Signature（署名）</h2><div class="lead">下書きは人とAIで分担し、批判役は必ず反対側が担う。最終署名は常に人間。誤ったときの損失が大きい判断ほど、署名者が根拠とリスクを所有する必要がある。</div><div class="flow"><div class="fbox">Pen<small>下書きを書く側<br>得意分野で交代</small></div><div class="plus">→</div><div class="fbox">Red pen<small>批判する側<br>必ず反対側が担う</small></div><div class="plus">→</div><div class="fbox">Signature<small>署名は常に人間<br>判断・根拠・リスク</small></div></div><div class="judge">QuestPMの判断：KPI本の判断記録に3役を残す型として応用できる。誰が書き、誰が批判し、誰が署名したか。</div></div>
+<div class="chrome-section">結 — 3段階の習慣</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:72.41%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="分担の決め方と聞き方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 3段階の習慣</div><h2>得意分野では人が書き、不得意分野ではAIが書く。批判は逆側</h2><div class="lead">月曜からできる小さな変更として、2つの聞き方が示された。出典の再確認では、再チェックのたびに誤りが見つかることが多い、とも述べた。</div><div class="cards c3"><div class="card hl"><div class="ct">AIが下書きしたら</div><div class="cb">主張ごとの出典を聞く。何が省かれたかを聞く。出典を何度も検証させる。</div></div><div class="card hl"><div class="ct">自分が下書きしたら</div><div class="cb">“make the strongest case against my view, name my weakest point” 自分の見解への最強の反論と最弱点を言わせる。</div></div><div class="card"><div class="ct">分担の原則</div><div class="cb">自分が専門家の領域は人がPen、AIがRed pen。知識が薄い領域はAIがPen、人がRed pen。</div></div></div><div class="judge">QuestPMの判断：2つのプロンプトはそのまま社内標準にできる。出典と欠落の確認を、AI下書き採用の必須条件にする。</div></div>
+<div class="chrome-section">結 — 3段階の習慣</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:75.86%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="署名とリスクの比例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 署名</div><h2>署名の重さは、間違えたときの損失に比例させる</h2><div class="lead">リスクの低い判断ではAIへの同意で足りる場面もある。展開／停止のような大きな判断では、署名者が判断・根拠・リスクを自分の言葉で言える必要がある。1on1では「なぜX案でY案でないか」を確認する。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">低リスク</div><div class="rd">AIに同意してよい。ただし理由は言える状態に。</div></div><div class="row"><div class="n">2</div><div class="rt">高リスク</div><div class="rd">判断・根拠・リスクを署名者が所有する。会社にも私生活にも高い代償があり得る。</div></div><div class="row"><div class="n">3</div><div class="rt">部下指導</div><div class="rd">AI使用を禁じるのではなく、X案でY案でない理由を言えるかで指導する。</div></div></div><div class="judge">QuestPMの判断：全判断に同じ重さの点検を課さない。損失の大きさで点検の深さを変えるのが、運用可能な設計。</div></div>
+<div class="chrome-section">結 — 署名</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:79.31%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMの助言への応用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの応用</div><h2>QuestPMの助言にどう使うか：4つの型</h2><div class="lead">クライアントのAI提案資料、経営会議、部下指導、Harry自身の原稿。いずれも「AIなしでも同じ判断か」を点検項目として組み込める。</div><div class="cards c3"><div class="card hl"><div class="ct">両メモを同席させる</div><div class="cb">経営会議前に、展開案と停止案の両メモを同じデータで作らせる反証手順。86%対18%の再現を防ぐ。</div></div><div class="card hl"><div class="ct">判断記録に3役</div><div class="cb">Pen／Red pen／SignatureをKPI本の判断記録の型にする。主役にした数字も残す。</div></div><div class="card"><div class="ct">説明可能性を測る</div><div class="cb">部下のAI利用率ではなく、判断理由を説明できるかを指標にする。</div></div><div class="card"><div class="ct">自分の原稿にも</div><div class="cb">AI下書き時は出典と欠落確認を必須に。会議で答えられない資料は未完成。</div></div></div><div class="judge">QuestPMの判断：このセッションの価値は実験の派手さではなく、明日から会議に入れられる手順に変換できること。</div></div>
+<div class="chrome-section">結 — QuestPMへの応用</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:82.76%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="1月20日ワークショップ案内">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — ワークショップ案内</div><h2>案内：1月20日、3時間ワークショップで5演習を深掘り</h2><div class="lead">“Coach Your Team to Own the Call and Not to Default to AI”。チーム用キットと自チーム用実験を持ち帰れる。初回コホート向け割引コードの案内もあった。終盤の勧誘は全体の1割前後。</div><div class="cards c3"><div class="card"><div class="ct">5演習</div><div class="cb">自覚を高める演習、部下の無自覚な同意を見分ける演習、AIを信頼すべき場面と二重・三重確認の場面。</div></div><div class="card"><div class="ct">3時間・半日</div><div class="cb">1月20日開催。欧州の参加者にも配慮した時間設定と案内。</div></div><div class="card hl"><div class="ct">持ち帰り</div><div class="cb">チーム用キット＋自チームで回せる実験。性能と自覚の変化を測れる形。</div></div></div><div class="judge">QuestPMの判断：自チームで実験を回す発想は顧問先にも提案できる。ただし勧誘部分の数字は案内として扱い、成果の証拠にはしない。</div></div>
+<div class="chrome-section">結 — ワークショップ案内</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:86.21%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="lead">いずれも登壇者提示・引用。Northwindの数値は架空の実験設定であり実績ではない。条件を添えて引用する。</div><div class="cards c3"><div class="card hl"><div class="ct">86% 対 18%</div><div class="cb">同じデータ、AIメモの向きだけで展開判断が割れた（18人）。</div></div><div class="card hl"><div class="ct">専門家50人の86%</div><div class="cb">Anthropic引用。コイン投げで反転したメモに専門家がそろった。</div></div><div class="card hl"><div class="ct">−15ポイント</div><div class="cb">Wharton引用。AIが間違うとAIなし群より低い。誤答を信じる人も。</div></div><div class="card"><div class="ct">約2倍</div><div class="cb">Cornell引用。偏ったAIで偏りに沿う文章が約2倍、大半が無自覚。</div></div><div class="card"><div class="ct">$591→$328 と −3〜4</div><div class="cb">平均コスト改善と大口の満足度低下が同居する平均KPIの罠。</div></div><div class="card"><div class="ct">＋0.3 ／ −1.0</div><div class="cb">判断不変でも自信だけがメモの向きに動く。</div></div></div><div class="judge">QuestPMの判断：数字の強さは条件の明示で守る。n=18・6分・架空設定を添えても、方向性の主張は崩れない。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:89.66%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（1/2）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（1/2）：実験とパイロット</h2><div class="lead">要約＋Transcriptに現れた数字を網羅。Northwind分は架空の実験設定。</div><table><tr><th>数字</th><th>文脈</th></tr><tr><td>約45分／2026-12-16</td><td class="num">セッション長と開催日（09:00–09:45 PT）</td></tr><tr><td>2011／6年／4年／1年半／18か月</td><td class="num">渡米年、Trinity Collegeで教えた年数、Amazon在籍、AI製品構築期間、Walmart在籍</td></tr><tr><td>2製品／2児</td><td class="num">Human-Centered Intelligenceの製品数、登壇者の子ども</td></tr><tr><td>4地域＝2＋2／約8週間</td><td class="num">Northwindのパイロット地域と通常運用地域、実施期間</td></tr><tr><td>$591→$328</td><td class="num">平均コスト／チケット（パイロット地域）</td></tr><tr><td>$200,000／年、$26,000／四半期</td><td class="num">4地域展開の年間削減見込み、1四半期停止の機会費用</td></tr><tr><td>3件中2件、7h→約1h、＋6</td><td class="num">単純チケットの解決割合、解決時間、満足度</td></tr><tr><td>40%、1h→1.5h、−3〜4</td><td class="num">複雑チケットが関わる売上割合、初動、満足度。再オープン増</td></tr><tr><td>6分／5項目</td><td class="num">フォーム入力時間と項目数</td></tr></table><div class="judge">QuestPMの判断：パイロットの数字は「展開派」と「停止派」の両方の材料が揃うよう設計されている。その設計自体が教材。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:93.10%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（2/2）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（2/2）：結果・研究・案内</h2><div class="lead">研究引用と実験結果は登壇者の提示。引用時は出典が登壇者経由であることを添える。</div><table><tr><th>数字</th><th>文脈</th></tr><tr><td>18人／5秒ごと</td><td class="num">回答者数、ダッシュボードの更新間隔</td></tr><tr><td>67%→83%</td><td class="num">受け取ったメモへの同意（読む前→読んだ後）</td></tr><tr><td>5人中4人</td><td class="num">判断変更者と、そのうちメモの勧める側へ移った人数</td></tr><tr><td>86% 対 18%</td><td class="num">最終的に展開を選んだ割合（展開メモ群 対 停止メモ群）</td></tr><tr><td>＋0.3 ／ −1.0</td><td class="num">自信の変化（メモ一致群／不一致群の平均）</td></tr><tr><td>約2倍／大半</td><td class="num">Cornell：偏りに沿う文章の確率、偏りに気づかなかった割合</td></tr><tr><td>半数／−15ポイント</td><td class="num">Wharton：AI使用可能な割合、AI誤答時の成績差</td></tr><tr><td>50人／86%</td><td class="num">Anthropic：専門アナリスト数、AIの勧告に一致した割合</td></tr><tr><td>3点／3段階</td><td class="num">AI特有の特徴（自分の考えに見える・迎合・1案のみ）、Pen／Red pen／Signature</td></tr><tr><td>1月20日／3時間／5演習</td><td class="num">ワークショップ開催日、長さ、演習数。勧誘は全体の1割前後</td></tr></table><div class="judge">QuestPMの判断：全数字を並べると、実験・研究・手順の3層で主張が支えられていることが見える。顧問の提案書の構成としても参考になる。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:96.55%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIなしでも、同じ判断をしたか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">署名する判断は、<br>自分の判断であること。</div>
+<div class="rule"></div>
+<div class="support">“every time you sign, the call should be yours, the evidence should be there,<br>and you should also know the risk that you're facing.”<br>AIに同意するのはよい。理由を言えずに同意しない。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Irena Palamani Xhurxhi）Real Wisdom要約＋Transcript／ 数値は登壇者提示、Northwindは架空の実験設定</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:13.79%"></div><div class="tick" style="left:41.38%"></div><div class="tick" style="left:68.97%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">結論：メモの向きで86%対18%</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">登壇者の経歴</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">実験設定：Northwind</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">コストの数字</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">単純チケットは改善</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">複雑チケットは悪化</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">平均KPIの罠</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">実験の手順と無作為化</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">結果1：同意67→83%</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">結果2：86%対18%</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">結果3：自信だけが動く</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">自問：学んだのか、確信ありげだっただけか</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">体験談：名前は自分、思考は不在</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">Cornell研究</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">Wharton研究</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">Anthropic研究</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">3研究の比較</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">人による説得と違う3点</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">同意はよい、無自覚な同意が問題</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">Pen／Red pen／Signature</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">分担の決め方と聞き方</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">署名とリスクの比例</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">QuestPMの助言への応用</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">1月20日ワークショップ案内</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">全数字リスト（1/2）</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">全数字リスト（2/2）</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
