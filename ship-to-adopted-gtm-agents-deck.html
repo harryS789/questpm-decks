@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>作る速さの次に詰まるのは、届ける速さだ — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div><h1>作る速さの次に詰まるのは、<br>届ける速さだ</h1><div class="sub-en">From Ship to Adopted: GTM Agents for AI-Native PMs</div><div class="speaker">Sam（テック業界25年、Googleモバイル／Android戦略提携、機械学習15年）<br>2026-12-17 Mavenセッション（約31分10秒）要約・全数字版</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="営業責任者が1日30本のPR">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問題</div><h2>🎤 営業責任者も提携責任者も、1日に30本のPRを出す</h2><div class="lead">Samは直近でTuringと、シード期スタートアップAsk Elephantでプロダクトを率いた。AIネイティブに作る体制では、作り手はエンジニアだけではない。</div>
+<div class="funnel"><div class="fstep"><div class="num">30本</div><div class="lab">人が作るPR</div><div class="sub">Ask Elephantで到達した状態</div></div><div class="farrow"><div class="a">→</div><div class="t">作り手が拡大</div></div><div class="fstep"><div class="num">30本／日</div><div class="lab">営業・提携責任者のデプロイ</div><div class="sub">非エンジニアも出荷する</div></div><div class="farrow"><div class="a">→</div><div class="t">次に詰まる</div></div><div class="fstep last"><div class="num">届ける側</div><div class="lab">ローンチと採用</div><div class="sub">知られなければ使われない</div></div></div>
+<div class="judge">QuestPMの判断：「誰が作れるか」はもう差別化ではない。顧問先では、出荷本数の横に「誰に届き、誰が使い始めたか」を置く。</div></div>
+<div class="chrome-section">起 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="80%がほぼ無料になった">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問題</div><h2>資源の約80%を占めた「作ること」が、ほぼ無料になった</h2><div class="lead">以前は資源の約80%が構築に使われていた。今は最初の80%まで、ほぼ無料で到達できる——80-20の「80」が先に来る。</div>
+<div class="cards c3"><div class="card"><div class="ct">以前：約80%</div><div class="cb">資源の大半が「作ること」に消え、作れること自体が制約だった。</div></div><div class="card hl"><div class="ct">今：80%までほぼ無料</div><div class="cb">最初の試作・初版のコストは劇的に下がった。残るのは判断と届け方。</div></div><div class="card"><div class="ct">残る仕事は2つ</div><div class="cb">顧客に近づく発見（discovery）と、味・判断（taste）。そして本題のローンチ。</div></div></div>
+<div class="judge">QuestPMの判断：予算配分の議論を変える。作る費用が下がった分を、発見と届ける仕組みに回しているかを見る。</div></div>
+<div class="chrome-section">起 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="荷物を地面に落とす工場">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問題</div><h2>🎤 機能工場が、荷物を地面に落とし続けている</h2><div class="lead">“it's like a factory that's just dropping packages into the ground with like never reaching the actual place that you want them to be delivered.” 届け先も、買えることの告知もない。</div>
+<div class="cards c3"><div class="card"><div class="ct">作る</div><div class="cb">全員が作り、機能が次々に出る。工場の生産量は上がる。</div></div><div class="card hl"><div class="ct">届かない</div><div class="cb">顧客は存在を知らず、注文のしようもない。荷物は地面に積もる。</div></div><div class="card"><div class="ct">受け取り側を作る</div><div class="cb">ローンチと顧客への連絡——このセッションの焦点は「受領側」の構築。</div></div></div>
+<div class="judge">QuestPMの判断：出荷は成果ではない。成果は採用。工場の比喩は、経営層に「届ける側への投資」を説明する言葉として強い。</div></div>
+<div class="chrome-section">起 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="6か月前の機能を知らなかった顧客">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 証拠</div><h2>🎤 6か月前に出した機能を、顧客が目の前で欲しがった</h2><div class="lead">チャットで話しかけると複雑なワークフローを組む「magic builder」を6か月前にローンチ済みだった。顧客はドラッグ＆ドロップで苦労しながら「話しかけて作れたら」と言った。クリック先に、その機能は既にあった。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">6か月</div><div class="cb">ローンチから顧客が気づくまでの空白。機能は存在し、使われていなかった。</div></div><div class="card"><div class="ct">慣れが盲目にする</div><div class="cb">人は慣れた画面しか見ない。置いてあるだけでは発見されない。</div></div><div class="card"><div class="ct">知らない機能はないのと同じ</div><div class="cb">開発費は払い済みでも、顧客価値はゼロのままだった。</div></div></div>
+<div class="judge">QuestPMの判断：「作った機能一覧」は資産ではない。発見率——対象顧客のうち知って使った割合——を測る。</div></div>
+<div class="chrome-section">起 — 証拠</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="顧客も社内も知らない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 証拠</div><h2>顧客調査でも社内でも、声は同じ「知らなかった」</h2><div class="lead">顧客調査：「良いものを作っているが、知らない」。営業・カスタマーサクセス・サポート：「新機能を知らなかった。顧客に聞かれても答えられない」。</div>
+<div class="cards c3"><div class="card"><div class="ct">顧客の混乱</div><div class="cb">知らない機能は使われず、既存のやり方で苦労が続く。</div></div><div class="card"><div class="ct">社内の混乱</div><div class="cb">答えられないサポートは、顧客の不信を増やす。</div></div><div class="card hl"><div class="ct">🎤 捨てられる機能</div><div class="cb">“When you have confused customers, confused customer support, you're definitely going to just have more feature abandonment than actually feature adoption.”</div></div></div>
+<div class="judge">QuestPMの判断：社内認知は福利厚生ではない。営業・CS・サポートが知らないローンチは、採用ではなく放棄を生む。</div></div>
+<div class="chrome-section">起 — 証拠</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="100機能の週次メール vs 1対1">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 証拠</div><h2>週次メールに100機能を並べるな。欲しがった人に1対1で届けよ</h2><div class="lead">発見とローンチをつなげば、「Stephanieが欲しいと言った機能」「Ericが欲しいと言った機能」を、その人への1対1メールにできる。CSの個別連絡の下ごしらえにもなる。</div>
+<div class="cards c3"><div class="card"><div class="ct">100機能の週次メール</div><div class="cb">全員に同じ一覧。自分に関係ある1つは埋もれ、読まれない。</div></div><div class="card hl"><div class="ct">1対1の連絡</div><div class="cb">発見時に聞いた要望と、出荷した機能を結びつけて届ける。</div></div><div class="card"><div class="ct">前提は記録</div><div class="cb">誰が何を欲しがったかが残っていなければ、1対1はできない。</div></div></div>
+<div class="judge">QuestPMの判断：ローンチの単位は「全顧客」ではなく「欲しがった人」。発見の記録が、そのまま配信リストになる。</div></div>
+<div class="chrome-section">起 — 証拠</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="PRDは死んでいない。読むことが死んだ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>🎤 “I don't think PRDs are dead. I think just reading PRDs is dead for humans.”</h2><div class="lead">昔の受け渡しは100ページのPRDや散らばった文書。誰も読みたがらなかった。だがエージェントは大量の文脈を読むのが苦にならない——“agents have no problem reading a lot of content.”</div>
+<div class="cards c3"><div class="card"><div class="ct">100ページのPRD</div><div class="cb">人間には重く、読まれず、受け渡しで情報が落ちた。</div></div><div class="card hl"><div class="ct">エージェントの読解量</div><div class="cb">大量の文脈を読み込める。そこが人との決定的な違い。</div></div><div class="card"><div class="ct">文書の読み手を変える</div><div class="cb">PRDを捨てるのではなく、読み手を人間からエージェントに替える。</div></div></div>
+<div class="judge">QuestPMの判断：日本企業への提案は「文書を減らせ」ではない。「文書の読み手をエージェントにし、人間は判断に集中せよ」。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="必要なのは文脈・プロンプト・スキル・モデル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>モデルは既に強い。足りないのは文脈と指示の設計</h2><div class="lead">Turingで最新モデルを訓練した経験から、SamはAsk Elephantへ移った。大半の仕事に博士課程の物理もオリンピック級の数学も要らない。要るのは正しい文脈の与え方だ。</div>
+<div class="flow"><div class="fbox">文脈設計<small>context engineering</small></div><div class="plus">＋</div><div class="fbox">プロンプト<small>正しい指示</small></div><div class="plus">＋</div><div class="fbox">スキル<small>手順の型</small></div><div class="plus">＋</div><div class="fbox">モデル<small>力は既にある</small></div></div>
+<div class="judge">QuestPMの判断：AI導入の相談で「どのモデルか」から入らない。文脈がどこにあり、誰が整えるかを先に聞く。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="Linearチケットを文脈の置き場にする">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>Linearチケット1枚を、エージェント用の文脈ハーネスにする</h2><div class="lead">チケットに全てをリンクする：初期設計、機能ブリーフ、決定の記録、GitHubのPR。チケットはSlackからも、Claude Coworkからも起こせる。スキルが決定や変更のたびにチケットを自動更新する。</div>
+<table><tr><th>層</th><th>中身</th><th>役割</th></tr><tr><td><b>初期設計</b></td><td class="num">何が格好いいか、制約、検討した案、推奨案、成功基準</td><td>なぜ作るか</td></tr><tr><td><b>機能ブリーフ</b></td><td class="num">市場セグメント、価値提案、フロー、技術詳細（Notionリンク）</td><td>何を作るか</td></tr><tr><td><b>決定の記録</b></td><td class="num">議論と変更のログ、主要決定の要約</td><td>どう変わったか</td></tr><tr><td><b>GitHub PR</b></td><td class="num">コード変更の差分、テスト・デモ動画へのリンク</td><td>実際に出たもの</td></tr></table>
+<div class="judge">QuestPMの判断：正本を1か所に決めることが先。ツールはLinearでなくてもよいが、「チケットから全てに辿れる」形は譲らない。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="最初に考えたものと、出したものはズレる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>ローンチ素材は、ブリーフではなく「実際に出たもの」から書く</h2><div class="lead">出荷までの間に発想、顧客との会話、反復が入り、作ったものは当初のブリーフからズレる。誰も文書を最新に保っていない。だからコードとPRから書く。</div>
+<div class="cards c3"><div class="card"><div class="ct">ブリーフの嘘</div><div class="cb">当初の計画を素材にすると、出ていない機能を宣伝しかねない。</div></div><div class="card hl"><div class="ct">PRが真実</div><div class="cb">チケットがGitHub PRにリンクされ、差分と実物を見て書ける。デモでは「52 tests」にも触れた。</div></div><div class="card"><div class="ct">コードに触れない場合</div><div class="cb">エンジニアに「実際に出たものの説明」スキルを持たせ、代替の正本にする。</div></div></div>
+<div class="judge">QuestPMの判断：素材の正確さは、書き手の注意力ではなく入力の選び方で決まる。計画でなく実物を入力にする。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="ローンチ素材は読み手ごとの翻訳">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 翻訳</div><h2>🎤 伝えることは、読み手ごとの翻訳である</h2><div class="lead">“what we're trying to communicate is just translation to different audiences, different layers, different context.” 同じ機能でも、読み手で中身が違う。</div>
+<table><tr><th>読み手</th><th>欲しいもの</th><th>素材</th></tr><tr><td><b>営業</b></td><td class="num">次の見込み客とのデモと会話の材料</td><td>1枚資料、トークトラック、バトルカード</td></tr><tr><td><b>サポート</b></td><td class="num">詳細な手引きとオンボーディング</td><td>ヘルプセンター記事、トラブルシューティング</td></tr><tr><td><b>CS・営業個人</b></td><td class="num">自分の言葉で発信できる材料</td><td>LinkedIn投稿の下書き（会社用＋個人用）</td></tr><tr><td><b>社内各部門</b></td><td class="num">自分に関係ある変化だけ</td><td>Slack告知（部門別チャンネル）</td></tr><tr><td><b>顧客</b></td><td class="num">自分に関係ある新機能の知らせ</td><td>ローンチメール、変更履歴</td></tr></table>
+<div class="judge">QuestPMの判断：素材作りを「書く仕事」と見ると重い。「1つの正本を読み手別に翻訳する仕事」と見ると、自動化の設計が見える。</div></div>
+<div class="chrome-section">承 — 翻訳</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="生成物の一覧">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 翻訳</div><h2>1回の実行で揃う素材：メールからバトルカードまで</h2><div class="lead">MCPで接続すれば、下書きは各システムの中に直接置ける。素材は読むためだけではなく、次の仕組みを動かす。</div>
+<div class="cards c3"><div class="card"><div class="ct">顧客向け</div><div class="cb">ローンチメール、変更履歴、ヘルプセンター記事（Planeに下書き→サポート責任者が審査・公開）。</div></div><div class="card"><div class="ct">営業・CS向け</div><div class="cb">Gammaのスライド、競合バトルカード、営業向け1枚資料、LinkedIn投稿（会社＋個人）。</div></div><div class="card hl"><div class="ct">社内向け＋AI向け</div><div class="cb">Slack告知の下書き。詳細記事はAIサポートエージェントの知識源にもなり、新機能の文脈をそのまま渡す。</div></div></div>
+<div class="judge">QuestPMの判断：ヘルプ記事がAIサポートの燃料になる点が効く。素材作りは、人とAIの両方への教育である。</div></div>
+<div class="chrome-section">承 — 翻訳</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="スキルは共通形式のファイル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スキル</div><h2>スキルは、CursorにもCodexにも入る共通形式のファイル</h2><div class="lead">スキルは単純なファイルで、時間とともに編集できる。各スキルに、その作業の手順と期待する出力の形を書く。</div>
+<div class="cards c3"><div class="card"><div class="ct">変更履歴スキル</div><div class="cb">変更履歴の書き方と、アップロードまでの手順を定義する。</div></div><div class="card hl"><div class="ct">Slack告知スキル</div><div class="cb">エンジニアリング、プロダクト、マーケティング、CS等のチャンネル別に下書き。告知内容で対象チャンネルと分量を調整し、走査しやすい型を使う。</div></div><div class="card"><div class="ct">編集できる型</div><div class="cb">直したい所はファイルに書き戻す。型が資産として残る。</div></div></div>
+<div class="judge">QuestPMの判断：属人的な「うまい書き方」を、編集可能なファイルに落とす。人が替わっても型が残る。</div></div>
+<div class="chrome-section">転 — スキル</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="司令塔が1つのコマンドで全部やる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 司令塔</div><h2>🎤 スキルを1つずつ覚えるな。司令塔に任せよ</h2><div class="lead">スキルが増えるほど、覚えて実行するのが面倒になる。GTMローンチ・オーケストレーターは、Linear課題を入力に、子エージェントで各スキルを実行する。操作は「/GTM launch」とチケットのリンクを貼るだけ。</div>
+<div class="funnel"><div class="fstep"><div class="num">1</div><div class="lab">コマンド</div><div class="sub">/GTM launch＋チケット</div></div><div class="farrow"><div class="a">→</div><div class="t">子エージェントに委任</div></div><div class="fstep"><div class="num">10〜15分</div><div class="lab">実行時間</div><div class="sub">事前実行の例は10分</div></div><div class="farrow"><div class="a">→</div><div class="t">書き戻し</div></div><div class="fstep last"><div class="num">一式</div><div class="lab">ローンチ素材</div><div class="sub">ローカル／Notion／Drive</div></div></div>
+<div class="judge">QuestPMの判断：自動化の成否は「覚えることが減るか」で決まる。入口を1つに絞る設計が、現場に使われる条件。</div></div>
+<div class="chrome-section">転 — 司令塔</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="生成物の中身：サポート記事と営業資料">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 司令塔</div><h2>生成物は型が違う：サポート記事は手順、営業資料は会話</h2><div class="lead">デモ機能は、履歴書を元の形式でプレビューできる機能（前日に作ったもの）。ローンチ文書が全素材へのリンク集となり、正本の置き場になる。</div>
+<div class="cards c3"><div class="card"><div class="ct">サポート記事</div><div class="cb">対象読者、手順、アプリのスクリーンショット、トラブルシューティング。抽出テキスト表示から元ファイルのプレビューへ、という変化を図で示す。</div></div><div class="card hl"><div class="ct">営業向け1枚資料</div><div class="cb">ペルソナ、問題、約束、次の行動の依頼、トークトラック、FAQ、反論対応。</div></div><div class="card"><div class="ct">ファイル名の工夫</div><div class="cb">どのローンチの素材か分かる名前にする。Driveで検索して迷わないため。</div></div></div>
+<div class="judge">QuestPMの判断：同じ正本から、読み手の仕事に合わせた形が出る。ここが「翻訳」の実物。</div></div>
+<div class="chrome-section">転 — 司令塔</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="顧客の発言そのものを引ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 文脈接続</div><h2>会議・メール・HubSpot・Slackをつなぐと、引用で確かめられる</h2><div class="lead">Ask Elephantでは全会議の文字起こし、営業のメール、HubSpot、Slackを接続していた。「この機能に触れた顧客は他にいるか」と聞くと、顧客名と発言の引用そのものが返る。</div>
+<div class="cards c3"><div class="card"><div class="ct">文脈は散らばっている</div><div class="cb">情報は複数人のメールとSlackに散在する。共有が鍵で、そこから各自が素材を作れる。</div></div><div class="card hl"><div class="ct">引用で検証</div><div class="cb">エージェントの関連付けが正しいか、原文の引用で確かめられる。別の機能の話を混ぜていないか分かる。</div></div><div class="card"><div class="ct">SlackでLinearに聞く</div><div class="cb">「関連チケットはあるか」とSlackで聞けば、既存チケットと文脈が返る。</div></div></div>
+<div class="judge">QuestPMの判断：要約を信じるな、引用を見よ。原文に辿れる設計が、エージェント出力への信頼を作る。</div></div>
+<div class="chrome-section">転 — 文脈接続</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="80%版を専門家が直し、直しをスキルに戻す">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 学習</div><h2>生成物は80%版。直しを戻すと90%に近づく</h2><div class="lead">まず80%版の素材一式が出る。専任のプロダクトマーケティングがいなければ自分で直し、いれば最終編集を渡す。サポート記事も下書きを審査して公開のタイミングを合わせる。</div>
+<div class="bars"><div class="bar-row"><div class="bar-lab">初回の生成物</div><div class="bar-track"><div class="bar-fill mid" style="width:80%"></div></div><div class="bar-val">80%版</div></div><div class="bar-row"><div class="bar-lab">専門家の直しをスキルへ反映後</div><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><div class="bar-val">90%へ</div></div></div>
+<div class="judge">QuestPMの判断：声、形式、構成への直しは毎回同じ所に出る。スキルに戻せば二度と直さない。組織の学習とはこの循環のこと。</div></div>
+<div class="chrome-section">転 — 学習</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="まずコピー＆ペースト、次に直接下書き">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 導入</div><h2>導入は段階制：這う→歩く→つなぐ</h2><div class="lead">セキュリティ審査で接続できない環境でも、生成してコピー＆ペーストする形なら今日始められる。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">這う（crawl）</div><div class="rd">Cursor、Codex、Claude Code、Coworkで、既存の素材からスキルを作らせる。足りない文脈の穴を見つける。</div></div><div class="row"><div class="n">2</div><div class="rt">歩く</div><div class="rd">スキルをカスタマイズし、専門家の直しをフィードバックとして戻す。</div></div><div class="row"><div class="n">3</div><div class="rt">つなぐ</div><div class="rd">Slack等の各ツールに直接下書きを置く。チャンネルへの対応付けと設定を行い、公開・予約は人が決める。</div></div></div>
+<div class="judge">QuestPMの判断：接続の審査待ちで止まらない。コピー＆ペーストで型を先に作り、接続は後から足す。</div></div>
+<div class="chrome-section">転 — 導入</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="エージェント育成は、良いマネジメントと同じ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 育成</div><h2>🎤 “You can't just say, hey, do better.”</h2><div class="lead">エージェントとスキル作りの鍵は、優れたマネージャーであること。文脈とオンボーディングを与え、委任の仕方を決め、出力が違う時は具体的に直しを伝える。</div>
+<div class="cards c3"><div class="card"><div class="ct">文脈＝オンボーディング</div><div class="cb">新入社員に渡す前提知識と同じものを、エージェントにも渡す。</div></div><div class="card"><div class="ct">委任の設計</div><div class="cb">何を、どの順序で、どの形で出すかを決めるのが司令塔の仕事。</div></div><div class="card hl"><div class="ct">具体的な直し</div><div class="cb">「もっと良くして」は指示にならない。どう変えてほしいかを具体的に言うほど、次が良くなる。</div></div></div>
+<div class="judge">QuestPMの判断：マネジメントの上手さが、そのままエージェント活用の上手さになる。人への指示が曖昧な組織は、AIにも曖昧な指示を出す。</div></div>
+<div class="chrome-section">結 — 育成</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="個人のスキルから、チーム共通のプラグインへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 規模</div><h2>全員が同じスキルを使うと、レバレッジが出る</h2><div class="lead">最初は各自が自分のスキルを作る。次にプロダクト責任者が、チーム共通のプラグインとして配る。全PRが同じ工程を通り、素材が自動で揃う。作り手が民主化するほど、この共通工程が効く。</div>
+<div class="cards c3"><div class="card"><div class="ct">個人のスキル</div><div class="cb">まず自分用に作る。ここから始めるのが正しい。</div></div><div class="card hl"><div class="ct">チームのプラグイン</div><div class="cb">同じ型を全員が使い、工程が標準になる。</div></div><div class="card"><div class="ct">残る論点</div><div class="cb">誰でも作れることの影：発見と味・判断の問題は、別のレッスンの主題として残された。</div></div></div>
+<div class="judge">QuestPMの判断：標準化の対象は「作り方」ではなく「届け方」。作り手が増えるほど、届ける工程の共通化が効く。</div></div>
+<div class="chrome-section">結 — 規模</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMの点検項目：届く速さを測る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問の点検</div><h2>顧問先で聞く5つの問い</h2><div class="lead">「作る速さ」だけでなく「届く速さ」を測る。機能数ではなく、顧客が知って使った数を見る。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">発見率</div><div class="rd">対象顧客のうち、新機能を知って使った割合を測っているか。</div></div><div class="row"><div class="n">2</div><div class="rt">社内認知</div><div class="rd">営業・CS・サポートは、顧客より先に新機能を知っているか。</div></div><div class="row"><div class="n">3</div><div class="rt">正本</div><div class="rd">チケットから設計・決定・PRまで辿れるか。素材は実物から書いているか。</div></div><div class="row"><div class="n">4</div><div class="rt">翻訳</div><div class="rd">読み手別の素材が、1回の実行で揃うか。</div></div><div class="row"><div class="n">5</div><div class="rt">学習</div><div class="rd">専門家の直しがスキルに戻り、次回の直しが減っているか。</div></div></div>
+<div class="judge">QuestPMの判断：KPIの話に発見率と社内認知を入れる材料になる。Harry自身の発信でも、素材を読み手別に翻訳する型が使える。</div></div>
+<div class="chrome-section">結 — 顧問の点検</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と言葉</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">1日30本のPR</div><div class="cb">営業責任者・提携責任者まで出荷する。作り手の民主化。</div></div><div class="card hl"><div class="ct">80%→ほぼ無料</div><div class="cb">資源の約80%だった構築が、80%までほぼ無料に。</div></div><div class="card hl"><div class="ct">6か月</div><div class="cb">出した機能を顧客が知らなかった期間。目の前で欲しがった。</div></div><div class="card"><div class="ct">100機能 vs 1対1</div><div class="cb">週次メールの一覧ではなく、欲しがった人への個別連絡。</div></div><div class="card"><div class="ct">10〜15分</div><div class="cb">1コマンドでローンチ素材一式の下書きが揃う実行時間。</div></div><div class="card"><div class="ct">80%→90%</div><div class="cb">専門家レビューと直しの還元で、生成物が近づく水準。</div></div></div>
+<div class="judge">QuestPMの判断：数字はすべて登壇者の実践報告。引用時は「シード期スタートアップでの実践」として条件を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">約31分10秒／2026-12-17 09:00–09:30 PT</td><td>セッション長と開催枠</td></tr><tr><td class="num">25年／15年／2000年代半ば</td><td>Samのテック経験、機械学習への注力、Googleモバイル・Android戦略提携の時期</td></tr><tr><td class="num">30本／30本・日</td><td>人が作るPR、営業・提携責任者が1日にデプロイするPR</td></tr><tr><td class="num">約80%→80%までほぼ無料</td><td>以前の構築への資源配分と、今の到達水準</td></tr><tr><td class="num">100機能</td><td>週次メールに並ぶ機能数の例（1対1連絡と対比）</td></tr><tr><td class="num">6か月</td><td>チャット型ワークフロービルダーを顧客が知らなかった期間</td></tr><tr><td class="num">100ページ</td><td>昔の受け渡しのPRDの例</td></tr><tr><td class="num">52 tests</td><td>デモのPRで触れたテスト数（字幕の文脈）</td></tr><tr><td class="num">10〜15分／10分</td><td>オーケストレーターの実行時間／事前実行例の所要</td></tr><tr><td class="num">80%→90%</td><td>生成物の水準と、フィードバック後の到達見込み</td></tr><tr><td class="num">4回／1月</td><td>案内された有料コースの回数と開催月（宣伝は全体の1割前後）</td></tr></table>
+<div class="judge">QuestPMの判断：数字は登壇者の自己申告が中心。固有名詞と数字は自動字幕由来のため、引用前に原文で確かめる。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide content" data-title="引用と注意">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用3つと、このセッションの読み方</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">“reading PRDs is dead for humans”</div><div class="cb">PRDが死んだのではない。人間が読むことが死んだ。読み手を替える。</div></div><div class="card hl"><div class="ct">“translation to different audiences”</div><div class="cb">ローンチ素材は読み手ごとの翻訳。営業、サポート、顧客で中身が違う。</div></div><div class="card"><div class="ct">“You can't just say, hey, do better.”</div><div class="cb">具体的な直しが、エージェントも人も育てる。</div></div><div class="card"><div class="ct">宣伝の割合</div><div class="cb">終盤に1月の有料コース（4回）とプロモコードの案内。宣伝は全体の1割前後。</div></div><div class="card"><div class="ct">実践報告として読む</div><div class="cb">数字はシード期スタートアップでの実践に基づく。大企業では接続の審査と権限が壁になる。</div></div><div class="card"><div class="ct">残された主題</div><div class="cb">発見と味・判断の問題は、別のレッスンに回された。届け方の解決は、作るものの正しさを保証しない。</div></div></div>
+<div class="judge">QuestPMの判断：引用は3つとも経営層に通る。ただし「届ける仕組み」は「作るべきもの」の判断の代わりにはならない。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作る速さの次に詰まるのは、届ける速さだ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div><div class="stmt">作った数ではなく、<br>知って使った数で測る。</div><div class="rule"></div><div class="support">顧客が知らない機能は、ないのと同じ。<br>正本を1つにし、読み手ごとに翻訳し、直しを型に戻す。</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Sam）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:26.92%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:73.08%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">営業責任者が1日30本のPR</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">80%がほぼ無料になった</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">荷物を地面に落とす工場</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">6か月前の機能を知らなかった顧客</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">顧客も社内も知らない</div></button><button class="item" data-i="6"><div class="no">7 ／ 起</div><div class="ti">100機能の週次メール vs 1対1</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">PRDは死んでいない。読むことが死んだ</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">必要なのは文脈・プロンプト・スキル・モデル</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">Linearチケットを文脈の置き場にする</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">最初に考えたものと、出したものはズレる</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">ローンチ素材は読み手ごとの翻訳</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">生成物の一覧</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">スキルは共通形式のファイル</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">司令塔が1つのコマンドで全部やる</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">生成物の中身：サポート記事と営業資料</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">顧客の発言そのものを引ける</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">80%版を専門家が直し、直しをスキルに戻す</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">まずコピー＆ペースト、次に直接下書き</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">エージェント育成は、良いマネジメントと同じ</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">個人のスキルから、チーム共通のプラグインへ</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">QuestPMの点検項目：届く速さを測る</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">引用と注意</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

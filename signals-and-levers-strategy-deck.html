@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>選択肢がなければ、戦略はない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>選択肢がなければ、<br>戦略はない</h1>
+<div class="sub-en">Signals and Levers: Fundamentals of Strategy</div>
+<div class="speaker">Elisabeth Hendrickson／Joel Tosi<br>2026-12-15 Mavenセッション（約60分）要約・全数字版<br>著書『Signals and Levers: Systems Thinking Tools to Unblock Software Delivery』が材料</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.57%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="すごろくに戦略はない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 すごろくの必勝法は「ズルをする」。選べないゲームに戦略はない</h2>
+<div class="lead">登壇の入り口はChutes and Ladders（すごろく）。サイコロの目も進む先も自分で選べない。だから残る手は、ズルか、高い目を出すという名のズルだけになる。</div>
+<div class="cards c3"><div class="card"><div class="ct">選べない</div><div class="cb">進路が偶然で決まる。努力も工夫も結果を変えない。</div></div><div class="card hl"><div class="ct">だから戦略がない</div><div class="cb">戦略とは選択のこと。選択肢がなければ、計画書があっても戦略ではない。</div></div><div class="card"><div class="ct">組織でも同じ</div><div class="cb">「やるしかない」施策の列は、戦略ではなく予定表である。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先で「戦略」を聞いたら、まず「何と何の間で選んだのか」を聞く。答えが1つなら、それは戦略ではなく決定の追認。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.14%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="0・1・2・3個の境界">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 選択肢0〜1個は戦略なし、2個は罠、3個以上で初めて選べる</h2>
+<div class="lead">Jerry Weinbergの言葉として紹介された境界。2個目は、1個目を正当化するために置かれた「当て馬」になりやすい。</div>
+<div class="funnel"><div class="fstep"><div class="num">0〜1</div><div class="lab">選択なし</div><div class="sub">戦略は成り立たない</div></div><div class="farrow"><div class="a">→</div><div class="t">罠</div></div><div class="fstep"><div class="num">2</div><div class="lab">二択の罠</div><div class="sub">当て馬が本命を飾る</div></div><div class="farrow"><div class="a">→</div><div class="t">本当の選択</div></div><div class="fstep last"><div class="num">3+</div><div class="lab">戦略の入口</div><div class="sub">比較して捨てられる</div></div></div>
+<div class="judge">QuestPMの判断：KPI設計でも同じ。指標候補が1つしか出ていない会議は、選んだのではなく思いついただけ。最低3案を並べてから捨てる理由を記録する。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:10.71%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="philosophy of becoming">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 定義</div><h2>🎤 戦略は「philosophy of becoming」——何になっていくかの哲学</h2>
+<div class="lead">Seth Godinの言葉として紹介。戦略は明日の選択肢を増やすために、今日何をするかを選ぶこと。今日の決定が、明日の自分に残す選択肢の数を決める。</div>
+<div class="cards c3"><div class="card"><div class="ct">今日の決定</div><div class="cb">何をやるかだけでなく、何をやらないかも決める。</div></div><div class="card hl"><div class="ct">明日の選択肢</div><div class="cb">増えるか、減るか。ここが戦略の採点基準になる。</div></div><div class="card"><div class="ct">なりゆく姿</div><div class="cb">短期の勝ちの積み重ねではなく、向かう先の姿から逆算する。</div></div></div>
+<div class="judge">QuestPMの判断：「戦術の複数形は戦略ではない（the plural of tactical is not strategic）」。施策リストの長さで戦略を測らない。</div></div>
+<div class="chrome-section">起 — 定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:14.29%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="要点は3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 全体像</div><h2>要点は3つ：問題の核心、文脈、選択肢を広げること</h2>
+<div class="lead">この順序が大事。問題を取り違えたまま文脈を見ても、文脈を見ないまま選択肢を増やしても、選べるようにはならない。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">問題の核心</div><div class="rd">欠如ではなく、現在の状態と望む状態の差で書く</div></div><div class="row"><div class="n">2</div><div class="rt">文脈</div><div class="rd">容量・リスク・実行・適応力・信頼・経済性の6観点で見る</div></div><div class="row"><div class="n">3</div><div class="rt">選択肢を広げる</div><div class="rd">順序、戻せる決定、情報を買うことで明日の選択肢を増やす</div></div></div>
+<div class="judge">QuestPMの判断：顧問の仕事はこの3つに分解できる。クライアントの相談がどこで詰まっているか、まず切り分ける。</div></div>
+<div class="chrome-section">起 — 全体像</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:17.86%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="wicked problems 1973年">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 問題</div><h2>解き始めるまで定義できない問題がある——1973年の「wicked problems」</h2>
+<div class="lead">Horst Rittelらの1973年の論文で作られた語として紹介。厄介な問題は、解く過程に入って初めて問題の輪郭が見える。最初に完璧な定義を求めるほど、知らない時期に賭けることになる。</div>
+<div class="cards c3"><div class="card"><div class="ct">1973年</div><div class="cb">半世紀以上前から、定義できない問題の扱いは論じられてきた。</div></div><div class="card hl"><div class="ct">解きながら定義</div><div class="cb">小さく解いて、問題の見え方自体を更新する。</div></div><div class="card"><div class="ct">AI時代の含意</div><div class="cb">生成が速いほど、定義の誤りに気づく速度が勝負になる。</div></div></div>
+<div class="judge">QuestPMの判断：要件定義の完成を待つより、問題の輪郭が変わる前提で小さく始める。ただし後述の「戻せる決定」とセットで。</div></div>
+<div class="chrome-section">承 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:21.43%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="橋がない、は問題ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 問題</div><h2>🎤 「橋がない」は問題ではない。向こう側へ渡ることが問題だ</h2>
+<div class="lead">渓谷の例。問題とは、観察された現在の状態と、望む状態を区別するもの。橋は解決策の1つにすぎない。</div>
+<div class="flow"><div class="fbox">現在の状態<small>渓谷のこちら側</small></div><div class="plus">→ 差 →</div><div class="fbox">望む状態<small>向こう側にいる</small></div><div class="plus">→</div><div class="fbox">打ち手は複数<small>橋／迂回／渡し船／そもそも渡らない</small></div></div>
+<div class="judge">QuestPMの判断：問題文を「現在の状態」と「望む状態」の2行で書かせる。差が見えれば、打ち手は自然に増える。</div></div>
+<div class="chrome-section">承 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="欠如で書くと固定される">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 問題</div><h2>「○○がない」と書いた瞬間、解決策は1つに固定される</h2>
+<div class="lead">セッションで挙がった言い回しの数々。どれも、答えを問題文の中に埋め込んでいる。</div>
+<table><tr><th>欠如で書いた問題文</th><th>固定される解決策</th><th>差で書き直すと</th></tr><tr><td class="num"><b>クラウドにない</b></td><td>クラウド移行</td><td>容量・コスト・変更速度のどこが足りないのか</td></tr><tr><td class="num"><b>標準がない</b></td><td>標準プロセスの制定</td><td>品質のばらつきと手戻りがどれだけあるのか</td></tr><tr><td class="num"><b>変更管理が徹底されていない</b></td><td>変更管理プロセスの強化</td><td>障害の頻度と影響をどこまで下げたいのか</td></tr><tr><td class="num"><b>橋がない</b></td><td>橋を架ける</td><td>向こう側へ渡る必要が、そもそもあるのか</td></tr></table>
+<div class="judge">QuestPMの判断：提案書・稟議書の「課題」欄が欠如文なら差し戻す。欠如文は、検討したふりをして選択を消す一番うまい書き方。</div></div>
+<div class="chrome-section">承 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:28.57%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="12時間離れて重なり1時間">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>チームの半分が12時間離れ、重なる勤務時間は1時間だけ</h2>
+<div class="lead">一緒に作業できない理由を聞いたら、こう返ってきたという例。その配置を決めたのはチームの外の誰かで、過去の決定が今の選択肢を縛っていた。</div>
+<div class="funnel"><div class="fstep"><div class="num">半分</div><div class="lab">チームの構成</div><div class="sub">もう半分はこちら側</div></div><div class="farrow"><div class="a">→</div><div class="t">時差</div></div><div class="fstep"><div class="num">12時間</div><div class="lab">離れた距離</div><div class="sub">過去の決定の結果</div></div><div class="farrow"><div class="a">→</div><div class="t">残る余地</div></div><div class="fstep last"><div class="num">1時間</div><div class="lab">重なる勤務時間</div><div class="sub">選べる範囲はここだけ</div></div></div>
+<div class="judge">QuestPMの判断：文脈とは、過去の全決定の累積。現場の工夫不足を責める前に、選択肢を狭めた上流の決定を探す。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:32.14%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="問題は特殊ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>🎤「your problems aren't unique」——違うのは文脈だけ</h2>
+<div class="lead">問題そのものは他社と共通している。違うのは、その問題を抱えている文脈。他社のやり方を写しても同じ結果にならないのは、文脈が違うから。</div>
+<div class="cards c3"><div class="card"><div class="ct">問題は共通</div><div class="cb">遅い、品質が悪い、人が足りない——どこでも起きている。</div></div><div class="card hl"><div class="ct">文脈は固有</div><div class="cb">容量・リスク・信頼・経済性の組み合わせは会社ごとに違う。</div></div><div class="card"><div class="ct">だから写せない</div><div class="cb">事例は答えではなく、文脈の違いを点検する材料として読む。</div></div></div>
+<div class="judge">QuestPMの判断：他社事例を持ち込むときは、事例の結論ではなく「自社と文脈が違う点」を3つ挙げてから議論する。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:35.71%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="文脈の6観点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>文脈は6観点で見る：容量・リスク・実行・適応力・信頼・経済性</h2>
+<div class="lead">著書のCREATEモデルとして紹介された6つの入れ物。同じ問題でも、どの観点が詰まっているかで正解が変わる。</div>
+<div class="cards c3"><div class="card"><div class="ct">容量 Capacity</div><div class="cb">人と計算資源。瞬間的に増やせる余力があるか。</div></div><div class="card"><div class="ct">リスク Risk</div><div class="cb">障害の起きやすさと、許容できる大きさ。医療・金融と無顧客では違う。</div></div><div class="card hl"><div class="ct">実行 Execution</div><div class="cb">仕事の進め方そのもの。調整の重さ、手戻り。</div></div><div class="card"><div class="ct">適応力 Adaptability</div><div class="cb">変われると程度。アジャイルは本来これを上げるはずだった。</div></div><div class="card"><div class="ct">信頼 Trust</div><div class="cb">人同士の関わり方、扱い方。</div></div><div class="card"><div class="ct">経済性 Economics</div><div class="cb">お金の話。通貨記号が付くものはここ。</div></div></div>
+<div class="judge">QuestPMの判断：提案の診断シートにこの6観点を入れる。「何が詰まっているか」の言語が揃うと、処方箋の議論が速くなる。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:39.29%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="容量と実行の取り違え">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>🎤 実行の問題を容量の問題と取り違え、人を足すとさらに遅れる</h2>
+<div class="lead">Brooksの「人月の神話」は50年以上前。遅れたプロジェクトに人を足すとさらに遅れる——半世紀言われ続けても、組織は繰り返す。</div>
+<div class="cards c3"><div class="card"><div class="ct">取り違え</div><div class="cb">調整負担・手戻り（実行）を、人手不足（容量）と読む。</div></div><div class="card hl"><div class="ct">処方が逆効果</div><div class="cb">人を足すほど調整が増え、サイクルタイムが伸びる。</div></div><div class="card"><div class="ct">50年以上</div><div class="cb">知っていることと、やらないことは別。文脈の診断が先。</div></div></div>
+<div class="judge">QuestPMの判断：「人を増やせば速くなる」提案には、まず並行化できる作業かを聞く。並行化できない仕事に人を足すのは、遅延の購入。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:42.86%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="因果図の矢印は方針">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>因果図で「当然」と思っている矢印は、実は誰かが決めた方針</h2>
+<div class="lead">因果モデルで選択肢を探す技法：世界の仕組みだと思い込んでいる場所を探す。そこにはたいてい、変えられる方針が埋まっている。レバーを引けば波及が起きるからこそ、引く場所を選ぶ。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">思い込みの矢印を探す</div><div class="rd">「AだからBは仕方ない」のBは、誰の決定か</div></div><div class="row"><div class="n">2</div><div class="rt">反対向きの影響を置く</div><div class="rd">望む結果へ向かう打ち手を、図のどこに差し込むか</div></div><div class="row"><div class="n">3</div><div class="rt">波及を見積もる</div><div class="rd">レバー1本の効果は、図全体に伝わる</div></div></div>
+<div class="judge">QuestPMの判断：KPIの因果図でも同じ。矢印を「自然法則」と「方針」に色分けすると、変えられる場所が見える。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.43%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="1件終わらず4件始める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文脈</div><h2>環境準備に時間がかかる組織では、1件終わらないうちに4件始める</h2>
+<div class="lead">待ち時間が長いと、人は次の仕事に手を付ける。仕掛かりが増え、どれも終わらず、待ち時間はさらに伸びる。運用側の容量が配備手順を縛る、という因果の連鎖。</div>
+<div class="funnel"><div class="fstep"><div class="num">1件</div><div class="lab">終わらない仕事</div><div class="sub">環境待ちで止まる</div></div><div class="farrow"><div class="a">→</div><div class="t">手が空く</div></div><div class="fstep"><div class="num">+4件</div><div class="lab">新たに着手</div><div class="sub">仕掛かりが膨らむ</div></div><div class="farrow"><div class="a">→</div><div class="t">結果</div></div><div class="fstep last"><div class="num">全部遅い</div><div class="lab">完了が遠のく</div><div class="sub">選択肢も学習も止まる</div></div></div>
+<div class="judge">QuestPMの判断：着手数ではなく完了数で測る。仕掛かりの上限は、戦略以前の衛生条件。</div></div>
+<div class="chrome-section">承 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="順序は常に選べる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 選択肢を広げる</div><h2>順序は常に選べる。途中の勝ちを先に作る並び替え</h2>
+<div class="lead">経営層との戦略策定で、望む姿から逆算して「成り立たなければならないこと」を並べたら、順序に大きな自由度があったという話。プッシュボタン配備の例では、途中の勝ちが2つあり得た。</div>
+<div class="cards c3"><div class="card"><div class="ct">逆算して並べる</div><div class="cb">望む姿から、成り立つべき条件を順に置く。</div></div><div class="card hl"><div class="ct">途中の勝ち 2つ</div><div class="cb">全部終わる前に価値が出る順序がある。</div></div><div class="card"><div class="ct">明日の現実が変わる</div><div class="cb">小さな勝ちが、次の選択肢と信用を作る。</div></div></div>
+<div class="judge">QuestPMの判断：大きな計画を聞いたら「途中で何が良くなるのか」を聞く。答えが最終日だけなら、順序の設計がされていない。</div></div>
+<div class="chrome-section">転 — 選択肢を広げる</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.57%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="戻せる決定を選ぶ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 選択肢を広げる</div><h2>🎤 一方向の扉か、二方向の扉か。戻せる決定を好む</h2>
+<div class="lead">Amazonの一方向／二方向の扉に触れ、戻せるかどうかが重要だと説明。今の不完全な情報で決めても、明日進路を変えられる形を残す。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">戻せない理由は2つ</div><div class="cb">時間と金。金には政治的な通貨も含まれる。</div></div><div class="card"><div class="ct">情報が一番少ない時</div><div class="cb">最初に完璧な設計を決めるほど、知らない時期に賭ける。</div></div><div class="card"><div class="ct">決めない、も選択</div><div class="cb">「Choosing not to decide is still making a choice」ただし待ちすぎると選択肢が消える。</div></div></div>
+<div class="judge">QuestPMの判断：承認の重さは、金額ではなく「戻せるか」で決める。戻せる決定に重い承認を課す組織は、学習速度を自ら落としている。</div></div>
+<div class="chrome-section">転 — 選択肢を広げる</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:57.14%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="1〜2年の一括移行">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 選択肢を広げる</div><h2>1〜2年かけて大きく作ってから出すのは、戻しにくい決定</h2>
+<div class="lead">専用ソフトへの移行例。全部を一つの船に積んで長く航海する形は、途中で間違いに気づいても引き返せない。顧客に見えない形で新旧を並行させ、差分を確認しながら進めば、未知を早く見つけて戻せる。</div>
+<table><tr><th>進め方</th><th>未知に気づく時</th><th>戻せるか</th></tr><tr><td class="num"><b>一括構築 1〜2年</b></td><td>出してから</td><td>時間も金も政治的通貨も戻らない</td></tr><tr><td class="num"><b>新旧並行＋差分確認</b></td><td>顧客に見える前</td><td>顧客が知らないうちなら戻せる</td></tr></table>
+<div class="judge">QuestPMの判断：大きな移行の提案には「新旧並行と差分確認」を標準の型として入れる。並行コストは、戻せなさへの保険料。</div></div>
+<div class="chrome-section">転 — 選択肢を広げる</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.71%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="Cloud Foundryの賭け">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 選択肢を広げる</div><h2>両方の可能性を残したら、どちらも正解ではなかった</h2>
+<div class="lead">Cloud Foundry書き換えの例。基盤コンポーネントの担当者は長くZookeeperとetcdの両可能性を残した。結末は、どちらも正解ではなかった。早く賭けを誤っていた場合の痛みは7〜8桁の金額規模だったという。</div>
+<div class="cards c3"><div class="card"><div class="ct">2つの候補を保持</div><div class="cb">決めずに可能性を残す期間を意図的に作った。</div></div><div class="card hl"><div class="ct">正解は第3の答え</div><div class="cb">2択に固執していたら、間違いを買い続けていた。</div></div><div class="card"><div class="ct">痛みは7〜8桁規模</div><div class="cb">早く誤る代償が大きいほど、情報を買う価値が上がる。</div></div></div>
+<div class="judge">QuestPMの判断：「決めない」ではなく「決める材料が揃うまで可能性を残す設計」。期限と判定基準をセットで置く。</div></div>
+<div class="chrome-section">転 — 選択肢を広げる</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:64.29%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="封筒の期待値">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 情報を買う</div><h2>🎤 100ドル札の封筒：無作為なら期待値50ドル、ヒントには20〜30ドルまで</h2>
+<div class="lead">説明用の仮数字。2つの封筒のどちらかに100ドル札。無作為に選べば当たる確率は2分の1、期待値は50ドル、外れれば0ドル。確実に当たるヒントに払えるのは、期待値との差の範囲まで、と20〜30ドル程度が示された。</div>
+<div class="funnel"><div class="fstep"><div class="num">$100</div><div class="lab">当たりの封筒</div><div class="sub">もう一方は$0</div></div><div class="farrow"><div class="a">→</div><div class="t">無作為</div></div><div class="fstep"><div class="num">$50</div><div class="lab">期待値</div><div class="sub">2分の1の確率</div></div><div class="farrow"><div class="a">→</div><div class="t">払える上限</div></div><div class="fstep last"><div class="num">$20〜30</div><div class="lab">ヒントの値段</div><div class="sub">情報には経済的価値がある</div></div></div>
+<div class="judge">QuestPMの判断：調査・試作・検証の予算は「間違えた場合の損失」と並べて決める。情報を買う費用だけを見ると、常に高く見える。</div></div>
+<div class="chrome-section">転 — 情報を買う</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:67.86%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="決める時刻を選ぶ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 情報を買う</div><h2>情報が一番少ない時に決めるな。ただし、待ちすぎるな</h2>
+<div class="lead">多くの組織は、情報が最も少ない初期に大きな決定を固定する。逆に、数字が悪いからと即座に動くのも早い。止まって見ることも戦略だが、止まりすぎると選択肢が消える。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">早く決めすぎ</div><div class="rd">知らない時期の賭け。戻せない形だと7〜8桁の痛み</div></div><div class="row"><div class="n">2</div><div class="rt">止まって見る</div><div class="rd">情報を買い、仮説を確かめる時間を意図的に取る</div></div><div class="row"><div class="n">3</div><div class="rt">待ちすぎ</div><div class="rd">選択肢が期限切れになる。決めないことも選択</div></div></div>
+<div class="judge">QuestPMの判断：決定には「いつまでに、どの情報が揃えば決めるか」を付ける。期限のない保留は、選択肢の消滅を待つだけ。</div></div>
+<div class="chrome-section">転 — 情報を買う</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:71.43%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="決定は仮説">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 検証</div><h2>決定は仮説として扱い、測り方を先に用意する</h2>
+<div class="lead">配備時間を短くする仮説なら、短くなったかどうかを測る方法が先に要る。良くなっているか悪くなっているか分からなければ、戦略は山に突っ込む。だから先行指標を置く。</div>
+<div class="cards c3"><div class="card"><div class="ct">仮説として書く</div><div class="cb">この決定で、何がどう変わるはずか。</div></div><div class="card hl"><div class="ct">測り方を先に</div><div class="cb">確認・反証の方法がない決定は、賭けでしかない。</div></div><div class="card"><div class="ct">先行指標</div><div class="cb">結果が出る前に、方向の誤りに気づく信号を置く。</div></div></div>
+<div class="judge">QuestPMの判断：KPI本の核と直結する。指標は評価のためではなく、仮説の反証のために置く。測れない戦略は、戦略の形をした願望。</div></div>
+<div class="chrome-section">転 — 検証</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="18か月気づかない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 検証</div><h2>🎤 テスト自動化に18か月かけて、情報が良くなっていない</h2>
+<div class="lead">テストを自動化しても、テストが与える情報の質が改善していなければ、その取り組みは根本的に失敗している。時間の遅れが学習を難しくし、組織は開ループ（フィードバックなし）で走り続ける。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">18か月</div><div class="cb">気づくまでの遅れが、そのまま損失の大きさになる。</div></div><div class="card"><div class="ct">活動量 ≠ 情報</div><div class="cb">自動化した件数ではなく、判断材料が良くなったか。</div></div><div class="card"><div class="ct">開ループ</div><div class="cb">信号が返ってこない運転は、速度を上げるほど危険。</div></div></div>
+<div class="judge">QuestPMの判断：施策の進捗報告で「やった量」だけが並んだら、「何が分かるようになったか」を聞く。信号のないレバーは引かない。</div></div>
+<div class="chrome-section">転 — 検証</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:78.57%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="自ら作る学習の遅れ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 検証</div><h2>計画期間3か月・6か月・1年は、学習の遅れを自ら作る</h2>
+<div class="lead">6か月先に出す計画は、発想と出荷のフィードバックの間に6か月の遅れを自ら入れること。2027年の戦略計画に腰まで浸かっている組織の多くは、実はあまり戦略的でない、という皮肉もあった。</div>
+<table><tr><th>計画期間</th><th>自ら作る遅れ</th><th>代償</th></tr><tr><td class="num"><b>3か月</b></td><td>発想から学習まで3か月</td><td>方向修正は四半期に1回</td></tr><tr><td class="num"><b>6か月</b></td><td>フィードバックまで6か月</td><td>誤りに気づくのが半年後</td></tr><tr><td class="num"><b>1年</b></td><td>学習まで1年</td><td>選択肢が期限切れになりやすい</td></tr></table>
+<div class="judge">QuestPMの判断：計画の粒度は学習の粒度。AIで生成が速くなっても、品質確認が人間の速度なら遅れはむしろ大きくなる。</div></div>
+<div class="chrome-section">転 — 検証</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:82.14%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と言葉</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">0〜1／2／3+</div><div class="cb">選択肢0〜1個は戦略なし、2個は罠、3個以上で選べる。</div></div><div class="card hl"><div class="ct">12時間／1時間</div><div class="cb">チームの半分が12時間離れ、重なる勤務は1時間。過去の決定が選択肢を縛る。</div></div><div class="card hl"><div class="ct">$100／$50／$20〜30</div><div class="cb">封筒の期待値と、ヒントに払える値段。情報の経済的価値。</div></div><div class="card"><div class="ct">18か月</div><div class="cb">テスト自動化で情報が良くなっていないと気づくまでの遅れ。</div></div><div class="card"><div class="ct">7〜8桁</div><div class="cb">Cloud Foundryで早く賭けを誤った場合の痛みの規模。</div></div><div class="card"><div class="ct">1973年／50年以上</div><div class="cb">wicked problemsの出自と、人月の神話の古さ。知っていても繰り返す。</div></div></div>
+<div class="judge">QuestPMの判断：数字は説明用の仮数字（封筒）と登壇者の事例が混ざる。引用時は、仮数字か事例かを添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:85.71%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（前半）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num"><b>約60分／2026-12-15</b></td><td>セッション長と日付。材料は著書『Signals and Levers』（今年刊行と紹介）</td></tr><tr><td class="num"><b>0〜1／2／3+</b></td><td>選択肢の境界。2個はJerry Weinbergの言う罠</td></tr><tr><td class="num"><b>3つ</b></td><td>要点：問題の核心、文脈、選択肢を広げること</td></tr><tr><td class="num"><b>1973年</b></td><td>Horst Rittelらの論文、wicked problemsの出自</td></tr><tr><td class="num"><b>半分／12時間／1時間</b></td><td>チームの半分が12時間離れ、重なる勤務時間は1時間</td></tr><tr><td class="num"><b>6観点</b></td><td>容量・リスク・実行・適応力・信頼・経済性</td></tr><tr><td class="num"><b>50年以上</b></td><td>Brooksの人月の神話。遅れた仕事に人を足すとさらに遅れる</td></tr><tr><td class="num"><b>1件＋4件</b></td><td>環境待ちで1件終わらないうちに、さらに4件始める</td></tr><tr><td class="num">途中の勝ち2つ</td><td>プッシュボタン配備の順序設計の例</td></tr></table>
+<div class="judge">QuestPMの判断：前半は「選べる状態」の数字。後半は「間違えた代償と学習の遅れ」の数字。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:89.29%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（後半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（後半）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num"><b>1〜2年</b></td><td>大きく作ってから出す移行は戻しにくい</td></tr><tr><td class="num"><b>7〜8桁</b></td><td>Cloud Foundryで早く賭けを誤った場合の痛みの金額規模</td></tr><tr><td class="num"><b>$100／$50／$0／$20〜30</b></td><td>封筒の仮数字：当たり、期待値、外れ、ヒントに払える額</td></tr><tr><td class="num"><b>18か月</b></td><td>テスト自動化で情報改善のなさに気づくまでの期間</td></tr><tr><td class="num"><b>3か月・6か月・1年</b></td><td>計画期間が作る学習の遅れ。2027年計画への言及もあり</td></tr></table>
+<div class="judge">QuestPMの判断：封筒の数字は説明用の仮数字。それ以外は登壇者の事例・発言として引用する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.86%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide content" data-title="月曜にやる順序">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>月曜にやる順序：5つの問い</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">選択肢は3つあるか</div><div class="rd">1つなら思いつき、2つなら当て馬を疑う</div></div><div class="row"><div class="n">2</div><div class="rt">問題文は欠如か差か</div><div class="rd">「○○がない」を現在の状態と望む状態の差に書き直す</div></div><div class="row"><div class="n">3</div><div class="rt">文脈のどこが詰まっているか</div><div class="rd">6観点で診断し、容量と実行を取り違えない</div></div><div class="row"><div class="n">4</div><div class="rt">順序と戻し方</div><div class="rd">途中の勝ちを先に、戻せる形に、新旧並行で</div></div><div class="row"><div class="n">5</div><div class="rt">情報の値段と測り方</div><div class="rd">間違えた損失と比べて情報を買い、先行指標を先に置く</div></div></div>
+<div class="judge">QuestPMの判断：顧問先の戦略会議はこの5問で回せる。答えられない問いが、そのまま次回の宿題になる。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.43%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">選択肢がなければ、戦略はない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 締め</div>
+<div class="stmt">明日の選択肢を増やす<br>今日の決定を、選ぶ</div>
+<div class="rule"></div>
+<div class="support">システムを絶えず研究し、今日の決定が明日のより良い選択肢を生むようにする。それが「philosophy of becoming」としての戦略。AIの衝撃が大きい今こそ、基本に戻る価値がある、という締めだった。</div>
+<div class="sub-en">“Choosing not to decide is still making a choice.”</div></div>
+<div class="chrome-section">結 — 締め</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elisabeth Hendrickson／Joel Tosi）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:17.86%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:82.14%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">すごろくに戦略はない</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">0・1・2・3個の境界</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">philosophy of becoming</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">要点は3つ</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">wicked problems 1973年</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">橋がない、は問題ではない</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">欠如で書くと固定される</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">12時間離れて重なり1時間</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">問題は特殊ではない</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">文脈の6観点</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">容量と実行の取り違え</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">因果図の矢印は方針</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">1件終わらず4件始める</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">順序は常に選べる</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">戻せる決定を選ぶ</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">1〜2年の一括移行</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">Cloud Foundryの賭け</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">封筒の期待値</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">決める時刻を選ぶ</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">決定は仮説</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">18か月気づかない</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">自ら作る学習の遅れ</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">全数字リスト（後半）</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">月曜にやる順序</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

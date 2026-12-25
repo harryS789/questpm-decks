@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>葛藤のない話は、行動を変えない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div><h1>葛藤のない話は、<br>行動を変えない</h1><div class="sub-en">How to Be Unforgettable: The Neuroscience of Storytelling</div><div class="speaker">Paul Zak（Claremont Graduate University教授、Immersion Neuroscience創業者）<br>2026-12-15 Mavenセッション（約45分、司会Elliot）要約・全数字版</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="感情が価値を決める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 主張</div><h2>🎤「Emotions are how the brain assigns value to experiences」</h2><div class="lead">感情は、脳が経験に価値を付ける方法。司会Elliotの学びは「葛藤のない話はほとんど影響しない」。Benの物語の実験では、葛藤と否定的感情がコルチゾール放出に関わると紹介された。幸福だけを語り、痛みに触れるのを恐れるのがビジネスの典型だという。</div><div class="cards c3"><div class="card hl"><div class="ct">幸福だけでは動かない</div><div class="cb">届けたい幸福だけを並べても、注意も記憶も行動も生まれにくい。</div></div><div class="card"><div class="ct">葛藤が入口</div><div class="cb">痛み・緊張・未解決の問題が、脳に「重要だ」と判定させる。</div></div><div class="card"><div class="ct">価値＝感情</div><div class="cb">没入のピークは「これは自分にとって重要だ」の合図。重要なものが記憶され、共有され、行動につながる。</div></div></div><div class="judge">QuestPMの判断：QuestPMの発信でも成功談だけで終わらせない。止めた判断、代償、未解決の葛藤を具体場面で置く。</div></div>
+<div class="chrome-section">起 — 主張</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="脳は省エネを好む">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 主張</div><h2>脳は省エネ器官。重要だと感じたものだけに代謝を使う</h2><div class="lead">登壇者の比喩では、脳は用がなければ眠りたい犬のようにアイドル状態を好む。散らかったランディングページより、直感で分かる美しいアニメーションに寄るのも省エネ。ただし短い話では、まず熱く開いて注意を取らなければ始まらない。</div><div class="funnel"><div class="fstep"><div class="num">注意</div><div class="lab">まず気づく</div><div class="sub">「ここにいる」</div></div><div class="farrow"><div class="a">→</div><div class="t">感情的共鳴</div></div><div class="fstep"><div class="num">価値</div><div class="lab">重要だと判定</div><div class="sub">代謝資源を投資</div></div><div class="farrow"><div class="a">→</div><div class="t">没入ピーク</div></div><div class="fstep last"><div class="num">行動</div><div class="lab">記憶・共有・実行</div><div class="sub">買う／共有する／連絡する</div></div></div><div class="judge">QuestPMの判断：分かりやすさ（省エネ）と緊張（葛藤）は両方必要。読みにくくするのではなく、1行目で「なぜ重要か」を渡す。</div></div>
+<div class="chrome-section">起 — 主張</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="予測精度80%から98%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 計測</div><h2>行動予測は約80%から約98%へ。信号は1秒単位の単一指標に</h2><div class="lead">起点は9.11後の米国防総省契約。メッセージや体験の後に人が何をするかを、正確かつ一貫して予測する脳信号の組み合わせを探した。数百万ドル規模の税金を使った「神経学的予測マシン」だという。</div><div class="cards c3"><div class="card hl"><div class="ct">約80% → 約98%</div><div class="cb">買うか、SNSで共有するか、議員にメールするか等の行動予測精度が上がったと登壇者。</div></div><div class="card"><div class="ct">1秒頻度の単一指標</div><div class="cb">複数の神経信号を数学的に結合した、非線形な神経生理学的指標。機械学習で非線形の予測要素を抽出。</div></div><div class="card"><div class="ct">スマートウォッチで測る</div><div class="cb">Immersion Neuroscienceは、スマートウォッチやフィットネスウェアラブルの信号にアルゴリズムを適用し、脳が何を愛するかをリアルタイムで測ると説明。</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の主張として扱い、顧問先には「予測できるか」より「行動で検証したか」を問う。精度の宣伝と行動の証拠を分ける。</div></div>
+<div class="chrome-section">起 — 計測</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="冒頭15秒、スキップ判断6秒">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 冒頭</div><h2>🎤 短い話は15秒でつかめなければ見続けてもらえない</h2><div class="lead">「open hot（熱く開け）」。小説は例外だが、短形式では冒頭で注意を引けなければ、その後の感情的共鳴まで届かない。YouTube広告では約6秒でスキップするか決まる例が挙げられた。</div><div class="cards c3"><div class="card hl"><div class="ct">15秒</div><div class="cb">短い話で注意を引く猶予。引けなければ注意を持続させるのは非常に難しい。</div></div><div class="card"><div class="ct">約6秒</div><div class="cb">YouTubeのスキップ判断。見たことがある広告でも「面白そう」と指が止まる瞬間がある。</div></div><div class="card"><div class="ct">注意の次は共鳴</div><div class="cb">注意だけではベースラインに戻る。物語が聞き手にとっての感情的価値を生む必要がある。</div></div></div><div class="judge">QuestPMの判断：X・noteは15秒ルールで点検する。1行目に数字か葛藤を置き、背景説明から始めない。</div></div>
+<div class="chrome-section">起 — 冒頭</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="CTAは緊張の頂点に置く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 緊張の弧</div><h2>解決してから売り込むと、行動する理由が消える</h2><div class="lead">脳は緊張を解いてベースラインに戻りたい。だから行動は緊張を解く手段になる。よくある失敗は、美しい物語弧を解決し終えてから「買ってください／クリックしてください」と言うこと。予告編は弧の半分で止め、結末はチケットを買わないと分からない。</div><div class="cards c3"><div class="card"><div class="ct">緊張を作る</div><div class="cb">人物を通常でない環境に置く。「何が起きているのか」が注意と没入を持続させる。</div></div><div class="card hl"><div class="ct">ピークで呼びかける</div><div class="cb">ブランディングの瞬間と行動の呼びかけは没入のピークに置く。解決するかしないかはその後でよい。</div></div><div class="card"><div class="ct">予告編は半分の弧</div><div class="cb">人物設定→緊張→ピーク→無言。少年は死ぬのか、犬はどうなるのか。知りたければ買う。</div></div></div><div class="judge">QuestPMの判断：相談への入口は、話がきれいに終わった後ではなく、緊張が最も高い所に事実を1行置く。</div></div>
+<div class="chrome-section">承 — 緊張の弧</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="忘れられないブランドの3条件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 忘れられなさ</div><h2>繰り返し見たくなる話を、出し続ける</h2><div class="lead">研究25年、ソフトウェアの商用提供9年。忘れられなさの条件として3つが挙げられた。良い広告は100回見ても良いままで、登壇者は一部を数百回見たという。10回目でも良い話は良いまま。</div><div class="cards c3"><div class="card hl"><div class="ct">① 繰り返し見たいか</div><div class="cb">100回見ても初回と同じ良さか。常緑かどうかが最初の基準で、ハードルは高い。</div></div><div class="card"><div class="ct">② 出し続けて想起される</div><div class="cb">Red Bullが最良、Guinnessも一貫して面白い話を出し続けると評価。量と一貫性が想起を作る。</div></div><div class="card"><div class="ct">③ 長尺ブランドフィルム</div><div class="cb">3分から1時間。ただし見たものの約50%は構成が悪くひどい。迷ったら短い方がよい。</div></div></div><div class="judge">QuestPMの判断：「🎤 Hit me hard, hit me fast, give me something to do（強く、速く、やることを渡せ）」。長さは価値ではない。</div></div>
+<div class="chrome-section">承 — 忘れられなさ</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="Yetiの1時間フィルム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 事例</div><h2>Yetiは約1時間の映画で、自社製品をほぼ出さなかった</h2><div class="lead">題材はKey West（Florida）の1970〜80年代の芸術家たち。Jimmy Buffettや著名作家のアーカイブ映像で、冒頭と最後のカードにYetiが出るだけ。本編にYetiはいない。美しい映画だが、商品が売れるかは分からない、と登壇者自身が留保した。</div><div class="cards c3"><div class="card hl"><div class="ct">約1時間／製品ほぼ無し</div><div class="cb">高価で時間のかかる制作で、作られたのは1本だけと見られる。</div></div><div class="card"><div class="ct">「私はYetiの人」</div><div class="cb">Mac対PC広告の「I’m a Mac」のように、ブランドがアイデンティティになるのが夢の到達点。Googleが動詞化するのと同型。</div></div><div class="card"><div class="ct">文化が先、製品は後</div><div class="cb">Patagonia等と同様、文化と信念を説明できれば製品はその帰結として買われる、という司会の整理。</div></div></div><div class="judge">QuestPMの判断：QuestPMも「何を売るか」の前に「どんな判断の人か」を蓄積する。ただし美しさと売上は別々に測る。</div></div>
+<div class="chrome-section">承 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="物語は芸術であり科学">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 作り方</div><h2>自分の反応ではなく、観客の反応を測って磨く</h2><div class="lead">司会の言葉では「物語は魔法のように感じ、科学のように振る舞う」。科学として扱えば学び、練習し、上達できる。登壇者は芸術と科学の両方とし、Stephen Kingの『On Writing』を引き、初稿は最終稿ではない、磨く工程が美しさを作ると述べた。</div><div class="cards c3"><div class="card hl"><div class="ct">作り手の罠</div><div class="cb">「自分は大好きなのに、なぜ観客は同じだけ愛してくれないのか」というジレンマ。</div></div><div class="card"><div class="ct">測れば直せる</div><div class="cb">1年目の語り手でも20年目でも、聞き手にとっての価値を測って改善できるというのがソフトウェアの狙い。</div></div><div class="card"><div class="ct">最高給与者の意見問題</div><div class="cb">映画業界ではデータで決める場面がある一方、テック／ビジネスでは部屋で最も給与の高い人の意見が決めがち、と司会。</div></div></div><div class="judge">QuestPMの判断：権威なしに影響するには、自分の好みではなく観客側の行動データを持ち込む。「私を信じるな、見てくれ」。</div></div>
+<div class="chrome-section">承 — 作り方</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="嫌いと言った本人が最大のファン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 自己申告の罠</div><h2>🎤「100バージョン見た。嫌いだ」と言った制作者が、計測上は最大のスーパーファン</h2><div class="lead">Warner Brothers（Culver City）でのデモ。金曜14時、7月の暑い会議室。予告編制作者は「自分には効かない。100バージョン見て嫌いだ」と言ったが、ウェアラブル計測では部屋で唯一の神経学的スーパーファンだった。意識では飽きていても、無意識では「自分の子」を愛していた。</div><div class="cards c3"><div class="card hl"><div class="ct">スーパーファンを特定できる</div><div class="cb">誰が最も愛し、誰が共有し、誰を狙うべきかを神経学的に見つけられる。</div></div><div class="card"><div class="ct">人は嘘をつく</div><div class="cb">「私の作ったもの、好き？」に普通の人は「もちろん」と答える。嫌いと言いにくいし、答えられない質問をしている。</div></div><div class="card"><div class="ct">制御できない信号</div><div class="cb">脳幹深部の信号は本人が制御できない。愛しているか否かが出る、という主張。</div></div></div><div class="judge">QuestPMの判断：平均の好感度より、強く反応する少数が誰かを見る。届けるべき相手は平均が教えてくれない。</div></div>
+<div class="chrome-section">転 — 自己申告の罠</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="Clicks ain’t sales">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 自己申告の罠</div><h2>🎤「Clicks ain’t sales（クリックは売上ではない）」</h2><div class="lead">著名な英国広告代理店は、100バージョン作ってインターネットに出し、Google AdWordsでクリックを見て良し悪しを決めていた。登壇者の返答が上の一文。100バージョン作ること自体、物語の芸術も科学も分かっていない証拠だという。</div><div class="cards c3"><div class="card hl"><div class="ct">100バージョン</div><div class="cb">クリックで選ぶ運用は、良さの粗い代理指標に過ぎない。</div></div><div class="card"><div class="ct">注意は測りやすいが弱い</div><div class="cb">クリックのように測りやすい注意は、1秒ごとの没入変動の大部分を説明しない。大部分はオキシトシン側。</div></div><div class="card"><div class="ct">その後の変化</div><div class="cb">同代理店は後にこの技術で優れたブランドフィルムを作ったと紹介された（社名はNDAで非公開）。</div></div></div><div class="judge">QuestPMの判断：KPI本と直結する。クリックや好感度ではなく、行動が変わったかで指標を選ぶ。測りやすさで指標を選ばない。</div></div>
+<div class="chrome-section">転 — 自己申告の罠</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="脳活動の約99%は意識の外">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 意識と無意識</div><h2>決定は、意識する約0.5秒前に起きている</h2><div class="lead">脳活動の約99%は意識の外。肝臓や心臓と同じで、心臓は深呼吸で少し制御できても長くは続かない。意識は「解釈者」で、無意識がしたことを解釈し、もっともらしい理由を後付けする。だから語り手は無意識の感情側に語りかける必要がある。</div><div class="cards c3"><div class="card hl"><div class="ct">約21,000人調査</div><div class="cb">広告に否定的だった5人に1人が、理由を聞かれても「分からない、ただ嫌い」としか言えなかった（司会が紹介）。</div></div><div class="card"><div class="ct">足元の余裕に$20</div><div class="cb">飛行機で足元の余裕が欲しいと皆言うが、$20多く払う段になると払わない。言葉と支払いはずれる。</div></div><div class="card"><div class="ct">感情を処理できないと決められない</div><div class="cb">感情処理領域に局所的脳損傷がある人は、重要度を判定できず決定できないという研究紹介。B2Bでも決定は感情に浸っている。</div></div></div><div class="judge">QuestPMの判断：ユーザー調査は「好きですか」で止めない。支払い・申込・紹介など、行動で確かめる設計を勧める。</div></div>
+<div class="chrome-section">転 — 意識と無意識</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="ドーパミンとオキシトシン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 仕組み</div><h2>注意はドーパミン、共鳴はオキシトシン。変動の主役は後者</h2><div class="lead">ドーパミンが前頭前皮質に結合するのが注意反応で、ほぼ0か1の変数。没入の1秒ごとの変動の大部分はオキシトシンによる感情的共鳴が駆動する。両者は複雑に相互作用するネットワークだという。</div><div class="cards c3"><div class="card hl"><div class="ct">採血10,000回</div><div class="cb">脳活動を1秒に1,000回測る測定を繰り返し、ネットワークを特定した。</div></div><div class="card"><div class="ct">15年かかった</div><div class="cb">薬理学的にオキシトシンとドーパミンを操作し、脳神経をたどって心拍の微細な変化に行き着いた。</div></div><div class="card"><div class="ct">戦場に持ち出せる形へ</div><div class="cb">10万ドル級の精密機械はAfghanistanやIraqに送れない。だから通常のスマートウォッチの心拍時系列から、加減速の2次・3次の微細変化を数学で拾う形にした。</div></div></div><div class="judge">QuestPMの判断：仕組みの説明は登壇者の枠組みとして受け取り、実務では「注意を取った後に共鳴があるか」を分けて点検する。</div></div>
+<div class="chrome-section">転 — 仕組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="没入スコア0〜100">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 計測</div><h2>平均約50、75は「非常に良い体験」</h2><div class="lead">データは0〜100に正規化し、1秒単位で推移を見る。インタビュー1時間の価値も、どの部分が良かったかも、後から区間ごとに言える。人間が意識では与えられない詳細なフィードバックだという。</div><div class="bars"><div class="bar-row"><div class="bar-lab">平均的な体験</div><div class="bar-track"><div class="bar-fill mid" style="width:50%"></div></div><div class="bar-val">約50</div></div><div class="bar-row"><div class="bar-lab">非常に良い体験</div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><div class="bar-val">75</div></div><div class="bar-row"><div class="bar-lab">尺度の上限</div><div class="bar-track"><div class="bar-fill soft" style="width:100%"></div></div><div class="bar-val">100</div></div></div><div class="judge">QuestPMの判断：単一スコアの便利さと危うさは表裏一体。区間ごとの山谷（どこで落ちたか）まで見て初めて改善に使える。</div></div>
+<div class="chrome-section">転 — 計測</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="人間規模の本物の話">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — オキシトシン</div><h2>オキシトシンは、1人か2人の本物の話から生まれる</h2><div class="lead">省エネで飽きている脳は新しいものを欲しがる。顧客をよく知り、その人たち自身の話をすれば「これは私の人々だ」と感じる。Yetiの顧客は気取らず、外で活動し、良い装備が欲しい人々。トラックとブーツと良いジーンズがあれば十分だという。</div><div class="cards c3"><div class="card hl"><div class="ct">1〜2人</div><div class="cb">人間規模の物語。抽象的な市場ではなく、具体的な人物を興味深い環境に置く。</div></div><div class="card"><div class="ct">本物であること</div><div class="cb">俳優でも本物の感情を演じられればよい。人間一般に大事なことと、自社顧客に大事なことの両方を理解する。</div></div><div class="card"><div class="ct">ペルソナは実在する</div><div class="cb">友人の多くは性格特性が似ている。Big Fiveの観点でも、理想顧客という中核市場に向けて語る意味がある。</div></div></div><div class="judge">QuestPMの判断：QuestPM発信は「経営者一般」ではなく、経営者1人の具体的場面から始める。所属感は属性説明では生まれない。</div></div>
+<div class="chrome-section">転 — オキシトシン</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="想定外のスーパーレスポンダー">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 意外な観客</div><h2>狙っていなかった層が、最も強く反応していた</h2><div class="lead">別の大手映画スタジオで、女性コメディアン4人のコメディ予告編を計測。想定層の反応は良かったが、中年男性層にも強いスーパーレスポンダーがいた。10〜15年前でテレビCM中心の時代、想定層向けチャネルだけに寄せていたため、この層への露出がなかった。</div><div class="cards c3"><div class="card hl"><div class="ct">間違っていることに開かれている</div><div class="cb">ペルソナは大事だが、しばしば間違っている。データが驚きを運んでくる。</div></div><div class="card"><div class="ct">聞いても分からない</div><div class="cb">本人に「見に行きたいか」と聞いても答えにならない。脳は「これはすごい、そこにいたい」と反応していた。</div></div><div class="card"><div class="ct">露出先を増やす</div><div class="cb">スポーツ等、中年男性が見る場所にも置くべきだという具体的な次手につながった。</div></div></div><div class="judge">QuestPMの判断：想定読者だけに最適化しない。保存・相談・紹介という行動が、想定外の誰から来ているかを定期的に見る。</div></div>
+<div class="chrome-section">転 — 意外な観客</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="言わずに見せる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 体験設計</div><h2>Adidas Boost：3つの鉄球で、主張を証明した</h2><div class="lead">「跳べる・速くなる」は全ブランドが言っていて信じてもらえない段階だった。そこで肩の高さから鉄球を3つ落とし、コンクリート、従来シューズのEVA、Boostフォームで跳ね方の違いを見せた。Adidasの言葉を信じる必要がなく、自分の目で見える。</div><div class="cards c3"><div class="card hl"><div class="ct">3つの鉄球</div><div class="cb">コンクリート／EVA／Boost。比較条件をそろえた実演が、形容詞の主張に勝つ。</div></div><div class="card"><div class="ct">小売の物語</div><div class="cb">店舗内の顧客ジャーニー自体が物語。体験の周囲に体験を作る。ライブ体験や劇場でも同じ。</div></div><div class="card"><div class="ct">懐疑の時代</div><div class="cb">顧客は懐疑的になっている。言う量を減らし、見せる量を増やすことが信頼につながる、という司会の整理。</div></div></div><div class="judge">QuestPMの判断：顧問の提案でも、主張の前に実演と実測を置く。「効きます」より、条件をそろえた比較を1枚見せる。</div></div>
+<div class="chrome-section">転 — 体験設計</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="好感度65位が、最も価値が高かった">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 好感度と行動</div><h2>🎤「Impact does not correlate with likability（影響は好感度と相関しない）」</h2><div class="lead">2018年Super BowlのDiet Coke広告（30秒）。自己申告の好感度ランキングでは80本中65位で、誰も好きではなかった。しかし神経計測では80本中最も脳にとって価値が高く、数年ぶりにDiet Cokeの売上が動いたという。</div><div class="cards c3"><div class="card hl"><div class="ct">65位／80本</div><div class="cb">好感度では下位。奇妙な女性と非対称な黄色の奇妙さが注意を取り、中盤で没入が落ち、踊りで再び山が来て、最後の呼びかけでピーク。</div></div><div class="card"><div class="ct">売上は動いた</div><div class="cb">数年ぶりの売上増。好かれる話と行動を変える話は別物。</div></div><div class="card"><div class="ct">🎤 行動だけを見る</div><div class="cb">「All I care about is: did this influence behavior?（気にするのは、行動に影響したかだけ）」</div></div></div><div class="judge">QuestPMの判断：好感度ランキングで企画を殺さない。ただし奇妙さ自体が正解でもない（次スライド）。判定は行動で。</div></div>
+<div class="chrome-section">転 — 好感度と行動</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="奇妙なだけでは大失敗する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 失敗例</div><h2>Budweiserの「赤ちゃん猿子犬」は大外れした</h2><div class="lead">数年後のSuper Bowl広告。CGIの赤ちゃん猿子犬が走り回る奇妙な作品で、飲み手は21〜30歳男性という想定だったが大失敗。だから作り手は自分をループから外し、本物のフィードバックを得る必要がある。</div><div class="cards c3"><div class="card hl"><div class="ct">21〜30歳男性</div><div class="cb">想定層の想定が外れた。奇妙さはDiet Cokeの成功要因そのものではない。</div></div><div class="card"><div class="ct">$5の行動課題</div><div class="cb">実験では常に客観的な行動課題を置く。「$5寄付してください」のように、言ったこととやったことを突き合わせる。</div></div><div class="card"><div class="ct">没入データは必須ではない</div><div class="cb">小さな検証でもよい。自分の直感を、他者に何か行動させる形で確かめる。</div></div></div><div class="judge">QuestPMの判断：検証の最小単位はアンケートではなく行動課題。$5でも、申込でも、紹介でもよい。言行の差を見る。</div></div>
+<div class="chrome-section">転 — 失敗例</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="Guinness「Empty Chair」">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 最高峰</div><h2>少なくとも200回見ても、まだ泣ける</h2><div class="lead">BBDO制作、英国のパブで撮影。神経学的没入が最も高い広告の一つ。語られていないことが多く、見るたびに新しい要素に気づく。Guinnessのロゴが初回は正面、次は少し回転して「G」だけが見える、といった謎が残る。</div><div class="cards c3"><div class="card hl"><div class="ct">200回以上</div><div class="cb">登壇者は少なくとも200回見て、まだ泣けるという。繰り返しに耐える話の実例。</div></div><div class="card"><div class="ct">外れも知っている</div><div class="cb">BBDOはGuinnessで外れも出しており、売上データでそれを知っている。100%は打てない。時間帯や外部の出来事でも結果は変わる。</div></div><div class="card"><div class="ct">30秒・60秒・90秒</div><div class="cb">短い話で「どうすれば気にかけてもらえるか」が核心。10年前のFast Company記事「The Rise of Sadvertising」も、泣かせる前に気にかけさせることが前提。</div></div></div><div class="judge">QuestPMの判断：完璧を目指して出さないより、気にかけてもらえる話を出し、行動で測って次を直す。外れを売上データで知っている状態が健全。</div></div>
+<div class="chrome-section">転 — 最高峰</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="3つの教訓＋1つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — まとめ</div><h2>熱く開け、ピークで呼びかけ、観客の一日を良くする</h2><div class="lead">締めの3点に、ボーナスの4点目が付いた。没入は伝染する。集団で見る体験は一人で見るのと違い、映画館は自宅より良い体験になる。駅や広場など、人が通り過ぎる公共の場で語る設計もあり得る。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">熱く開ける</div><div class="rd">十分に面白い／通常でないもので、希少な代謝資源を回し始める</div></div><div class="row"><div class="n">2</div><div class="rt">弧を閉じ切らない</div><div class="rd">行動を促すなら、感情のピークに呼びかけかブランディングの瞬間を置く</div></div><div class="row"><div class="n">3</div><div class="rt">観客の側に立つ</div><div class="rd">笑わせる／普段感じないものを感じさせる。トレッドミルのような日常を変えることがブランドに転移する</div></div><div class="row"><div class="n">4</div><div class="rt">集団で体験させる</div><div class="rd">没入は伝染する。公開・ライブ・物理空間で、互いの感情状態を強め合う設計にする</div></div></div><div class="judge">QuestPMの判断：登壇や限定クラブは「情報を渡す場」ではなく、集団で感情が強まる場として設計する。</div></div>
+<div class="chrome-section">結 — まとめ</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMへの適用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの適用</div><h2>発信・KPI本・顧問の3か所に効く</h2><div class="cards c2"><div class="card hl"><div class="ct">発信（X・note）</div><div class="cb">冒頭15秒ルールで点検し、1行目に数字か葛藤。相談入口は緊張の頂点に。成功談だけでなく止めた判断と代償を入れる。平均好感度より保存・相談・紹介を見る。</div></div><div class="card"><div class="ct">KPI本</div><div class="cb">好感度やクリックでなく行動が変わったかで指標を選ぶ。Diet Coke 65位と「クリックは売上ではない」がそのまま章の骨格になる。</div></div><div class="card"><div class="ct">顧問・調査設計</div><div class="cb">「好きですか」で止めず、支払い等の行動課題を置く。強く反応する少数が誰かを見て、想定外の層への露出を増やす。</div></div><div class="card"><div class="ct">場の設計</div><div class="cb">登壇・限定クラブは集団の場として設計し、没入の伝染を使う。1人の具体的場面から始める。</div></div></div><div class="judge">QuestPMの判断：自社技術と著書への誘導は全体の1割未満（概算）で、売り込み色は薄い。枠組みは登壇者のもので、神経科学の単純化には注意が要る。</div></div>
+<div class="chrome-section">結 — QuestPMへの適用</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="cards c3"><div class="card hl"><div class="ct">15秒／6秒</div><div class="cb">短い話の注意の猶予は15秒、YouTubeのスキップ判断は約6秒。「熱く開け」。</div></div><div class="card hl"><div class="ct">65位／80本</div><div class="cb">2018年Diet Coke広告は好感度65位でも神経計測で最も価値が高く、数年ぶりに売上が動いた。</div></div><div class="card hl"><div class="ct">約80% → 約98%</div><div class="cb">行動予測精度の主張。1秒単位の単一指標に結合した結果だという。</div></div><div class="card"><div class="ct">99%／0.5秒</div><div class="cb">脳活動の約99%は意識の外、決定は意識の約0.5秒前。理由は後付け。</div></div><div class="card"><div class="ct">100バージョン</div><div class="cb">クリックで選ぶ代理店と、嫌いと言った制作者が最大のスーパーファンだった話。自己申告の罠。</div></div><div class="card"><div class="ct">200回</div><div class="cb">Guinness「Empty Chair」は200回見ても泣ける。繰り返しに耐える話が忘れられなさを作る。</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の発言として引用し、条件（誰が・何を・どう測ったか）を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">約45分／2026-12-15</td><td>セッション長と日付。司会Elliot、登壇Paul Zak</td></tr>
+<tr><td class="num">9.11後／数百万ドル</td><td>国防総省契約が研究起点。行動予測の信号探索</td></tr>
+<tr><td class="num">約80%→約98%／1秒</td><td>行動予測精度の推移、没入指標の算出頻度</td></tr>
+<tr><td class="num">15秒／約6秒</td><td>短い話で注意を引く猶予、YouTubeスキップ判断の例</td></tr>
+<tr><td class="num">25年／9年</td><td>研究歴、ソフトウェア商用提供期間</td></tr>
+<tr><td class="num">100回／数百回／10回目</td><td>良い広告を繰り返し見る回数と、良さが減らないという主張</td></tr>
+<tr><td class="num">3分〜1時間／約50%</td><td>ブランドフィルムの長さ、構成が悪い割合</td></tr>
+<tr><td class="num">約1時間／1970〜80年代</td><td>YetiのKey West映画の長さと題材の年代</td></tr>
+<tr><td class="num">100バージョン×2</td><td>予告編制作者が見た版数、代理店がクリックで選んだ版数</td></tr>
+<tr><td class="num">約21,000人／5人に1人／$20</td><td>広告調査の規模、理由を説明できない割合、足元余裕の追加料金例</td></tr>
+<tr><td class="num">約99%／約0.5秒</td><td>意識外の脳活動割合、決定が意識に先行する時間</td></tr>
+<tr><td class="num">10,000回／1秒に1,000回／15年</td><td>採血回数、脳活動測定頻度、仕組み解明にかかった年数</td></tr>
+</table><div class="judge">QuestPMの判断：前半は計測の数字。後半は事例の数字。どちらも発言者と条件を添えて引用する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（後半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（後半）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">10万ドル級</td><td>戦場に送れない精密測定機械の価格帯</td></tr>
+<tr><td class="num">0〜100／平均約50／75</td><td>没入スコアの尺度、平均、非常に良い体験の水準</td></tr>
+<tr><td class="num">1〜2人／Big Five／4人</td><td>人間規模の物語の人数、性格特性の枠組み、コメディ予告編の出演者数</td></tr>
+<tr><td class="num">10〜15年前／3つの鉄球</td><td>テレビCM中心だった時期、Adidas Boostの実演</td></tr>
+<tr><td class="num">2018年／30秒／65位／80本</td><td>Diet Coke Super Bowl広告の年・長さ・好感度順位・母数。売上は数年ぶりに動いた</td></tr>
+<tr><td class="num">21〜30歳／$5</td><td>Budweiser広告の想定層、行動課題の寄付額例</td></tr>
+<tr><td class="num">200回以上／30・60・90秒／10年前</td><td>Empty Chairの視聴回数、短い話の長さ例、Sadvertising記事の時期</td></tr>
+<tr><td class="num">1割未満</td><td>自社技術と著書への誘導が全体に占める割合（概算）</td></tr></table><div class="judge">QuestPMの判断：全数字は登壇者・司会の発言に基づく。引用時は発言者と測定条件を添え、一般法則として断定しない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">葛藤のない話は、行動を変えない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div><div class="stmt">好かれたかではない。<br>行動が変わったか。</div><div class="rule"></div><div class="support">“Hit me hard, hit me fast, give me something to do.”<br>葛藤で開け、緊張の頂点で呼びかけ、行動で測る。</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Paul Zak／Immersion Neuroscience）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:19.23%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">感情が価値を決める</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">脳は省エネを好む</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">予測精度80%から98%</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">冒頭15秒、スキップ判断6秒</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">CTAは緊張の頂点に置く</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">忘れられないブランドの3条件</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Yetiの1時間フィルム</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">物語は芸術であり科学</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">嫌いと言った本人が最大のファン</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">Clicks ain’t sales</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">脳活動の約99%は意識の外</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">ドーパミンとオキシトシン</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">没入スコア0〜100</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">人間規模の本物の話</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">想定外のスーパーレスポンダー</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">言わずに見せる</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">好感度65位が、最も価値が高かった</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">奇妙なだけでは大失敗する</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">Guinness「Empty Chair」</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">3つの教訓＋1つ</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">QuestPMへの適用</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">全数字リスト（後半）</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
