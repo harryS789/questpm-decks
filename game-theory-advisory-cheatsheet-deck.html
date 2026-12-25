@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>盤面が見えれば、次の一手が決まる — QuestPM Advisory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">ADVISORY ／ GAME THEORY</div>
+<h1>盤面が見えれば、<br>次の一手が決まる</h1>
+<div class="sub-en">ゲーム理論 アドバイザリー・マスターチートシート</div>
+<div class="speaker">Everyday Language（ファウンダーにそのまま使う言葉）× 理論的背景（ノート全理論網羅）<br>Game Theory note「Cheatsheet」タブの詳細スライド化</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:2.86%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="このチートシートの使い方"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — アドバイザリー3原則</div><h2>🎤 口に出すのは日常語。理論名は頭の中の検索タグ</h2><div class="lead">Everyday Language（ファウンダーにそのまま使う言葉）× 理論的背景（ノート全理論網羅）。面談の前・中・言葉選びの3原則。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">面談前の5分</div><div class="rd">第1層の「4つの質問」で、どんなビジネスでも最初の盤面構造を見抜く</div></div><div class="row"><div class="n">2</div><div class="rt">面談中の逆引き</div><div class="rd">ファウンダーの悩みから第2層の「7パターン」を引き、そのまま言える一言で視座を変える</div></div><div class="row"><div class="n">3</div><div class="rt">言葉の使い分け</div><div class="rd">口に出すのはEveryday Language。理論名は頭の中の高速検索タグとしてだけ使う</div></div></div>
+<div class="judge">QuestPMの判断：Competencyは理論名の披露ではなく、日常語の一言で盤面が変わる瞬間に伝わる。Aweは「なぜその一言が効くか」を後から説明できるときに生まれる。</div></div>
+<div class="chrome-section">起 — 使い方</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:5.71%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="3層構造"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 全体像</div><h2>診断（4質問）→ 逆引き（7パターン）→ 応用（3場面）</h2><div class="lead">第1層で盤面を描き、第2層で悩みから引く。第3層は今の時代の頻出場面への応用。付録は事例の例え話索引。</div><div class="cards c2"><div class="card hl"><div class="ct">第1層：4つの質問</div><div class="cb">業種・モデル不問。最初の5分で埋める4つの診断スロット</div></div><div class="card"><div class="ct">第2層：7パターン</div><div class="cb">よくある悩み→そのまま言える一言→理論タグの逆引きマスターガイド</div></div><div class="card"><div class="ct">第3層：3つの応用</div><div class="cb">AIモデル進化リスク／VC・大企業・M&A交渉／マーケットプレイス初期</div></div><div class="card"><div class="ct">付録：事例索引</div><div class="cb">Bump、Posterous、Creative Market、Triplebyteなど6事例の教訓</div></div></div>
+<div class="judge">QuestPMの判断：面談は第1層から入る。悩みが特定できたら第2層へ降りる。順番を逆にすると、症状への処方箋で終わる。</div></div>
+<div class="chrome-section">起 — 全体像</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:8.57%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="4つの質問"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 第1層</div><h2>🎤 どんなビジネスでも、最初の5分で盤面を描く4つの質問</h2><table><tr><th>#</th><th>ファウンダーへの質問</th><th>見抜くポイント</th><th>裏の理論タグ</th></tr><tr><td>Q1</td><td>「うちを使わないとき、お客さんは結局なにで済ませてるの？」</td><td>競合だけでなくExcel・放置・内製まで含めた本当の逃げ道</td><td>G = ⟨I, S, π⟩／外部オプション／情報集合</td></tr><tr><td>Q2</td><td>「相手が本当に一番イヤなこと・怖いことって何？」</td><td>建前のROIではなく、失敗の恐怖・カニバリ・社内政治</td><td>効用関数／Baba Shiv価値式（β₁）／損失回避2倍</td></tr><tr><td>Q3</td><td>「今、相手が『様子見』『内製』『値下げ勝負』のどれに逃げてる？」</td><td>今の悪い均衡と、切り落とすべき相手の選択肢（枝）</td><td>ナッシュ均衡／ゲームの木・剪定／帰納法／5ステップ</td></tr><tr><td>Q4</td><td>「止まってるのは『買う前』？それとも『使い始めてから』？」</td><td>導入判断（不安・COI）か、利用継続（手間・時間・乗換コスト）か</td><td>価値の積分方程式／繰り返しゲーム</td></tr></table>
+<div class="judge">QuestPMの判断：4スロットが埋まらない面談は、まだ盤面が見えていない。提案より先に、この4つを埋める。</div></div>
+<div class="chrome-section">起 — 第1層</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:11.43%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="Q1 本当の逃げ道"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q1</div><h2>🎤 「うちを使わないとき、お客さんは結局なにで済ませてるの？」</h2><div class="lead">競合サービスだけじゃなく、「Excel」「気合い」「何もしないで放置」「自社で作る」まで含めて、本当のライバル（逃げ道）をあぶり出す。</div><div class="cards c2"><div class="card hl"><div class="ct">外部オプション（Outside Option）</div><div class="cb">取引をやめたときに得られる代替の利得。交渉力や真の競合は、機能が似ている会社ではなく「ユーザーの逃げ道」で決まる</div></div><div class="card"><div class="ct">情報集合（Information Sets）</div><div class="cb">今ゲームの木のどこにいるか見えている状態が完全情報、複数ノードの区別がつかない状態が不完全情報。まず誰が何を知り、何が見えていないかを特定する</div></div></div>
+<div class="judge">QuestPMの判断：競合表にExcelと「放置」が載っていない会社は、真の競合をまだ特定できていない。</div></div>
+<div class="chrome-section">承 — Q1</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:14.29%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="ゲームの全体式"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q1</div><h2>市場は自社の行動だけでは決まらない：G = ⟨I, S, π⟩</h2><div class="cards c2"><div class="card"><div class="ct">I：プレイヤー全体</div><div class="cb">自社・競合・顧客・補完者・プラットフォーム・投資家</div></div><div class="card hl"><div class="ct">S：戦略の組み合わせ</div><div class="cb">S = S自社 × S競合 × S顧客。全員の戦略の組み合わせで結果が決まる</div></div><div class="card"><div class="ct">π：全員の利得関数</div><div class="cb">結果（Outcomes）と結果関数、全員の利得。枠組み（Frame）に選好（Preferences）が加わって「ゲーム」になる</div></div><div class="card"><div class="ct">Game-frame</div><div class="cb">どの枠組みで戦っているかの特定が先。枠組みを間違えると、最適化そのものが無駄になる（→パターン⑦メタ・ゲーム）</div></div></div>
+<div class="judge">QuestPMの判断：自社のロードマップだけ見ている議論は、Sの一要素しか見ていない。相手の戦略を入れて初めて盤面になる。</div></div>
+<div class="chrome-section">承 — Q1</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:17.14%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="Q2 本当の恐怖"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q2</div><h2>🎤 「相手が本当に一番イヤなこと・怖いことって何？」</h2><div class="lead">「ROIが上がる」みたいな建前じゃなくて、「導入して失敗したら自分の評価が下がる」「これを真似したら既存の売上が減る」みたいな、人間のリアルな本音を見る。</div><div class="cards c2"><div class="card hl"><div class="ct">効用関数（Utility Function）</div><div class="cb">プレイヤーは金額ではなく、リスク・心理的コスト・社内政治・カニバライゼーション損失を含めた効用を最大化する。相手は自分と同じ評価軸で動かない</div></div><div class="card"><div class="ct">期待効用（Expected Utility）</div><div class="cb">確率で重み付けされた効用。失敗確率が小さくても、恐怖の効用が大きければ相手は動かない</div></div></div>
+<div class="judge">QuestPMの判断：ROI資料で動かない相手は、ROIで判断していない。恐怖の正体を聞くのが先。</div></div>
+<div class="chrome-section">承 — Q2</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="Baba Shiv価値式と損失回避"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q2</div><h2>🎤 痛みは2倍、利益は半分：脳内の利得マトリックスは歪んでいる</h2><div class="lead">ゲーム理論は木の構造を与えるが、末端の利得評価は感情が支配する。</div><div class="cards c2"><div class="card hl"><div class="ct">Baba Shivの価値方程式</div><div class="cb">Value = β₁(E) + β₂(Vb) − β₃(Vc)（E：感情、Vb：便益、Vc：コスト）。B2Bや重要決断ほど感情の重みβ₁が非論理的に大きくなる</div></div><div class="card"><div class="ct">No one gets fired for buying an IBM</div><div class="cb">FUD（恐怖・不確実性・疑念）の回避が購入理由になる典型。安全な選択は感情の利得</div></div><div class="card hl"><div class="ct">損失回避性（Loss Aversion）</div><div class="cb">Pain（痛み・損失）は2倍（2.0×）に増幅され、Gain（利益）は半分（0.5×）に割り引かれる</div></div><div class="card"><div class="ct">使い方</div><div class="cb">「得られる利益」より「放置すると失うもの」を2倍の重みで語る（→パターン③COI）</div></div></div>
+<div class="judge">QuestPMの判断：提案書の便益欄を厚くするより、相手の恐怖を1つ消す証拠を出す方が効く。</div></div>
+<div class="chrome-section">承 — Q2</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:22.86%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="Q3 逃げ道の枝"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q3</div><h2>🎤 「今、相手が『様子見』『自社で作る』『値下げ勝負』のどれに逃げてる？」</h2><div class="lead">どの逃げ道を塞げば、相手が「もううちを選ぶしかないよね」ってなるかを考える。</div><div class="cards c2"><div class="card hl"><div class="ct">戦略の厳密な定義</div><div class="cb">単発の行動（Action）ではなく、相手や市場の動きに応じた条件付きの完全計画（Complete Contingent Plan／If-Thenルール）。ポジション・課金・条件付き対応の全体</div></div><div class="card"><div class="ct">展開型ゲームと刈り込み（Pruning）</div><div class="cb">相手の脳内にある分岐点（ノード）と選択肢（ブランチ）から、自社に不都合な枝（買わない・後回し・コピーして潰す）の期待効用をマイナスにして切り落とさせる</div></div><div class="card"><div class="ct">ナッシュ均衡</div><div class="cb">お互いが相手の戦略を所与としたときの最適反応（Best Reply）の組。価格競争のような「悪いナッシュ均衡」を避け、自社有利な「良いナッシュ均衡」へ誘導する</div></div></div>
+<div class="judge">QuestPMの判断：値下げ勝負は悪い均衡への自発的な移動。相手の枝を切る設計が先で、価格は最後。</div></div>
+<div class="chrome-section">承 — Q3</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:25.71%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="帰納法と5ステップ均衡設計"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q3</div><h2>🎤 最強の均衡設計は5ステップ</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">効用関数の真の変数特定</div><div class="rd">相手が本当に最大化しているものを見抜く（Q2）</div></div><div class="row"><div class="n">2</div><div class="rt">スクリーニング</div><div class="rd">相手のタイプを暴く仕組みを入れる</div></div><div class="row"><div class="n">3</div><div class="rt">競合の厳密に支配される戦略の設計</div><div class="rd">相手にとって「戦う」が常に損になる盤面を作る</div></div><div class="row"><div class="n">4</div><div class="rt">Costly Signalで分離均衡</div><div class="rd">偽物に真似できないコストで本物と分ける</div></div><div class="row"><div class="n">5</div><div class="rt">コミットメントで均衡固定</div><div class="rd">自ら退路を断つことで相手の枝を切り、均衡を固定する</div></div></div><div class="small">後方帰納法：望ましい最終市場構造から逆算して今の一手を決める。部分ゲーム完全均衡＝どの途中経過から見ても合理的。実行できない空威張り（Incredible Threat）は排除。前向き帰納法＝戦略的コミットメントで相手の解釈を変える。</div>
+<div class="judge">QuestPMの判断：5ステップは順番に意味がある。効用変数を特定せずにシグナルを打っても、相手の枝は切れない。</div></div>
+<div class="chrome-section">承 — Q3</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:28.57%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="Q4 買う前か、使い始めてからか"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q4</div><h2>🎤 「止まってるのは『買う前』？それとも『使い始めてから』？」</h2><div class="lead">買う前なら「不安を消すこと・放置するとヤバいと気づかせること」が足りない。使い始めてから離れるなら、「使うのが面倒・効果が出るまでが遅い」のが原因。</div><div class="cards c2"><div class="card"><div class="ct">購入の瞬間（Decision）</div><div class="cb">未来の価値を一括予測する足し算モデル（Baba Shiv）。感情β₁が支配する</div></div><div class="card hl"><div class="ct">利用期間（Experience）</div><div class="cb">毎秒・毎日（dt）の中で「便益 ÷（Effort＋Time）」のレートを無意識に計算し続ける積分モデル</div></div></div>
+<div class="judge">QuestPMの判断：解約理由を聞く前に、止まっている場所が「前」か「後」かを分ける。処方が正反対になる。</div></div>
+<div class="chrome-section">承 — Q4</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:31.43%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="価値の積分方程式と繰り返しゲーム"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Q4</div><h2>🎤 分母をゼロに近づけると、瞬間価値は無限大に発散する</h2><div class="lead">プロダクト価値の積分方程式（The Product Value Integral）：利用中の価値レート＝便益 ÷（Effort＋Time）。</div><div class="cards c2"><div class="card hl"><div class="ct">分母ゼロ＝Aha! moment</div><div class="cb">認知負荷とTime to Valueをゼロに近づけるほど瞬間価値は無限大（Aha! moment）に発散する</div></div><div class="card"><div class="ct">1回限り vs 繰り返しゲーム</div><div class="cb">SaaSや継続課金は繰り返しゲーム。毎期のレートが外部オプションを上回り続ける必要がある</div></div><div class="card"><div class="ct">協調が最適反応になる構造</div><div class="cb">スイッチングコストで「裏切り（解約＝Defect）」より「協調（継続＝Cooperate）」が最適反応になる構造を作る</div></div><div class="card"><div class="ct">積分区間を伸ばす</div><div class="cb">Onboarding → Churn/EOLの区間を未来へ伸ばすことが、継続課金の本質</div></div></div>
+<div class="judge">QuestPMの判断：機能追加（分子）より手間と待ち時間（分母）を削る方が、価値レートへの効きが大きい。</div></div>
+<div class="chrome-section">承 — Q4</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:34.29%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="7パターン早見表"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 第2層</div><h2>悩みから10秒で引く：7パターン逆引き早見表</h2><table><tr><th>悩み（症状）</th><th>そのまま言える一言</th><th>開く理論タグ</th></tr><tr><td>① 機能・ロードマップ迷子</td><td>「競合が3ヶ月で真似したあとでも勝てる？」「機能を足すより手間を半分にできない？」</td><td>反応後均衡／4分類／IDSDS／パレート優位／混合戦略</td></tr><tr><td>② 大企業・PFが怖い</td><td>「大企業が真似したとき、大企業自身の本業が痛くなるポイントはどこ？」</td><td>柔道戦略／カニバリ誘発／厳密に支配される戦略／後攻優位</td></tr><tr><td>③ 大企業顧客・PoC・特注地獄</td><td>「失敗してもクビにならない証拠ある？」「放置の損を見せた？」「相手にもコスト出させた？」</td><td>双方向不完備情報／Costly Signal／Type1→2／COI・OC／Screening</td></tr><tr><td>④ 欲しいと言うのに売れない</td><td>「言葉以外に時間や社内調整を使ってくれた？」「完成品を見せて評論家にしてない？」</td><td>Cheap Talk／メカニズムデザイン／クラーク税の共創訳／IKEA効果</td></tr><tr><td>⑤ マケプレ・PLGが回らない</td><td>「片方だけ頑張っても意味がない構造になってない？」「みんな乗る空気どう作る？」</td><td>調整ゲーム／共通知識／繰り返しゲームの裏切り</td></tr><tr><td>⑥ 社内対立・VC調達後のブレ</td><td>「営業が特注を取るのは今の評価で一番トクだからでは？」「調達で勝ち方が変わってない？」</td><td>囚人のジレンマ／ピボタル課税／プリンシパル＝エージェント</td></tr><tr><td>⑦ 市場選び・ピボット迷子</td><td>「想定外なのに客が勝手にハマってる裏技は？」「今の戦いで捨ててる機会のほうが大きくない？」</td><td>メタ・ゲーム／アノマリー逆算／プーリング均衡／AGM信念改訂</td></tr></table>
+<div class="judge">QuestPMの判断：相談を受けたら、まずこの表でパターンを特定する。理論の裏付けは次のスライドから。</div></div>
+<div class="chrome-section">転 — 第2層</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:37.14%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="① 何の機能から作ればいいか迷ってる／競合に機能で負けてる"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ① 機能迷子</div><h2>🎤 「それ、競合が3ヶ月で真似してきたあとでも、うちが勝てる？」「新しい機能を足すより、お客さんの手間を半分にするほうが効かない？」</h2><div class="lead">次に一緒に考えること：追いつくだけの機能はやめて、真似されても残る強みか、とにかくラクになる体験に絞る。</div><div class="cards c2"><div class="card hl"><div class="ct">反応後均衡と3つの戦略的問い</div><div class="cb">「自社が動く→競合が返す→顧客が学習する」が一巡したあとの安定点で見る。施策は勝ち筋／必要条件／消耗戦／土俵変更の4類型で判定</div></div><div class="card"><div class="ct">優勢戦略（Dominant Strategy）</div><div class="cb">競合が何をしても常にプラスになる手：導入の速さ、既存ワークフロー埋め込み、独自データ、スイッチングコスト上昇</div></div></div>
+<div class="judge">QuestPMの判断：機能表の比較は盤面の半分しか見ていない。反応後均衡で見ると、消耗戦の機能は作る前に止められる。</div></div>
+<div class="chrome-section">転 — ① 機能迷子</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="① 何の機能から作ればいいか迷ってる／競合に機能で負けてる（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ① 機能迷子 理論的背景</div><h2>① 機能迷子の理論的背景</h2><div class="cards c2"><div class="card"><div class="ct">IDSDSと合理化可能戦略</div><div class="cb">競合がどう動こうと絶対に勝てない機能や市場を初期段階で冷酷に削ぎ落とし、勝率のある選択肢だけに集中</div></div><div class="card"><div class="ct">パレート優位</div><div class="cb">既存ユーザーのシンプルさを犠牲にして新規を取るのはパレート改善ではない。誰も損せず全体が上がるアップデートを探す</div></div><div class="card hl"><div class="ct">ロードマップ4分類ポートフォリオ</div><div class="cb">①Dominant（生命線）②Coordination（期待を揃えるBizDevとセット）③Reputational（競合の参入意欲を折るコストのかかるシグナル）④Fragile（脆弱：ノイズで崩壊。Robustに設計し直すかDrop）</div></div><div class="card"><div class="ct">混合戦略／行動戦略</div><div class="cb">1つの巨大機能に100%賭ける純粋戦略ではなく、確率分布的にリソース配分しA/Bテストで不確実性を管理</div></div><div class="card"><div class="ct">プーリング均衡の回避</div><div class="cb">競合の足りない機能を埋めるだけの開発は、違いが見えなくなる同質化（プーリング均衡）に陥る</div></div></div>
+<div class="judge">QuestPMの判断：機能表の比較は盤面の半分しか見ていない。反応後均衡で見ると、消耗戦の機能は作る前に止められる。</div></div>
+<div class="chrome-section">転 — ① 機能迷子</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:42.86%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="② 大企業に真似されて潰されそう／大手プラットフォームが怖い"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ② 大企業が怖い</div><h2>🎤 「大企業がうちを真似しようとしたとき、大企業自身の本業が痛くなるポイントってどこ？」</h2><div class="lead">次に一緒に考えること：金と人の勝負から降りる。大企業が同じことをすると「今の高いプランが売れなくなる」「代理店が怒る」みたいな、相手が動きにくい場所で戦う。</div><div class="cards c2"><div class="card hl"><div class="ct">柔道戦略（Judo Economics）</div><div class="cb">資金力の絶対額勝負から降り、大企業の「守るべき既存収益の大きさ」を弱点に反転させる</div></div><div class="card"><div class="ct">非対称な機会費用</div><div class="cb">狭いニッチを低単価・PLGで攻めると、大企業が対抗したときに既存の高単価顧客が流出するカニバリのジレンマが起きる</div></div></div>
+<div class="judge">QuestPMの判断：「大企業が来たら終わり」は盤面の読み不足。相手の機会費用を大きくする場所を選べば、放置が相手の最適反応になる。</div></div>
+<div class="chrome-section">転 — ② 大企業が怖い</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:45.71%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="② 大企業に真似されて潰されそう／大手プラットフォームが怖い（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ② 大企業が怖い 理論的背景</div><h2>② 大企業が怖いの理論的背景</h2><div class="cards c2"><div class="card hl"><div class="ct">厳密に支配される戦略の強制</div><div class="cb">大企業にとって「コピーして潰す（Fight）」の期待効用が「放置する（Accommodate）」を常に下回る盤面を作る（例：Creative Market vs ThemeForest）</div></div><div class="card"><div class="ct">イノベーションのジレンマの再解釈</div><div class="cb">大企業が合理的に計算した結果「無視する」というナッシュ均衡を選ばざるを得ない構造</div></div><div class="card hl"><div class="ct">プラットフォームの罠</div><div class="cb">PF上の単なる1機能に留まると、後攻の選択権を持つ巨大PFに自社開発で潰される（例：Bump vs Apple AirDrop、Heysan）</div></div><div class="card"><div class="ct">後攻優位と逐次合理性</div><div class="cb">後から動ける側が有利。PFが自社を潰すことを非合理にする防壁（Moat）が必須</div></div><div class="card"><div class="ct">防壁の作り方</div><div class="cb">業務フロー埋め込み、独自データ、SLA引き受けなど、PFが真似すると自社の本業が痛くなる要素（→第3層①AIモデル進化）</div></div></div>
+<div class="judge">QuestPMの判断：「大企業が来たら終わり」は盤面の読み不足。相手の機会費用を大きくする場所を選べば、放置が相手の最適反応になる。</div></div>
+<div class="chrome-section">転 — ② 大企業が怖い</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:48.57%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="③ 大企業が買ってくれない／無料トライアルや特注ばかり頼まれる"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ③ PoC・特注地獄</div><h2>🎤 「担当者が『これで失敗してもクビにならない』って安心できる証拠、出せてる？」「今やらないと半年後にいくら損するか、数字で見せてる？」「無料PoCの前に、相手にも何かコスト出してもらった？」</h2><div class="lead">次に一緒に考えること：凄さを見せる前に、まず安心（セキュリティ認証・保証・いつでも辞められる仕組み）を出す。特注は断る線を決め、本気のお客さんだけ見分けるために有償PoCや事前合意を入れる。</div><div class="cards c2"><div class="card hl"><div class="ct">双方向の不完備情報</div><div class="cb">こちらが顧客の本気度を知らないだけでなく、大企業も「このスタートアップは潰れないか・本物か（High/Low Type）」を知らない状態から始まる</div></div><div class="card hl"><div class="ct">Costly Signalと分離均衡</div><div class="cb">口約束はチープトーク。偽物に真似できないコスト（SOC2 Type2／ISO27001の早期取得、ペナルティ付きSLA、データ移行の完全自由化）で疑念の分岐を焼き払う</div></div></div>
+<div class="judge">QuestPMの判断：無料PoCは相手のタイプを暴かない。相手にもコストを出させることが、スクリーニングであり分離均衡の入口。</div></div>
+<div class="chrome-section">転 — ③ PoC・特注地獄</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:51.43%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="③ 大企業が買ってくれない／無料トライアルや特注ばかり頼まれる（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ③ PoC・特注地獄 理論的背景</div><h2>③ PoC・特注地獄の理論的背景</h2><div class="cards c2"><div class="card"><div class="ct">信念の更新（Bayesian Updating）</div><div class="cb">リリース・仕様・価格変更は「市場が自社のタイプとしてどう解釈を更新するか（prior → new evidence → posterior）」まで含めて設計する。完全ベイズ均衡</div></div><div class="card"><div class="ct">Type 1 → Type 2の逐次ゲーム</div><div class="cb">脳はまず「安全か？（Type 1：防衛）」を判定し、安心にならない限り「面白いか？（Type 2：探索）」に進まない。見慣れたUIと社会的証明が先</div></div><div class="card hl"><div class="ct">COIとOC×損失回避2倍</div><div class="cb">「後回し（Wait）」の枝をCOI（半年遅れると競合に〇億円奪われる）で切り、「自社開発（Build）」の枝をOC（コア事業の利益が失われる）で切る。損失回避2倍を掛け「何もしないことこそ最大の恐怖」の盤面を作る</div></div><div class="card"><div class="ct">スクリーニング（Screening）</div><div class="cb">有償PoCや本番導入条件の事前合意で相手のタイプを暴く</div></div><div class="card hl"><div class="ct">強い一貫性（Reputation Effect）</div><div class="cb">「1億円積まれても個別カスタマイズ（SIer化）はやらない」と退路を断つ。「揺さぶれば曲がる会社」という悪い評判（チェーンストア・パラドックス）を防ぐ</div></div></div>
+<div class="judge">QuestPMの判断：無料PoCは相手のタイプを暴かない。相手にもコストを出させることが、スクリーニングであり分離均衡の入口。</div></div>
+<div class="chrome-section">転 — ③ PoC・特注地獄</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:54.29%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="④ インタビューでは「欲しい」と言われたのに売れない／値付けに迷う"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ④ 欲しいのに売れない</div><h2>🎤 「お客さん、『いいね！』って言葉以外に、時間とか社内調整を実際に使ってくれた？」「最初から完成品を見せて、評論家にさせてない？」</h2><div class="lead">次に一緒に考えること：あえてラフな試作品を見せて「一緒に作りましょう」と巻き込む。口約束を信じず、ミーティング時間・仮予約・ボタンクリックみたいな行動で本気度を見る。</div><div class="cards c2"><div class="card hl"><div class="ct">Cheap Talk vs Costly Signal</div><div class="cb">コストゼロの回答や無料登録・DL数は虚栄の指標（例：Bumpの1.5億DL、Loopt、FutureAdvisorの無料ツール）。時間やお金を払う行動（コホート定着率・課金）だけを真の指標にする</div></div><div class="card"><div class="ct">メカニズムデザインとインセンティブ両立性</div><div class="cb">正直に真の支払許容額（WTP）を申告することが本人にとっての支配戦略になる制度設計（例：Vickrey Auction／セカンドプライス・オークション）</div></div></div>
+<div class="judge">QuestPMの判断：「欲しい」の言葉はコストゼロ。時間・社内調整・予算のトレードオフという痛みを伴う行動だけが需要の証拠。</div></div>
+<div class="chrome-section">転 — ④ 欲しいのに売れない</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:57.14%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="④ インタビューでは「欲しい」と言われたのに売れない／値付けに迷う（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ④ 欲しいのに売れない 理論的背景</div><h2>④ 欲しいのに売れないの理論的背景</h2><div class="cards c2"><div class="card hl"><div class="ct">クラーク税の「共創」翻訳</div><div class="cb">自分の発言が結果を変える（ピボタル）場合に痛み（クラーク税）を課して嘘を封じる理論を、現金の代わりに4つへ翻訳：①時間・労力の投資要求 ②デザインパートナー制度＆条件付きLOI ③Painted Door／Fake Doorテスト ④予算トレードオフ質問（どの既存ツールを削るか）</div></div><div class="card hl"><div class="ct">IKEA効果（Baba Shiv）</div><div class="cb">完成品を見せると人は粗を探す評論家になるが、粗削りなプロトタイプで助言を求めると時間と知見を投資し、効用関数に「自分が育てた愛着（感情利得E）」が追加される。買い手から共犯者（Co-owner）へタイプ変更が起きる</div></div></div>
+<div class="judge">QuestPMの判断：「欲しい」の言葉はコストゼロ。時間・社内調整・予算のトレードオフという痛みを伴う行動だけが需要の証拠。</div></div>
+<div class="chrome-section">転 — ④ 欲しいのに売れない</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑤ マーケットプレイスや紹介・連携がうまく回らない"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑤ マケプレが回らない</div><h2>🎤 「片方だけ頑張っても意味がない状態になってない？『どうせみんなも乗るはず』って空気、どう作る？」</h2><div class="lead">次に一緒に考えること：機能を作って待つだけじゃ動かない。「あそこも参加してるならうちも乗ろう」と思わせるための営業や提携をセットで仕込む。</div><div class="cards c2"><div class="card hl"><div class="ct">調整ゲーム（Coordination Game）</div><div class="cb">「男女の戦い」「鹿狩りゲーム」のように、足並みを揃えて初めて巨大な利得が生まれ、片方だけでは利得ゼロになる構造（API公開、マーケットプレイス、サードパーティ連携）</div></div><div class="card hl"><div class="ct">共通知識（Common Knowledge）</div><div class="cb">個人の知識 → 相互知識 → 共通知識（全員が知っていることを全員が知っている状態）。機能リリースと同時に「他社もこれに乗る」という市場の共有知識を作るマーケティング・アライアンスが不可欠</div></div></div>
+<div class="judge">QuestPMの判断：マケプレは機能の問題ではなく調整の問題。共通知識を作る営業・提携が、リリースと同格の仕事。</div></div>
+<div class="chrome-section">転 — ⑤ マケプレが回らない</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:62.86%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑤ マーケットプレイスや紹介・連携がうまく回らない（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑤ マケプレが回らない 理論的背景</div><h2>⑤ マケプレが回らないの理論的背景</h2><div class="cards c2"><div class="card hl"><div class="ct">繰り返しゲームの「裏切り」の致命傷</div><div class="cb">金融や人材など信頼が利得基盤の市場では、コンプライアンス違反やプライバシー流出を一度でも行うと、相手は二度と協力せずゲームオーバーになる（例：LendUp、Triplebyte）</div></div><div class="card"><div class="ct">メカニズム再設計によるピボット</div><div class="cb">熱量は高いがお金を払わないコミュニティから、価値提供と支払いが直結するマーケットプレイスへ利得構造を修正した成功例（COLOURlovers → Creative Market）</div></div></div>
+<div class="judge">QuestPMの判断：マケプレは機能の問題ではなく調整の問題。共通知識を作る営業・提携が、リリースと同格の仕事。</div></div>
+<div class="chrome-section">転 — ⑤ マケプレが回らない</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:65.71%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑥ 営業と開発が揉める／資金調達してから方針がブレた"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑥ 社内対立・調達後ブレ</div><h2>🎤 「営業が特注を取ってくるのって、今の評価の仕組みだとそれが一番トクだからじゃない？」「今回の資金調達で、ゲームの勝ち方そのものが変わってない？」</h2><div class="lead">次に一緒に考えること：根性論や説得じゃなくて、評価ルールや例外の期限を変える。VCから大きく調達したら「堅実に黒字」から「超スピード成長」へルールが変わる前提で戦略を見直す。</div><div class="cards c2"><div class="card hl"><div class="ct">囚人のジレンマ</div><div class="cb">各部門の個別合理性（営業＝四半期売上のための特注、PM＝短期機能追加、開発＝保守性重視）が、会社全体の全体最適を壊し共倒れの均衡を生む</div></div><div class="card hl"><div class="ct">社内メカニズムデザインとピボタル課税</div><div class="cb">正しい行動が最適反応になるよう評価制度（売上だけでなくplatform reuseやadoptionを評価）や例外の期限付きルールを直す。「反対で他部署が失う機会損失をあなたの予算から補填しても反対しますか？」はピボタル・メカニズムの社内応用</div></div></div>
+<div class="judge">QuestPMの判断：部門対立は人の問題ではなく利得表の問題。評価ルールを変えれば、最適反応が変わる。</div></div>
+<div class="chrome-section">転 — ⑥ 社内対立・調達後ブレ</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:68.57%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑥ 営業と開発が揉める／資金調達してから方針がブレた（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑥ 社内対立・調達後ブレ 理論的背景</div><h2>⑥ 社内対立・調達後ブレの理論的背景</h2><div class="cards c2"><div class="card"><div class="ct">プリンシパル＝エージェント問題</div><div class="cb">依頼人（VC）と代理人（起業家/CPO）の目的のズレ</div></div><div class="card hl"><div class="ct">資金調達によるゲーム変更</div><div class="cb">巨額のVC資金を入れると勝利条件（Payoff matrix）が「持続可能な利益」から「IPO規模の超成長か死か」へ強制変更される（例：Triplebyte、Optimizely）</div></div><div class="card"><div class="ct">共通知識化の道具</div><div class="cb">客観的数値化と経営陣の共通知識化（Product Principles／QBR／Decision Memo）が鍵</div></div></div>
+<div class="judge">QuestPMの判断：部門対立は人の問題ではなく利得表の問題。評価ルールを変えれば、最適反応が変わる。</div></div>
+<div class="chrome-section">転 — ⑥ 社内対立・調達後ブレ</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:71.43%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑦ そもそも今の市場で合ってるか分からない／ピボットすべき？"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑦ 市場選び・ピボット</div><h2>🎤 「こっちが想定してないのに、お客さんが勝手にハマって使い込んでる裏技ってない？」「今の戦いに勝ったとしても、捨ててる別のチャンスのほうが大きくない？」</h2><div class="lead">次に一緒に考えること：似たサービスと比べるのをやめて、「お客さんが一番時間やお金を使ってる行動」から、本当に出るべき土俵を見直す。</div><div class="cards c2"><div class="card hl"><div class="ct">メタ・ゲーム</div><div class="cb">どのゲームをプレイするかを選ぶゲーム。間違った競争の枠組みで完璧に戦うのが最も致命的（例：PosterousはTumblrを競合と誤認してブログ機能に注力し、モバイル写真共有市場をInstagramに奪われた）</div></div><div class="card hl"><div class="ct">ゲーム盤バリデーションの4原則</div><div class="cb">①アノマリー（想定外の熱量・コスト＝Costly Signal）から真の効用関数を逆算 ②機能類似ではなく真の外部オプションから競合を再特定 ③今の戦いに勝つことの機会費用を冷酷に計算 ④プーリング均衡（同質化）に落ちていないか検証</div></div></div>
+<div class="judge">QuestPMの判断：ピボット判断は「今の戦いの勝率」ではなく「捨てている別ゲームの利得」との比較。アノマリーが盤面の誤りを示す。</div></div>
+<div class="chrome-section">転 — ⑦ 市場選び・ピボット</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:74.29%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="⑦ そもそも今の市場で合ってるか分からない／ピボットすべき？（理論）"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑦ 市場選び・ピボット 理論的背景</div><h2>⑦ 市場選び・ピボットの理論的背景</h2><div class="cards c2"><div class="card"><div class="ct">信念の更新（Bayesian Updating）</div><div class="cb">予想の範囲内の新情報はベイズ更新で確率を調整する</div></div><div class="card hl"><div class="ct">信念の改訂（AGM Belief Revision）</div><div class="cb">確率ゼロだと思っていた完全に予想外の出来事が起きたときは、過去の前提そのものを論理的に再構築してピボットする</div></div></div>
+<div class="judge">QuestPMの判断：ピボット判断は「今の戦いの勝率」ではなく「捨てている別ゲームの利得」との比較。アノマリーが盤面の誤りを示す。</div></div>
+<div class="chrome-section">転 — ⑦ 市場選び・ピボット</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:77.14%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="応用① AIモデル進化リスク"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 第3層 応用①</div><h2>🎤 「次のGPTやGeminiが賢くなったら、うちのプロダクトは死ぬ？それとも逆に強くなる？」</h2><div class="lead">プラットフォームの罠（逐次ゲームの後攻優位）とDominant Strategyの現代版。</div><div class="cards c2"><div class="card"><div class="ct">Fragile（薄いラッパー）</div><div class="cb">モデル進化で消える。PFの後攻優位に潰される構造（パターン②と同型）</div></div><div class="card hl"><div class="ct">Dominant（追い風にできる）</div><div class="cb">業務フロー埋め込み・独自データ・SLA引き受けで、モデルが賢くなるほど強くなる</div></div></div>
+<div class="judge">QuestPMの判断：AIプロダクトの審査は「モデルが2倍賢くなった世界で、優位が残るか」の1問から始める。</div></div>
+<div class="chrome-section">結 — 第3層</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="応用② 交渉"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 第3層 応用②</div><h2>🎤 「もしこの話が流れたら、次の選択肢はある？交渉の強さは『断れるカード』の数で決まるよ」</h2><div class="lead">外部オプション（Outside Option／BATNA）と強い一貫性（Strong Consistency）。VC・大企業・M&A交渉の場面。</div><div class="cards c2"><div class="card hl"><div class="ct">交渉力の正体</div><div class="cb">説得力ではなく「降りたときの利得」と「揺さぶっても崩れないコミットメント」で決まる</div></div><div class="card"><div class="ct">断れるカードを増やす</div><div class="cb">交渉の前に外部オプションを育てることが、交渉そのものより効く</div></div></div>
+<div class="judge">QuestPMの判断：交渉テーブルで強くなる方法は、テーブルに着く前に決まっている。BATNA作りが先。</div></div>
+<div class="chrome-section">結 — 第3層</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:82.86%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="応用③ マケプレ初期"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 第3層 応用③</div><h2>🎤 「どっち側を無料・優遇すれば、もう片方が勝手に来る？」</h2><div class="lead">調整ゲームの非対称ブートストラップ。マーケットプレイス初期の設計。</div><div class="cards c2"><div class="card hl"><div class="ct">非対称ブートストラップ</div><div class="cb">どちらの側を無料・優遇すれば、もう片方が勝手に来るかを設計する</div></div><div class="card"><div class="ct">中抜き防止のメカニズム</div><div class="cb">出会ったあとに「直接取引」されない仕組み：決済・保証・評価履歴によるスイッチングコストで、ディスインターミディエーションとマルチホーミングを防ぐ</div></div></div>
+<div class="judge">QuestPMの判断：マケプレの初期設計は「集める側」と「留める仕組み」の2点セット。片方だけでは回らない。</div></div>
+<div class="chrome-section">結 — 第3層</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:85.71%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="事例索引1"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 付録 事例クイック索引</div><h2>🎤 理論より「あの会社もこれで失敗した」の一言が速い</h2><table><tr><th>事例</th><th>起きたこと</th><th>ゲーム理論の教訓</th></tr><tr><td>Bump／Heysan</td><td>1.5億DLを誇るも、Apple（AirDrop）等のPF標準機能に吸収された</td><td>プラットフォームの罠（後攻優位）＋DL数というチープトークの罠</td></tr><tr><td>Loopt／FutureAdvisor</td><td>無料登録や40億ドル分の無料資産分析は伸びたが、有料転換しなかった</td><td>チープトーク vs コストのかかるシグナル（真のWTPを引き出すメカニズム不在）</td></tr><tr><td>Posterous</td><td>Tumblrを競合と誤認してブログ開発に注力し、写真共有市場をInstagramに奪われた</td><td>メタ・ゲームの敗北（真の効用関数・外部オプション誤認＋プーリング均衡）</td></tr></table>
+<div class="judge">QuestPMの判断：事例は理論タグとセットで覚える。面談では事例を言い、理論名は言わない。</div></div>
+<div class="chrome-section">結 — 付録</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:88.57%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="事例索引2"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 付録 事例クイック索引</div><h2>勝ち事例と、信頼を失う事例</h2><table><tr><th>事例</th><th>起きたこと</th><th>ゲーム理論の教訓</th></tr><tr><td>Creative Market vs ThemeForest</td><td>コミュニティ（COLOURlovers）から転身し、非独占＋倍の報酬率で王者に勝利</td><td>メカニズム再設計の成功＋王者に厳密に支配される戦略（カニバリ）を強制</td></tr><tr><td>Triplebyte／Optimizely</td><td>持続可能な収益モデルに巨額VC資金を入れ、無理な成長を追って品質・信頼が崩壊</td><td>プリンシパル＝エージェント問題（資金調達による勝利条件の変更）</td></tr><tr><td>LendUp／Triplebyte</td><td>コンプライアンス違反やプライバシー流出で市場の信頼を失った</td><td>繰り返しゲームにおける「裏切り（Defect）」による永久追放</td></tr></table>
+<div class="judge">QuestPMの判断：Creative Marketの「倍の報酬率」は価格競争ではなく、王者にとって対抗が支配される戦略になる設計。</div></div>
+<div class="chrome-section">結 — 付録</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:91.43%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="全数字リスト"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字リスト</div><h2>このチートシートの全数字</h2><div class="lead">数字は少ない。価値は判断の型にある。</div><table><tr><th>数字</th><th>文脈</th></tr><tr><td>5分</td><td>面談前：第1層4質問で盤面を描く時間</td></tr><tr><td>10秒</td><td>悩みから7パターン早見表を引く時間</td></tr><tr><td>4質問／7パターン／3応用／6事例</td><td>チートシートの3層＋付録の構成</td></tr><tr><td>2.0×／0.5×</td><td>損失回避：Painは2倍に増幅、Gainは半分に割引</td></tr><tr><td>5ステップ</td><td>最強の均衡設計（効用特定→スクリーニング→支配戦略設計→分離均衡→均衡固定）</td></tr><tr><td>3ヶ月</td><td>競合が機能を真似してくるまでの想定（パターン①の一言）</td></tr><tr><td>手間を半分</td><td>機能追加より分母（Effort）削減の目安（パターン①）</td></tr><tr><td>100%</td><td>1機能に全賭けする純粋戦略の回避（混合戦略）</td></tr><tr><td>半年／〇億円</td><td>COI：半年遅れると競合に奪われる額を数字で見せる（パターン③）</td></tr><tr><td>1億円</td><td>積まれてもSIer化しない、強い一貫性の例（パターン③）</td></tr><tr><td>SOC2 Type2／ISO27001</td><td>Costly Signalの具体例（パターン③）</td></tr><tr><td>1.5億DL</td><td>Bumpのダウンロード数（チープトークの罠）</td></tr><tr><td>40億ドル分</td><td>FutureAdvisorの無料資産分析額（有料転換せず）</td></tr><tr><td>倍の報酬率</td><td>Creative MarketがThemeForestに勝った条件</td></tr></table>
+<div class="judge">QuestPMの判断：数字の少なさ自体が情報。このシートは計測ではなく、盤面の読み方を揃えるための道具。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:94.29%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide content" data-title="トーク素材リスト"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 アドバイザリー場面でそのまま言える一言集</h2><div class="rows"><div class="row"><div class="n">Q1</div><div class="rt">逃げ道</div><div class="rd">「うちを使わないとき、お客さんは結局なにで済ませてるの？」</div></div><div class="row"><div class="n">Q2</div><div class="rt">恐怖</div><div class="rd">「相手が本当に一番イヤなこと・怖いことって何？」</div></div><div class="row"><div class="n">Q3</div><div class="rt">枝</div><div class="rd">「今、相手が『様子見』『内製』『値下げ勝負』のどれに逃げてる？」</div></div><div class="row"><div class="n">Q4</div><div class="rt">前か後か</div><div class="rd">「止まってるのは『買う前』？それとも『使い始めてから』？」</div></div><div class="row"><div class="n">①</div><div class="rt">機能</div><div class="rd">「競合が3ヶ月で真似したあとでも勝てる？」</div></div><div class="row"><div class="n">②</div><div class="rt">柔道</div><div class="rd">「大企業が真似したとき、大企業自身の本業が痛くなるポイントはどこ？」</div></div><div class="row"><div class="n">③</div><div class="rt">安心</div><div class="rd">「失敗してもクビにならない証拠ある？」</div></div><div class="row"><div class="n">④</div><div class="rt">本気度</div><div class="rd">「言葉以外に時間や社内調整を使ってくれた？」</div></div><div class="row"><div class="n">⑤</div><div class="rt">調整</div><div class="rd">「みんな乗る空気、どう作る？」</div></div><div class="row"><div class="n">⑥</div><div class="rt">評価</div><div class="rd">「営業が特注を取るのは今の評価で一番トクだからでは？」</div></div><div class="row"><div class="n">⑦</div><div class="rt">盤面</div><div class="rd">「想定外なのに客が勝手にハマってる裏技は？」</div></div></div>
+<div class="judge">QuestPMの判断：一言は質問の形で置く。答えを言うより、相手の盤面認識が変わる問いがCompetencyを示す。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:97.14%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+<section class="slide statement" data-title="締め"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="chrome-title">盤面が見えれば、次の一手が決まる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 締め</div>
+<div class="stmt">口に出すのは日常語。<br>頭の中では、盤面全体が見えている。</div>
+<div class="rule"></div>
+<div class="support">4つの質問で盤面を描き、7パターンで悩みを引き、事例で一瞬で伝える。理論名は検索タグとしてだけ使う。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">結 — 締め</div><div class="chrome-note">出典：Game Theory note「Cheatsheet」タブ（Harryのドキュメント）／理論名は検索タグ、口に出すのはEveryday Language</div><div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:25.00%"></div><div class="tick" style="left:50.00%"></div><div class="tick" style="left:75.00%"></div></div></section>
+</div></div>
+<div id="nav"><button id="prev">←</button><span class="counter" id="counter"></span><button id="next">→</button><button id="list">一覧</button><span class="ntitle" id="ntitle"></span></div>
+<div id="overview"><h3>スライド一覧（35枚）</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">このチートシートの使い方</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">3層構造</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">4つの質問</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">Q1 本当の逃げ道</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">ゲームの全体式</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">Q2 本当の恐怖</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Baba Shiv価値式と損失回避</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">Q3 逃げ道の枝</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">帰納法と5ステップ均衡設計</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">Q4 買う前か、使い始めてからか</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">価値の積分方程式と繰り返しゲーム</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">7パターン早見表</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">① 何の機能から作ればいいか迷ってる／競合に機能で負けてる</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">① 何の機能から作ればいいか迷ってる／競合に機能で負けてる（理論）</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">② 大企業に真似されて潰されそう／大手プラットフォームが怖い</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">② 大企業に真似されて潰されそう／大手プラットフォームが怖い（理論）</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">③ 大企業が買ってくれない／無料トライアルや特注ばかり頼まれる</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">③ 大企業が買ってくれない／無料トライアルや特注ばかり頼まれる（理論）</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">④ インタビューでは「欲しい」と言われたのに売れない／値付けに迷う</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">④ インタビューでは「欲しい」と言われたのに売れない／値付けに迷う（理論）</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">⑤ マーケットプレイスや紹介・連携がうまく回らない</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">⑤ マーケットプレイスや紹介・連携がうまく回らない（理論）</div></button><button class="item" data-i="23"><div class="no">24 ／ 転</div><div class="ti">⑥ 営業と開発が揉める／資金調達してから方針がブレた</div></button><button class="item" data-i="24"><div class="no">25 ／ 転</div><div class="ti">⑥ 営業と開発が揉める／資金調達してから方針がブレた（理論）</div></button><button class="item" data-i="25"><div class="no">26 ／ 転</div><div class="ti">⑦ そもそも今の市場で合ってるか分からない／ピボットすべき？</div></button><button class="item" data-i="26"><div class="no">27 ／ 転</div><div class="ti">⑦ そもそも今の市場で合ってるか分からない／ピボットすべき？（理論）</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">応用① AIモデル進化リスク</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">応用② 交渉</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">応用③ マケプレ初期</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">事例索引1</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">事例索引2</div></button><button class="item" data-i="32"><div class="no">33 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="33"><div class="no">34 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="34"><div class="no">35 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script><a class="cat-back" href="index.html#cat=Advisory" title="Advisoryカテゴリ一覧へ戻る" style="position:fixed;top:10px;left:10px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:rgba(18,51,110,.88);color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px 7px 10px;font:700 13px/1 'Noto Sans JP',sans-serif;box-shadow:0 2px 10px rgba(11,36,80,.35)" onclick="event.stopPropagation()"><span style="font-size:15px;line-height:1">&#8962;</span>Advisory</a>
+</body></html>

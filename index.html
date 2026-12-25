@@ -44,7 +44,8 @@
   body[data-cat="Product"] .cat-sec[data-cat="Product"],
   body[data-cat="Leadership"] .cat-sec[data-cat="Leadership"],
   body[data-cat="GTM"] .cat-sec[data-cat="GTM"],
-  body[data-cat="Real Wisdom Latest"] .cat-sec[data-cat="Real Wisdom Latest"]{display:block}
+  body[data-cat="Real Wisdom Latest"] .cat-sec[data-cat="Real Wisdom Latest"],
+  body[data-cat="Advisory"] .cat-sec[data-cat="Advisory"]{display:block}
   body:not([data-cat="All"]) .cat-cards{display:none}
 </style>
 </head>
@@ -54,10 +55,10 @@
   <h1>HTMLスライド一覧</h1>
   <div class="sub">セッション要約と講演スライド。矢印キー／クリックで送り、URLの #番号 で直接移動できます。</div>
 </header>
-<nav class="pills" id="pills"><button class="pill on" data-cat="All">All<span> 42</span></button><button class="pill" data-cat="AI">AI<span> 2</span></button><button class="pill" data-cat="Product">Product<span> 9</span></button><button class="pill" data-cat="Leadership">Leadership<span> 13</span></button><button class="pill" data-cat="GTM">GTM<span> 17</span></button><button class="pill" data-cat="Real Wisdom Latest">Latest<span> 1</span></button></nav>
+<nav class="pills" id="pills"><button class="pill on" data-cat="All">All<span> 43</span></button><button class="pill" data-cat="AI">AI<span> 2</span></button><button class="pill" data-cat="Product">Product<span> 9</span></button><button class="pill" data-cat="Leadership">Leadership<span> 13</span></button><button class="pill" data-cat="GTM">GTM<span> 17</span></button><button class="pill" data-cat="Advisory">Advisory<span> 1</span></button><button class="pill" data-cat="Real Wisdom Latest">Latest<span> 1</span></button></nav>
 <main>
-  <div class="count" id="count">カテゴリを選んでください（全42件）</div>
-<div class="cat-cards" id="catCards"><button class="cat-card" data-cat="AI"><div class="cn">AI</div><div class="cc">2件 →</div></button><button class="cat-card" data-cat="Product"><div class="cn">Product</div><div class="cc">9件 →</div></button><button class="cat-card" data-cat="Leadership"><div class="cn">Leadership</div><div class="cc">13件 →</div></button><button class="cat-card" data-cat="GTM"><div class="cn">GTM</div><div class="cc">17件 →</div></button><button class="cat-card" data-cat="Real Wisdom Latest"><div class="cn">Latest</div><div class="cc">1件 →</div></button></div>
+  <div class="count" id="count">カテゴリを選んでください（全43件）</div>
+<div class="cat-cards" id="catCards"><button class="cat-card" data-cat="AI"><div class="cn">AI</div><div class="cc">2件 →</div></button><button class="cat-card" data-cat="Product"><div class="cn">Product</div><div class="cc">9件 →</div></button><button class="cat-card" data-cat="Leadership"><div class="cn">Leadership</div><div class="cc">13件 →</div></button><button class="cat-card" data-cat="GTM"><div class="cn">GTM</div><div class="cc">17件 →</div></button><button class="cat-card" data-cat="Advisory"><div class="cn">Advisory</div><div class="cc">1件 →</div></button><button class="cat-card" data-cat="Real Wisdom Latest"><div class="cn">Latest</div><div class="cc">1件 →</div></button></div>
 <section class="cat-sec" data-cat="AI"><h2 class="cat-h">AI<span class="n">2件</span></h2>
   <a class="deck" href="pick-the-ai-bet-deck.html">
     <div class="meta"><span>2026-12-24</span><span class="cat">AI</span><span>18枚</span></div>
@@ -312,6 +313,14 @@
     <div class="open">開く →</div>
   </a>
   </section>
+<section class="cat-sec" data-cat="Advisory"><h2 class="cat-h">Advisory<span class="n">1件</span></h2>
+  <a class="deck" href="game-theory-advisory-cheatsheet-deck.html">
+    <div class="meta"><span>2026-12-25</span><span class="cat">Advisory</span><span>35枚</span></div>
+    <div class="t">盤面が見えれば、次の一手が決まる</div>
+    <div class="d">ゲーム理論 アドバイザリー・マスターチートシート ／ Game Theory note「Cheatsheet」詳細スライド化・全数字版</div>
+    <div class="open">開く →</div>
+  </a>
+  </section>
 <section class="cat-sec" data-cat="Real Wisdom Latest"><h2 class="cat-h">Real Wisdom Latest<span class="n">1件</span></h2>
   <a class="deck" href="real-wisdom-latest-2026-12-22.html">
     <div class="meta"><span>2026-12-22</span><span class="cat">Real Wisdom Latest</span><span>29枚</span></div>
@@ -325,13 +334,13 @@
 
 <script>
 (function(){
-  var counts={All:42,"AI":2,"Product":9,"Leadership":13,"GTM":17,"Real Wisdom Latest":1};
+  var counts={All:43,"AI":2,"Product":9,"Leadership":13,"GTM":17,"Real Wisdom Latest":1,Advisory:1};
   function setCat(cat){
     if(!(cat in counts)) cat='All';
     document.body.dataset.cat=cat;
     document.querySelectorAll('.pill').forEach(function(p){p.classList.toggle('on',p.dataset.cat===cat);});
     document.getElementById('count').textContent = cat==='All'
-      ? 'カテゴリを選んでください（全42件）'
+      ? 'カテゴリを選んでください（全43件）'
       : cat+' — '+counts[cat]+'件';
     var h = cat==='All' ? '' : '#cat='+encodeURIComponent(cat);
     history.replaceState(null,'',location.pathname+location.search+h);
