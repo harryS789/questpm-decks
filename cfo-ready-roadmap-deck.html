@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>機能名のロードマップは、金額に翻訳して初めて比べられる — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div><h1>機能名のロードマップは、<br>金額に翻訳して初めて比べられる</h1><div class="sub-en">The CFO-Ready Product Roadmap: Fund Your 2027 Bets</div><div class="speaker">Elena Luneva（プロダクト歴20年超と自己紹介。自己申告・未検証）<br>2026-12-15 Mavenセッション（約33分）要約・全数字版<br>※数字はほぼ全て説明用の作例です</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="CFOに止められる場面">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 ロードマップを作った。CFOが言う。「資金は出せない。高すぎる」</h2><div class="lead">登壇者の出発点。問いは「自分たちの賭けを裏づける材料を、どう持つか」。このセッションは有料コース（週末までコード「FUND」で20%割引と案内。登壇者の発言・未検証）の無料版で、勧誘が全体の1割前後（概算）。</div><div class="cards c3"><div class="card"><div class="ct">よくある止まり方</div><div class="cb">優先度は全部「高」か「中」、時期はQ1かQ2。並べても、どれに金を出すか決められない。</div></div><div class="card hl"><div class="ct">足りないもの</div><div class="cb">財務インパクト。参加者がチャットで即答した、と登壇者。</div></div><div class="card"><div class="ct">この回の約束</div><div class="cb">施策を財務の言葉に翻訳し、金額で比べ、段階的に資金を出す型。</div></div></div><div class="judge">QuestPMの判断：止められる理由は金額の大きさではなく、比較できないこと。比べられる形にすることが先。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="候補4件、比べられない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>候補4件。チームは1つ、資本は限られる。でも比べられない</h2><div class="lead">2027年ロードマップの作例。優先度と時期だけでは横並び比較ができない、という設定。</div><div class="cards c2"><div class="card"><div class="ct">① チェックアウト改善</div><div class="cb">体験を良くする。優先度・時期はQ1／Q2のいずれか。</div></div><div class="card"><div class="ct">② AIサポート</div><div class="cb">AIサポートアシスタント。</div></div><div class="card"><div class="ct">③ ロイヤルティ</div><div class="cb">ロイヤルティ・ダッシュボード。</div></div><div class="card"><div class="ct">④ パーソナライゼーション</div><div class="cb">ブランドを定着させるための増額。</div></div></div><div class="judge">QuestPMの判断：顧問先のロードマップも同じ形が多い。機能名＋優先度＋時期は「希望の列」であって、投資判断の材料ではない。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="3段階の手法">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 手法</div><h2>手法は3段階：翻訳する、金額化する、配分して検証する</h2><div class="lead">登壇者の発言・未検証。Executive Product Leadershipで教えている内容の一部、と本人。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">1. 翻訳</div><div class="rd">プロダクトの言葉から財務の言葉へ。機能が会社の財務のどこに入るかを示す。</div></div><div class="row"><div class="n">2</div><div class="rt">2. 金額化</div><div class="rd">作ろうとしているものが、会社にいくらの価値を生むかを数える。</div></div><div class="row"><div class="n">3</div><div class="rt">3. 配分と検証</div><div class="rd">会社の資源・チームの資源をどう配り、投資をどう検証するか決める。</div></div></div><div class="judge">QuestPMの判断：順序が大事。金額化（2）から入ると根拠のない数字になる。まず「どの行動が変わるか」（1）を言語化する。</div></div>
+<div class="chrome-section">起 — 手法</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="ファネルは必ず描ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 翻訳</div><h2>🎤「ファネルは必ず描ける。機能が財務のどこに入るかも必ず分かる」</h2><div class="lead">“You can always draw the funnel for your company and you can always understand how your feature slots into the financial workings of the company.” エンゲージメント担当でも、SaaSでも、コンシューマーでも同じ、という主張（登壇者の意見）。</div><div class="flow"><div class="fbox">機能名<small>チェックアウト改善</small></div><div class="plus">→</div><div class="fbox">行動変化<small>完了する購入が増える</small></div><div class="plus">→</div><div class="fbox">指標<small>転換率（コンバージョン）</small></div><div class="plus">→</div><div class="fbox">金額<small>年間便益24万ドル（作例）</small></div></div><div class="judge">QuestPMの判断：KPI本の核と同じ。KPIは金額までつないで初めて経営の判断材料になる。「エンゲージメントを上げる」で止まる施策は、ファネルの次の一段を聞く。</div></div>
+<div class="chrome-section">承 — 翻訳</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="チェックアウトの金額化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 作例A チェックアウト</div><h2>作例A：訪問100万件 × 転換率+0.4ポイント ＝ 注文4,000件増</h2><div class="lead">説明用の作例（実在企業の数字ではない）。高額な電動歯ブラシを売る美容系の会社、という設定で登壇者自身が笑いながら置いた前提。</div><div class="funnel"><div class="fstep"><div class="num">100万</div><div class="lab">年間訪問</div><div class="sub">基準量（baseline）</div></div><div class="farrow"><div class="a">→</div><div class="t">+0.4ポイント</div></div><div class="fstep"><div class="num">4,000</div><div class="lab">注文の増加</div><div class="sub">100万 × 0.4%</div></div><div class="farrow"><div class="a">→</div><div class="t">単価150ドル × 貢献利益率40%</div></div><div class="fstep last"><div class="num">24万ドル</div><div class="lab">年間便益</div><div class="sub">4,000 × 150 × 40%</div></div></div><div class="judge">QuestPMの判断：式の形が本体。基準量 × 変化幅 × 単価 × 利益率。顧問先では自社の基準量を入れさせるだけで議論が始まる。</div></div>
+<div class="chrome-section">承 — 作例A</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="チェックアウトの純便益・ROI・回収">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 作例A チェックアウト</div><h2>作例A：便益24万ドル − コスト15万ドル ＝ 純便益9万ドル、ROI 60%</h2><div class="lead">初年度の数字（作例）。回収期間は登壇者の提示で6.9か月（約7か月）。前提は便益が即時に始まり均等に積み上がること。季節性などで現実とはずれる、と本人も留保。</div><table><tr><th>項目</th><th>作例の数字</th><th>中身</th></tr><tr><td>年間便益</td><td class="num">24万ドル</td><td>注文4,000件増 × 単価150ドル × 貢献利益率40%</td></tr><tr><td>初年度コスト</td><td class="num">15万ドル</td><td>PM・エンジニア・デザイナー、ホスティング等を含む想定</td></tr><tr><td>初年度の純便益</td><td class="num">9万ドル</td><td>24万 − 15万。「純＝網に残る分、会社が保持する金」</td></tr><tr><td>ROI（初年度）</td><td class="num">60%</td><td>純便益9万 ÷ コスト15万</td></tr><tr><td>回収期間</td><td class="num">6.9か月（提示値）</td><td>便益即時・均等の前提。※単純計算（15万÷月2万）では7.5か月で、提示値と合わない。内訳は未提示</td></tr></table><div class="judge">QuestPMの判断：回収期間は前提次第で動く。提示された月数を受け取る前に、便益の立ち上がり（いつから・どう増えるか）を必ず聞く。</div></div>
+<div class="chrome-section">承 — 作例A</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="AIサポートの金額化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 作例B AIサポート</div><h2>作例B：チケット8万件 × 自動解決率25% ＝ 対象2万件、潜在削減16万ドル</h2><div class="lead">説明用の作例。自動解決率（deflection）は目標値として置いたもの。</div><div class="funnel"><div class="fstep"><div class="num">8万</div><div class="lab">年間チケット</div><div class="sub">基準量</div></div><div class="farrow"><div class="a">→</div><div class="t">自動解決率25%</div></div><div class="fstep"><div class="num">2万</div><div class="lab">自動解決の対象</div><div class="sub">8万 × 25%</div></div><div class="farrow"><div class="a">→</div><div class="t">1件8ドル</div></div><div class="fstep last"><div class="num">16万ドル</div><div class="lab">潜在削減</div><div class="sub">実現は60%＝9.6万ドルと置いた</div></div></div><div class="judge">QuestPMの判断：「潜在」と「実現」を分けるのが誠実さ。実現率60%を置いた理由（人員削減がそのまま進むか等）を顧問先では必ず問う。</div></div>
+<div class="chrome-section">承 — 作例B</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="AIサポートは初年度赤字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 作例B AIサポート</div><h2>作例B：実現削減9.6万ドルでも初年度1.4万ドル赤字、ROI −13%</h2><div class="lead">作例。回収期間は登壇者の提示で14.5か月。コストは便益9.6万＋赤字1.4万から約11万ドルと逆算できる（明示なし。チェックアウトの15万ドルと「ほぼ同じ」との発言あり）。</div><table><tr><th>項目</th><th>作例の数字</th><th>中身</th></tr><tr><td>潜在削減</td><td class="num">16万ドル</td><td>対象2万件 × 1件8ドル</td></tr><tr><td>実現削減（年間便益）</td><td class="num">9.6万ドル</td><td>潜在の60%と置いた</td></tr><tr><td>初年度の純便益</td><td class="num">−1.4万ドル</td><td>コストが便益を上回る</td></tr><tr><td>ROI（初年度）</td><td class="num">−13%</td><td></td></tr><tr><td>回収期間</td><td class="num">14.5か月（提示値）</td><td>初年度内には回収できない</td></tr></table><div class="judge">QuestPMの判断：AI施策が数字で負けることは普通にある。負けを隠さず出すことが、次の「それでもやる理由」の議論を可能にする。</div></div>
+<div class="chrome-section">承 — 作例B</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="横並び比較">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 比較</div><h2>横並びに置くと、判断は簡単になる（作例）</h2><div class="lead">候補4件のうち数字が示されたのは2件。ロイヤルティとパーソナライゼーションは金額化されずに終わった。</div><table><tr><th></th><th>A チェックアウト改善</th><th>B AIサポート</th></tr><tr><td>年間便益（初年度）</td><td class="num">24万ドル</td><td>9.6万ドル</td></tr><tr><td>初年度コスト</td><td class="num">15万ドル</td><td>約11万ドル（逆算）</td></tr><tr><td>純便益</td><td class="num">+9万ドル</td><td>−1.4万ドル</td></tr><tr><td>ROI</td><td class="num">60%</td><td>−13%</td></tr><tr><td>回収期間（提示値）</td><td class="num">6.9か月</td><td>14.5か月</td></tr></table><div class="judge">QuestPMの判断：比較表の価値は精度ではなく「同じ物差し」。ただし金額化しなかった2件が消える危険がある。全部を同じ表に載せてから切る。</div></div>
+<div class="chrome-section">承 — 比較</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="何が成り立てば勝てるか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 感度</div><h2>「何が成り立てば勝てるか」を逆算すると、検証すべき仮説が見える</h2><div class="lead">参加者の指摘：AIのコストは安くも高くもなり、構築期間も効く。登壇者：自動解決率30%や35%なら評価が変わりうる。下段は同じ前提でのQuestPM試算（作例の延長）。</div><table><tr><th>自動解決率</th><th>実現削減（試算）</th><th>初年度の純便益（試算）</th></tr><tr><td>25%（作例の前提）</td><td class="num">9.6万ドル</td><td>−1.4万ドル</td></tr><tr><td>30%</td><td class="num">11.52万ドル</td><td>約+0.5万ドル（ほぼ損益分岐）</td></tr><tr><td>35%</td><td class="num">13.44万ドル</td><td>約+2.4万ドル</td></tr></table><div class="judge">QuestPMの判断：損益分岐は自動解決率約29%（試算）。「AIをやるか」ではなく「29%に届く根拠は何か」が検証の問いになる。チェックアウト側も同様に、損益分岐は転換率+0.25ポイント（試算：15万ドル÷（150ドル×40%）＝注文2,500件）。</div></div>
+<div class="chrome-section">承 — 感度</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="3点セットが共通言語">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 共通言語</div><h2>🎤 共通言語は3つ：初年度の純便益、ROI、回収期間</h2><div class="lead">“the language that they all understand, which is the language of money”。ROIと回収期間は計算が簡単で比較しやすいから共通言語になる、という主張（登壇者の意見）。</div><div class="cards c3"><div class="card hl"><div class="ct">純便益</div><div class="cb">網に残る分。会社が保持する金。規模の大きさが分かる。</div></div><div class="card"><div class="ct">ROI</div><div class="cb">投資に対する戻り。規模の違う施策を比べられる。</div></div><div class="card"><div class="ct">回収期間</div><div class="cb">何か月で元が取れるか。現金の時間感覚に合う。</div></div></div><div class="judge">QuestPMの判断：3点セットは施策を横並び比較する最小の型。ただし初年度だけ見ると、2年目以降に効く施策（ブランド・基盤）が不利になる。期間の置き方も判断材料。</div></div>
+<div class="chrome-section">承 — 共通言語</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="総額で見るコスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — コスト</div><h2>コストは人件費だけではない。運用費・計算資源・推論費用まで含めた総額</h2><div class="lead">「under the hood（内側）」には人、時間、計算資源（compute）、推論（inference）が要り、全部にコストがある。AIで作ること自体にもコストがかかる、という指摘。</div><div class="cards c3"><div class="card"><div class="ct">作る費用</div><div class="cb">PM・エンジニア・デザイナーの人件費。初期開発費（一回限り）。</div></div><div class="card hl"><div class="ct">動かす費用</div><div class="cb">ホスティング、年間運用費。作って終わりではない。</div></div><div class="card hl"><div class="ct">AI固有の費用</div><div class="cb">計算資源と推論費用。利用量が増えるほど増える変動費。</div></div></div><div class="judge">QuestPMの判断：AI投資の過小評価はここで起きる。推論費用を入れないROIは、利用が伸びるほど実態から離れる。</div></div>
+<div class="chrome-section">承 — コスト</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="前提と不確実性">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 前提</div><h2>前提を並べる：季節性、採用率、市場要因。どれを先に潰すか決める</h2><div class="lead">財務の絵ができたら、自分が置いた前提を洗い出す。コントロールできない要因ほど、事前にリスクを下げる対象になる（登壇者の意見）。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">季節性</div><div class="rd">便益は均等に来ない。回収期間の前提が崩れる典型。</div></div><div class="row"><div class="n">2</div><div class="rt">採用率</div><div class="rd">使われなければ便益はゼロ。自動解決率25%も採用の前提。</div></div><div class="row"><div class="n">3</div><div class="rt">市場要因</div><div class="rd">競合・価格・需要の変化。作例の単価150ドルも動きうる。</div></div><div class="row"><div class="n">4</div><div class="rt">大きな施策は分解</div><div class="rd">小さなテストに割って検証する。最初は概算（napkin math）でよい。</div></div></div><div class="judge">QuestPMの判断：前提リストは「言い訳の準備」ではなく「検証の順番表」。一番効く前提から小さく確かめる。</div></div>
+<div class="chrome-section">承 — 前提</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="配布シートの項目">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 配布シート</div><h2>配布シート：施策ごとに7項目を埋める</h2><div class="lead">登壇者の発言・未検証。2件分を任意の件数に広げられる。Claudeのスキルで作らせることもできると紹介。2つ目のタブに作例2件の計算例。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">事業成果</div><div class="rd">どの指標を動かすのか。</div></div><div class="row"><div class="n">2</div><div class="rt">基準量</div><div class="rd">現在の量・支出（baseline volume or spend）。</div></div><div class="row"><div class="n">3</div><div class="rt">想定変化</div><div class="rd">レバーによる変化。シナリオ検討はここ。</div></div><div class="row"><div class="n">4</div><div class="rt">年間便益</div><div class="rd">期待される年間の財務便益。</div></div><div class="row"><div class="n">5</div><div class="rt">初期開発費＋年間運用費</div><div class="rd">一回限りの構築費と、毎年の運用費を分ける。</div></div><div class="row"><div class="n">6</div><div class="rt">初年度総コスト</div><div class="rd">合計。最初は概算でよい、凝りすぎるな、と本人。</div></div></div><div class="judge">QuestPMの判断：ワークショップ素材にそのまま使える。施策一覧をこの7項目で埋めさせ、優先順位を付け直す演習。</div></div>
+<div class="chrome-section">承 — 配布シート</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="CFOへの言い方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 推薦</div><h2>🎤 推薦の言い方：「チェックアウトを優先します。純便益9万ドル、回収約7か月」</h2><div class="lead">登壇者が示した文例（作例の数字）。「AIサポートは初年度1.4万ドルの赤字。2件目に資金を出す前に、削減額を検証しましょう」。数字＋「検証すべきこと／確信していること」を添える。</div><div class="cards c3"><div class="card hl"><div class="ct">結論を先に</div><div class="cb">「チェックアウトを優先します」。推薦から入る。</div></div><div class="card"><div class="ct">数字を2つ</div><div class="cb">純便益9万ドル、回収約7か月。負ける側の数字（−1.4万ドル）も出す。</div></div><div class="card"><div class="ct">次の検証</div><div class="cb">資金を出す前に何を確かめるかを宣言する。</div></div></div><div class="judge">QuestPMの判断：負ける案の数字を自分から出すと、推薦の信用が上がる。隠すと「AIが嫌いなだけ」と読まれる。</div></div>
+<div class="chrome-section">転 — 推薦</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="経営層は2種類">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 相手</div><h2>経営層には、数字で動く人と、顧客の声で動く人がいる</h2><div class="lead">CEO・CFOがAIプロジェクトに惚れ込んでいる場面を想定。相手に合わせて言語を変える（登壇者の意見）。正しさで勝つのではなく、相手を説得して金の置き場所を決めるのが仕事。</div><div class="cards c3"><div class="card hl"><div class="ct">数字で動く人</div><div class="cb">純便益・ROI・回収期間で翻訳して渡す。</div></div><div class="card"><div class="ct">顧客の声で動く人</div><div class="cb">顧客がどう語るかの言葉で、同じ内容を翻訳する。</div></div><div class="card"><div class="ct">共通の目的</div><div class="cb">どちらも「どこに金を置くか」の判断材料を渡すこと。</div></div></div><div class="judge">QuestPMの判断：同じ施策に2つの説明を用意する。数字版と顧客の声版。内容は同じで、言語だけ変える。</div></div>
+<div class="chrome-section">転 — 相手</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="数字で負けてもやる理由">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 例外</div><h2>数字で負けても、競合対応・ブランドが理由なら、理由を明示して投資する</h2><div class="lead">参加者の指摘：競合A・Bが既にやっているなら、競争力のためにやる必要がある。登壇者：追いつく羽目を避けるのが理由なら、財務便益のふりをせず、そう明言する。最高給の人の意向（HiPPO）で決まることもある、と率直。</div><div class="cards c3"><div class="card hl"><div class="ct">競合対応</div><div class="cb">先行されると追いつくコストが増える。理由は「競合対応」と明言。</div></div><div class="card"><div class="ct">ブランド</div><div class="cb">数字に出ない価値。ただし金額化できないことを認めた上で。</div></div><div class="card"><div class="ct">損益分岐をいじる</div><div class="cb">数字を持っているからこそ、どこを変えれば黒字になるか調整できる。</div></div></div><div class="judge">QuestPMの判断：顧問の言葉として強い整理。「これは投資ではなく競合対応の保険です。保険料は初年度1.4万ドルです」と言えると議論が健全になる。</div></div>
+<div class="chrome-section">転 — 例外</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="段階的に解禁し、届かなければ止める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 段階資金</div><h2>🎤 資金は一括でなく段階的に。届かなければ止める。止める条件は先に決める</h2><div class="lead">“measure that contribution and stop if the results fall short”。止めたら、ファネルの別の場所か、もっと大きな対象に目を移す。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">検証する前提を決める</div><div class="rd">チェックアウトなら転換率の改善幅は現実的か。どうテストし、どう速く学ぶか。</div></div><div class="row"><div class="n">2</div><div class="rt">段階的に資金を解禁</div><div class="rd">何が見えたら次の資金を出すか、先に決める。</div></div><div class="row"><div class="n">3</div><div class="rt">測って、届かなければ止める</div><div class="rd">貢献を測り、想定に届かなければ止めて組み替える。</div></div></div><div class="judge">QuestPMの判断：止める判断の具体策。KPI本でも使える。「止める条件を資金の前に決める」が、止められない組織への処方箋。</div></div>
+<div class="chrome-section">転 — 段階資金</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="リーダーシップへの質問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 問い</div><h2>ロードマップは「賭けの列」。確率の高いものと、そうでないものがある</h2><div class="lead">経営層から情報を引き出し、推薦を賢くするための問い（登壇者の整理）。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">事業成果</div><div class="rd">どの指標を動かすのか。競合圧力への対応も含む。</div></div><div class="row"><div class="n">2</div><div class="rt">財務価値</div><div class="rd">貢献・削減・ROI・回収期間はいくらか。総額コストで。</div></div><div class="row"><div class="n">3</div><div class="rt">前提</div><div class="rd">季節性・採用率・市場要因のうち、どれを先に潰すか。</div></div><div class="row"><div class="n">4</div><div class="rt">代替案との比較</div><div class="rd">他の選択肢と比べて、なぜこれに資金を出すのか。</div></div></div><div class="judge">QuestPMの判断：この4問いは顧問先の経営会議でそのまま使える。答えられない項目が、そのまま宿題になる。</div></div>
+<div class="chrome-section">転 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="増員も同じ枠組み">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 増員</div><h2>🎤「PMを2人ください」ではなく「PM2人で100万ドル稼げます」</h2><div class="lead">参加者の質問：チームを増やす正当化にも使えるか。登壇者：組織を「コスト部門」ではなく「売上を生む組織」と説明できれば会話が変わる。数字は説明用の例。</div><div class="cards c3"><div class="card"><div class="ct">お願い型</div><div class="cb">「PMを2人ください」。コストの話にしかならない。</div></div><div class="card hl"><div class="ct">投資型</div><div class="cb">「PM2人増で100万ドル稼げます」。事業インパクトに接続する。</div></div><div class="card"><div class="ct">同じ枠組み</div><div class="cb">機能でも人員でも、行動変化→指標→金額の翻訳は同じ。</div></div></div><div class="judge">QuestPMの判断：PM組織づくりの相談で使える。増員要求は、増えた人数で何が何件増え、いくらになるかまで書かせる。</div></div>
+<div class="chrome-section">転 — 増員</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="小さな不満の金額化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 小さな不満</div><h2>「小さな不満（paper cuts）」は、継続率・解約率に結びつけて金額化できる</h2><div class="lead">参加者の悩み：顧客の生活を良くするだけの改善に、どう財務を付けるか。登壇者：良くなれば残る。継続率（retention）に結びつける。財布シェアの拡大も。</div><div class="cards c3"><div class="card hl"><div class="ct">継続率・解約率</div><div class="cb">不満が積もれば「もういい、他へ行く」になる。解約率の変化を金額化。</div></div><div class="card"><div class="ct">顧客の時間削減</div><div class="cb">採用スイートの例：候補者100人→20人に絞る。顧客の時間を半分にできれば、支払い意欲に変わる（時間の数字は字幕が不明瞭で未確定）。</div></div><div class="card"><div class="ct">束ねる</div><div class="cb">小さな不満は束ねて（packet）一つの施策として金額化する。</div></div></div><div class="judge">QuestPMの判断：改善要求の予算化に使える論法。「delight（感動）」のままでは通らない。継続率の何ポイントか、に翻訳する。</div></div>
+<div class="chrome-section">転 — 小さな不満</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMでの使い方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 使い方</div><h2>QuestPMでの使い方：施策一覧を金額化し、優先順位を付け直す</h2><div class="lead">このセッションの型を顧問・ワークショップに転用するなら。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">演習</div><div class="rd">顧問先の施策一覧を7項目シートで埋め、純便益・ROI・回収期間で並べ直す。</div></div><div class="row"><div class="n">2</div><div class="rt">KPI本</div><div class="rd">「KPIは金額までつないで初めて経営の判断材料になる」の具体例として。</div></div><div class="row"><div class="n">3</div><div class="rt">AI投資の点検</div><div class="rd">推論費用まで含めた総額か。数字で負けるなら理由は競合対応か。</div></div><div class="row"><div class="n">4</div><div class="rt">止める設計</div><div class="rd">段階資金と停止条件を、資金を出す前に文書化する。</div></div></div><div class="judge">QuestPMの判断：型は単純だが、実行には基準量の取得が要る。基準量が分からない会社では、まず測る仕組みから作る。</div></div>
+<div class="chrome-section">結 — 使い方</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字・言い方（全て作例）</h2><div class="lead">実在企業の実績ではない。引用時は「作例では」と添える。</div><div class="cards c3"><div class="card hl"><div class="ct">100万 × 0.4pt ＝ 24万ドル</div><div class="cb">訪問100万件、転換率+0.4ポイント、単価150ドル、利益率40%。式の形が話の本体。</div></div><div class="card hl"><div class="ct">ROI 60% vs −13%</div><div class="cb">チェックアウト純便益+9万ドル vs AIサポート−1.4万ドル。横並びで判断が簡単になる。</div></div><div class="card hl"><div class="ct">損益分岐は自動解決率約29%</div><div class="cb">QuestPM試算。25%では赤字、30%でほぼ分岐、35%で黒字。「何が成り立てば勝てるか」。</div></div><div class="card"><div class="ct">PM2人で100万ドル</div><div class="cb">増員をお願いから投資に変える言い方。</div></div><div class="card"><div class="ct">保険料は1.4万ドル</div><div class="cb">数字で負けるAI施策を競合対応と明示する整理（QuestPMの言い換え）。</div></div><div class="card"><div class="ct">回収6.9か月 vs 14.5か月</div><div class="cb">提示値。単純計算と合わない点も含め、前提を聞く材料になる。</div></div></div><div class="judge">QuestPMの判断：数字そのものより「翻訳の型」が売り物。作例であることを隠さない方が信用になる。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide content" data-title="全数字一覧">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字一覧（作例・登壇者の発言・QuestPM試算を区別）</h2><table><tr><th>数字</th><th>値</th><th>出所・条件</th></tr><tr><td>セッション</td><td class="num">2026-12-15、約33分</td><td>Maven。登壇者プロダクト歴20年超は自己申告・未検証</td></tr><tr><td>手法</td><td class="num">3段階</td><td>翻訳→金額化→配分と検証（登壇者の発言）</td></tr><tr><td>候補</td><td class="num">4件</td><td>チェックアウト／AIサポート／ロイヤルティ／パーソナライゼーション（作例）</td></tr><tr><td>A 訪問・転換率</td><td class="num">100万件・+0.4ポイント</td><td>作例。注文+4,000件</td></tr><tr><td>A 単価・利益率・便益</td><td class="num">150ドル・40%・24万ドル</td><td>作例</td></tr><tr><td>A コスト・純便益・ROI</td><td class="num">15万・+9万ドル・60%</td><td>作例、初年度</td></tr><tr><td>A 回収期間</td><td class="num">6.9か月（約7か月）</td><td>提示値。便益即時・均等の前提。単純計算は7.5か月</td></tr><tr><td>B チケット・自動解決率</td><td class="num">8万件・25%</td><td>作例。対象2万件</td></tr><tr><td>B 1件単価・潜在・実現</td><td class="num">8ドル・16万・9.6万ドル</td><td>作例。実現は潜在の60%</td></tr><tr><td>B 純便益・ROI・回収</td><td class="num">−1.4万ドル・−13%・14.5か月</td><td>作例、初年度。コスト約11万ドルは逆算</td></tr><tr><td>B 感度</td><td class="num">30%／35%</td><td>登壇者の言及。試算では純便益約+0.5万／+2.4万ドル、分岐約29%</td></tr><tr><td>A 損益分岐</td><td class="num">転換率+0.25ポイント</td><td>QuestPM試算（注文2,500件）</td></tr><tr><td>増員</td><td class="num">PM2人で100万ドル</td><td>説明用の例</td></tr><tr><td>採用の例</td><td class="num">候補者100人→20人</td><td>登壇者の例。時間の数字は字幕不明瞭・未確定</td></tr><tr><td>コース案内</td><td class="num">コード「FUND」で20%割引</td><td>登壇者の発言・未検証。勧誘は全体の1割前後（概算）</td></tr></table></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">機能名のロードマップは、金額に翻訳して初めて比べられる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div><div class="stmt">機能名ではなく、<br>金額で比べる。届かなければ止める。</div><div class="rule"></div><div class="support">“measure that contribution and stop if the results fall short”<br>純便益・ROI・回収期間の3点セットと、資金を出す前に決める停止条件。</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Elena Luneva）Real Wisdom要約＋Transcript。数字はほぼ全て説明用の作例、経歴は自己申告・未検証</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:57.69%"></div><div class="tick" style="left:84.62%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">CFOに止められる場面</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">候補4件、比べられない</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">3段階の手法</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">ファネルは必ず描ける</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">チェックアウトの金額化</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">チェックアウトの純便益・ROI・回収</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">AIサポートの金額化</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">AIサポートは初年度赤字</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">横並び比較</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">何が成り立てば勝てるか</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">3点セットが共通言語</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">総額で見るコスト</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">前提と不確実性</div></button><button class="item" data-i="14"><div class="no">15 ／ 承</div><div class="ti">配布シートの項目</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">CFOへの言い方</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">経営層は2種類</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">数字で負けてもやる理由</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">段階的に解禁し、届かなければ止める</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">リーダーシップへの質問</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">増員も同じ枠組み</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">小さな不満の金額化</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">QuestPMでの使い方</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">全数字一覧</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

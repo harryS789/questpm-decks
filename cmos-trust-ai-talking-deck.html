@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIはあなたの会社を、どう語っているか — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>AIはあなたの会社を、<br>どう語っているか</h1>
+<div class="sub-en">CMOs: Do you trust how AI is talking about your company?</div>
+<div class="speaker">Mark Goloboy（Market Growth Consulting）／ Sumi Singh（同Chief AI Officer、Gale 180）<br>2026-12-14 Mavenセッション（約53分、申込57人）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="買い手はAIに聞く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 買い手はChatGPTに聞く。その答えを、あなたは知っているか</h2><div class="lead">自社サイトに載せた統制済みチャットボットと、買い手が使う公開AI（ChatGPT／Claude等）は別物。前者は全ページを読み最新に保つ設計、後者は数ページ読んで隙間を推測し、実行ごとに答えが変わる。</div><div class="cards c2"><div class="card hl"><div class="ct">統制できるAI</div><div class="cb">自社サイトのボット。自社コンテンツで構築し、トーンと「否定表現のブロック」（差別・銃等の質問に答えない）を設計・テストする。ロゴの隣に不適切な回答を置かないため。</div></div><div class="card"><div class="ct">統制できないAI</div><div class="cb">公開AI。全ページは読まない。文脈の減衰（context decay）が中盤で起き、古い・誤ったページがそのまま誤答になる。答えは毎回変わる。</div></div></div><div class="judge">QuestPMの判断：入口の問いは「GEO対策をしているか」ではない。「AIが買い手に何と言っているか、見たことがあるか」。観察していない会社に統制はない。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="観察→信頼→ガバナンス">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>順番は観察→信頼→ガバナンス。逆にすると止まる</h2><div class="lead">信頼は「ケーキの中間層」。AIが買い手に何と言っているか知らなければ、社員も経営もそのAIの後ろに立てない。</div><div class="funnel"><div class="fstep"><div class="num">観察</div><div class="lab">Observe</div><div class="sub">AIが買い手に何と言うか知る</div></div><div class="farrow"><div class="a">→</div><div class="t">リスク許容度を決める</div></div><div class="fstep"><div class="num">信頼</div><div class="lab">Trust</div><div class="sub">その答えの後ろに立てるか</div></div><div class="farrow"><div class="a">→</div><div class="t">順番と責任者</div></div><div class="fstep last"><div class="num">統治</div><div class="lab">Governance</div><div class="sub">誰が何をどの順で直すか</div></div></div><div class="judge">QuestPMの判断：KPI経営と同じ構造。測っていないものを統治しようとするから、会議だけが増える。まず観察の仕組みを1つ作る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の立ち位置">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>マーケティング×AIエンジニアリングの二人組</h2><div class="lead">Markは収益オペレーションとマーケティング、SumiはAIエンジニアリングの判断枠組み。約2年協働し、対面で初めて会った時点で既に約1年半一緒に仕事をしていた。</div><div class="cards c3"><div class="card"><div class="ct">Mark Goloboy</div><div class="cb">Market Growth Consulting（MGC）代表。AI変革と開発。需要創出・RevOps側の視点。</div></div><div class="card hl"><div class="ct">Sumi Singh</div><div class="cb">MGC Chief AI Officer、Gale 180代表。コンピュータサイエンス博士、AIエンジニアリング歴15年以上（自己申告）。SaaS・バイオ医薬・教育・サービスを横断。</div></div><div class="card"><div class="ct">セッションの位置づけ</div><div class="cb">2027年Q1開講予定コースの先行レッスン。講義30〜45分＋質疑の設計、申込57人。販促が随所に入る点は割り引いて読む。</div></div></div><div class="judge">QuestPMの判断：売り込みを含むセッションほど、数字と実演だけを抜き取る。主張は「誰が何を測ったか」で評価する。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="マーケティング全面にAIが入った">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 全面化</div><h2>12〜18か月で、図の「？」が全部チェックになった</h2><div class="lead">B2Bの基本は認知→関与→転換。チャネルはWebサイト／マーケティングオートメーション／CRM／有料メディア／ABM／営業アウトリーチ、AI用途はコンテンツ生成／パーソナライゼーション／GPT／エージェント型。その全交点にAI製品が存在する、という主張。</div><div class="cards c3"><div class="card"><div class="ct">以前</div><div class="cb">マトリクスの各セルに「ここはAIでできるか？」の疑問符があった。</div></div><div class="card hl"><div class="ct">2026年10〜11月の授業で</div><div class="cb">Markが全セルにチェックを付け、図を作り直した。「AIはマーケティング全体に入った。改善・革新・効率・収益の余地がない場所はない」。</div></div><div class="card"><div class="ct">だから論点が移る</div><div class="cb">「AIを使うか」ではなく、どの交点から、価値とコストで選ぶか（後の優先順位の話につながる）。</div></div></div><div class="judge">QuestPMの判断：全面化した市場では「AI導入」自体は差別化にならない。差は選択と順序、つまり経営判断に戻る。</div></div>
+<div class="chrome-section">承 — 全面化</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="MarTech 150→数万、約100倍">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 全面化</div><h2>🎤 MarTechは150から数万規模へ、約100倍。次は減るかもしれない</h2><div class="lead">Scott Brinker（Chief MarTech）のランドスケープ図をMarkが引用。単一機能だけのツールはAIで自作でき、SaaSが置き換わる、という見立て。</div><div class="funnel"><div class="fstep"><div class="num">150</div><div class="lab">初期のMarTech数</div><div class="sub">Brinker図の出発点</div></div><div class="farrow"><div class="a">→</div><div class="t">約100倍</div></div><div class="fstep"><div class="num">数万</div><div class="lab">現在の規模</div><div class="sub">到達数は発言で不明瞭</div></div><div class="farrow"><div class="a">→</div><div class="t">2027年の更新待ち</div></div><div class="fstep last"><div class="num">減少？</div><div class="lab">AIが単機能を代替</div><div class="sub">ただしAIツール増の可能性も</div></div></div><div class="judge">QuestPMの判断：「ツールが増えたから複雑」ではない。買うか作るかの境界が動いたことが本質。次のATSの実例がその証拠として置かれている。</div></div>
+<div class="chrome-section">承 — 全面化</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="ATSを1週間・購入費ゼロで自作">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 全面化</div><h2>🎤 採用ATSをClaudeで自作：約1週間、購入費ゼロ</h2><div class="lead">MGCは採用で新しい職種を募集する際、HubSpotを基盤にClaudeでATS（応募者追跡システム）を構築。「Greenhouseと同等に機能する」とMark。買うはずだったSaaSを買わなかった。</div><div class="cards c3"><div class="card hl"><div class="ct">約1週間／$0</div><div class="cb">作業期間と購入費。既存のHubSpot基盤の上に構築。</div></div><div class="card"><div class="ct">SaaS側の衝撃</div><div class="cb">「SaaSの評価という観点では本当に怖い」。成長してツールが必要になった段階で、自作が選ばれた。</div></div><div class="card"><div class="ct">Brinkerの言葉（9月に面会）</div><div class="cb">「SaaSが真の価値を与える時代から、人・プロセス・ワークフローで価値を設計する時代へ」。</div></div></div><div class="judge">QuestPMの判断：自作の可否は技術ではなく「単機能か、ワークフロー全体か」で決まる。顧問先のSaaS更新審査では、まず単機能ツールの棚卸しから。</div></div>
+<div class="chrome-section">承 — 全面化</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="ChatGPTから約4年">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 変化の速度</div><h2>🎤 2022年ChatGPT、2025年エージェント、2026年ハーネス。まだ約4年</h2><div class="lead">Sumiの整理。2027年は「プロセス再設計と収益への接続」の年になる、という予測が続く。</div><div class="timeline"><div class="tstep"><div class="dot">22</div><div class="tt">2022 ChatGPT</div><div class="td">民主化の瞬間。誰もがAIを知った</div></div><div class="tstep"><div class="dot">23</div><div class="tt">2023〜24 コンテンツ生成</div><div class="td">生成を学ぶ時期</div></div><div class="tstep"><div class="dot">25</div><div class="tt">2025 エージェント</div><div class="td">自律実行へ</div></div><div class="tstep"><div class="dot">26</div><div class="tt">2026 ハーネス</div><div class="td">ハーネスエンジニアリング</div></div><div class="tstep end"><div class="dot">27</div><div class="tt">2027 ？</div><div class="td">生産性を超え、収益を測る年か</div></div></div><div class="judge">QuestPMの判断：4年でここまで来た事実は、様子見のコストを説明する材料になる。ただし予測（2027年）は主張として切り分ける。</div></div>
+<div class="chrome-section">承 — 変化の速度</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="遅れる5つのアンチパターン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — アンチパターン</div><h2>遅れる会社に共通する5つの思い込み</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">データ準備待ち</div><div class="rd">整うまで始めない。整っている部分から動かし、筋肉をつけながら改善せよ</div></div><div class="row"><div class="n">2</div><div class="rt">毎回同じ答えを期待</div><div class="rd">🎤 “AI is not deterministic, it's probabilistic.” 許容できるばらつきを先に決める</div></div><div class="row"><div class="n">3</div><div class="rt">LLMに計算させる</div><div class="rd">中央に置くほど壊れる。言語モデルであって計算モデルではない</div></div><div class="row"><div class="n">4</div><div class="rt">エージェント過多・テスト不足</div><div class="rd">🎤 “People are building too many agents. They need to build more tests than agents.”</div></div><div class="row"><div class="n">5</div><div class="rt">スキル再利用の思い込み</div><div class="rd">一度作ったスキルは繰り返し使えない。スキルの減衰（decay）がある</div></div></div><div class="judge">QuestPMの判断：AI導入が進まない組織への診断チェックリストとしてそのまま使える。5つとも技術不足ではなく前提の誤り。</div></div>
+<div class="chrome-section">承 — アンチパターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="6〜12か月、何も渡さない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — アンチパターン</div><h2>🎤 最初の6〜12か月をITのナレッジベース構築に使い、マーケティングに何も渡さない</h2><div class="lead">顧客企業で実際に見た例。MVP（最小限の製品）で始めて改善する代わりに、始めない。結果、個人は価値を得ても部門は企業価値を生まない。「約4年経っても個人の生産性の層で止まっている」。</div><div class="cards c3"><div class="card hl"><div class="ct">6〜12か月</div><div class="cb">IT側の基盤構築に費やし、マーケティングへの提供ゼロの期間。</div></div><div class="card"><div class="ct">個人の層で停止</div><div class="cb">個人の生産性向上は進むが、チームで再利用できる形（Skills／アプリ／UI）になっていない。</div></div><div class="card"><div class="ct">対処は反復</div><div class="cb">作る→改善するの各周期で観察し、価値と影響を測る。反復しないリスク自体を基準線にする。</div></div></div><div class="judge">QuestPMの判断：「基盤ができてから」は、測る対象を先送りする言い訳になりやすい。小さく出して測る順序を経営が保証する。</div></div>
+<div class="chrome-section">承 — アンチパターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="点検プロンプト2本、4ツール対応">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>実演：自社サイトをLLMの目で読むプロンプト2本</h2><div class="lead">ChatGPT／Claude／Copilot／Geminiの4ツールで動くよう設計・テスト。プロンプト1は授業内、プロンプト2は持ち帰り課題。</div><div class="cards c2"><div class="card hl"><div class="ct">プロンプト1：サイトはメッセージと一致するか</div><div class="cb">URLを聞き、サイト内容だけから答える。何をする会社か／最良の顧客は誰か／次に買うべきは誰か／典型的な買い手は／なぜ買うか／連絡先は／最近のコンテンツとイベント／要約。</div></div><div class="card"><div class="ct">プロンプト2：買い手の質問アプリを作る</div><div class="cb">サイト内容だけから答える質問アプリを生成。調整なし（raw）なので否定的な質問にも答える。答えられない所が直す順番のロードマップになる。</div></div></div><div class="judge">QuestPMの判断：WebMCPやエージェント化の前にやる「基本の観察テスト」。QuestPMサイトでも同じ点検をし、ずれを一覧化する価値がある。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="プロンプト1の起源：2025年半ば">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>起源は2025年半ば、CMOの説明とサイトの不一致</h2><div class="lead">Markは顧客との会話準備にGeminiで「CMOが語った姿」とサイト内容を突き合わせ、しばしば一致しないことに気づいた。過去の戦略で蓄積したコンテンツが残っているため。</div><div class="cards c3"><div class="card"><div class="ct">不一致の典型</div><div class="cb">「製造業にだけ売る」と言いながら、顧客事例は全部B2B SaaS。買い手は混乱する。</div></div><div class="card hl"><div class="ct">🎤 「お問い合わせ」が10種類</div><div class="cb">リンクが10種類あって行き先が違う会社は、LLMを混乱させる。連絡先の問いが点検項目に入る理由。</div></div><div class="card"><div class="ct">最初の質問</div><div class="cb">顧客は皆「LLMに見つけてもらうには」と聞く。最初の問いは「LLMはあなたのサイトをどう見ているか」。</div></div></div><div class="judge">QuestPMの判断：メッセージのずれは戦略のずれの痕跡。サイト点検は、コンテンツ監査であると同時に戦略監査になる。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="MGC自社点検の結果">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>自社でやったら、顧客事例が古く、指標がなかった</h2><div class="lead">Markが本番サイトで実施し、採点表（正しいか／メッセージ通りか／出典）の真ん中の列は自分で書いた。「AIで自分を良くするが、次に何をすべきかは人間の経験と知性が要る」。</div><div class="cards c3"><div class="card hl"><div class="ct">事例が古い</div><div class="cb">最良の顧客の答えが、事例の古さを示した。2027年初めから月2本更新、候補10〜15本をリスト化。</div></div><div class="card hl"><div class="ct">指標ゼロ</div><div class="cb">どの顧客事例にも価値・指標が入っていなかった。最初の2回の執筆担当に指標の指示がなかったため。</div></div><div class="card"><div class="ct">良かった所</div><div class="cb">なぜ買うか、連絡先は問題なし。「何かは良く、何かは要改善。それが全員の結果になるはず」。</div></div></div><div class="judge">QuestPMの判断：KPIの本を書く人間として、事例に数字がないのは弱点になる。実績ページに指標を入れることが、そのまま信頼の証拠になる。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="古いページがAIの誤答になる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>🎤 AIが間違っていたのではない。サイトが間違っていた</h2><div class="lead">顧客サイトにAIを組み込んだ際、QAで「AIが間違っている」と指摘された。出典はその会社の不正確で古いページだった。AIは設計通り動いていた。</div><div class="cards c3"><div class="card hl"><div class="ct">原因の所在</div><div class="cb">削除すべきページが残っていた。AIは全単語を読まず推測するが、誤った情報で学習すれば誤答する。</div></div><div class="card"><div class="ct">導入前の棚卸し</div><div class="cb">「AIが到達できる不正確なデータを全部掃除したか」が導入前の問い。</div></div><div class="card"><div class="ct">自社サイトの作り直し</div><div class="cb">MGCは質問箱型に再構築。初期版はナビゲーションなしだったが、CMOたちに「ナビゲーションが要る」と言われ追加。</div></div></div><div class="judge">QuestPMの判断：AI品質の問題に見えるものの多くは、コンテンツとデータの鮮度の問題。責任の置き場所を間違えると、直す場所も間違える。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="3回、計画を捨てて作り直した">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 速度</div><h2>開発途中でより良い技術が現れ、捨てて直した経験が3回</h2><div class="lead">自社サイトのAIは当初エージェント開発プロジェクトだったが、既製品があると知り乗り換えた。2025年初めにはOpenAIがエージェント基盤の終了を発表し、6か月後に存在しなくなると分かった。</div><div class="cards c3"><div class="card hl"><div class="ct">3回</div><div class="cb">開発途中で技術を知り、計画を捨ててやり直した回数。</div></div><div class="card"><div class="ct">🎤 「Oracleなら6年くれた」</div><div class="cb">終了まで6か月という告知への冗談。基盤の寿命が短い時代の前提。</div></div><div class="card"><div class="ct">基盤があれば速い</div><div class="cb">土台（foundations）が用意できていれば足場を替えて進める。土台なしに「正しい技術」を待つのが本当の遅れ。</div></div></div><div class="judge">QuestPMの判断：技術選定の正しさより、乗り換え可能な土台と観察の仕組み。捨てる判断を早くできる組織が勝つ。</div></div>
+<div class="chrome-section">転 — 速度</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="CMO直下は3本柱へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 組織</div><h2>🎤 需要創出／プロダクトマーケティング／AI CoEの3本柱</h2><div class="lead">従来の推奨はプロダクトマーケティング／コーポレートマーケティング／需要創出＋コミュニティ・フィールド。今はコーポレートを外し、AIプログラム管理室（PMO）またはCoEをCMO直下に同格で置く、という主張。</div><div class="cards c3"><div class="card"><div class="ct">需要創出</div><div class="cb">従来通りCMO直下。</div></div><div class="card"><div class="ct">プロダクトマーケティング</div><div class="cb">従来通りCMO直下。</div></div><div class="card hl"><div class="ct">AI CoE／PMO（新設）</div><div class="cb">ビジネス×技術×変革管理の交点。CoEが戦略の柱を作り、PMOが実行を駆動する。需要創出・PMMと同格。</div></div></div><div class="judge">QuestPMの判断：組織図の主張は強いが、根拠は二人の顧客経験。導入するなら「誰がAIの発言に責任を持つか」を決めることから。肩書きより責任の所在。</div></div>
+<div class="chrome-section">転 — 組織</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="事業×技術×変革管理">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 組織</div><h2>リーダーが、AIが何を言い何をするかの所有者になる</h2><div class="lead">AIはビジネス・技術・変革管理の複雑なベン図の交点にある。メンターの言葉として「スプーンで麺は食べられない。フォークでスープは飲めない」。</div><div class="flow"><div class="fbox">ビジネス<small>全てを駆動する</small></div><div class="plus">×</div><div class="fbox">技術<small>事業と人に合う形で作る</small></div><div class="plus">×</div><div class="fbox">変革管理<small>人が正しく使えるようにする</small></div></div><div class="judge">QuestPMの判断：3つのうち1つでも欠けると、道具と食事が合わない。顧問先では技術選定の前に、事業側の所有者と変革の担い手を確認する。</div></div>
+<div class="chrome-section">転 — 組織</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="AI施策は製品開発として扱う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 優先順位</div><h2>🎤 完璧でも10万ドルの差か、1,000万ドルの差か</h2><div class="lead">ユースケース不足の会社はない。足りないのは価値とコストでの優先順位付け。製品開発と同じく、価値・コスト・リスクで並べ、小さいものはやらないと決める。</div><div class="funnel"><div class="fstep"><div class="num">$100k</div><div class="lab">完璧にやっても</div><div class="sub">10万ドルの差の施策</div></div><div class="farrow"><div class="a">vs</div><div class="t">100倍の差</div></div><div class="fstep last"><div class="num">$10M</div><div class="lab">こちらを先に</div><div class="sub">1,000万ドルの差の施策</div></div></div><div class="judge">QuestPMの判断：「封筒の裏の計算」を全施策に強制する。完璧にやった場合の上限を言えない施策は、優先順位の表に載せない。</div></div>
+<div class="chrome-section">結 — 優先順位</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="100件超→約5件に集約">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 優先順位</div><h2>🎤 エージェント化したい100件超が、約5件に集約できた</h2><div class="lead">ある顧客が夏に持ち込んだユースケースは100件以上。Sumiがコンピュータサイエンスの視点で見直すと、多くは同じエージェントで有効化できた。</div><div class="funnel"><div class="fstep"><div class="num">100+</div><div class="lab">持ち込まれた件数</div><div class="sub">「やるべき仕事」の一覧</div></div><div class="farrow"><div class="a">→</div><div class="t">同じ仕組みで束ねる</div></div><div class="fstep last"><div class="num">約5</div><div class="lab">集約後</div><div class="sub">正確な数は発言で途切れ</div></div></div><div class="judge">QuestPMの判断：マーケティング視点だけだと100件を順位付けして着手してしまう。束ねる視点（工学）があると、作るもの自体が減る。優先順位の前に集約。</div></div>
+<div class="chrome-section">結 — 優先順位</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="Q1コースの4本柱">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 優先順位</div><h2>実験から収益測定へ：Velocity／Foundation／Trust／Roadmap</h2><div class="lead">2027年Q1コースの4本柱。チームを「実験している」状態から「収益・価値を測っている」状態へ移す、という設計。</div><div class="cards c2"><div class="card"><div class="ct">Velocity（速度）</div><div class="cb">小さく出して反復する速さ。</div></div><div class="card"><div class="ct">Foundation（土台）</div><div class="cb">乗り換え可能な基盤。技術が変わっても捨てずに済む部分。</div></div><div class="card hl"><div class="ct">Trust（信頼）</div><div class="cb">観察→信頼→ガバナンスの中間層。本セッションの主題。</div></div><div class="card"><div class="ct">Roadmap（行程表）</div><div class="cb">価値・コスト・リスクで並べた優先順位。</div></div></div><div class="judge">QuestPMの判断：4本柱はコースの売り文句だが、顧問先の診断軸としても使える。特にTrustを独立の柱に置く点がこの二人の独自性。</div></div>
+<div class="chrome-section">結 — 優先順位</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="GEO効果：自社では測れず、顧客では差が見える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — GEOと計測</div><h2>GEOは「101」。本命は、質問が見えること</h2><div class="lead">質疑より。自社サイトのGPTとQ&A形式のコンテンツがGEO（生成エンジン最適化）と権威性に効くか、という質問への回答。</div><div class="cards c3"><div class="card"><div class="ct">MGC自社</div><div class="cb">トラフィックが少なく、GEO効果は測定できないと明言。</div></div><div class="card hl"><div class="ct">別顧客</div><div class="cb">ツール上で差が見えている。GPTとQ&A形式の両方の効果を確認。</div></div><div class="card"><div class="ct">質問が見える</div><div class="cb">ホームページで誰が何を聞いたか（HubSpotで特定できる場合）分かる。🎤 “I will encourage you not to be creepy about that.”</div></div></div><div class="judge">QuestPMの判断：測れないものを測れたと言わない姿勢は信頼できる。GEOより「買い手の質問が見える」ことの方が、需要創出の材料として具体的。</div></div>
+<div class="chrome-section">結 — GEOと計測</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="2027年：各部門にAIエンジニアリング部隊">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 予測</div><h2>🎤 2010年代は各部門にデータサイエンティスト。2027年はAIエンジニアリング</h2><div class="lead">Sumiの予測。「自分はAIエンジニアなので需要があると言いたいが」と断った上での見立て。残り7分で質疑を切り上げ、7分を参加者に返して終了。</div><div class="cards c3"><div class="card"><div class="ct">2010年代</div><div class="cb">全ての部門に自前のデータサイエンティストが必要になった。</div></div><div class="card hl"><div class="ct">2027年（予測）</div><div class="cb">全ての部門に自前のAIエンジニアリング部隊（wing）が必要になる。</div></div><div class="card"><div class="ct">MGCは先行</div><div class="cb">マーケティング×AIエンジニアリングの二人組自体が、その形の先取りという主張。</div></div></div><div class="judge">QuestPMの判断：予測は予測として扱う。ただし「部門ごとにAIの責任と実装力を持つ」という方向は、CMO直下3本柱の主張と一貫している。</div></div>
+<div class="chrome-section">結 — 予測</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と言葉</h2><div class="cards c3"><div class="card hl"><div class="ct">6〜12か月、何も渡さない</div><div class="cb">ITの基盤構築に費やしマーケティング提供ゼロ。個人の層で止まる組織の象徴</div></div><div class="card hl"><div class="ct">100件超→約5件</div><div class="cb">優先順位の前に集約。束ねる視点で作るものが減る</div></div><div class="card hl"><div class="ct">$100k vs $10M</div><div class="cb">完璧でも10万ドルの差か、1,000万ドルの差か。封筒の裏の計算</div></div><div class="card"><div class="ct">ATS 1週間・$0</div><div class="cb">Claude＋HubSpotでGreenhouse同等。買うか作るかの境界が動いた</div></div><div class="card"><div class="ct">「お問い合わせ」10種類</div><div class="cb">行き先の違うリンクがLLMを混乱させる。連絡先の点検</div></div><div class="card"><div class="ct">事例に指標ゼロ</div><div class="cb">月2本更新、候補10〜15本。古い事例は違う物語を語らせる</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の顧客経験と自社実演に基づく。引用時は「ある顧客では」「MGC自社では」と主語を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">57人／約53分／30〜45分＋質疑</td><td>申込者数、セッション長、Q1コース先行レッスンの設計</td></tr>
+<tr><td class="num">15年以上／博士</td><td>SumiのAIエンジニアリング歴と学位（自己申告）</td></tr>
+<tr><td class="num">150→数万規模／約100倍</td><td>MarTechランドスケープの拡大（Mark発言、到達数は不明瞭）</td></tr>
+<tr><td class="num">約1週間／購入費ゼロ</td><td>Claude＋HubSpotでATS自作、Greenhouse同等と主張</td></tr>
+<tr><td class="num">約2年／約1年半</td><td>MarkとSumiの協働期間、対面初対面時点の協働期間</td></tr>
+<tr><td class="num">2022／2023〜24／2025／2026／約4年</td><td>ChatGPT／コンテンツ生成／エージェント／ハーネス、ChatGPTからの経過</td></tr>
+<tr><td class="num">12〜18か月</td><td>AIマトリクスの「？」が全てチェックになるまで</td></tr>
+<tr><td class="num">5つ／6〜12か月</td><td>アンチパターンの数、IT基盤構築でマーケティング提供ゼロの例</td></tr>
+<tr><td class="num">プロンプト2本／4ツール</td><td>点検プロンプト、ChatGPT／Claude／Copilot／Gemini対応</td></tr>
+<tr><td class="num">2025年半ば／10種類</td><td>プロンプト1の原型時期、「お問い合わせ」リンクの種類の例</td></tr>
+<tr><td class="num">月2本／候補10〜15本／最初の2回</td><td>2027年初めからの事例更新、候補リスト、指標なし事例の執筆回数</td></tr>
+<tr><td class="num">$100k vs $10M</td><td>優先順位の例示（100倍の差）</td></tr>
+<tr><td class="num">100件超→約5件／3回</td><td>ユースケース集約、技術乗り換えで計画を捨てた回数</td></tr>
+<tr><td class="num">4本柱／3本柱／残り7分</td><td>Q1コース（Velocity/Foundation/Trust/Roadmap）、CMO直下組織、質疑切り上げ</td></tr></table><div class="judge">QuestPMの判断：数字は登壇者の自己申告・顧客事例・例示が中心。引用時は主語と条件を添え、一般化しない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="引用と注意点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用3つと、このセッションの読み方</h2><div class="cards c3"><div class="card hl"><div class="ct">“People are building too many agents. They need to build more tests than agents.”</div><div class="cb">エージェントよりテストを多く作れ</div></div><div class="card hl"><div class="ct">“AI is not deterministic, it's probabilistic.”</div><div class="cb">AIは決定的ではなく確率的。ばらつきの許容度を先に決める</div></div><div class="card"><div class="ct">“I will encourage you not to be creepy about that.”</div><div class="cb">買い手の質問が見えても、気持ち悪い追い方をするな</div></div><div class="card"><div class="ct">販促の混入</div><div class="cb">Q1コースと自社製品・コンサルの販促が随所に入る（体感で全体の2割程度）</div></div><div class="card"><div class="ct">数字の性質</div><div class="cb">自己申告・顧客事例・例示が中心。字幕由来で不明瞭な数字はその旨を明記した</div></div><div class="card"><div class="ct">実演の再現性</div><div class="cb">プロンプト2本は参加者に配布され、自社サイトで再現できる設計</div></div></div><div class="judge">QuestPMの判断：販促を割り引いても、観察→信頼→ガバナンスと5つのアンチパターンは診断の型として残る。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはあなたの会社を、どう語っているか</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">統治の前に、観察を。<br>AIが何と言っているか、まず聞く。</div>
+<div class="rule"></div>
+<div class="support">“AI is not deterministic, it's probabilistic.”<br>古い事例と指標のない実績が、そのままAIの語る物語になる。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-14、Mark Goloboy／Sumi Singh）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:38.46%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">買い手はAIに聞く</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">観察→信頼→ガバナンス</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">登壇者の立ち位置</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">マーケティング全面にAIが入った</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">MarTech 150→数万、約100倍</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">ATSを1週間・購入費ゼロで自作</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">ChatGPTから約4年</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">遅れる5つのアンチパターン</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">6〜12か月、何も渡さない</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">点検プロンプト2本、4ツール対応</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">プロンプト1の起源：2025年半ば</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">MGC自社点検の結果</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">古いページがAIの誤答になる</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">3回、計画を捨てて作り直した</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">CMO直下は3本柱へ</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">事業×技術×変革管理</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">AI施策は製品開発として扱う</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">100件超→約5件に集約</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">Q1コースの4本柱</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">GEO効果：自社では測れず、顧客では差が見える</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">2027年：各部門にAIエンジニアリング部隊</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">引用と注意点</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

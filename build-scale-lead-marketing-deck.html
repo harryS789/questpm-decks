@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>マーケターの前に、事業責任者 — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>マーケターの前に、<br>事業責任者。</h1>
+<div class="sub-en">Build, Scale, Lead: Marketing Growth, Influence &amp; Impact</div>
+<div class="speaker">Brianne Shalley（Rippling Head of Channel Marketing）× Kalina Bryant（司会）<br>2026-12-09 Mavenセッション（本編約30分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="3本柱とセッションの数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 全体地図</div><h2>🎤 人・数字・お金。リーダーの仕事はこの3つで回る</h2><div class="lead">登録106名、ライブ参加は約20%見込み、30分で「全部は出さず入口を見せる」設計。Q&amp;Aに5分を残す進行だった。</div><div class="cards c3"><div class="card hl"><div class="ct">① 人を率いる</div><div class="cb">心理的安全性とフィードバック。未完成案を出せる場を、仕組みで作る。</div></div><div class="card hl"><div class="ct">② 数字で示す</div><div class="cb">マーケティングを費用部門でなく収益エンジンとして、事業の数字1枚で語る。</div></div><div class="card"><div class="ct">③ 自分を守る</div><div class="cb">健康・時間の複利・税・人との会話。キャリアと富の両方に効く。</div></div></div><div class="judge">QuestPMの判断：QuestPM支援も同じ3本柱で見る。組織の空気、KPIの1枚図、そして経営者自身の意思決定の土台。どれか1つ欠けると他が回らない。</div></div>
+<div class="chrome-section">起 — 全体地図</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:6.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="経歴と現在の3ポスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>コンサルタント出身。LinkedIn→Nextdoor→Rippling</h2><div class="lead">紹介された経歴はLinkedIn（プロダクトマーケティング構築）、Deloitte、Nextdoor。現在はRipplingでChannel Marketingを率い、優れたチームを引き継いで新規3ポストを採用中と述べた。</div><div class="cards c3"><div class="card"><div class="ct">LinkedIn</div><div class="cb">プロダクトマーケティングを構築した側。</div></div><div class="card hl"><div class="ct">Nextdoor</div><div class="cb">中小企業セグメントを率い、ファネル全体を1枚に描いた（後述）。</div></div><div class="card hl"><div class="ct">Rippling（現在）</div><div class="cb">Channel Marketing責任者。入社数か月で他部門から追加リソースを得たと語った。</div></div></div><div class="judge">QuestPMの判断：経歴の並び自体が主張になっている。コンサルで事業を読み、事業会社で数字を持ち、チャネルで他社と組む。顧問の売り文句は肩書きでなく、この移動の順序で語れる。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:10.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="心理的安全性は第1指標">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 心理的安全性</div><h2>🎤 チーム成功の第1指標は、心理的安全性</h2><div class="lead">GoogleのAristotle研究を引いて、チーム成功の最重要指標の1つが心理的安全性だと置いた。実践は3つ。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">about me</div><div class="rd">入社1か月以内に、自分の価値観・強み・課題・期待を全員に話す</div></div><div class="row"><div class="n">2</div><div class="rt">working with me</div><div class="rd">新規採用者に、強み・弱み・フィードバックの希望を書いた文書を共有する</div></div><div class="row"><div class="n">3</div><div class="rt">first pancake</div><div class="rd">10%しか焼けていない未完成案でも持ち寄れる、と名前を付けて許可する</div></div></div><div class="judge">QuestPMの判断：「心理的安全性が大事」で止めず、文書と名前と頻度まで落としている。顧問先でも、理念でなく運用の形で提案する。</div></div>
+<div class="chrome-section">起 — 心理的安全性</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:13.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="about meを全員がやる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 人を率いる</div><h2>まず自分を開示する。すると全員が続いた</h2><div class="lead">入社1か月以内に実施。中身は5点：価値観／大事にしていること／強み／取り組んでいる課題／チームへの期待。</div><div class="cards c3"><div class="card hl"><div class="ct">紙に書かれていない情報</div><div class="cb">近くで働く相手を、別の角度で知る。そこから心理的安全性が生まれると語った。</div></div><div class="card hl"><div class="ct">毎週のラウンドロビン</div><div class="cb">チームが価値を認め、全員が毎週順番に自分のabout meを共有する運用になった。</div></div><div class="card"><div class="ct">順序が肝心</div><div class="cb">リーダーが先に弱みと課題を出す。部下に開示を求める前に、自分が開示する。</div></div></div><div class="judge">QuestPMの判断：QuestPM支援の冒頭でも使える。Harryの判断基準・強み・苦手・期待を先に1枚で出すと、クライアント側も本音を出しやすくなる。</div></div>
+<div class="chrome-section">承 — 人を率いる</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="working with me">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 人を率いる</div><h2>「自分にとって一番大事なこと」を上司が知っているか</h2><div class="lead">新規採用者全員に共有する文書。中身は、働く上で知っておくべきこと、強み、弱み、フィードバックの受け方の希望、価値観。</div><div class="cards c3"><div class="card hl"><div class="ct">全員が答えられるべき問い</div><div class="cb">「自分にとって最も大事なことは何か。上司はそれを知っているか」。知らなければ、その会話を自分から持つ。</div></div><div class="card"><div class="ct">文書にする理由</div><div class="cb">口頭の自己紹介は流れる。文書なら、フィードバックの渡し方まで事前に合意できる。</div></div><div class="card"><div class="ct">双方向</div><div class="cb">リーダー側の期待（about me）と、メンバー側の希望（working with me）が対になる。</div></div></div><div class="judge">QuestPMの判断：顧問契約でも「working with me」は効く。意思決定の速さ、反対意見の言い方、数字の見せ方を最初に合意しておくと、後半の摩擦が減る。</div></div>
+<div class="chrome-section">承 — 人を率いる</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="first pancake 10%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 人を率いる</div><h2>🎤 10%の案に「first pancake」と名前を付ける</h2><div class="lead">最初のパンケーキは半焼けで捨てられるもの。その比喩を、未完成案の呼び名にした。100%でなくてよい、10%焼けた段階で持ち寄り、議論と壁打ちと同僚の助けを受ける場だと明示する。</div><div class="cards c3"><div class="card hl"><div class="ct">名前が許可になる</div><div class="cb">「未完成でいい」と言うより、呼び名がある方が出しやすい。笑いとセットで心理的障壁が下がる。</div></div><div class="card hl"><div class="ct">早く出すほど安い</div><div class="cb">10%で方向がずれていれば直すコストは小さい。100%まで作ってからの手戻りが一番高い。</div></div><div class="card"><div class="ct">フィードバックの入口</div><div class="cb">未完成案の場があると、フィードバックが日常の出来事になる。評価の場だけに閉じない。</div></div></div><div class="judge">QuestPMの判断：日本企業にこそ移植価値がある。「叩き台」と言いながら完成度を求める文化に、10%でよいと数値で許可する名前を持ち込む。X/note原稿の壁打ちにも同じ型が使える。</div></div>
+<div class="chrome-section">承 — 人を率いる</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:23.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="早く・頻繁に・直接">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — フィードバック</div><h2>🎤 曖昧さは親切ではない。早く、頻繁に、直接</h2><div class="lead">渡す側の原則は3語：early, often, direct。「clear is being kind（明確さが優しさ）」。遠回しに言うこと、後回しにすることは、誰の役にも立たず、むしろ害だと語った。</div><div class="cards c3"><div class="card hl"><div class="ct">評価制度を待たない</div><div class="cb">Lattice等で半年ごとのレビューがある会社でも、その周期にフィードバックを閉じ込めない。</div></div><div class="card"><div class="ct">言わないコスト</div><div class="cb">相手は直す機会を失い、チームは問題を抱えたまま進む。言いにくさは渡す側の都合。</div></div><div class="card"><div class="ct">直接＝人格攻撃ではない</div><div class="cb">批判の対象は仕事と行動。明確さと敬意は両立する、という前提の置き方。</div></div></div><div class="judge">QuestPMの判断：顧問の価値は、社内の誰も言えないことを早く言うことにある。半年後の報告で言うのでは遅い。気づいた週に、具体的に言う。</div></div>
+<div class="chrome-section">承 — フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="受けたらまず感謝">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — フィードバック</div><h2>受けたら「ありがとう」。採用するかは後で自分が決める</h2><div class="lead">Reed Hastings『No Rules Rules』（Netflix共同創業者）から引いた型：①フィードバックを求める、②受けたら感謝する、③同意するかは離れて自分で決める。</div><div class="cards c3"><div class="card hl"><div class="ct">感謝≠同意</div><div class="cb">「ありがとう」は受け取りの合図。内容への賛成ではない。ここを分けると受け取りやすくなる。</div></div><div class="card hl"><div class="ct">悪循環の回避</div><div class="cb">受け取り方が悪いと、次から誰も言ってくれなくなる。フィードバックの供給が止まる。</div></div><div class="card"><div class="ct">「受け取れない」へのフィードバック</div><div class="cb">本人が実際に伝えたことがあるという。キャリアを傷つけると率直に言う、それ自体が実践例。</div></div></div><div class="judge">QuestPMの判断：経営者への進言でも同じ。まず受け取る姿勢を見せた相手にしか、次の一言は届かない。顧問側も、クライアントの反論にはまず感謝から入る。</div></div>
+<div class="chrome-section">承 — フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="ラウンドロビン型フィードバック">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — フィードバック</div><h2>上司のフィルターを通さない、生のフィードバック</h2><div class="lead">Netflix経営陣の実践として本にあった型を、前職チームで実行。Nextdoorでも当時のCEO（現在はOpenAIのCFOと紹介）が導入したという。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">関係者を特定</div><div class="rd">各メンバーが、自分にとって重要なステークホルダーを挙げる</div></div><div class="row"><div class="n">2</div><div class="rt">その場で回る</div><div class="rd">Zoomの部屋を移りながら、相手本人からリアルタイムで直接聞く</div></div><div class="row"><div class="n">3</div><div class="rt">上司が要約しない</div><div class="rd">マネージャーが集約・編集する過程を通らない。それが「今までで最良のフィードバック」になった理由</div></div></div><div class="judge">QuestPMの判断：マネージャーが数日・週末・夜を使って評価文を書く負担も同時に減る。集約は公平さのためでなく、角を取るために働きがちだ。生の声の場を設計する。</div></div>
+<div class="chrome-section">承 — フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="変えるべき1点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — フィードバック</div><h2>「すべて良い」は相手が仕事をしていないサイン</h2><div class="lead">聞く側の技術は2つ。①「変えるべき1点」を具体的に聞く。②不意打ちで聞かず、準備時間を与える。</div><div class="cards c3"><div class="card hl"><div class="ct">1点に絞る</div><div class="cb">「全部良い」で終わらせない。違うやり方を1つ挙げてもらう。それでも出なければ「1週間後に聞かせて」と約束する。</div></div><div class="card hl"><div class="ct">準備時間を渡す</div><div class="cb">事前に伝えておけば、考え抜かれた答えが返る。質は聞き方の設計で決まる。</div></div><div class="card"><div class="ct">取捨選択は自分</div><div class="cb">全部聞く（ファネルの入口を開く）が、全部従わない。直感と信念で選ぶ。自信を削る量にも注意。</div></div></div><div class="judge">QuestPMの判断：原稿や提案の壁打ちでも「変えるべき1点だけ」と聞く。総評を求めると社交辞令が返り、1点を求めると本音が返る。</div></div>
+<div class="chrome-section">承 — フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:36.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="60日チェックイン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — フィードバック</div><h2>🎤 制度がなければ、60日目の確認を自分で入れる</h2><div class="lead">新しい仕事に就いたら、マネージャーと主要関係者のカレンダーに60日チェックインを自分で入れる。聞くのはstart / stop / continueの3つ。</div><div class="cards c3"><div class="card hl"><div class="ct">早期の学習</div><div class="cb">倍賭けすべきことと、変える・止めるべきことを、傷が浅いうちに知る。</div></div><div class="card"><div class="ct">「ブランディング」する</div><div class="cb">マーケターらしく名前を付ける。名前があると予定として扱われ、流れない。</div></div><div class="card hl"><div class="ct">待つ側から取る側へ</div><div class="cb">仕組みがないことは、やらない理由にならない。自分の仕事として取りに行く。</div></div></div><div class="judge">QuestPMの判断：QuestPM支援でも、開始時に60日目のstart/stop/continueを経営者と約束しておく。継続判断の場を最初に置くことが、信頼の証拠になる。</div></div>
+<div class="chrome-section">承 — フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="事業責任者が先">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 数字で示す</div><h2>🎤「私は事業責任者が先で、マーケターは後」</h2><div class="lead">“I see myself as a business leader first and a marketer second.” コンサルタント出身の自己定義。まず事業モデルと儲けの仕組み、効いているもの・いないものを理解し、その上でマーケティングのレンズで増幅する。</div><div class="cards c3"><div class="card hl"><div class="ct">費用部門というラベル</div><div class="cb">マーケティングはコストセンターと見られがち。実際は新規パイプラインと既存顧客の拡張・アップセルの両方を担う収益エンジンだと司会も置いた。</div></div><div class="card hl"><div class="ct">順序の問題</div><div class="cb">施策から入ると費用に見える。事業の数字から入ると、投資に見える。</div></div><div class="card"><div class="ct">弱い転換点を見る</div><div class="cb">儲けの仕組みの中で、どこが細っているかを知らなければ、増幅の当て先を間違える。</div></div></div><div class="judge">QuestPMの判断：KPI本の主張と完全に一致する。測るべきは施策の量でなく、事業の転換点。顧問の自己紹介でも「マーケ支援」でなく「事業の数字」から入る。</div></div>
+<div class="chrome-section">転 — 数字で示す</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:43.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Nextdoorの1枚ファネル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 数字で示す</div><h2>Nextdoorでは、TAMから転換率までを1枚に描いた</h2><div class="lead">中小企業セグメントを率いた際、TAM、プラットフォーム上の母数、各段階の転換率を1枚のファネル図にまとめた。数字入りの1枚で、機会の場所と、うまくいっている場所が一目で分かったという。</div><div class="cards c3"><div class="card hl"><div class="ct">結論は単純だった</div><div class="cb">ファネル上部の認知と流入を増やすこと。言うのは簡単だが、焦点と優先順位が定まったことに価値があった。</div></div><div class="card hl"><div class="ct">1枚の力</div><div class="cb">資料の厚さでなく、全体像が1枚に収まることが合意を作る。弱点も強みも同じ図で見える。</div></div><div class="card"><div class="ct">データ＋示唆</div><div class="cb">数字を持ち込むだけでなく、どこに倍賭けするかの示唆まで添える。</div></div></div><div class="judge">QuestPMの判断：クライアントの事業もTAM・転換率・売上寄与の1枚図から始める。KPIの弱点は、図にした瞬間に議論の対象になる。</div></div>
+<div class="chrome-section">転 — 数字で示す</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Ripplingの1枚と追加リソース">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 数字で示す</div><h2>売上寄与と成長率の1枚で、数か月内に人が増えた</h2><div class="lead">Ripplingでも同じ型。Channel Marketingが事業の売上に占める割合と、他部門と比べた成長率を1ページにまとめた。社内に認知の薄い領域だったが、数か月以内に他部門から追加リソースを得たと語った。紹介（リファラル）を生むエコシステムとしての影響が伝わったためだという。</div><div class="cards c3"><div class="card hl"><div class="ct">内部マーケティング</div><div class="cb">これは社外向けでなく社内向けの説得。事業理解と合意形成の仕事だと本人が位置づけた。</div></div><div class="card"><div class="ct">具体的な割合は非提示</div><div class="cb">このセッションでは売上寄与率・成長率の実数は示されなかった。型の話として受け取る。</div></div><div class="card hl"><div class="ct">比較が効く</div><div class="cb">自部門の数字単体でなく、他と比べた成長率で見せる。相対位置が資源配分の議論を動かす。</div></div></div><div class="judge">QuestPMの判断：部門の予算は、必要性の主張でなく相対的な寄与の証明で決まる。顧問先の部門長にも「他部門と比べた1枚」を作らせる。</div></div>
+<div class="chrome-section">転 — 数字で示す</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="リスニングツアーの成果物">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 数字で示す</div><h2>聞いて回るだけでは足りない。30日の学びを出す</h2><div class="lead">着任時のリスニングツアーは誰もがやる。欠けがちなのは成果物。彼女は「30日目の学び」を納品物として出す。30・60・90日の節目で、3つの数字を1枚に載せて合意を取る型が司会からも提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">中身は3点</div><div class="cb">主要指標の理解、自部門の実績、その示唆。定量と定性の両方。定性が抜け落ちやすいと指摘した。</div></div><div class="card hl"><div class="ct">財務・営業・提携の言語</div><div class="cb">マーケ部門の言葉でなく、相手部門が意思決定に使う数字で語る。</div></div><div class="card"><div class="ct">聞く→出す、の順序</div><div class="cb">入力（聞き取り）で終わらせず、出力（学びの提示）までを自分の仕事と定義する。</div></div></div><div class="judge">QuestPMの判断：顧問の初月も同じ。ヒアリング報告でなく「30日で分かったこと」を数字と示唆で出す。それが次の90日の契約理由になる。</div></div>
+<div class="chrome-section">転 — 数字で示す</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="数字の前に推測を聞く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 数字で示す</div><h2>🎤 数字を見せる前に、相手の推測を聞く</h2><div class="lead">1枚スライドを見せる前に「転換率はどれくらいだと思うか」「売上の何%だと思うか」と聞く。相手の認識水準を測る腹合わせになる。</div><div class="cards c3"><div class="card hl"><div class="ct">「思っていた3倍」</div><div class="cb">推測と実数の差そのものが説得材料になる。差が大きいほど、1枚の衝撃が増す。</div></div><div class="card hl"><div class="ct">理解度を1〜10で聞く</div><div class="cb">関係者ごとに「今どこにいるか」を数値で聞き、そこから何が必要かが見える。</div></div><div class="card"><div class="ct">認識差が議論の入口</div><div class="cb">数字の正しさを争う前に、認識のずれを可視化する。合意形成の起点になる。</div></div></div><div class="judge">QuestPMの判断：経営陣への提示でも使える。KPIを見せる前に推測を聞くと、認識差そのものが議論になる。KPI本の導入としても強い型。</div></div>
+<div class="chrome-section">転 — 数字で示す</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:56.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="富は健康が土台">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 富とキャリア</div><h2>健康を失えば、問題は100万個から1個になる</h2><div class="lead">「富」の再定義から入った。健康が土台で、睡眠とストレス管理に代わるものはない。インフルエンザで寝込むだけでも、反対側にいたいと願う、という身近な例で置いた。Wine, Wealth &amp; Womenという集まりを約2か月前に主催した文脈での話。</div><div class="cards c3"><div class="card hl"><div class="ct">当たり前を先に置く</div><div class="cb">「キャプテン・オブビアス」と自覚しながら、それでも最初に言う。土台が崩れれば他の最適化は無意味。</div></div><div class="card"><div class="ct">役職と無関係</div><div class="cb">コーディネーターでもCMOでも、早く始めるほど効く。司会もその前提で振った。</div></div><div class="card"><div class="ct">キャリアの所有</div><div class="cb">給与だけでなく、長期の富と進路の舵を自分で握る、という主題設定。</div></div></div><div class="judge">QuestPMの判断：経営者支援でも、健康と睡眠は雑談でなく意思決定品質の問題として扱う。判断力は体力の関数だ。</div></div>
+<div class="chrome-section">転 — 富とキャリア</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="時間・税・会話">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 富とキャリア</div><h2>お金の話を人とすることが、2回効いた</h2><div class="lead">初期の仕事がプライベート・ウェルスマネジメントで、個人金融を仕事で学んだという。自分で管理できるものは3つ。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">時間の複利</div><div class="rd">今日の1ドルがどう育つか。401(k)を上限まで拠出する。SFで暮らせないという部下にも勧める</div></div><div class="row"><div class="n">2</div><div class="rt">税戦略</div><div class="rd">何を払い、何を節約できるかを洗練させる。手取りは設計できる</div></div><div class="row"><div class="n">3</div><div class="rt">人と話す</div><div class="rd">お金の話は誰もしたがらない。だが具体例2つが、どちらも会話から生まれた</div></div></div><div class="judge">QuestPMの判断：QuestPMの税・年金設計（Plan D）も同じ構造。時間・税・専門家との会話。知らない制度は、使えないのと同じだ。</div></div>
+<div class="chrome-section">転 — 富とキャリア</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:63.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="ポートフォリオ融資と株式">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 富とキャリア</div><h2>知らなかった制度が、家の買い方と報酬を変えた</h2><div class="lead">会話が効いた2例。①住み替えで、現住居を売る前に新居を買う必要があった際、職場のハッピーアワーで「ポートフォリオを担保に借りられる」と知り、実際にそうした。②初テック企業で昇進し給与が上がった数か月後、同僚に「株式の上乗せはいくらだったか」と聞かれて初めて、もらっていないと知った。</div><div class="cards c3"><div class="card hl"><div class="ct">1年後に是正</div><div class="cb">新しい上司に確認すると「もらうべきだった」と認められ、1年後に実現した。聞かなければ消えていた。</div></div><div class="card hl"><div class="ct">株式は管理外</div><div class="cb">創業者でなければ株式の結果はほぼ自分の管理外。5人会社が買収される話だけが流通する。儲けた会社も損した会社もあったと率直に語った。</div></div><div class="card"><div class="ct">失敗も開示する</div><div class="cb">学んだこと、間違えたことを自分から話すと、相手も話す。情報の交換が始まる。</div></div></div><div class="judge">QuestPMの判断：報酬交渉でも顧問契約でも、「聞かなかったから無かった」が一番高い。相場と制度は、会話でしか入ってこない情報が多い。</div></div>
+<div class="chrome-section">転 — 富とキャリア</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="電話を受ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 3つの助言</div><h2>🎤 助言は3つ。1つ目は「電話を受ける」</h2><div class="lead">ネットワーキングという言葉はブロッコリーを食べるような義務感がある、と前置きして「素晴らしい人と出会うこと」と言い換えた。現在アドバイスしている2社は、どちらも偶然の経路から来たという。</div><div class="cards c3"><div class="card hl"><div class="ct">経路①</div><div class="cb">創業者グループへの講演を引き受けたら、聴衆の創業者からボードのアドバイザーを頼まれた。</div></div><div class="card hl"><div class="ct">経路②</div><div class="cb">面接した優秀な候補者と連絡を取り続け、採用紹介を受けた。その人の上司が独立し、今その会社をアドバイスしている。</div></div><div class="card"><div class="ct">予測不能が前提</div><div class="cb">どこへつながるか分からないからこそ、受ける。断る理由が「今の仕事と関係ない」だけなら、受ける側に倒す。</div></div></div><div class="judge">QuestPMの判断：QuestPMの顧問先も、偶然の紹介や相談の電話が入口になる。目先の案件化率で切らず、受ける回数を増やすことが将来のパイプラインになる。</div></div>
+<div class="chrome-section">結 — 3つの助言</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="自分に賭ける・仮説駆動">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 3つの助言</div><h2>2つ目は自分に賭ける。3つ目は仮説で進める</h2><div class="lead">「あなたが第1の資産。誰も代わりに主張してくれない」。良い上司でも悪い上司でも、キャリアの所有は自分にある。</div><div class="cards c3"><div class="card hl"><div class="ct">仮説→検証→行動</div><div class="cb">新しい提案は「仮説／検証方法／結果に応じた行動（X・Y・Z）」の順で示す。A・B・Cの論理が見えると合意が得やすい。</div></div><div class="card hl"><div class="ct">相手の仮説も聞く</div><div class="cb">関係者が自分の仮説を持ち寄る形にすると、初日から当事者になる。押し付けでなく共同検証になる。</div></div><div class="card"><div class="ct">人生にも使える</div><div class="cb">新キャンペーン、新セグメント参入、自分の次の進路。同じ型が広く使えたと語った。</div></div></div><div class="judge">QuestPMの判断：提案書の型としてそのまま使える。仮説・検証・次の行動は、KPI本の考え方とも一致する。結論から押し切るより、検証の設計で合意を取る。</div></div>
+<div class="chrome-section">結 — 3つの助言</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="次の職場の選び方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — キャリア</div><h2>報酬・人・業界・働き方。何を優先するか先に決める</h2><div class="lead">年末まで約2週間、次を考える聴衆への助言。優先順位の候補は報酬／一緒に働く人／業界／会社のタイプ／ライフスタイル（リモートか対面か）。</div><div class="cards c3"><div class="card hl"><div class="ct">主要因は3つ</div><div class="cb">多くの場合、仲間（人）、会社のタイプ、仕事のタイプ。この3つに絞って明確にする。</div></div><div class="card hl"><div class="ct">必須条件と「ノー」</div><div class="cb">何が必須で、何は受け入れられないかを決めると、断る判断が速くなる。優先順位は時期で変わるので見直す。</div></div><div class="card"><div class="ct">プロダクトマーケットフィット</div><div class="cb">自分が何を求めるか明確な候補者ほど、自分に合う場所を見つけ、そこで伸びる。面接する側からの観察。</div></div></div><div class="judge">QuestPMの判断：顧問先選びも同じ。報酬・人・業界・働き方の優先順位を先に決めておくと、案件の取捨選択が速く、後悔が減る。</div></div>
+<div class="chrome-section">結 — キャリア</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="チャネル提携の見極め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Q&A</div><h2>提携先は、目標と価値観の一致を裏取りまで確認する</h2><div class="lead">資源の限られた初期スタートアップ創業者からの質問への回答。鍵は目標の一致：相手が何を達成したいか、自分が何を達成したいか、それが合っているか。</div><div class="cards c3"><div class="card hl"><div class="ct">文化と価値観の圧力テスト</div><div class="cb">事業の進め方が合うか、一緒に仕事をしたい相手か。数字の前にここを確認する。</div></div><div class="card hl"><div class="ct">過去の相手に裏取り</div><div class="cb">その提携先と過去に働いた人に聞く。言ったことをやる相手かどうかを、第三者で確かめる。</div></div><div class="card"><div class="ct">入口は好奇心</div><div class="cb">LinkedInでの冷たい連絡でも、売り込みでなく「学びたい」という好奇心から入ると響く。</div></div></div><div class="judge">QuestPMの判断：チャネル提携は契約書の条件より、目標の一致と実行の実績で決まる。裏取り（バックチャネル）は失礼でなく、標準手順として組み込む。</div></div>
+<div class="chrome-section">結 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="紹介1→3→9と1つの質問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Q&A</div><h2>🎤「他に誰と話すべきですか」で、1→3→9に増える</h2><div class="lead">学んでいる最中に必ず聞く質問。「他に誰と話すべきか」。1つの会話から3人の紹介が生まれ、その3人から9人へ広がる。学ぶ姿勢から始めることが入口になる。</div><div class="cards c3"><div class="card hl"><div class="ct">会社も裏取りする</div><div class="cb">会社は候補者を裏取りしている。候補者も会社を裏取りすべき。面接プロセスの外の人に聞く。</div></div><div class="card hl"><div class="ct">定番の1問</div><div class="cb">“what is one thing you would change about the company you're working for?”（今の会社で1つ変えるなら何か）。複数人に同じ質問をして、共通点とニュアンスの差を見る。</div></div><div class="card"><div class="ct">欲しさが目を曇らせる</div><div class="cb">仕事が欲しいほど、入ってみるまで何に足を踏み入れるか見えなくなる。司会の締めの言葉。</div></div></div><div class="judge">QuestPMの判断：顧問先の実態把握でも同じ1問が使える。経営陣・現場・OBに同じ質問をすると、組織の本当の課題が浮かぶ。</div></div>
+<div class="chrome-section">結 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:83.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="本2冊と引用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 本2冊と、引用できる3文</h2><div class="cards c3"><div class="card hl"><div class="ct">『No Rules Rules』</div><div class="cb">Reed Hastings（Netflix共同創業者）。フィードバックの求め方・受け方・ラウンドロビンの出典。</div></div><div class="card hl"><div class="ct">『Design Your Life』</div><div class="cb">Stanfordの教授陣による本。次の進路と仮説アプローチを考える人向けに紹介された。</div></div><div class="card hl"><div class="ct">引用①</div><div class="cb">“I see myself as a business leader first and a marketer second.”</div></div><div class="card"><div class="ct">引用②</div><div class="cb">“So one is to take the call. The second is to bet on yourself.”</div></div><div class="card"><div class="ct">引用③</div><div class="cb">“what is one thing you would change about the company you're working for?”</div></div><div class="card"><div class="ct">締めの実務</div><div class="cb">録画は48時間以内に編集して共有、枠組みは1枚もの（one-pager）にまとめて送ると案内された。</div></div></div><div class="judge">QuestPMの判断：引用は3つとも経営層の場で使える。特に①は、マーケティング部門の位置づけを議論する場の冒頭に置ける。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:86.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材の数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="cards c3"><div class="card hl"><div class="ct">10%</div><div class="cb">first pancake。100%でなく10%焼けた案を持ち寄ってよい、という許可の数値。</div></div><div class="card hl"><div class="ct">60日</div><div class="cb">制度がなければ自分で入れるstart / stop / continueの確認。</div></div><div class="card hl"><div class="ct">1枚・3つの数字</div><div class="cb">TAMから転換率までのファネルも、売上寄与と成長率も、1枚に収めて合意を取る。</div></div><div class="card"><div class="ct">3倍</div><div class="cb">数字の前に推測を聞くと「思っていた3倍」という認識差が説得材料になる。</div></div><div class="card"><div class="ct">1→3→9</div><div class="cb">「他に誰と話すべきか」で紹介が3倍ずつ広がる。</div></div><div class="card"><div class="ct">2社</div><div class="cb">現在アドバイスする2社は、どちらも偶然の電話と紹介から来た。</div></div></div><div class="judge">QuestPMの判断：数字はどれも小さく具体的で、再現手順とセットになっている。抽象的なリーダーシップ論より、こうした運用の数値の方が聴衆に残る。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:90.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（前半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（前半：人とフィードバック）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">106名／約20%</td><td>登録者数とライブ参加の見込み。残りは録画視聴</td></tr><tr><td class="num">30分／Q&A 5分</td><td>本編の長さと質疑の確保。全部は出さず入口を見せる設計</td></tr><tr><td class="num">新規3ポスト</td><td>Ripplingで採用中の役割。優れたチームを引き継いだ上での増員</td></tr><tr><td class="num">第1指標</td><td>GoogleのAristotle研究で、心理的安全性がチーム成功の最重要指標の1つ</td></tr><tr><td class="num">入社1か月以内／毎週</td><td>about meの実施時期と、その後の全員ラウンドロビンの頻度</td></tr><tr><td class="num">10%／100%</td><td>first pancakeの完成度と、求めなくてよい完成度</td></tr><tr><td class="num">半年ごと</td><td>Lattice等のレビュー周期。フィードバックをここに閉じ込めない</td></tr><tr><td class="num">1点／1週間後</td><td>変えるべき1点を聞き、出なければ1週間後に聞く約束をする</td></tr><tr><td class="num">60日／3つ</td><td>自分で入れる確認の時期と、start / stop / continueの3項目</td></tr><tr><td class="num">数日・週末・夜</td><td>マネージャーが評価文を書くのに費やす時間として言及</td></tr></table><div class="judge">QuestPMの判断：人の話にも数字がある。頻度・時期・個数を決めることが、理念を運用に変える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:93.33%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（後半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（後半：事業・富・キャリア）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">1枚／3つの数字</td><td>ファネル図も売上寄与も1枚。30・60・90日の節目で合意を取る</td></tr><tr><td class="num">30日</td><td>リスニングツアーの成果物「30日目の学び」を出す時期</td></tr><tr><td class="num">3倍／1〜10</td><td>推測と実数の差の例と、関係者の理解度を聞く尺度</td></tr><tr><td class="num">数か月以内</td><td>1枚スライドの後、他部門から追加リソースを得るまでの期間</td></tr><tr><td class="num">約2か月前</td><td>Wine, Wealth & Womenの集まりを主催した時期</td></tr><tr><td class="num">100万個→1個</td><td>健康を失えば問題は1つになる、という比喩の数字</td></tr><tr><td class="num">401(k)上限</td><td>時間の複利として、拠出を最大化するよう勧めた</td></tr><tr><td class="num">数か月後／1年後</td><td>昇進後の株式不足に気づくまでと、是正されるまでの期間</td></tr><tr><td class="num">5人会社</td><td>買収で儲かる話の典型として挙げられた規模</td></tr><tr><td class="num">2社／3つの助言</td><td>アドバイス中の会社数と、電話を受ける・自分に賭ける・仮説駆動</td></tr><tr><td class="num">主要因3つ／約2週間</td><td>職場選びの主要因（人・会社・仕事）と、年末までの残り期間</td></tr><tr><td class="num">1→3→9／48時間</td><td>紹介の広がり方と、録画共有までの時間。枠組みは1枚ものに</td></tr></table><div class="judge">QuestPMの判断：売上寄与率や成長率の実数はこのセッションでは提示されなかった。引用できるのは型と運用の数字であり、成果の実数ではない。そこを混同しない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.67%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">マーケターの前に、事業責任者</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">10%の案を出し、1枚の数字で示し、<br>60日目に聞きに行く。</div>
+<div class="rule"></div>
+<div class="support">“I see myself as a business leader first and a marketer second.”<br>心理的安全性は場の設計、収益部門の証明は1枚の数字、成長は取りに行くフィードバックで作る。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Kalina Bryant司会／Brianne Shalley・Rippling）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:13.33%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">3本柱とセッションの数字</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">経歴と現在の3ポスト</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">心理的安全性は第1指標</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">about meを全員がやる</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">working with me</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">first pancake 10%</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">早く・頻繁に・直接</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">受けたらまず感謝</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">ラウンドロビン型フィードバック</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">変えるべき1点</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">60日チェックイン</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">事業責任者が先</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Nextdoorの1枚ファネル</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">Ripplingの1枚と追加リソース</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">リスニングツアーの成果物</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">数字の前に推測を聞く</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">富は健康が土台</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">時間・税・会話</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">ポートフォリオ融資と株式</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">電話を受ける</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">自分に賭ける・仮説駆動</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">次の職場の選び方</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">チャネル提携の見極め</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">紹介1→3→9と1つの質問</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">本2冊と引用</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">トーク素材の数字</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">全数字リスト（前半）</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">全数字リスト（後半）</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

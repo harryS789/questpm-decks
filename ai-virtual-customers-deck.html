@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>広告費を使う前に、仮想顧客に聞く — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>広告費を使う前に、<br>仮想顧客に聞く</h1>
+<div class="sub-en">Make Better Marketing Decisions with AI Virtual Customers</div>
+<div class="speaker">Augieチーム（登壇者名は字幕になし）<br>2026-12-11 09:00–09:30 PT Mavenセッション（約29分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="主張の全体像">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 主張</div><h2>🎤 調査から始めない。決めることから始める</h2><div class="lead">主張：成長機会の発見→商品案の絞り込み→広告文テストを、同じ仮想顧客で、制作費・媒体費を使う前に回せる。デモは飲食店が若年層へ広げる一連の流れ。</div><div class="funnel"><div class="fstep"><div class="num">1</div><div class="lab">成長機会</div><div class="sub">来てもらえるか／何が理由か</div></div><div class="farrow"><div class="a">→</div><div class="t">同じ3名</div></div><div class="fstep"><div class="num">8→3</div><div class="lab">商品案の絞り込み</div><div class="sub">温かい4案＋冷たい4案→メニュー枠3案</div></div><div class="farrow"><div class="a">→</div><div class="t">同じ3名</div></div><div class="fstep last"><div class="num">2案</div><div class="lab">広告テスト・改稿</div><div class="sub">第一印象／試行／再訪／スマホ可読性</div></div></div><div class="judge">QuestPMの判断：型としては強い。ただし本セッションは製品デモで、実売上・来店・広告成果との照合は一切示されなかった。仮説生成の道具として評価し、検証の代替とは言わない。</div></div>
+<div class="chrome-section">起 — 主張</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="顧客が意思決定に入っていない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問題提起</div><h2>顧客を考えていても、意思決定に入れられていない</h2><div class="lead">登壇者の問題提起：マーケターは顧客のことを考えているが、時間と予算の制約で、実際の判断の場に顧客を呼べていない。</div><div class="cards c3"><div class="card"><div class="ct">従来のフォーカスグループ</div><div class="cb">一度きり。帰り道に「聞くべきだった質問が15個」思い浮かぶ、という登壇者の例え。</div></div><div class="card hl"><div class="ct">仮想顧客なら</div><div class="cb">質問は何度でも。セッションを止めて、後から聞き直せる。同じ相手に改稿版を再テストできる。</div></div><div class="card"><div class="ct">大きな判断も小さな判断も</div><div class="cb">“bring your customer into the decision for big decisions, for small decisions, and for everything in between.”</div></div></div><div class="judge">QuestPMの判断：痛みは本物。ただし「聞き直せる」ことと「答えが当たる」ことは別。後者の証拠がこのセッションにはない。</div></div>
+<div class="chrome-section">起 — 問題提起</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="Augieとは">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 製品</div><h2>Augie：仮想顧客と仮想プロフェッショナルで判断する基盤</h2><div class="cards c3"><div class="card hl"><div class="ct">約2年半</div><div class="cb">開発期間（登壇者発言）。創業チームは大手ブランド・代理店で「数十年（decades and decades）」のマーケティング／顧客意思決定の経験とされた。</div></div><div class="card"><div class="ct">できること</div><div class="cb">成長機会の発見、戦略の見直し、キャンペーンの事前テスト。顧客をより深く知るための基盤と説明された。</div></div><div class="card"><div class="ct">中核は customer brain</div><div class="cb">ブランド情報・市場シグナル・顧客の声を集めた「複合顧客インテリジェンス」で動く設計（次スライド）。</div></div></div><div class="judge">QuestPMの判断：経歴と開発期間は信頼の材料にはなるが、精度の証拠ではない。ベンダー評価では分けて聞く。</div></div>
+<div class="chrome-section">承 — 製品</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="customer brain">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 製品</div><h2>customer brain：散らばった顧客情報を一か所に集める</h2><table><tr><th>入力</th><th>中身</th></tr>
+<tr><td><b>専門データフィード</b></td><td>顧客フィードバック、市場シグナル、競合情報、カテゴリ動向</td></tr>
+<tr><td><b>自社の情報</b></td><td>ブランド情報、対象顧客の調査、過去施策の実績、アンケート、顧客対応記録</td></tr>
+<tr><td><b>使い方</b></td><td>成長機会の発見、未充足ニーズの特定、戦略策定、利益ある成長のために何を試すかの決定</td></tr>
+<tr><td><b>学習ループ</b></td><td>結果と市場成果を customer brain に戻すと、次の施策・次の成長機会が強くなる、という主張</td></tr></table><div class="judge">QuestPMの判断：入力の棚卸しとしては妥当な設計図。問うべきは「何を入れたら、予測がどれだけ当たるようになったか」。その数字は示されなかった。</div></div>
+<div class="chrome-section">承 — 製品</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="仮想顧客の作り方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 製品</div><h2>仮想顧客は2つの作り方。属性は人口統計の先まで</h2><div class="cards c2"><div class="card hl"><div class="ct">① 既存ペルソナを「生かす」</div><div class="cb">投資済みのペルソナ・対象顧客調査があれば、それを取り込んで質問できる相手にする。</div></div><div class="card"><div class="ct">② 学習させて生成する</div><div class="cb">なければ、ブランドと対象顧客を学習させて仮想顧客を生成する。</div></div></div><div class="pills"><span class="pill fill">性格</span><span class="pill">買い物行動</span><span class="pill">購入のきっかけ</span><span class="pill">感情の動因</span><span class="pill">痛み（pain points）</span><span class="pill">主要な動機</span><span class="pill">意思決定のレンズ</span><span class="pill">人口統計・心理属性</span></div><div class="judge">QuestPMの判断：「読む資料」だったペルソナ資産を「質問できる相手」に変える発想は、コンテンツとしても提案としても切り口になる。属性の豊かさ＝正確さではない点は分けて伝える。</div></div>
+<div class="chrome-section">承 — 製品</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="意思決定から逆算する型">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 型</div><h2>🎤 “everything with Augie begins with a decision”</h2><div class="lead">全ての起点は、決めるべき意思決定か事業目標。判断の条件と、望む成果を先に置くから、結果が具体的になる、という設計。</div><div class="flow"><div class="fbox">意思決定・事業目標<small>何を決めるか</small></div><div class="plus">→</div><div class="fbox">判断の条件<small>制約・パラメータ</small></div><div class="plus">→</div><div class="fbox">望む成果<small>何が起きれば成功か</small></div><div class="plus">→</div><div class="fbox">ワークフロー全体<small>各段階で参照</small></div></div><div class="judge">QuestPMの判断：AIリサーチ製品の評価軸はこれで見られる。「調査から始めるか、意思決定から逆算するか」。KPIの設計と同じで、測る前に決めることを置く。</div></div>
+<div class="chrome-section">承 — 型</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="使い方5つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 型</div><h2>使い方は5つ。デモはそのうち3つを一続きで見せた</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">投資前に試す</div><div class="rd">制作・媒体に金を使う前に、広告案・商品案を同じ仮想顧客で試し、直し、再テストする</div></div><div class="row"><div class="n">2</div><div class="rt">新しい利用場面</div><div class="rd">商品・ブランドの新しい使われ方を探す</div></div><div class="row"><div class="n">3</div><div class="rt">新しい対象顧客</div><div class="rd">新しい層での成長機会を探る（デモの主軸）</div></div><div class="row"><div class="n">4</div><div class="rt">オファーを研ぐ</div><div class="rd">既存の訴求・条件を鋭くする</div></div><div class="row"><div class="n">5</div><div class="rt">商品案の優先順位</div><div class="rd">候補が多いときに、仮想顧客・仮想プロで選ぶ（デモでは8案→3案）</div></div></div><div class="judge">QuestPMの判断：5つとも「決めること」が先にある使い方。逆に、決めることがない調査はこの型では始まらない。それが強みでもあり、適用範囲の限界でもある。</div></div>
+<div class="chrome-section">承 — 型</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="デモ事例 Bella 2">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ</div><h2>デモ事例：Bella 2 Cafe and Pizzeria のカフェ事業拡大</h2><div class="cards c3"><div class="card hl"><div class="ct">利益の源泉</div><div class="cb">カフェ部門、特にコーヒー飲料が「非常に利益率が高い」。そこを広げたい。</div></div><div class="card"><div class="ct">現在の中心顧客</div><div class="cb">家族層、やや年齢の高い層。</div></div><div class="card"><div class="ct">狙う新規層</div><div class="cb">より若い層。問い：「18歳以上の新しいGen Alpha顧客に、選ばれ、繰り返し来てもらうには何が必要か」</div></div></div><div class="judge">QuestPMの判断：事例の置き方は上手い。利益率の高い部門×新しい層で、意思決定の金額感が想像できる。ただし実在の成果事例ではなく、デモ用の設定として扱う。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="Gen Alpha 5,500万人">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ</div><h2>起点の調査：Gen Alpha 約5,500万人、コーヒー・茶の利用が多い</h2><div class="lead">登壇者が挙げた調査：年長のGen Alphaが米国のコーヒー文化を変えつつあり、人口は約5,500万人（close to 55 million）、年齢の割にコーヒー・茶の利用が多い。</div><div class="cards c3"><div class="card hl"><div class="ct">約5,500万人</div><div class="cb">Gen Alphaの人口規模（登壇者が引いた調査の数字）。</div></div><div class="card"><div class="ct">18歳以上</div><div class="cb">デモで対象にしたのは、そのうち18歳以上の層。</div></div><div class="card"><div class="ct">早く関係を作る価値</div><div class="cb">若いうちに関係を作れば、成長・成熟に伴って関係を続けられる、という狙い。</div></div></div><div class="judge">QuestPMの判断：市場サイズの数字は「なぜ今この層か」の説明にはなるが、自店に来る理由にはならない。次の段階で来店理由を聞く流れ自体は正しい順序。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="仮想顧客3名">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ</div><h2>仮想フォーカスグループ：18〜23歳想定の3名</h2><table><tr><th>仮想顧客</th><th>設定</th><th>見るレンズ</th></tr>
+<tr><td><b>Hugo Wong</b></td><td>大学1年生</td><td>季節の飲料、友人と共有できる物語</td></tr>
+<tr><td><b>Kristen Estrada</b></td><td>パートタイムのバリスタ</td><td>素材の質と産地、コーヒー・茶への関心</td></tr>
+<tr><td><b>Danielle Phillips</b></td><td>インフルエンサー志望</td><td>季節メニューの鮮度、SNS映え、混雑時の速さ</td></tr></table><div class="small">画面構成：対象顧客（audiences）を保管し、仮想顧客を作り、セッション＝仮想フォーカスグループを組む。新しい層は「通常のマーケターが費用・時間の面で届かない範囲まで探索できる」とされた。氏名・設定は字幕表記による。</div><div class="judge">QuestPMの判断：3名は「層の代表」ではなく、論点を出すための配役として読む。n=3の生成発言を調査結果のように扱わない。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第1段階 来店理由">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第1段階：成長機会</div><h2>来店理由：素材の質、季節感、共有できる物語、速さ</h2><div class="cards c3"><div class="card"><div class="ct">Kristen：素材の質</div><div class="cb">「産地をいつも確認できる。カフェを選ぶとき、素材の質が決定的」</div></div><div class="card hl"><div class="ct">Hugo：季節の物語</div><div class="cb">「ジンジャーブレッド・ラテ（$6.50と字幕）を試したい。友人と共有できる物語のある季節の楽しみ」</div></div><div class="card"><div class="ct">Danielle：鮮度と速さ</div><div class="cb">「季節の飲料を新鮮に保ち、混雑時でも速ければ、また来る」</div></div></div><div class="judge">QuestPMの判断：答えそのものより「なぜ惹かれるか」の文脈まで返る点が、この道具の売り。ただし生成された発言であり、実顧客の声ではない。引用時はその線引きを必ず添える。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第1段階 レポート">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第1段階：成長機会</div><h2>セッション末尾に、意思決定に紐づくレポートが出る</h2><div class="lead">各セッションの終わりに、洞察と推奨のレポートが当初の意思決定・事業目標に直接紐づいて出る設計。</div><div class="cards c3"><div class="card hl"><div class="ct">馴染み＋季節のひねり</div><div class="cb">若年層は、知っている飲料に季節感を足したものに惹かれた。</div></div><div class="card"><div class="ct">素材を訴求に入れる</div><div class="cb">素材の質、産地、地元産かどうかを明示し、各飲料の魅力を強める。</div></div><div class="card"><div class="ct">次への接続</div><div class="cb">この結果を受けて、バリスタが商品案を作り、次の段階で試す。</div></div></div><div class="judge">QuestPMの判断：レポートが「調査の要約」でなく「次の決定への推奨」で終わる型は、顧問の成果物としても真似できる。推奨の当たり外れは別問題。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第2段階 8案">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第2段階：商品案</div><h2>商品案8案（温かい4＋冷たい4）から、メニュー枠3案へ</h2><table><tr><th>温かい飲料 4案</th><th>冷たい飲料 4案</th></tr>
+<tr><td>Ube Tiramisu Cloud Latte</td><td>Strawberry Matcha Cloud</td></tr>
+<tr><td>Hot Honey Mocha Buzz</td><td>Brown Sugar Caramel Shakerato</td></tr>
+<tr><td>Honey Lavender Cloud Latte</td><td>Blueberry Lemon Espresso Fizz</td></tr>
+<tr><td>Oregon Hazelnut Dark Chocolate Mocha</td><td>Marionberry Vanilla Cream Cold Brew</td></tr></table><div class="small">商品名は字幕表記による（綴りに誤りの可能性）。進め方：好きな理由を聞き、順位付けさせる「圧力テスト」。</div><div class="judge">QuestPMの判断：枠が3案と先に決まっているから、順位付けに意味がある。制約のない「どれが好き？」は意思決定にならない、という好例。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第2段階 3名の推し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第2段階：商品案</div><h2>3名の推しと、その理由まで返ってくる</h2><div class="cards c3"><div class="card hl"><div class="ct">Danielle：Ube Tiramisu</div><div class="cb">クリーミーなウベとエスプレッソの組み合わせ。居心地よく、Instagram映えする。</div></div><div class="card"><div class="ct">Kristen：Honey Lavender</div><div class="cb">はちみつとラベンダーの落ち着く組み合わせ。穏やかになりたいときに合う。</div></div><div class="card"><div class="ct">Hugo：Strawberry Matcha</div><div class="cb">抹茶といちごの組み合わせが新鮮で、爽やか。</div></div></div><div class="judge">QuestPMの判断：発見感・珍しい風味・見せ方（映えるか）が来店のフック、という読みが次の広告テストに渡される。段階間で論点が引き継がれる設計は評価できる。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第3段階 広告2案">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第3段階：広告テスト</div><h2>広告2案を、媒体費を使う前に比べる</h2><div class="cards c2"><div class="card hl"><div class="ct">訴求A：発見と見せ方</div><div class="cb">珍しい風味、発見感、Instagram映えする提示。第2段階で浮上したフックを織り込んだ案。</div></div><div class="card"><div class="ct">訴求B：素材の中身</div><div class="cb">何が入っているか、素材の質と産地。第1段階から繰り返し出た論点を織り込んだ案。</div></div></div><div class="pills"><span class="pill fill">第一印象</span><span class="pill">試したい気持ち（初回試行）</span><span class="pill">再訪意向（繰り返し）</span><span class="pill">スマホでの読みやすさ</span></div><div class="judge">QuestPMの判断：認知だけでなく、初回試行と再訪の両方で見る設計が参考になる。新規獲得の広告でも、再訪の理由が入っているかを見る。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="第3段階 反応">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第3段階：広告テスト</div><h2>素材の具体名が、信頼と探索を生んだ</h2><div class="cards c3"><div class="card hl"><div class="ct">Hugo：具体名が引く</div><div class="cb">「良い飲料は中身から」。ホイップ・マスカルポーネ、食用ラベンダーなど珍しい素材名が注意を引いた。</div></div><div class="card"><div class="ct">Kristen：産地と「入っていないもの」</div><div class="cb">本物のいちごピューレと分かると信頼が増す。人工着色料・人工香料・化学物質の有無も繰り返し話題に。</div></div><div class="card"><div class="ct">Danielle：スマホ可読性</div><div class="cb">電話で読みやすくする具体的な改善案を提示。狙って聞いた項目。</div></div></div><div class="judge">QuestPMの判断：「素材名を具体的に出す」は実務でも効く一般則。ただしここでの反応は生成物。実広告でA/Bを回す前の仮説として使うのが正しい位置づけ。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="改稿前後">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — デモ 第3段階：広告テスト</div><h2>改稿：素材を主役に、単純に、スマホで読める形へ</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">素材の質を前面に</div><div class="rd">素材名を具体的に出し、目立たせる</div></div><div class="row"><div class="n">2</div><div class="rt">飲料を主役に</div><div class="rd">飲料を焦点にし、レイアウトを簡素化・整理する</div></div><div class="row"><div class="n">3</div><div class="rt">スマホで読める</div><div class="rd">電話で読みやすく、きれいで単純な見た目にする</div></div></div><div class="judge">QuestPMの判断：改稿の方向自体は妥当。だが「改稿前／改稿後」の見栄えの差は、成果の差ではない。媒体費をかける前に直せることと、直せば売れることは分けて語る。</div></div>
+<div class="chrome-section">転 — デモ</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="速さと再テスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 運用</div><h2>🎤 開始から意思決定レポートまで30分以内。慣れれば約10分</h2><div class="funnel"><div class="fstep"><div class="num">30分以内</div><div class="lab">目標</div><div class="sub">セッション開始→実行→レポート</div></div><div class="farrow"><div class="a">→</div><div class="t">登壇者本人</div></div><div class="fstep"><div class="num">約10分</div><div class="lab">慣れた場合</div><div class="sub">登壇者の自己申告</div></div><div class="farrow"><div class="a">→</div><div class="t">回し放題</div></div><div class="fstep last"><div class="num">何度でも</div><div class="lab">同じ相手に再テスト</div><div class="sub">同テーマでも別テーマでも複数セッション可</div></div></div><div class="judge">QuestPMの判断：速さは仮説生成の回転数として価値がある。速く回せるほど、実顧客で確かめるべき仮説の質は上がる。逆に、速さを検証の代替と誤解すると危ない。</div></div>
+<div class="chrome-section">転 — 運用</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="導入の軽さ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 運用</div><h2>導入の軽さ：研修不要、データ設定不要、他LLMと併用可</h2><div class="cards c3"><div class="card"><div class="ct">特別な研修は不要</div><div class="cb">人の技能を上げ直す必要はなく、手順が案内する、とされた。</div></div><div class="card"><div class="ct">データ設定も不要</div><div class="cb">技術基盤に合わせて作り替える必要がなく、今の働き方に差し込める、という主張。</div></div><div class="card hl"><div class="ct">Claude／ChatGPTと併用</div><div class="cb">他のLLMと「相性よく」動く。仮想顧客はライブラリに保管し、対象顧客ごとに分類・組み替えできる。</div></div></div><div class="judge">QuestPMの判断：導入の軽さは採用の理由にはなっても、成果の理由にはならない。新しい対象顧客・市場・位置づけ・成長機会まで探索範囲が広がる、という主張は、当たり外れの検証とセットで聞く。</div></div>
+<div class="chrome-section">転 — 運用</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="ベンダーピッチであること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 注意</div><h2>ほぼ全編が製品紹介とデモ。検証結果は示されなかった</h2><div class="cards c3"><div class="card hl"><div class="ct">体感8〜9割がピッチ</div><div class="cb">最後はデモ申込と無料トライアルへの誘導。持ち込み例：これから出す広告、転換しないWebサイト、新しい対象顧客。</div></div><div class="card"><div class="ct">生成物であって実顧客の声ではない</div><div class="cb">仮想顧客の発言は生成されたもの。実在の顧客がそう言ったわけではない。</div></div><div class="card"><div class="ct">照合データなし</div><div class="cb">実売上・来店・広告成果との照合、精度、再現性は示されなかった。数字はすべて登壇者発言として扱う。</div></div></div><div class="judge">QuestPMの判断：この線引きを最初に置くからこそ、型の良さを安心して借りられる。借りるのは型と問い方であって、結論ではない。</div></div>
+<div class="chrome-section">結 — 注意</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="ベンダーに聞くべきこと">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問の使い方</div><h2>🎤 ベンダー主張には、予測と実績の一致率を必ず聞く</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">一致率</div><div class="rd">仮想顧客の予測と、実売上・来店・広告成果はどれだけ一致したか。事例と分母を聞く</div></div><div class="row"><div class="n">2</div><div class="rt">再現性</div><div class="rd">同じ問いを繰り返したら、同じ結論になるか。ばらつきはどれくらいか</div></div><div class="row"><div class="n">3</div><div class="rt">入力の効き</div><div class="rd">customer brain に何を入れると精度が上がるのか。自社データなしでも使えるのか</div></div><div class="row"><div class="n">4</div><div class="rt">小さな実検証</div><div class="rd">AI調査の後に実顧客で確かめる小さな検証をセットで設計する。広告なら小額の実配信、商品なら限定販売</div></div></div><div class="judge">QuestPMの判断：クライアント提案は「AIで仮説を速く作り、実顧客で小さく確かめる」の二段構え。どちらか片方だけでは売らない。</div></div>
+<div class="chrome-section">結 — 顧問の使い方</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と型</h2><div class="cards c3"><div class="card hl"><div class="ct">8案→3案→2案</div><div class="cb">商品案8案をメニュー枠3案へ、広告2案を改稿へ。同じ仮想顧客3名で一続き</div></div><div class="card hl"><div class="ct">30分／約10分</div><div class="cb">開始から意思決定レポートまで30分以内が目標、登壇者は約10分</div></div><div class="card hl"><div class="ct">約5,500万人</div><div class="cb">Gen Alphaの規模。18歳以上を対象に、18〜23歳想定の3名で聞いた</div></div><div class="card"><div class="ct">聞き直せる</div><div class="cb">従来調査は帰り道に質問15個を思い出す。仮想顧客は後から聞き直せる</div></div><div class="card"><div class="ct">約2年半</div><div class="cb">Augieの開発期間。創業チームは数十年の経験とされた</div></div><div class="card"><div class="ct">8〜9割ピッチ</div><div class="cb">実顧客での照合なし。型は借り、結論は借りない、という線引きごと使える</div></div></div><div class="judge">QuestPMの判断：数字はすべて登壇者発言・デモ内数値。引用時はその条件を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">2026-12-11 09:00–09:30 PT／約29分</td><td>セッション日時と長さ。カテゴリはGTM、登壇者名は字幕になし</td></tr>
+<tr><td class="num">約2年半／数十年</td><td>Augieの開発期間／創業チームの経験（decades and decades）</td></tr>
+<tr><td class="num">約5,500万人／18歳以上</td><td>Gen Alphaの人口規模と、デモで対象にした年齢</td></tr>
+<tr><td class="num">3名／18〜23歳</td><td>仮想顧客の人数と想定年齢（大学1年生、パートタイムのバリスタ、インフルエンサー志望）</td></tr>
+<tr><td class="num">$6.50</td><td>ジンジャーブレッド・ラテの価格として字幕に現れた数値</td></tr>
+<tr><td class="num">4＋4＝8案→3案</td><td>温かい飲料4案と冷たい飲料4案から、メニュー枠3案へ</td></tr>
+<tr><td class="num">2案／4観点</td><td>広告案の数と、第一印象・試行・再訪・スマホ可読性の観点</td></tr>
+<tr><td class="num">30分以内／約10分</td><td>開始からレポートまでの目標／登壇者本人の所要</td></tr>
+<tr><td class="num">15個</td><td>従来のフォーカスグループ後に思い出す「聞くべきだった質問」の例え</td></tr>
+<tr><td class="num">8〜9割</td><td>セッションに占めるベンダーピッチの体感割合（要約者の評価）</td></tr></table><div class="judge">QuestPMの判断：全数字は登壇者発言とデモ内数値。実顧客での照合は示されていないため、成果の数字として引用しない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide content" data-title="引用3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 引用3つ</h2><div class="cards c3"><div class="card hl"><div class="ct">“everything with Augie begins with a decision that you need to make or a business goal that you have.”</div><div class="cb">起点は調査ではなく、決めることと事業目標</div></div><div class="card hl"><div class="ct">“test, revise, and retest … with the same virtual customers before launch.”</div><div class="cb">同じ仮想顧客で、出す前に試し、直し、再テストする</div></div><div class="card"><div class="ct">“bring your customer into the decision for big decisions, for small decisions, and for everything in between.”</div><div class="cb">大きな判断にも小さな判断にも、顧客を入れる</div></div></div><div class="judge">QuestPMの判断：3つとも経営層に通る言い回し。ただし製品の主張として引用し、実証された事実として引用しない。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">広告費を使う前に、仮想顧客に聞く</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">仮想顧客で仮説を速く作り、<br>実顧客で小さく確かめる。</div>
+<div class="rule"></div>
+<div class="support">決めることから逆算し、同じ相手に聞き直し、媒体費の前に直す。<br>その型は借りる。結論は、実績との一致率を聞いてから借りる。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-11、Augieチーム・登壇者名は字幕になし）Real Wisdom要約＋Transcript／数字は登壇者発言・デモ内数値、実顧客での照合は示されず</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:11.54%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:76.92%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">主張の全体像</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">顧客が意思決定に入っていない</div></button><button class="item" data-i="3"><div class="no">4 ／ 承</div><div class="ti">Augieとは</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">customer brain</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">仮想顧客の作り方</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">意思決定から逆算する型</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">使い方5つ</div></button><button class="item" data-i="8"><div class="no">9 ／ 転</div><div class="ti">デモ事例 Bella 2</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">Gen Alpha 5,500万人</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">仮想顧客3名</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">第1段階 来店理由</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">第1段階 レポート</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">第2段階 8案</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">第2段階 3名の推し</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">第3段階 広告2案</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">第3段階 反応</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">改稿前後</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">速さと再テスト</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">導入の軽さ</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">ベンダーピッチであること</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">ベンダーに聞くべきこと</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">引用3つ</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

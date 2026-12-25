@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIは順位をつけない。信頼する情報源を選ぶ — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div><h1>AIは順位をつけない。<br>信頼する情報源を選ぶ。</h1><div class="sub-en">Automate Keyword Research in Claude</div><div class="speaker">Anna York（技術サポート：Marco、Max）<br>2026-12-09 07:00–07:30 PT Mavenセッション（約29分、RECORDING-ONLY）要約・全数字版</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:4.55%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="買い手がAIに聞くとき、誰の名前が出るか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 買い手がAIに助言を求めるとき、誰の名前が挙がるか</h2><div class="lead">セッション全体を貫く問いは1つ。購入判断はChatGPT、Perplexity、GeminiなどAIツールから始まることが増え、従来のキーワード調査はもう機能しない、という前提で始まる。</div><div class="cards c3"><div class="card hl"><div class="ct">問いは1つ</div><div class="cb">「When your buyers ask AI for advice, whose name does it mention?」自社か、競合か、それとも誰でもないか。</div></div><div class="card"><div class="ct">入口が変わった</div><div class="cb">買い手は検索結果の一覧を比べる前に、AIの答えの中で候補を絞り始める。</div></div><div class="card"><div class="ct">調査の対象が変わる</div><div class="cb">調べるのは検索語の量だけではない。AIが裏で調べる質問と、引用する情報源である。</div></div></div><div class="judge">QuestPMの判断：GTMの最初の質問を「検索で何位か」から「AIの答えに名前が入るか」へ置き換える。ここがずれると、施策全部が旧い入口に最適化される。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:9.09%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="推薦されないコストはレポートに残らない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 見えないコスト</div><h2>推薦されなければ、クリックも訪問も記録もない</h2><div class="lead">今この瞬間、誰かがAIに「どのツールを使うべきか」と聞き、AIがブランド名を答えている。それが競合でも、自社には知る手がかりがない。</div><div class="funnel"><div class="fstep"><div class="num">0</div><div class="lab">クリック</div><div class="sub">自社ページへ来ない</div></div><div class="farrow"><div class="a">→</div><div class="t">痕跡なし</div></div><div class="fstep"><div class="num">0</div><div class="lab">サイト訪問</div><div class="sub">流入として数えられない</div></div><div class="farrow"><div class="a">→</div><div class="t">痕跡なし</div></div><div class="fstep last"><div class="num">0</div><div class="lab">レポートの行</div><div class="sub">候補に入らなかった事実自体が見えない</div></div></div><div class="judge">QuestPMの判断：これは「順位が下がった」問題ではない。候補集合に入る前に負け、しかも負けた記録が残らない問題。だから通常の流入KPIでは検知できない。</div></div>
+<div class="chrome-section">起 — 見えないコスト</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:13.64%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="順位付けから情報源の選択へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 仕組みの変化</div><h2>🎤 “AI doesn't rank pages, it picks sources.”</h2><table><tr><th></th><th>従来の検索</th><th>AI検索</th></tr><tr><td><b>対象</b></td><td>Webページを順位付けする</td><td>信頼する情報源を選ぶ</td></tr><tr><td><b>出力</b></td><td>リンクの一覧</td><td>根拠を組み立てた答え＋信頼する出典</td></tr><tr><td><b>勝ち方</b></td><td>自社サイトの順位を上げる</td><td>AIが読む場所で、信頼できる存在になる</td></tr><tr><td><b>見え方</b></td><td>順位・クリックで測れる</td><td>推薦されなければ痕跡が残らない</td></tr></table><div class="judge">QuestPMの判断：SEOの資産が無価値になるのではない。評価単位が「ページ」から「情報源としての信頼」に移る。自社サイトだけ磨く計画は、土俵の半分しか見ていない。</div></div>
+<div class="chrome-section">起 — 仕組みの変化</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:18.18%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="AIが読む場所は自社サイトの外にある">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 仕組みの変化</div><h2>推薦されるのは最大手とは限らない。Web全体で見つかるブランド</h2><div class="lead">AIは記事、Redditの投稿、Facebookグループ、オンラインコミュニティなどを読む。推薦されるブランドは、必ずしも最大のものではなく、Webのあちこちで見つかるものだという。</div><div class="pills"><span class="pill fill">記事</span><span class="pill">Reddit投稿</span><span class="pill">Facebookグループ</span><span class="pill">オンラインコミュニティ</span><span class="pill">自社サイト</span></div><div class="cards c2"><div class="card hl"><div class="ct">規模より、見つかり方</div><div class="cb">大きくても、AIが読む文脈に現れなければ候補に入らない。小さくても、関連する質問の近くに一貫して現れれば選ばれ得る。</div></div><div class="card"><div class="ct">一貫性が信頼になる</div><div class="cb">複数の場所で同じ実績・同じ専門性が確認できることが、情報源としての裏付けになる。</div></div></div><div class="judge">QuestPMの判断：発信先の選定基準が変わる。読者が多い場所だけでなく、「買い手の質問の近くで、第三者として読まれる場所」に実績を置く。</div></div>
+<div class="chrome-section">起 — 仕組みの変化</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:22.73%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="問いそのものを書き換える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 “how do I become the source AI trusts”</h2><div class="flow"><div class="fbox">旧い問い<small>自社サイトを何位にするか</small></div><div class="plus">→</div><div class="fbox">新しい問い<small>AIが信頼する情報源になるには</small></div><div class="plus">→</div><div class="fbox">出発点<small>AIが何を質問しているかを知る</small></div></div><div class="lead">登壇者の整理では、変化の核心は施策の追加ではなく問いの置換にある。そして新しい問いへの入口は1つ、AIが裏で聞いている質問を知ることだという。</div><div class="judge">QuestPMの判断：顧問先で最初にやるのはツール導入ではない。経営会議の問いを書き換えること。「順位」から「信頼される情報源」へ変われば、予算の置き先も変わる。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:27.27%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="答えにくい理由は3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — なぜ答えにくいか</div><h2>「AI検索に何をしているか」に答えにくい理由は3つ</h2><div class="lead">上司、CMO、営業チームから問われても答えにくい。登壇者は理由を3つに整理し、参加者に1・2・3のどれが自分か聞いた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">出発点がない</div><div class="rd">Search ConsoleはGoogleを見せるが、ChatGPTやPerplexityが何を推薦するかは見せない</div></div><div class="row"><div class="n">2</div><div class="rt">答えが変わる</div><div class="rd">同じ質問を2回試すと2つの違う答えが返る。どちらを報告すべきか決められない</div></div><div class="row"><div class="n">3</div><div class="rt">やることが多すぎる</div><div class="rd">改善策は無数にあるが、効く5つはどれか分からない</div></div></div><div class="judge">QuestPMの判断：3つとも測定の問題である。見えない、安定しない、優先順位が付けられない。KPI本の主題そのもの——測れないものを、測れるふりで管理しない設計が要る。</div></div>
+<div class="chrome-section">承 — なぜ答えにくいか</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:31.82%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="Googleは3段階、AIは答えを組み立てる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — AIの内側</div><h2>Googleはリンクを返し、AIは答えを組み立てる</h2><div class="cards c2"><div class="card"><div class="ct">Google：3段階</div><div class="cb">聞く → 調べる → リンクを返す。比較と判断は利用者が行う。</div></div><div class="card hl"><div class="ct">AI：分解して組み立てる</div><div class="cb">1つの質問を多くの小さな質問に分解し、証拠を探し、複数の情報源を確認し、答えを組み立て、信頼する出典を添える。</div></div></div><div class="summary-bar">従来のキーワード調査は第1段階の道具。AIは第2段階に住んでいる。</div><div class="judge">QuestPMの判断：多くの企業が間違えるのはここだという指摘が鋭い。道具が旧いのではなく、相手の処理段階が違う。分解された小さな質問こそ、調査の単位になる。</div></div>
+<div class="chrome-section">承 — AIの内側</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:36.36%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="1つの質問の裏に20の質問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — AIの内側</div><h2>🎤 あなたが1つ聞く間に、AIは静かに20聞いている</h2><div class="lead">登壇者の表現では、AIが裏で聞く質問は20、あるいはそれ以上。その1つ1つが入口であり、自社ブランドはその入口に立っているか、いないかだという。</div><div class="funnel"><div class="fstep"><div class="num">1</div><div class="lab">買い手の質問</div><div class="sub">表に見える問い</div></div><div class="farrow"><div class="a">→</div><div class="t">分解</div></div><div class="fstep"><div class="num">20+</div><div class="lab">AIの小さな質問</div><div class="sub">登壇者の主張する規模感</div></div><div class="farrow"><div class="a">→</div><div class="t">入口の数</div></div><div class="fstep last"><div class="num">20+</div><div class="lab">立つか、立たないか</div><div class="sub">各入口で候補に入るか決まる</div></div></div><div class="judge">QuestPMの判断：数字そのものより構造が重要。コンテンツの大半は1つの質問に答えるために作られるが、AIは多数の質問を調べる。その差が機会になる。</div></div>
+<div class="chrome-section">承 — AIの内側</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:40.91%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="明らかな質問の外側が空いている">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 機会</div><h2>全員が明らかな質問で争う間、隠れた質問は誰も所有していない</h2><div class="cards c3"><div class="card"><div class="ct">明らかな質問</div><div class="cb">競合全員が狙い、コンテンツが密集する。ここで勝つには規模と蓄積が要る。</div></div><div class="card hl"><div class="ct">隠れた小さな質問</div><div class="cb">AIが裏で調べるが、誰も答えを所有していない。まだ開いている空間だという。</div></div><div class="card"><div class="ct">勝負の置き方</div><div class="cb">正面のキーワードで大手と競うより、答えの薄い小さな質問で情報源になる。</div></div></div><div class="judge">QuestPMの判断：小さい事業者ほど有利な構造転換である。規模で負ける正面戦を避け、専門性の深さで入口を取る。Fractional CPOのような狭い専門職にこそ効く。</div></div>
+<div class="chrome-section">承 — 機会</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:45.45%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="FAN：3文字、3段階">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — FAN</div><h2>20の質問をどう見つけるか。枠組みはFAN、3段階</h2><div class="timeline"><div class="tstep"><div class="dot">F</div><div class="tt">Find the real question</div><div class="td">本当の質問を見つける。買い手が本当に知りたいことは何か</div></div><div class="tstep"><div class="dot">A</div><div class="tt">Add related questions</div><div class="td">関連する質問を足す。AIは他に何を見ているか</div></div><div class="tstep end"><div class="dot">N</div><div class="tt">Navigate the gaps</div><div class="td">空白を渡る。答えが欠けている、弱い場所はどこか</div></div></div><div class="lead">「Find them, then fan it out」——見つけて、扇状に広げる。キーワード調査を、質問の地図作りに置き換える手順である。</div><div class="judge">QuestPMの判断：覚えやすい3文字だが、中身は調査設計そのもの。本当の問い→関連質問→空白の順序が、コンテンツ量産の前に来る。</div></div>
+<div class="chrome-section">承 — FAN</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="F：キーワードの裏にある本当の問題">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — FAN</div><h2>「プロジェクト管理ソフト」の裏は、逐一確認したくないという願い</h2><div class="flow"><div class="fbox">検索される言葉<small>project management software</small></div><div class="plus">→</div><div class="fbox">本当に欲しいこと<small>逐一確認せず、チームを前に進めたい</small></div></div><div class="lead">F（Find the real question）の例。買い手が入力するキーワードは手段の名前であり、その裏にある本当の問題は「全員を一日中確認しなくても、チームが軌道に乗っていること」だという。</div><div class="judge">QuestPMの判断：AIが分解する小さな質問は、手段名ではなく問題の言葉で書かれる。コンテンツも製品説明も、問題の言葉で書かなければ入口に立てない。</div></div>
+<div class="chrome-section">承 — FAN</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:54.55%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="AとN：広げて、空白を選ぶ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — FAN</div><h2>Aで広げ、Nで選ぶ。広げるだけでは施策にならない</h2><div class="cards c2"><div class="card"><div class="ct">A：Add related questions</div><div class="cb">AIは中心の質問の外側も見る。関連する質問を足し、AIが調べる範囲の地図を広げる。TranscriptはこのStep Aの開始で終わる。</div></div><div class="card hl"><div class="ct">N：Navigate the gaps</div><div class="cb">答えが欠けている、弱い場所はどこか。地図の中で、所有されていない入口を選ぶ段階。</div></div></div><div class="summary-bar">F＝本当の問い　／　A＝関連質問の追加　／　N＝空白の選択</div><div class="judge">QuestPMの判断：Aで量を出し、Nで捨てる。質問リストの長さは成果ではない。「答えが弱く、自社が信頼できる情報源になれる入口」を選ぶ判断こそ顧問の仕事。</div></div>
+<div class="chrome-section">承 — FAN</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:59.09%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="Claude Desktopにスキルを入れる手順">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演の手順</div><h2>実演はClaude Desktopへのスキル導入から始まる</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">ダウンロード</div><div class="rd">Google Driveの『GEO Keyword Research』フォルダをダウンロードする。資料はセッション後に配布と案内</div></div><div class="row"><div class="n">2</div><div class="rt">解凍しない</div><div class="rd">zipのまま使う。解凍しないよう明示された</div></div><div class="row"><div class="n">3</div><div class="rt">Explore → plugins</div><div class="rd">新しいUIでは、旧pluginsボタンではなくExplore配下にコネクタとスキルが並ぶ</div></div><div class="row"><div class="n">4</div><div class="rt">add → upload plugin</div><div class="rd">zipをドラッグ＆ドロップしてアップロードし、追加の確認表示と検索で存在を確かめる</div></div><div class="row"><div class="n">5</div><div class="rt">新しいチャット</div><div class="rd">用意したプロンプトを実行し、エージェントが裏で走る間に概念説明を進める構成</div></div></div><div class="judge">QuestPMの判断：手順自体は数分。価値はスキルそのものより、後段のプロンプト設計——何を1件だけ深く書き、何を一覧に回すかの取捨にある。</div></div>
+<div class="chrome-section">転 — 実演の手順</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:63.64%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="デモのプロンプト：fractional CMO services、米国市場">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演の手順</div><h2>デモ条件は「fractional CMO services」、対象市場は米国</h2><table><tr><th>プロンプトの要素</th><th>指定内容</th></tr><tr><td><b>実行するスキル</b></td><td>GEO keyword research（アップロードしたスキル）</td></tr><tr><td><b>キーワード</b></td><td class="num">fractional CMO services</td></tr><tr><td><b>対象市場</b></td><td class="num">米国（US）</td></tr><tr><td><b>既存URL</b></td><td>なし。実演用であり、すべて未カバーとして扱う</td></tr><tr><td><b>実務での推奨</b></td><td>自分のドメインを入れること</td></tr></table><div class="judge">QuestPMの判断：デモの題材選定が示唆的である。Fractional CMOは、まさに「名前で推薦されるかどうか」が商売を決める専門職。QuestPMのfractional CPOと同型の市場である。</div></div>
+<div class="chrome-section">転 — 実演の手順</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:68.18%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="詳細ブリーフは1件だけ、他は行動リストへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演の手順</div><h2>出力設計：深く書くのは1件、残りは一覧で渡す</h2><div class="cards c2"><div class="card hl"><div class="ct">詳細ブリーフ：1件だけ</div><div class="cb">検索量が最も多い「引用狙い（citation play）」のサブクエリ1件だけ、完全なGEOブリーフを書く。該当がなければ、検索量最大のもの全体から選ぶ。</div></div><div class="card"><div class="ct">コンテンツ行動リスト：残り全部</div><div class="cb">他のサブクエリはすべて、コンテンツ行動リストに並べる。深掘りと網羅を同じ出力で両立させる。</div></div></div><div class="summary-bar">全部を深く書かせない。優先順位付けをプロンプトに埋め込む。</div><div class="judge">QuestPMの判断：ここが実務の勘所。AIに全部書かせると、読めない量の均一な文書が返る。「1件だけ深く、他は行動リスト」という出力設計が、調査を意思決定に変える。</div></div>
+<div class="chrome-section">転 — 実演の手順</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:72.73%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="30分の構成と「4時間を20分で」という主張">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — セッションの約束</div><h2>🎤 4時間の調査を、約20分で。30分セッションの約束</h2><div class="lead">登壇者の主張として提示された時間短縮。構成は、①AI検索でキーワード調査が違う理由、②買い手がAIに聞く質問の見つけ方、③ワークフローの実演、の順。キーワード調査は第一歩で、その先も示すと予告された。</div><div class="cards c3"><div class="card hl"><div class="ct">4時間 → 約20分</div><div class="cb">登壇者が掲げた調査時間の短縮。手作業の質問洗い出しを、スキル実行に置き換える想定。</div></div><div class="card"><div class="ct">初心者向け</div><div class="cb">AIが情報源をどう見つけ、選ぶかを学ぶ。</div></div><div class="card"><div class="ct">SEO経験者向け</div><div class="cb">長年SEOをしてきた人が、何が変わったかを見る。</div></div></div><div class="judge">QuestPMの判断：時間短縮の主張より、構成の順序が正しい。仕組み→質問の発見→道具。道具から入るAI導入が失敗する理由と、ちょうど逆の順序である。</div></div>
+<div class="chrome-section">転 — セッションの約束</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:77.27%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPM自身への適用：fractional CPOで推薦されるか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの適用</div><h2>同じ問いを、QuestPM自身に定期的に投げる</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">定期確認</div><div class="rd">「fractional CPO」でAIに推薦されるか、同じ問いをChatGPT／Perplexityで定期確認する</div></div><div class="row"><div class="n">2</div><div class="rt">読まれる場所に実績</div><div class="rd">自社サイトだけでなく、note・X・第三者記事などAIが読む場所に一貫した実績を置く</div></div><div class="row"><div class="n">3</div><div class="rt">FANで題材を洗う</div><div class="rd">「海外志向の経営者がAIに聞く小さな質問」をFANで洗い出し、note／Xの題材にする</div></div><div class="row"><div class="n">4</div><div class="rt">顧問先への論点化</div><div class="rd">「AI検索で見えないコスト」を、クライアント助言のGTM論点として持ち込む</div></div></div><div class="judge">QuestPMの判断：デモのfractional CMOをfractional CPOに置き換えれば、そのまま自社の実験になる。まず自分の名前が出るかどうかを測る側に回る。</div></div>
+<div class="chrome-section">結 — QuestPMへの適用</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:81.82%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="測り方の設計：変わる答えを、どう報告するか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 測定の設計</div><h2>答えが毎回変わるなら、1回の確認をKPIにしてはいけない</h2><div class="lead">同じ質問で2つの答えが返る以上、単発の「推薦された／されない」は指標として弱い。KPI本の主題である指標の副作用と直結する。</div><div class="cards c3"><div class="card hl"><div class="ct">質問集合を固定する</div><div class="cb">買い手の本当の問いから作った質問セットを固定し、同じ集合で繰り返し確認する。</div></div><div class="card"><div class="ct">出現の割合で見る</div><div class="cb">1回の有無ではなく、複数回・複数ツールでの名前と出典の出現割合を追う。</div></div><div class="card"><div class="ct">効く5つに絞る</div><div class="cb">「どの5つが効くか」という登壇者の問いに応え、施策を優先順位付きで管理する。</div></div></div><div class="judge">QuestPMの判断：AI推薦を測る指標には限界がある。その限界を明示した上で、固定した質問集合と出現割合で運用する。測れないことを理由に、見えないコストを放置しない。</div></div>
+<div class="chrome-section">結 — 測定の設計</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:86.36%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="引用3つ：そのまま使える言い回し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 引用3つ。経営層に通る言い回し</h2><div class="cards c3"><div class="card hl"><div class="ct">“AI doesn't rank pages, it picks sources.”</div><div class="cb">AIはページを順位付けしない。情報源を選ぶ。仕組みの変化を1行で言い切る。</div></div><div class="card hl"><div class="ct">“While you ask one question, the AI quietly asks 20.”</div><div class="cb">あなたが1つ聞く間に、AIは静かに20聞いている。入口の数が変わったことを示す。</div></div><div class="card"><div class="ct">“how do I become the source AI trusts”</div><div class="cb">AIが信頼する情報源になるには。施策の前に問いを書き換える一文。</div></div></div><div class="judge">QuestPMの判断：3つとも、SEOの話を経営の話に翻訳する力がある。引用時は登壇者Anna Yorkのセッション発言として帰属を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:90.91%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">2026-12-09 07:00–07:30 PT／約29分</td><td>セッション日時と長さ。RECORDING-ONLY、カテゴリはGTM、登壇者Anna York＋技術サポート2名（Marco、Max）</td></tr>
+<tr><td class="num">30分／3部構成</td><td>①AI検索で調査が違う理由 ②買い手の質問の見つけ方 ③ワークフロー実演。キーワード調査は第一歩と予告</td></tr>
+<tr><td class="num">4時間 → 約20分</td><td>登壇者が掲げた調査時間の短縮</td></tr>
+<tr><td class="num">1 → 20以上</td><td>買い手の質問1つに対し、AIが裏で聞く小さな質問。登壇者の主張する規模感</td></tr>
+<tr><td class="num">3つの理由／効く5つ</td><td>答えにくい理由（出発点なし・答えが変わる・多すぎる）と、優先すべき施策の数</td></tr>
+<tr><td class="num">2回試して2つの答え</td><td>同じ質問でも答えが変わり、報告すべき答えが定まらない</td></tr>
+<tr><td class="num">Google 3段階</td><td>聞く→調べる→リンクを返す。AIは分解・証拠探し・複数情報源の確認・組み立て・出典添付</td></tr>
+<tr><td class="num">FAN 3段階</td><td>Find the real question／Add related questions／Navigate the gaps</td></tr>
+<tr><td class="num">詳細ブリーフ1件</td><td>検索量最大の引用狙いサブクエリだけ完全なGEOブリーフ、他は全てコンテンツ行動リスト</td></tr>
+<tr><td class="num">fractional CMO services／米国</td><td>デモのキーワードと対象市場。既存URLなし、すべて未カバー扱い</td></tr></table><div class="judge">QuestPMの判断：数字の中心は「1→20」と「4時間→20分」。どちらも登壇者の主張として引用し、自社で再現してから自社の数字にする。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:95.45%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは順位をつけない。信頼する情報源を選ぶ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div><div class="stmt">順位を追うな。<br>AIが信頼する情報源になれ。</div><div class="rule"></div><div class="support">“AI doesn't rank pages, it picks sources.”<br>買い手の1つの質問の裏にある小さな質問を見つけ、答えの薄い入口で情報源になる。</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Anna York）Real Wisdom要約＋Transcript（Step A開始まで）</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:27.27%"></div><div class="tick" style="left:59.09%"></div><div class="tick" style="left:77.27%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">買い手がAIに聞くとき、誰の名前が出るか</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">推薦されないコストはレポートに残らない</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">順位付けから情報源の選択へ</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">AIが読む場所は自社サイトの外にある</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">問いそのものを書き換える</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">答えにくい理由は3つ</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Googleは3段階、AIは答えを組み立てる</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">1つの質問の裏に20の質問</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">明らかな質問の外側が空いている</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">FAN：3文字、3段階</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">F：キーワードの裏にある本当の問題</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">AとN：広げて、空白を選ぶ</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Claude Desktopにスキルを入れる手順</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">デモのプロンプト：fractional CMO services、米国市場</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">詳細ブリーフは1件だけ、他は行動リストへ</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">30分の構成と「4時間を20分で」という主張</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">QuestPM自身への適用：fractional CPOで推薦されるか</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">測り方の設計：変わる答えを、どう報告するか</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">引用3つ：そのまま使える言い回し</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

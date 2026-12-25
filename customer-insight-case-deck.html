@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>発見で終わらせるな、トレードオフの質問で終えよ — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>発見で終わらせるな、<br>トレードオフの質問で終えよ</h1>
+<div class="sub-en">Build a Customer Insight Case Leadership Will Act On</div>
+<div class="speaker">Langley Barth（Adobe Principal Product Marketer）<br>2026-12-18 11:00–11:30 PT Mavenセッション（約31分13秒）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.57%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="5%未満しか深く読まない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 立派な共有会でも、深く読む人は5%未満</h2><div class="lead">調査・顧客会話・競合・市場戦略を詰めた報告は褒められ、メールとSlackに流れる。だが経営の指標も、自分の影響力も動かないことがある。</div><div class="cards c3"><div class="card"><div class="ct">褒められて終わる報告</div><div class="cb">上司・ディレクターが「素晴らしい、チームに送って」と言う。その先の行動が起きなければ、仕事の影響は小さい。</div></div><div class="card hl"><div class="ct">5%未満</div><div class="cb">メールやSlackで共有された資料を、細部まで読み、次の行動につなげる人は5%未満だろう、という登壇者の推定。</div></div><div class="card"><div class="ct">終わりは質問で</div><div class="cb">定量と定性を経営戦略の文脈に置き、最後は発見ではなくトレードオフの質問で終える。</div></div></div><div class="judge">QuestPMの判断：調査の成果物は報告書ではない。経営が「どちらを取るか」を決める場面を作れたかで測る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.14%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="支援役が意思決定を動かす条件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>プロダクトマーケティングは支援役。だからこそKPIに結び付ける</h2><div class="lead">他チームに速い勝ちを用意するポイントガード役で、派手ではない。だが入口で経営の戦略とKPIを掴めば、年末に「この仕事がこの行動を生んだ」と指させる。</div><div class="cards c3"><div class="card"><div class="ct">入力は多い</div><div class="cb">アンケート、利用データ、競合情報、勝敗分析、顧客通話・録画、市場調査。集め方より、行動を起こすかが分かれ目。</div></div><div class="card hl"><div class="ct">年末に光る人の差</div><div class="cb">「自分の仕事はこの行動に影響したか」。キャンペーンでも、ロードマップの優先順位変更でもよい。</div></div><div class="card"><div class="ct">上司と先に話す</div><div class="cb">主要な意思決定に影響し得ない施策なら、最良・最悪のシナリオで何を期待するか上司と確認する。</div></div></div><div class="judge">QuestPMの判断：顧問の仕事も同じ構造。調査・分析の量ではなく、クライアント経営層の意思決定が1つ動いたかで価値を語る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:10.71%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="戦略・ICP・上位KPIから始める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ズームアウト</div><h2>まず引く：会社の戦略、ICP、上位のKPI</h2><div class="lead">FY27の目標が定まる時期だからこそ有効。自分の担当の箱に閉じると、経営が数段上で考えている戦略から外れる。</div><div class="flow"><div class="fbox">会社戦略<small>数段上の視点</small></div><div class="plus">→</div><div class="fbox">ICP<small>理想顧客像</small></div><div class="plus">→</div><div class="fbox">上位KPI<small>経営が気にする数字</small></div><div class="plus">→</div><div class="fbox">自分の施策<small>力を注ぐ方向</small></div></div><div class="judge">QuestPMの判断：QuestPMの提案では、調査設計の前にクライアント経営層のKPIとICPを確認する。ここがずれると、後の顧客の声は全部ずれ続ける。</div></div>
+<div class="chrome-section">承 — ズームアウト</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:14.29%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="アナリティクスは最強の相棒">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ズームアウト</div><h2>アナリティクス部門は注文を受けるだけにされがち。課題を持ち込め</h2><div class="lead">プロダクトマーケティングよりさらに支援役なのがアナリティクス。顧客視点の事業課題を持ち込むと、データの使い方自体を再設計してくれる。</div><div class="cards c3"><div class="card"><div class="ct">注文係にしない</div><div class="cb">「この数字を出して」の依頼処理に閉じ込めると、彼らの力は出ない。</div></div><div class="card hl"><div class="ct">事業課題で相談する</div><div class="cb">顧客のレンズで課題を渡すと、説得力ある事業ケースに必要なデータを一緒に考えてくれる。</div></div><div class="card"><div class="ct">3つの確認</div><div class="cb">使えるデータはあるか。取りに行く必要があるか。推論できる代理指標（proxy）はあるか。</div></div></div><div class="judge">QuestPMの判断：KPI本の題材としても強い。「測る部門」を注文係にする会社は、測る意味を決める場面を失う。</div></div>
+<div class="chrome-section">承 — ズームアウト</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:17.86%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="トレードオフを先に書く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ズームイン</div><h2>調査の前に、予想されるトレードオフを書いておく</h2><div class="lead">定量の次に、既存顧客と見込み客の声を集める。順序が逆になり、会話で仮説が崩れて方向転換することもある。それも良いプロセス。</div><div class="cards c3"><div class="card hl"><div class="ct">先に書く</div><div class="cb">「トレードオフの議論はこうなるはずだ」と入口で書く。後段の掘り下げが楽になる。</div></div><div class="card"><div class="ct">外れてよい</div><div class="cb">予想が外れるのは学び。間違えること自体は問題ではない。</div></div><div class="card"><div class="ct">定量→定性が基本形</div><div class="cb">上位戦略→上位KPI→定量データ→顧客の声。ただし会話が先に仮説を崩す逆順もあり得る。</div></div></div><div class="judge">QuestPMの判断：顧問先の調査でも、着手前に「経営に迫る二択」を仮置きする。外れた二択が、そのまま学びの記録になる。</div></div>
+<div class="chrome-section">承 — ズームイン</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:21.43%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="年300〜500件、1日50件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 誰に聞くか</div><h2>🎤 Intuit時代は年300〜500件の顧客会話、大半は見込み客</h2><div class="lead">顧客を向いた会社では、プロダクトマーケティングでもこれだけ聞ける。業界カンファレンスでは1日に50件の会話ができる場合もある。</div><div class="funnel"><div class="fstep"><div class="num">300〜500</div><div class="lab">年間の顧客会話</div><div class="sub">Intuit在籍時、大半は見込み客</div></div><div class="farrow"><div class="a">／</div><div class="t">集中すれば</div></div><div class="fstep"><div class="num">50</div><div class="lab">1日の会話</div><div class="sub">業界カンファレンスの場合</div></div><div class="farrow"><div class="a">→</div><div class="t">ただし</div></div><div class="fstep last"><div class="num">誰に</div><div class="lab">が先に決まる</div><div class="sub">顧客は皆同じではない</div></div></div><div class="judge">QuestPMの判断：件数の自慢で終わらせない。主張したいケースに対して、どの種類の顧客に聞くべきかが先に決まる。</div></div>
+<div class="chrome-section">承 — 誰に聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="誰に聞くかを委員会で合意する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 誰に聞くか</div><h2>顧客の種類ごとにニーズは違う。理想像を先に合意する</h2><div class="lead">プロダクトマーケティングが顧客群を所有していない会社も多い。だからこそ、聞く相手の条件を部門横断で決める。</div><div class="cards c3"><div class="card"><div class="ct">部門横断の委員会</div><div class="cb">アナリティクスも含め、早い段階で連携する。</div></div><div class="card hl"><div class="ct">条件を具体化</div><div class="cb">B2Bなら企業属性（firmographics）、個人向けなら属性（demographics）で「聞きたい理想の顧客」を定義する。</div></div><div class="card"><div class="ct">自社のやり方を確認</div><div class="cb">顧客に近いチームと組むスプリントなど、会社ごとの到達経路を把握する。</div></div></div><div class="judge">QuestPMの判断：「誰に聞いたか」を最初に明示できる設計が、報告の信用を作る。後段の4つの箱の1つ目に直結する。</div></div>
+<div class="chrome-section">承 — 誰に聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:28.57%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="毒入りクッキー：3〜5人">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 何人聞くか</div><h2>🎤 同じ拒否反応が3〜5人続けば、統計的有意を待たない</h2><div class="lead">メンターから教わった「poison cookie（毒入りクッキー）」の目安。1人のアレルギー反応は変更理由にならない。</div><div class="funnel"><div class="fstep"><div class="num">1人</div><div class="lab">拒否反応</div><div class="sub">変更理由にはならない</div></div><div class="farrow"><div class="a">→</div><div class="t">同じ反応が続く</div></div><div class="fstep"><div class="num">3・4・5人</div><div class="lab">同じ拒否反応</div><div class="sub">毒入りクッキーの可能性が高い</div></div><div class="farrow"><div class="a">→</div><div class="t">待たずに</div></div><div class="fstep last"><div class="num">見直す</div><div class="lab">仮説・前提</div><div class="sub">検証中の「飛躍の前提」を変える</div></div></div><div class="judge">QuestPMの判断：「You should trust your gut, vice needing to get to statistical significance.」小さな検証単位で仮説修正を促す型として顧問先に渡せる。</div></div>
+<div class="chrome-section">承 — 何人聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:32.14%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="穴を先に名指しする">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 何人聞くか</div><h2>反論を先回りする：欠けている層を最初に言う</h2><div class="lead">ケースの穴を突く質問を事前に想定する。到達できない層があるなら、隠さず「追加で調べる必要がある」と入口で宣言する。</div><div class="cards c3"><div class="card"><div class="ct">欠けたセグメント</div><div class="cb">データに含まれていない層はないか。数が少なく連絡が取れない層かもしれない。</div></div><div class="card hl"><div class="ct">VPに真剣に受け取られる条件</div><div class="cb">ケースを「airtight（穴のない）」に近づける意図的な設計が要る。</div></div><div class="card"><div class="ct">弱みは先出し</div><div class="cb">届かないコホートは、さらなる発見課題として明示する。後出しの言い訳にしない。</div></div></div><div class="judge">QuestPMの判断：弱みの先出しは信用を下げるのではなく上げる。経営層向け報告の型として、そのまま使える。</div></div>
+<div class="chrome-section">転 — 何人聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:35.71%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="10人×45〜60分">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 何人聞くか</div><h2>通常の目安：10人と45分〜1時間ずつ話す</h2><div class="lead">定性の裏付けが欲しい施策の出発点。ただし内訳は、組織のどこにいて、会社が何を守ろうとしているかで変わる。</div><div class="cards c3"><div class="card hl"><div class="ct">10人×45〜60分</div><div class="cb">小さな検証単位。パターンが見え始める規模感として示された。</div></div><div class="card"><div class="ct">基盤防衛が主目的なら</div><div class="cb">既存顧客中心でよい場合もある。</div></div><div class="card"><div class="ct">獲得が目的なら</div><div class="cb">見込み客を多めに（over-index）。次のスライドで詳述。</div></div></div><div class="judge">QuestPMの判断：10人×45〜60分を顧問先の小さな検証単位にし、3〜5人の同じ拒否反応で仮説修正を促す運用が組める。</div></div>
+<div class="chrome-section">転 — 何人聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:39.29%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="獲得なら見込み客を多めに">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誰に聞くか</div><h2>獲得を狙うなら、既存顧客より見込み客の言葉に盲点が出る</h2><div class="lead">既存顧客は会社をよく知っている。学べることは相対的に浅い。知らない見込み客は、目を開かされる発言をする。</div><div class="cards c3"><div class="card"><div class="ct">既存顧客</div><div class="cb">会社を理解している分、戦略の穴は見えにくい。</div></div><div class="card hl"><div class="ct">見込み客</div><div class="cb">普段話していない相手ほど、考え方の隙間が開く。その隙間が経営への提示材料になる。</div></div><div class="card"><div class="ct">内向きの同調を壊す</div><div class="cb">チームを社内のgroupthinkと偏見の外に出すこと自体が健全。間違える余地を意図的に作る。</div></div></div><div class="judge">QuestPMの判断：クライアントの顧客インタビューは、既存顧客だけでなく失注先・見込み客を多めに入れるよう助言できる。</div></div>
+<div class="chrome-section">転 — 誰に聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:42.86%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="大きなテーマは2か月で30〜40人">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 何人聞くか</div><h2>大きな施策：2か月スプリントで30〜40人（既存10・見込み30）</h2><div class="lead">石を一つも残さない（leave no stone unturned）規模では、顧客に近いチームの力を借りてサンプルを広げる。</div><table><tr><th>項目</th><th>数字・中身</th><th>注意</th></tr><tr><td><b>期間と人数</b></td><td class="num">2か月で30〜40人</td><td>大きなテーマ向けの例</td></tr><tr><td><b>内訳例</b></td><td class="num">既存顧客10人・見込み客30人</td><td>獲得寄りの配分</td></tr><tr><td><b>借りるチーム</b></td><td>営業、カスタマーサクセス、デザイン、リサーチ／市場調査</td><td>営業の紹介先は偏りやすい（次々スライド）</td></tr></table><div class="judge">QuestPMの判断：規模を上げる前に配分を決める。30〜40人のうち見込み客30人という比率自体が、経営へのメッセージになる。</div></div>
+<div class="chrome-section">転 — 何人聞くか</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.43%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="偏り① 謝礼50〜100ドル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 偏り</div><h2>偏り①：謝礼を払うと、悪く言いにくく、価格敏感な人が集まる</h2><div class="lead">専門税務分野では、顧客セッションの謝礼が50ドルや100ドルだった。金銭的インセンティブはサンプルを複数の方向に歪める。</div><div class="cards c3"><div class="card"><div class="ct">「我が子は醜いか」問題</div><div class="cb">払ってもらうと、製品を悪く言いにくくなる。相手は「醜い」とは言わない。</div></div><div class="card hl"><div class="ct">支払い意欲の底をすくう</div><div class="cb">金額を提示すると、価格敏感な層が集まりやすい。価格敏感さ自体をレバーにしてしまう。</div></div><div class="card"><div class="ct">それでも聞く価値はある</div><div class="cb">ただし譲れない属性条件には厳密さを保ち、入口で信頼を最大限作る。</div></div></div><div class="judge">QuestPMの判断：謝礼・営業紹介・満足顧客だけの偏りは、調査設計のチェック項目にできる。謝礼額そのものより、集まる層の変化を見る。</div></div>
+<div class="chrome-section">転 — 偏り</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="偏り② 営業紹介の満足顧客">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 偏り</div><h2>🎤 営業が紹介する満足顧客だけに聞くのは、聞かないより悪い</h2><div class="lead">真のVoCプログラムがないと、顧客と最も話す営業に頼る。紹介されるのは最も幸せな顧客になりがちだ。</div><div class="cards c3"><div class="card hl"><div class="ct">逆に振る</div><div class="cb">オンラインで好意的でない声を上げている人、支援窓口に来た人、建設的・否定的なフィードバックの人に聞く。</div></div><div class="card"><div class="ct">「傾け過ぎはほぼ不可能」</div><div class="cb">“I think it's almost impossible to lean too hard in that direction.”</div></div><div class="card"><div class="ct">声の大きい1人に注意</div><div class="cb">特定の一点に強い意見の顧客もいる。その場合はサンプル数で他の人にも問題が成り立つか確かめる。</div></div></div><div class="judge">QuestPMの判断：満足顧客の声は安心材料にはなっても、獲得の盲点は埋めない。否定的な声への到達経路を設計に入れる。</div></div>
+<div class="chrome-section">転 — 偏り</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.57%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="偏り③ 脱落：金曜は50%キャンセル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 偏り</div><h2>偏り③：誰が脱落したか。金曜予約の50%はキャンセルする</h2><div class="lead">顧客が通話をキャンセルするのは世の常。金曜日に予約した顧客の50%はキャンセルする、という経験則が示された。</div><div class="cards c3"><div class="card hl"><div class="ct">金曜50%</div><div class="cb">フォローアップしても、結局会えない相手もいる。</div></div><div class="card"><div class="ct">最後の確認</div><div class="cb">サンプルは十分に多様か。得ている信号に自信を持てる構成か、立ち戻って見る。</div></div><div class="card"><div class="ct">脱落も情報</div><div class="cb">誰が欠けたかを報告の最初に明示すると、報告が信用される（4つの箱の1つ目）。</div></div></div><div class="judge">QuestPMの判断：キャンセル率を織り込んで招待数を設計する。脱落した層を名指しできることが、経営層への誠実さになる。</div></div>
+<div class="chrome-section">転 — 偏り</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:57.14%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="KPIマッピング">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 連携</div><h2>KPIマッピング：相手のKPIと自分のKPIが重なる場所を示す</h2><div class="lead">部門横断の施策では、各チームのKPIと、その重なりを理解する。重なりを示せると、顧客学習への協力も、セッション実施の分担も得やすい。</div><div class="cards c3"><div class="card hl"><div class="ct">売り込みの型</div><div class="cb">「解こうとしている問題はこれで、あなたのKPIにこう対応する」と提示する。</div></div><div class="card"><div class="ct">標準テンプレート</div><div class="cb">同じ質問の型で深掘りするセッションが多いほど、学びは増える。</div></div><div class="card"><div class="ct">盲点は互いにある</div><div class="cb">連携は盲点を補い合う。経営層（自部門も相手部門も）を動かす材料が強くなる。</div></div></div><div class="judge">QuestPMの判断：部門ごとのKPIの重なりを描く「KPIマッピング」は、CPO伴走の初期診断にそのまま使える。</div></div>
+<div class="chrome-section">転 — 連携</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.71%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="緑ペン・赤ペンと17分地点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 現場</div><h2>🎤 AI要約だけでは、顧客の驚きと拒否反応の強さを取りこぼす</h2><div class="lead">Gongや文字起こしをAIに通せば済む、という声への反論。自動化できる部分はあるが、人間の現場感覚こそが優位性になる。</div><div class="cards c3"><div class="card hl"><div class="ct">緑ペン／赤ペン</div><div class="cb">机に常備。良い反応は緑、悪い反応・伸びしろは赤。色付きメモ用紙を相手ごとに使い分ける例も。</div></div><div class="card"><div class="ct">「Oh」「Whoa」の瞬間</div><div class="cb">最も影響力のある材料は、顧客の擬音的な反応に宿る。文字起こしからは検出できず、動画でも見つけにくい。</div></div><div class="card"><div class="ct">17分地点を丸める</div><div class="cb">肯定的な驚きが出たら「17」と書き丸める。後で録画のその地点からクリップを取り、報告の主役（hero）にする。</div></div></div><div class="judge">QuestPMの判断：顧客の強い反応を時刻付きで残し、経営会議で短い証拠として見せる運用を提案できる。AI要約と人間の現場メモを分けるルールは、Harry自身のヒアリングにも使える。</div></div>
+<div class="chrome-section">転 — 現場</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:64.29%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="1点と10点に注目せよ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 現場</div><h2>Intuit創業者の教え：10点満点中1点と10点の反応に注目せよ</h2><div class="lead">元CEOである創業者は「lean into the one out of tens and 10 out of 10s」と言っていた。平均ではなく両端の感情が、経営を動かす場面になる。</div><div class="funnel"><div class="fstep"><div class="num">1／10</div><div class="lab">強い拒否反応</div><div class="sub">赤ペンで時刻を残す</div></div><div class="farrow"><div class="a">→</div><div class="t">平均は流れる</div></div><div class="fstep"><div class="num">中間</div><div class="lab">穏当な反応</div><div class="sub">要約に残っても動かさない</div></div><div class="farrow"><div class="a">→</div><div class="t">両端が主役</div></div><div class="fstep last"><div class="num">10／10</div><div class="lab">強い肯定的驚き</div><div class="sub">緑ペンで丸めてクリップ化</div></div></div><div class="judge">QuestPMの判断：戦略→目標→KPI→定量→定性の積み上げを「本物」にするのは、顧客が興奮するか拒否するかを見せる場面。数字の列に感情の証拠を1つ置く。</div></div>
+<div class="chrome-section">転 — 現場</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:67.86%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="質問の偏りのスペクトラム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 現場</div><h2>営業は売る質問、製品・デザインは画面の質問に偏る</h2><div class="lead">顧客会話には何層もの偏りがある。マーケティング／プロダクトマーケティングは、その中間に立って信頼を作る役回り。</div><div class="cards c3"><div class="card"><div class="ct">営業（一方の端）</div><div class="cb">売るための質問に寄る。身長・体重・性別を聞いて薬を出す医者のようで、押し返しの「なぜ」まで掘れない。</div></div><div class="card"><div class="ct">製品・デザイン（反対の端）</div><div class="cb">デモや画面内の体験の質問に寄る。「我が子は醜いか」問題で、本音の否定は出にくい。</div></div><div class="card hl"><div class="ct">マーケティング（中間）</div><div class="cb">入口で信頼を作り、チームを整え、できるだけ率直な答えを引き出す。</div></div></div><div class="judge">QuestPMの判断：誰が聞くかで答えが変わる。顧問が第三者として聞く価値は、この中間の立ち位置そのものにある。</div></div>
+<div class="chrome-section">転 — 現場</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:71.43%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="Wink事例：約60人">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 事例</div><h2>架空企業Winkに似た過去事例：約60人に聞き、定量も付けた</h2><div class="lead">小さな顧客群が大きな売上割合を占める構造が見えた。ならば、より大きな企業に聞きに行くべきではないか、という信号として読んだ。</div><div class="cards c3"><div class="card hl"><div class="ct">小さな群、大きな売上</div><div class="cb">少数の顧客が売上の大きな部分を作っているなら、上位市場（upmarket）を見る理由になる。</div></div><div class="card"><div class="ct">PMFの所在</div><div class="cb">製品市場適合（product market fit）は、より大きな企業側にあるかもしれない。</div></div><div class="card"><div class="ct">約60人＋定量</div><div class="cb">顧客への聞き取り約60件に定量データを重ねて、経営への質問を組み立てた。</div></div></div><div class="judge">QuestPMの判断：「誰が売上を作っているか」の偏りは、次に誰に聞くかを決める。既存の成功顧客の外側にPMFがある可能性を、数字で示す型。</div></div>
+<div class="chrome-section">結 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="250対25の二択">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トレードオフ</div><h2>🎤 売上計画比250・顧客数25か、顧客数250・売上25か</h2><div class="lead">計画比（index to plan）を顧客数と売上で追う会社での質問例。どちらが最適かを経営に迫る。</div><div class="cards c2"><div class="card hl"><div class="ct">選択肢A：売上250／顧客数25</div><div class="cb">年末に売上は計画比250、顧客数は計画比25。少数の大きな顧客で売上を作る姿。</div></div><div class="card hl"><div class="ct">選択肢B：顧客数250／売上25</div><div class="cb">顧客数は計画比250、売上は計画比25。広く薄く顧客を増やす姿。</div></div></div><div class="judge">QuestPMの判断：不釣り合いな二択を前に置くだけで、以降の仕事の狙いが定まる。売上計画比と顧客数計画比の二択は、経営に優先順位を決めさせる質問の型になる。</div></div>
+<div class="chrome-section">結 — トレードオフ</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:78.57%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="「何を最も大事にするか」">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トレードオフ</div><h2>🎤 「Xを勧める」ではなく「何を最も大事にするか」と聞く</h2><div class="lead">“What do we care about most, optimizing for new customers or expansion or growth versus profitability?” 新規顧客か、拡張か、成長か、収益性か。</div><div class="cards c3"><div class="card hl"><div class="ct">完全に補完的でない目標を選ぶ</div><div class="cb">自社の目標から、両立し切らない2つを選び、1つ（多くて2つ）のトレードオフに絞る。</div></div><div class="card"><div class="ct">会社の段階で答えは変わる</div><div class="cb">競合環境、会社の状態で最適解は違う。だからこそ経営に選ばせる意味がある。</div></div><div class="card"><div class="ct">提示の型</div><div class="cb">「データはXを示唆するが、確認したい。同意するか」と置くと、後段の影響が大きくなる。</div></div></div><div class="judge">QuestPMの判断：経営が選ぶことで、仕事の優先順位も決まる。KPI本に「発見ではなく、トレードオフの質問で終える」を具体例として使える。</div></div>
+<div class="chrome-section">結 — トレードオフ</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:82.14%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="報告の骨格は4つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 骨格</div><h2>報告の骨格：誰に聞いたか／何を言ったか／二択／なぜ今か</h2><div class="lead">4つの箱で報告を組む。最後の「なぜ今決めるか」が、経営の先送りを止める。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">誰に聞いたか</div><div class="rd">何人か、どう選んだか、何が欠けているか。弱みは入口で明示する</div></div><div class="row"><div class="n">2</div><div class="rt">何を言ったか</div><div class="rd">定性セッションの実際の発言。感情のこもった生の声（verbatim）を短く見せる</div></div><div class="row"><div class="n">3</div><div class="rt">トレードオフの選択肢</div><div class="rd">数字を付けた現実の選択肢、決めるべき二択を提示する</div></div><div class="row"><div class="n">4</div><div class="rt">なぜ今決めるか</div><div class="rd">季節性、事業の潮流、競合の動き。緊急性が大局観の証明になる</div></div></div><div class="judge">QuestPMの判断：この4箱は顧問の報告テンプレートにそのまま転用できる。特に「欠けているもの」と「なぜ今か」は、抜けやすい2箱。</div></div>
+<div class="chrome-section">結 — 骨格</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:85.71%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と引用</h2><div class="cards c3"><div class="card hl"><div class="ct">5%未満</div><div class="cb">共有資料を深く読み、行動につなげる人は5%未満。「褒められて終わる報告」</div></div><div class="card hl"><div class="ct">3〜5人の毒入りクッキー</div><div class="cb">同じ拒否反応が続けば統計的有意を待たず仮説を見直す</div></div><div class="card hl"><div class="ct">250対25</div><div class="cb">売上計画比250・顧客数25か、その逆か。経営に選ばせる二択</div></div><div class="card"><div class="ct">年300〜500件／1日50件</div><div class="cb">Intuit時代の顧客会話。大半は見込み客</div></div><div class="card"><div class="ct">金曜50%キャンセル</div><div class="cb">脱落も設計に織り込む経験則</div></div><div class="card"><div class="ct">1点と10点</div><div class="cb">平均でなく両端の感情に注目。17分地点を緑ペンで丸める</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の経験・目安・架空例を含む。引用時は「Adobe／Intuitの実務者の目安として」と条件を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:89.29%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">約3か月／5〜6年／5〜6年</td><td>Adobe着任からの期間／Intuit在籍／海軍将校として軍艦勤務（登壇者の経歴）</td></tr><tr><td class="num">5%未満</td><td>メール・Slack共有の調査資料を深く読む人の割合（推定）</td></tr><tr><td class="num">年300〜500件／1日50件</td><td>Intuit時代の顧客会話（大半は見込み客）／カンファレンスでの1日の会話</td></tr><tr><td class="num">1人 vs 3・4・5人</td><td>同じ拒否反応が続いたら仮説を見直す目安（毒入りクッキー）</td></tr><tr><td class="num">10人×45分〜1時間</td><td>通常の顧客インタビューの目安</td></tr><tr><td class="num">2か月・30〜40人（10＋30）</td><td>大きなテーマのスプリント例。既存顧客10人・見込み客30人</td></tr><tr><td class="num">50ドル／100ドル</td><td>専門税務分野での顧客セッション謝礼の例</td></tr><tr><td class="num">50%</td><td>金曜日に予約した顧客のキャンセル率（経験則）</td></tr><tr><td class="num">1点／10点、17分地点</td><td>注目すべき反応の両端、緑ペンで丸める時刻の例</td></tr><tr><td class="num">約60人</td><td>Winkに似た過去事例で聞いた顧客数（定量データ付き）</td></tr><tr><td class="num">250／25</td><td>売上計画比と顧客数計画比のトレードオフ質問の例</td></tr><tr><td class="num">4つ／1月19日／約31分13秒</td><td>報告の骨格の箱数／共催者Vivian Jordanとの長い版の案内日／本セッションの長さ</td></tr></table><div class="judge">QuestPMの判断：全数字は登壇者の経験・推定・目安・架空例。経営層への提示では、数字そのものより「二択を迫る構造」を借りる。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.86%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide content" data-title="引用5つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用5つ：質問を持っていく、が全て</h2><div class="cards c3"><div class="card hl"><div class="ct">“It's all about bringing a question, not a finding, to your leadership team to drive impact.”</div><div class="cb">発見ではなく質問を経営に持っていく。それが影響を生む。</div></div><div class="card hl"><div class="ct">“You should trust your gut, vice needing to get to statistical significance.”</div><div class="cb">統計的有意を待たず、直感を信じる場面がある。3〜5人の拒否反応がその目安。</div></div><div class="card"><div class="ct">“I think it's almost impossible to lean too hard in that direction.”</div><div class="cb">否定的な声に傾け過ぎることは、ほぼ不可能。</div></div><div class="card"><div class="ct">“If all you're doing for some customer study is reading the AI summary, that's not going to be as helpful.”</div><div class="cb">AI要約だけを読む調査は、十分に役立たない。</div></div><div class="card"><div class="ct">“What do we care about most…?”</div><div class="cb">新規顧客か、拡張か、成長か、収益性か。何を最も大事にするか。</div></div><div class="card"><div class="ct">長い版の案内について</div><div class="cb">共催者Vivian Jordanとの長い版は1月19日と案内された。本セッションの大半は実務の進め方だった。</div></div></div><div class="judge">QuestPMの判断：引用は5つとも経営層・顧問先の場で使える。特に1つ目は、KPI本とQuestPM提案の両方に効く一文。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.43%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">発見で終わらせるな、トレードオフの質問で終えよ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">発見ではなく、質問を<br>経営に持っていく。</div>
+<div class="rule"></div>
+<div class="support">“It's all about bringing a question, not a finding, to your leadership team to drive impact.”<br>誰に聞き、何を言い、どちらを取り、なぜ今決めるか。4つの箱で報告を終える。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Langley Barth／Adobe）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:10.71%"></div><div class="tick" style="left:32.14%"></div><div class="tick" style="left:71.43%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">5%未満しか深く読まない</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">支援役が意思決定を動かす条件</div></button><button class="item" data-i="3"><div class="no">4 ／ 承</div><div class="ti">戦略・ICP・上位KPIから始める</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">アナリティクスは最強の相棒</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">トレードオフを先に書く</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">年300〜500件、1日50件</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">誰に聞くかを委員会で合意する</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">毒入りクッキー：3〜5人</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">穴を先に名指しする</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">10人×45〜60分</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">獲得なら見込み客を多めに</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">大きなテーマは2か月で30〜40人</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">偏り① 謝礼50〜100ドル</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">偏り② 営業紹介の満足顧客</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">偏り③ 脱落：金曜は50%キャンセル</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">KPIマッピング</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">緑ペン・赤ペンと17分地点</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">1点と10点に注目せよ</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">質問の偏りのスペクトラム</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">Wink事例：約60人</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">250対25の二択</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">「何を最も大事にするか」</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">報告の骨格は4つ</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">引用5つ</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
