@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>10個の用途ではなく、1つの業務フローに賭ける — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ AI</div>
+<h1>10個の用途ではなく、<br>1つの業務フローに賭ける</h1>
+<div class="sub-en">Pick the AI bet worth funding in 2027</div>
+<div class="speaker">Earnest Sweat（Stresswood GP、Series A投資、経験約15年）<br>2026-12-18 Mavenセッション（11:00–11:30 PT、約25分18秒）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:6.67%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="2027年の予算とSaaS型の買い方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 2027年の予算には、ほぼすべてAIが入っている。買い方が古い</h2>
+<div class="lead">対象は予算を持つ人、運営予算を担う人、取締役会に説明する人。問いは「AIに使うか」ではなく「どの賭けに資金を出すか」。</div>
+<div class="cards c2"><div class="card"><div class="ct">SaaS時代の買い方</div><div class="cb">RFPを書き、応募したベンダーから選び、年単位・複数年契約を結んで次へ進む。2027年のAI予算もこの型で使われている。</div></div>
+<div class="card hl"><div class="ct">変化の周期は数か月</div><div class="cb">技術の変化は1年・2年単位ではなく数か月単位。選定が終わる頃には道具が古くなる。</div></div></div>
+<div class="judge">QuestPMの判断：勝つ組織は勝ち筋が決まるのを待たず、今の業務フローから学ぶ。予算の議論は「用途リスト」から「賭けの選定」へ移す。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:13.33%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="fund one workflow, not 10">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 考え方1</div><h2>🎤 “fund one workflow, not 10.”</h2>
+<div class="lead">重要な業務フロー1つ、用途1つ、責任者1人。チームで決めるのではなく、単独の責任者を置く。</div>
+<div class="funnel"><div class="fstep"><div class="num">10</div><div class="lab">用途に薄く配る</div><div class="sub">どれも学びが溜まらない</div></div><div class="farrow"><div class="a">→</div><div class="t">絞る</div></div><div class="fstep last"><div class="num">1</div><div class="lab">業務フロー1つ</div><div class="sub">責任者も1人</div></div></div>
+<div class="judge">QuestPMの判断：クライアントのAI案件は「10個の用途」ではなく「1業務フロー＋責任者1人」で提案する。責任者の不在は、案件を始める前の赤信号。</div></div>
+<div class="chrome-section">起 — 考え方1</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="事実かロードマップか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 考え方1</div><h2>デモではなく、自社の業務とデータで今できることを確認する</h2>
+<div class="cards c2"><div class="card hl"><div class="ct">事実（fact）</div><div class="cb">ツールが今処理できる作業で、自社の業務フローと自社のデータで示されたもの。事実の列が既に報われる業務フローを選ぶ。</div></div>
+<div class="card"><div class="ct">ロードマップ前提</div><div class="cb">🎤 “If the business case only works because of the roadmap, it's not your 2027 bet yet.” ウォッチリストに入れ、1四半期後に見直す。</div></div></div>
+<div class="small">ベンダーのデモで楽しむのはよい。ただし資金判断は自社の事実とデータで確かめてから。</div>
+<div class="judge">QuestPMの判断：「ロードマップが実現すれば成り立つ」案件は2027年の賭けではない。四半期ごとの見直しリストに回す。</div></div>
+<div class="chrome-section">承 — 考え方1</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.67%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="資金を出す前の3つのテスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 考え方1</div><h2>資金を出す前のテストは3つ</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">複利で良くなるか</div><div class="rd">毎月、業務フローが賢くなるか。今の人員削減だけでは弱い。仕組みが毎月賢くなると取締役会でも支持される</div></div>
+<div class="row"><div class="n">2</div><div class="rt">責任者が1人いるか</div><div class="rd">委員会でもIT部門でもない。業務を毎日知り、暗黙知を持つ人が責任者になる</div></div>
+<div class="row"><div class="n">3</div><div class="rt">段階投資できるか</div><div class="rd">次の資金を出す条件を先に書く。パイロットから全社利用へ、段階ごとに判断する</div></div></div>
+<div class="judge">QuestPMの判断：この3条件をAI案件の審査票にする。段階投資の条件は「続ける・止める」を決めるKPIとして先に数値化する。</div></div>
+<div class="chrome-section">承 — 考え方1</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="実例1：営業通話">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 実例</div><h2>実例1：営業通話 — 毎回の通話がデータをきれいにする</h2>
+<div class="lead">AIが営業通話に参加し、メモを取り、次の行動とCRMの項目を埋める。責任者は営業責任者。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">複利</div><div class="cb">通話のたびにきれいなデータが増え、予測とコーチングが毎月鋭くなる。資源配分の判断材料になる。</div></div>
+<div class="card"><div class="ct">登壇者自身の使い方</div><div class="cb">顧問業務でも文字起こしボットを同席させ、約束したことを明確にして納品に移る。自分がボトルネックでなくなる。</div></div>
+<div class="card"><div class="ct">段階投資</div><div class="cb">次の資金（tranche）の条件をスライドで提示。条件を満たしたら広げる。</div></div></div>
+<div class="judge">QuestPMの判断：CRM入力のような「誰もやりたがらないが判断の材料になる作業」が、複利の効く最初の賭けになりやすい。</div></div>
+<div class="chrome-section">承 — 実例</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="実例2：請求書管理とN=1">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 実例</div><h2>実例2：請求書管理 — 例外だけ人が見る</h2>
+<div class="lead">少人数の財務部門向け。AIが請求書・発注書・領収書を照合し、例外を示す。QuickBooks等と接続。責任者はコントローラー。</div>
+<div class="cards c2"><div class="card hl"><div class="ct">複利</div><div class="cb">例外が解決・特定されるたびに仕組みが賢くなる。月末の大量処理を待たなくてよい。</div></div>
+<div class="card"><div class="ct">🎤 N=1のソフトウェア</div><div class="cb">バイブコーディングで自分用（N=1）のソフトも作れる時代。ただし作れることが、作るべきこととは限らない。複利で良くなるかで選ぶ。</div></div></div>
+<div class="judge">QuestPMの判断：「作れるから作る」を止める基準が複利テスト。例外処理型の業務は、人の判断が残る場所も明確で提案しやすい。</div></div>
+<div class="chrome-section">承 — 実例</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.67%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="買い方：年間契約を買わない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 考え方2</div><h2>🎤 “how you buy matters as much as what you buy”</h2>
+<div class="lead">登壇者の会社には「年間購読を買わない」決まりがある。SaaS時代の調達で何度も痛い目を見たため。</div>
+<div class="cards c2"><div class="card"><div class="ct">“I'm not buying anything for an annual subscription.”</div><div class="cb">変化が速く、道具は良くなり続ける。年単位で固定すると、良くなった道具に乗り換えられない。</div></div>
+<div class="card hl"><div class="ct">月単位の契約へ</div><div class="cb">月単位で見直せる形に切り替え、調達を機敏にカスタムできる状態を保つ。</div></div></div>
+<div class="judge">QuestPMの判断：AIツールの調達助言では、単価の割引より「月単位でやめられるか」を先に見る。年間契約の割引は、乗り換えの自由を売る価格。</div></div>
+<div class="chrome-section">転 — 考え方2</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.33%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="調達速度と再評価">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 考え方2</div><h2>調達手続きは、道具の変化と同じ速さで回す</h2>
+<div class="cards c3"><div class="card"><div class="ct">RFP型の落とし穴</div><div class="cb">SOC2対応や用途への回答をパイロット前に全部集める長い手続き。決めた頃には道具の関連性が下がっている。</div></div>
+<div class="card hl"><div class="ct">試す人を常時置く</div><div class="cb">用途ごとの責任者に加え、新しいものを常に試している人を置き、何が良くなったかを見続ける。</div></div>
+<div class="card"><div class="ct">一度悪かった道具を再評価</div><div class="cb">「あの時点で悪かったから永遠に悪い」と決めない。改善後に戻って確かめる姿勢が要る。</div></div></div>
+<div class="judge">QuestPMの判断：ベンダー評価は一度きりの選定ではなく、四半期ごとの再評価サイクルとして設計する。ウォッチリスト（考え方1）と対になる。</div></div>
+<div class="chrome-section">転 — 考え方2</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="職種ではなく業務フローに分ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 考え方3</div><h2>🎤 “map work to workflows and not job titles to tools.”</h2>
+<div class="lead">AIが組織全体に何をするかを計画する。「買えばこの職種を切れる」という見方は近視眼的。</div>
+<div class="cards c2"><div class="card"><div class="ct">仕事を業務フローに分ける</div><div class="cb">職種名に道具を当てるのではなく、仕事を業務フローに分解して、どこにAIを入れるか決める。</div></div>
+<div class="card hl"><div class="ct">人が担う場所を先に決める</div><div class="cb">判断・関係・説明責任・創造性が要る場所には人を残す。AIで人を減らす前に、人が担う場所を決める。</div></div></div>
+<div class="judge">QuestPMの判断：人員削減の数字から入る提案は弱い。「人の判断が残る場所」の設計から入ると、経営層にも現場にも通る。</div></div>
+<div class="chrome-section">転 — 考え方3</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="反復と所有">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 考え方3</div><h2>買って終わりではない。壊れたら直し、伸びが止まれば変える</h2>
+<div class="cards c3"><div class="card"><div class="ct">SaaS時代の誤った予測可能性</div><div class="cb">棚から買って設定すれば終わり、という前提はもう成り立たない。</div></div>
+<div class="card hl"><div class="ct">反復を通常運転にする</div><div class="cb">壊れることはある。どう直すか。ROIが頭打ちになったら、どう変えて良くするか。従業員にもそれが普通だと伝える。</div></div>
+<div class="card"><div class="ct">所有</div><div class="cb">各業務フローに、その業務に結びついた責任者を置く（考え方1のテスト2と同根）。</div></div></div>
+<div class="judge">QuestPMの判断：AI導入の契約・運用設計に「壊れたとき／伸びが止まったとき」の手順を最初から入れる。運用の設計がない導入は、止める判断もできない。</div></div>
+<div class="chrome-section">転 — 考え方3</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.33%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="エージェントが製品を評価する世界">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 質疑</div><h2>参加者の問い：人ではなくエージェントが製品を評価し始めた</h2>
+<div class="lead">エージェントからのトラフィックが増え、ユーザー体験だけでなくエージェント体験（agent experience）をどう設計するか。賛同の反応は2つ。</div>
+<div class="cards c3"><div class="card"><div class="ct">見つけられ方</div><div class="cb">SEOに注いだ資金の前提が崩れ、人は検索バーではなくAIに聞く。引用される非有料メディアの価値が上がる。</div></div>
+<div class="card"><div class="ct">自社情報の整備</div><div class="cb">Webサイトに新しく正確な情報を置き、エージェントが取得して人に伝えられる形にする。</div></div>
+<div class="card hl"><div class="ct">まだ初期段階</div><div class="cb">顧客のエージェントに正しいデータを渡す体験も含め、答えは固まっていない。「wild, wild west」。</div></div></div>
+<div class="judge">QuestPMの判断：QuestPMやnoteの情報設計も、AIエージェントに見つけられ引用される前提で点検する。ただし賭けの本命ではなくウォッチリスト級。</div></div>
+<div class="chrome-section">結 — 質疑</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">2027年／1つ vs 10個</td><td>予算の年。業務フロー1つに資金を出す（用途10個ではない）、責任者1人</td></tr>
+<tr><td class="num">3つの考え方／3つのテスト</td><td>複利・責任者・段階投資。資金を出す前に通す</td></tr>
+<tr><td class="num">数か月 vs 1〜2年</td><td>技術変化の周期。SaaS型調達（年・複数年契約）が合わない理由</td></tr>
+<tr><td class="num">1四半期後</td><td>ロードマップ前提案件の見直し時期（ウォッチリスト）</td></tr>
+<tr><td class="num">毎月</td><td>複利の単位。業務フローが毎月賢くなるか</td></tr>
+<tr><td class="num">N=1</td><td>自分用ソフトウェアが作れる時代。作れる≠作るべき</td></tr>
+<tr><td class="num">月単位 vs 年間</td><td>契約期間。年間購読は買わない決まり</td></tr>
+<tr><td class="num">約15年／2つ／Series A</td><td>登壇者の経験、立ち上げたVC実務（Prologis Ventures、Great Point Ventures）、投資段階</td></tr>
+<tr><td class="num">15%割引「Earnest 15」</td><td>コース紹介の割引コード。宣伝要素は一部</td></tr>
+<tr><td class="num">約25分18秒／11:00–11:30 PT</td><td>セッション長と開催時刻（2026-12-18）</td></tr></table>
+<div class="judge">QuestPMの判断：数字の少ないセッション。価値は数値ではなく「1つに絞る・3テスト・月単位で買う」という判断の型にある。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:86.67%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える一文</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">fund one workflow, not 10</div><div class="rd">AI予算の配り方。10用途に薄く配るな、1業務フロー＋責任者1人</div></div>
+<div class="row"><div class="n">2</div><div class="rt">ロードマップ前提は賭けではない</div><div class="rd">“If the business case only works because of the roadmap, it's not your 2027 bet yet.” 1四半期後のウォッチリストへ</div></div>
+<div class="row"><div class="n">3</div><div class="rt">年間購読を買わない</div><div class="rd">変化の周期は数か月。月単位でやめられる形が、割引より価値がある</div></div>
+<div class="row"><div class="n">4</div><div class="rt">職種ではなく業務フロー</div><div class="rd">“map work to workflows and not job titles to tools.” 人が担う場所（判断・関係・説明責任・創造性）を先に決める</div></div></div>
+<div class="judge">QuestPMの判断：4つとも、クライアントのAI予算会議でそのまま使える問い。特に2は「止める判断」の型としてKPI本にも接続する。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:93.33%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">10個の用途ではなく、1つの業務フローに賭ける</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 締め</div>
+<div class="stmt">どの賭けに資金を出すか。<br>そして、どう買うか。</div>
+<div class="rule"></div>
+<div class="support">1業務フロー、責任者1人、3つのテスト（複利・責任者・段階投資）。<br>デモではなく自社のデータで確かめ、月単位で見直せる形で買う。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-18、Earnest Sweat）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:46.67%"></div><div class="tick" style="left:73.33%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">←</button><span class="counter" id="counter"></span><button id="next">→</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">2027年の予算とSaaS型の買い方</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">fund one workflow, not 10</div></button><button class="item" data-i="3"><div class="no">4 ／ 承</div><div class="ti">事実かロードマップか</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">資金を出す前の3つのテスト</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">実例1：営業通話</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">実例2：請求書管理とN=1</div></button><button class="item" data-i="7"><div class="no">8 ／ 転</div><div class="ti">買い方：年間契約を買わない</div></button><button class="item" data-i="8"><div class="no">9 ／ 転</div><div class="ti">調達速度と再評価</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">職種ではなく業務フローに分ける</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">反復と所有</div></button><button class="item" data-i="11"><div class="no">12 ／ 結</div><div class="ti">エージェントが製品を評価する世界</div></button><button class="item" data-i="12"><div class="no">13 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="13"><div class="no">14 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="14"><div class="no">15 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
