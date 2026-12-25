@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>今買う会社は、市場の5%しかいない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>今買う会社は、<br>市場の5%しかいない</h1>
+<div class="sub-en">10 Ways to Find Companies that Want to Buy from You Now</div>
+<div class="speaker">Louie Gadima（フラクショナル・ヘッド・オブ・マーケティング）<br>2026-12-09 Mavenセッション（約42分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:2.70%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="95対5の法則">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「only a small part of your market is looking to buy right now」</h2><div class="lead">潜在顧客が数千〜数万社いても、5年周期で買い替える商材なら、その四半期に検討するのは100社中約5社。講師はこれを「95対5の法則」と呼ぶ。約15年前に直感し、後に複数業界の調査でも見たという。</div><div class="funnel"><div class="fstep"><div class="num">100社</div><div class="lab">市場全体</div><div class="sub">数千〜数万社の潜在顧客</div></div><div class="farrow"><div class="a">→</div><div class="t">95社は今買わない</div></div><div class="fstep"><div class="num">5社</div><div class="lab">今四半期に検討</div><div class="sub">5年周期の買い替え商材</div></div><div class="farrow"><div class="a">→</div><div class="t">候補は1〜3社</div></div><div class="fstep last"><div class="num">1社</div><div class="lab">選ばれる会社</div><div class="sub">短いリストに入ることが先</div></div></div><div class="judge">QuestPMの判断：営業の出発点は「全市場への訴求」ではなく「今動いている5%の特定」。価格やオファーを磨く前に、相手が検討期に入っているかを見る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:5.41%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="周期で変わる検討率">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>検討率は買い替え周期で決まる。長くても10%</h2><div class="lead">企業は大きな理由なしに乗り換えない。ソフトウェア、原材料、専門サービスでも同じ構造だと講師は言う。</div><table><tr><th>商材の見直し周期</th><th>その四半期に検討する割合</th><th>例</th></tr><tr><td><b>2〜3年ごと</b></td><td class="num">約10%</td><td>比較的頻繁に見直す商材</td></tr><tr><td><b>5年ごと</b></td><td class="num">約5%（95対5）</td><td>企業ソフトウェア等</td></tr><tr><td><b>10年以上</b></td><td class="num">約2%（98対2）</td><td>保険。乗り換えが稀</td></tr></table><div class="judge">QuestPMの判断：顧問契約のような「きっかけで買う」商材では、検討期の会社はさらに少数。母数を広げるより、きっかけ（人事・組織・業績）の検知精度に投資する。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:8.11%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="今買わない5つの理由">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>95%が買わない理由は、価格ではない</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">必要だと思っていない</div><div class="rd">課題自体を認識していない</div></div><div class="row"><div class="n">2</div><div class="rt">必要だが今の優先順位でない</div><div class="rd">予算も付いていない</div></div><div class="row"><div class="n">3</div><div class="rt">予算がない</div><div class="rd">必要性はあっても原資がない</div></div><div class="row"><div class="n">4</div><div class="rt">現行に満足している</div><div class="rd">今の解決策とベンダーで足りている</div></div><div class="row"><div class="n">5</div><div class="rt">不満だが乗り換えが面倒</div><div class="rd">移行コストと手間を避けたい</div></div></div><div class="judge">QuestPMの判断：値引きや機能訴求では95%は動かない。動くのは「優先順位が上がった瞬間」を捉えた会社だけ。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:10.81%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="候補リストは1〜3社">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 半分の会社は、候補1社だけで買っていた</h2><div class="lead">デジタル資産管理システムを最近買った企業への調査（分析会社の調査として紹介）。</div><div class="cards c3"><div class="card hl"><div class="ct">半分が候補1社のみ</div><div class="cb">全社で使う重要な企業ソフトウェアでも、検討したのは1社だけという会社が半分。</div></div><div class="card"><div class="ct">半数未満しか比較行動をしない</div><div class="cb">ベンダーデモ、顧客への聞き取り、RFP発行のいずれも、実施は半数未満。</div></div><div class="card"><div class="ct">候補は1〜3社、多くて5社</div><div class="cb">Forresterも同趣旨を報告。網羅的な比較は起きず、短いリストから買う。</div></div></div><div class="judge">QuestPMの判断：勝負は「比較で勝つ」前に決まる。検討が始まった時点で候補リストに入っているかどうかが、ほぼ全て。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:13.51%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="12の方法の全体地図">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 全体像</div><h2>方法は10＋ボーナス2。3つの役割に分かれる</h2><div class="cards c3"><div class="card hl"><div class="ct">見つける（方法1〜4）</div><div class="cb">自社データ、第三者データ、スコアリング／予測、シグナル。今動いている会社を特定する。</div></div><div class="card"><div class="ct">捕まえる（方法5〜10）</div><div class="cb">購入直前の悩みコンテンツ、高意図広告、AI検索対策、支持者の転職、レビュー／名簿、診断ツール。</div></div><div class="card"><div class="ct">思い出される（ボーナス）</div><div class="cb">電話開拓と、思い出してもらえる状態づくり（メンタル・アベイラビリティ）。</div></div><div class="card hl"><div class="ct">組み合わせが前提</div><div class="cb">1つの兆候は弱い。2〜3の方法を重ねて最良のリードを絞る、と講師は繰り返す。</div></div><div class="card"><div class="ct">事例とツールは例示</div><div class="cb">紹介ツールは推奨ではなく例。何千もの選択肢があり、自社に合うかは自分で判断する。</div></div><div class="card"><div class="ct">講師の背景</div><div class="cb">B2Bマーケティング代理店を創業しSaaSに転換、全国市場で上位3社に入って売却。MIT起業家向け講座は累計2,000人超が受講（登壇者説明）。</div></div></div><div class="judge">QuestPMの判断：12全部をやる必要はない。自社の検討期シグナルがどこに出るかで、2〜3個を選んで重ねる。</div></div>
+<div class="chrome-section">起 — 全体像</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:16.22%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法1 自社データの種類">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法1 自社データ</div><h2>方法1：自社データ。無料で、自分のことが分かる</h2><div class="lead">自社サイトとマーケティング活動から得るデータ。自社への関心そのものなので価値が高く、他データと組み合わせると最強になる。</div><div class="cards c3"><div class="card hl"><div class="ct">Webサイト訪問</div><div class="cb">誰が来ているか。どのページを、どの順で、どれだけ見たか。</div></div><div class="card"><div class="ct">資料ダウンロード</div><div class="cb">コンテンツ取得は関心の表明。</div></div><div class="card hl"><div class="ct">カゴ落ち</div><div class="cb">購入直前で止まった人。最良の自社データとされ、素早く連絡すれば成約し得る。</div></div><div class="card"><div class="ct">ウェビナー参加</div><div class="cb">時間を割いた事実そのものが信号。</div></div><div class="card"><div class="ct">対話型ツールの利用</div><div class="cb">診断等の利用者は課題を自覚している（方法10）。</div></div><div class="card"><div class="ct">展示会・LinkedIn反応</div><div class="cb">ブース訪問、投稿への反応も自社データ。</div></div></div><div class="judge">QuestPMの判断：QuestPMのサイト訪問・資料請求は「会社単位」で見る。個人の点ではなく、会社の面で急増を捉える。</div></div>
+<div class="chrome-section">承 — 方法1 自社データ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:18.92%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="訪問の急増を見る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法1 自社データ</div><h2>見るのは訪問そのものではなく「急増」と「複数人」</h2><div class="lead">訪問者特定ツールは全員は見せられない。同じ人が何ヶ月・何年も来て連絡しないこともある。探すのは変化のパターン。</div><div class="cards c3"><div class="card hl"><div class="ct">急増（surge）</div><div class="cb">関心が跳ね上がった会社。理想は同一会社から複数人が訪問している状態。</div></div><div class="card"><div class="ct">ツール例：RB2B</div><div class="cb">訪問した人と会社の一部が見える。</div></div><div class="card"><div class="ct">ツール例：Warmly</div><div class="cb">閲覧ページ・滞在・順序まで見え、個別の会話や会議設定までできる。ただしRB2Bよりかなり高額。</div></div><div class="card hl"><div class="ct">🎤 月約13,000ドルの追加売上</div><div class="cb">医療用品会社がカゴ落ちデータに訪問者特定を重ねて実現した事例（Larry Kim氏の引用として紹介）。</div></div><div class="card"><div class="ct">企業向け／中小向け</div><div class="cb">ツールには大企業向けと中小・スタートアップ向けがある。規模で選ぶ。</div></div><div class="card"><div class="ct">組み合わせ前提</div><div class="cb">自社データ単独では決定的でない。第三者データと重なると強い（次）。</div></div></div><div class="judge">QuestPMの判断：「誰が来たか」より「どの会社で何が変わったか」。変化の検知が営業のトリガーになる。</div></div>
+<div class="chrome-section">承 — 方法1 自社データ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:21.62%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法2 第三者データ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法2 第三者データ</div><h2>方法2：第三者データ。他所で起きている関心の急増</h2><div class="cards c3"><div class="card hl"><div class="ct">5,000超のサイトを集約</div><div class="cb">出版社・ブランド・技術提供者など5,000超のWebサイトのデータを集約し、数万のトピックのうち急増しているものを特定する事業者の例。</div></div><div class="card hl"><div class="ct">5,800万人の専門家</div><div class="cb">AI、クラウド基盤、サイバーセキュリティ等の情報を探す5,800万人の専門家が使うサイト群を追跡する事業者の例（TechTarget）。</div></div><div class="card"><div class="ct">前提は「悩みの兆候」</div><div class="cb">特定技術や痛点への関心急増は、その会社が問題を抱え、解決策を検討し得る兆候とみなす。</div></div><div class="card"><div class="ct">単独では弱い</div><div class="cb">自社データも第三者データも、単独では決定的ではない。</div></div><div class="card hl"><div class="ct">🎤 同じ急増が両方に出たら強い</div><div class="cb">自社サイトでも他所でも同じ会社・同じテーマが急増していれば、価値が跳ね上がる。</div></div><div class="card"><div class="ct">2〜3方法の重ね合わせ</div><div class="cb">最良のリードは2〜3の技法の洞察を組み合わせて特定する。何が効くかは自社で学ぶ。</div></div></div><div class="judge">QuestPMの判断：顧問先への示唆：自社データと第三者データの「一致」を営業開始の条件にする。単一シグナルでの突撃をやめる。</div></div>
+<div class="chrome-section">承 — 方法2 第三者データ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:24.32%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法3 リードスコアリング">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法3 スコアリング</div><h2>方法3：スコアリング。適合×関心で優先順位を付ける</h2><div class="lead">通常8〜10の要因で優先順位を付ける。属性の適合と、行動が示す関心・意図の2軸。</div><table><tr><th>区分</th><th>条件</th><th>扱い</th></tr><tr><td><b>A：右上</b></td><td class="num">理想顧客像に一致＋関心が急増</td><td>営業が時間を割く価値がある</td></tr><tr><td><b>B：中間</b></td><td class="num">属性か活動のどちらかが弱い</td><td>育成しながら様子を見る</td></tr><tr><td><b>C：下位</b></td><td class="num">属性も活動も弱い</td><td>今は関わらない。今買う確率が低い</td></tr></table><div class="cards c3"><div class="card"><div class="ct">属性（適合）</div><div class="cb">役職、会社、会社規模、業界など理想顧客像との一致。</div></div><div class="card hl"><div class="ct">行動（関心・意図）</div><div class="cb">自社データと第三者データが示す動き。</div></div><div class="card"><div class="ct">限界</div><div class="cb">手作業的で「古いやり方」と講師自身が言う。次が予測分析。</div></div></div><div class="judge">QuestPMの判断：スコアの目的は精密な予測ではなく、営業時間の配分。Aに集中し、Cに時間を使わないための道具。</div></div>
+<div class="chrome-section">承 — 方法3 スコアリング</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:27.03%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="予測分析とその限界">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法3 予測分析</div><h2>🎤「Predictive analytics is often based on correlation, not causation」</h2><div class="lead">予測分析は8〜10要因を超え、AIで何千もの信号を使う。</div><div class="cards c3"><div class="card"><div class="ct">使う信号の例</div><div class="cb">LinkedInのプロフィール・投稿、技術スタック、成長率、新拠点、資金調達、採用、特許数まで。</div></div><div class="card hl"><div class="ct">相関であって因果ではない</div><div class="cb">それでも有用で、単純なスコアリングよりCRMから熱いリードを多く掘り起こすとされる。</div></div><div class="card hl"><div class="ct">データ量が前提</div><div class="cb">顧客が5社や10社しかいなければ、AIが扱うデータが足りない。</div></div></div><div class="judge">QuestPMの判断：顧客数が少ない段階では予測分析に頼らない。シグナルと人の判断で十分。道具は規模に合わせる。</div></div>
+<div class="chrome-section">承 — 方法3 予測分析</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:29.73%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法4 シグナル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法4 シグナル</div><h2>方法4：シグナル。安くて、時に決定的</h2><div class="lead">業界によって信号は違う。自社の商材に対応する出来事を定義する。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">設備を売るなら</div><div class="rd">その設備を使う施設の建設発表を探す</div></div><div class="row"><div class="n">2</div><div class="rt">オフィス家具なら</div><div class="rd">新拠点の開設。ただし5年前・10年前ほど頻繁ではない</div></div><div class="row"><div class="n">3</div><div class="rt">ソフトウェアなら</div><div class="rd">そのソフトを使う・管理する部門への上級者の着任</div></div><div class="row"><div class="n">4</div><div class="rt">季節性があるなら</div><div class="rd">季節の発表を追う</div></div><div class="row"><div class="n">5</div><div class="rt">買い替え時期</div><div class="rd">前回導入時期のデータベースを作り、時期に合わせて連絡する</div></div></div><div class="judge">QuestPMの判断：QuestPM版シグナル：新任のプロダクト責任者、AI製品の発表、組織再編、KPI見直しの公表。日本企業向けに定義し直す。</div></div>
+<div class="chrome-section">承 — 方法4 シグナル</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:32.43%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="4年周期を待つ営業">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法4 シグナル</div><h2>🎤 前回更新を知れば、3〜4年は連絡しなくていい</h2><div class="lead">講師のSaaS会社は小規模大学・私立学校向けにWebサイトを制作・運営していた。学校がサイトを作り直すのは約4年ごと。</div><div class="cards c3"><div class="card hl"><div class="ct">約4年周期</div><div class="cb">前回いつ更新したか分かれば、次がいつか分かる。</div></div><div class="card"><div class="ct">3〜4年は連絡不要</div><div class="cb">時期でない相手への開拓を止められる。</div></div><div class="card hl"><div class="ct">年に対象は市場の約4分の1</div><div class="cb">電話開拓は新規の主要源泉で、非常に効率的だったという。</div></div></div><div class="judge">QuestPMの判断：「全員に毎年当たる」営業の無駄を、時期のデータベースが消す。顧問先でも、買い替え・見直し周期の記録から始める。</div></div>
+<div class="chrome-section">承 — 方法4 シグナル</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:35.14%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="シグナルの入手経路">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 方法4 シグナル</div><h2>シグナルは買えるし、作れるし、無料のものもある</h2><div class="cards c3"><div class="card"><div class="ct">シグナル販売事業者</div><div class="cb">何百万ものWebページと大規模データベースを処理して販売。一部は高額。</div></div><div class="card hl"><div class="ct">公共部門は無料</div><div class="cb">公共部門向けなら無料のオープンデータがいつでも使える。</div></div><div class="card hl"><div class="ct">エージェントで自作</div><div class="cb">AIエージェントを作れば、自社に重要な信号を自分で見つけられる可能性がある。</div></div><div class="card"><div class="ct">CRM内蔵</div><div class="cb">HubSpotなど一部のCRMはシグナルデータを含む。</div></div><div class="card"><div class="ct">スクレイパー集積</div><div class="cb">10万超のツールが並ぶサイトの例。LinkedIn求人スクレイパーで、特定職種の採用企業を集められる。</div></div><div class="card hl"><div class="ct">採用は強い信号</div><div class="cb">特定の職種を採っている会社は、その領域に投資を決めた会社。</div></div></div><div class="judge">QuestPMの判断：高額なデータ購入の前に、無料・自作で取れる信号を棚卸しする。採用情報は日本企業でも公開されている。</div></div>
+<div class="chrome-section">承 — 方法4 シグナル</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:37.84%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法5 ファネルの現実">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法5 購入直前コンテンツ</div><h2>方法5：購入直前の悩みに答える。ファネルは滑らかではない</h2><div class="lead">認知→関心→検討→選好→購入と滑らかに進む図は、考える道具としては有用だが現実ではない。</div><div class="cards c3"><div class="card hl"><div class="ct">100人に1人以下</div><div class="cb">業界によっては、入ってきた人の100人に1人以下しか顧客にならない。</div></div><div class="card"><div class="ct">購入まで数年</div><div class="cb">育成し、存在を思い出させ続ける間（ニュースレター、ウェビナー、白書、図解）に年単位が過ぎる。</div></div><div class="card hl"><div class="ct">下部オファーが時間を縮める</div><div class="cb">購入直前の悩みに答えるオファーは、この期間を短縮し、今買う会社に届く。</div></div></div><div class="judge">QuestPMの判断：上部の量を増やす前に、下部で「今困っている人」に答えるページがあるかを確認する。</div></div>
+<div class="chrome-section">転 — 方法5 購入直前コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:40.54%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="ロングテールと検索意図">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法5 購入直前コンテンツ</div><h2>広い言葉は意図が弱い。具体的な悩みは意図が強い</h2><div class="lead">メールマーケティング・ソフトウェアを売る例で説明された。</div><div class="cards c3"><div class="card"><div class="ct">頭の言葉（head terms）</div><div class="cb">「email marketing」は検索数が多いが、学生や単なる関心層も含む。意図は示さない。</div></div><div class="card hl"><div class="ct">尾の言葉（long tail）</div><div class="cb">具体的な悩み・痛点の検索は人数が少ないが意図が高い。ここで勝てる。</div></div><div class="card hl"><div class="ct">検索文は長くなっている</div><div class="cb">時に15語まで。長文の検索は、具体的な問題を抱えた人の質問。</div></div><div class="card"><div class="ct">痛みに語りかける</div><div class="cb">下部では一般的な関心ではなく、顧客の痛みに語り、適切なオファーを出す。</div></div><div class="card hl"><div class="ct">順位を飛ばす</div><div class="cb">検索で下部の人を捕まえれば、候補リストの先頭に割り込める。</div></div></div><div class="judge">QuestPMの判断：QuestPMの記事は「プロダクトマネジメント」ではなく「KPIが現場を歪める」「AI製品が売れない」のような痛みの言葉で書く。</div></div>
+<div class="chrome-section">転 — 方法5 購入直前コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:43.24%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="64記事の内訳">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法5 購入直前コンテンツ</div><h2>🎤 記事64本：上部42本が集客し、下部22本が転換した</h2><div class="lead">下部戦略に特化した代理店（Grow and Convert）の顧客事例として紹介。</div><div class="funnel"><div class="fstep"><div class="num">64本</div><div class="lab">制作した記事・ページ</div><div class="sub">顧客事例</div></div><div class="farrow"><div class="a">→</div><div class="t">上部42本</div></div><div class="fstep"><div class="num">42本</div><div class="lab">上部コンテンツ</div><div class="sub">平均トラフィックは圧倒的に多い</div></div><div class="farrow"><div class="a">→</div><div class="t">下部22本</div></div><div class="fstep last"><div class="num">22本</div><div class="lab">下部オファー</div><div class="sub">転換の大半と桁違いの転換率</div></div></div><div class="judge">QuestPMの判断：トラフィック量でコンテンツを評価すると下部を切ってしまう。評価軸は転換。KPIの選び方そのものが戦略を決める。</div></div>
+<div class="chrome-section">転 — 方法5 購入直前コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:45.95%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="悩み×オファーの組み合わせ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法5 購入直前コンテンツ</div><h2>具体的な悩みのページに、その悩みを解くオファーを置く</h2><div class="lead">ダッシュボード会社DataBoxの例（講師の著書でも使用）。</div><div class="cards c3"><div class="card hl"><div class="ct">狭い悩みのページ</div><div class="cb">「Facebook広告のリード単価を下げる方法」。その問題を抱えた人だけが来る。</div></div><div class="card"><div class="ct">媒体ごとに展開</div><div class="cb">LinkedIn広告版、Google広告版など、悩みの粒度でページを分ける。</div></div><div class="card hl"><div class="ct">オファーはダッシュボード</div><div class="cb">それを追跡するダッシュボードが最大のリード獲得手段。導入した人は顧客になりやすい。</div></div></div><div class="judge">QuestPMの判断：コンテンツとオファーは一体。悩みに答える記事の先に、相談・診断など次の一歩を置く。</div></div>
+<div class="chrome-section">転 — 方法5 購入直前コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:48.65%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="リスト・オファー・クリエイティブ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法5 購入直前コンテンツ</div><h2>🎤 効く順は、リスト ＞ オファー ＞ クリエイティブ</h2><div class="lead">今すぐ行動させるダイレクトマーケティングの成功要因は3つ。多くの人が思う順序と逆だと講師は言う。</div><table><tr><th>要因</th><th>改善幅（講師の経験）</th><th>意味</th></tr><tr><td><b>クリエイティブ</b>（表現）</td><td class="num">+50〜100%</td><td>それでも大きいが、3要因では最も小さい</td></tr><tr><td><b>オファー</b>（提案内容）</td><td class="num">数百%（500%・600%・700%）</td><td>何を差し出すかが結果を桁で変える</td></tr><tr><td><b>リスト</b>（相手）</td><td class="num">決定的</td><td>間違った相手には何も効かない</td></tr></table><div class="judge">QuestPMの判断：表現を磨く前に、相手（今買う5%か）とオファー（今すぐの理由があるか）を疑う。顧問先の施策レビューでもこの順で見る。</div></div>
+<div class="chrome-section">転 — 方法5 購入直前コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:51.35%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法6 高意図検索広告">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法6 高意図広告</div><h2>方法6：高意図広告。下部コンテンツの有料版</h2><div class="lead">ページが検索上位に来ない、ゼロクリック検索で届かない、順位まで1〜2年かかる。そういう時の有料の近道。</div><div class="cards c3"><div class="card hl"><div class="ct">15分で開始できる</div><div class="cb">有料は速く、自然検索は遅い。検索広告は15分で点火できる。</div></div><div class="card"><div class="ct">自然検索は1〜2年</div><div class="cb">十分なトラフィックとリードまで年単位かかり得る。</div></div><div class="card"><div class="ct">リマーケティング30〜60日</div><div class="cb">一度来た人に、設定した30日または60日、広告を見せ続ける。</div></div><div class="card hl"><div class="ct">着地ページは専用に</div><div class="cb">トップページではなく、そのキャンペーンとオファー専用のページへ送る。</div></div><div class="card"><div class="ct">構成要素</div><div class="cb">ブランドの強さ、キーワード、オファー、広告文、継続的最適化、着地ページ、リマーケティング。</div></div><div class="card"><div class="ct">広告文の微差が効く</div><div class="cb">表現のわずかな違いでも結果に大きな差が出る。</div></div></div><div class="judge">QuestPMの判断：広告は「買う意図の高い検索」だけに絞れば、少額でも下部を捕まえる実験になる。広い言葉への出稿は95%への浪費。</div></div>
+<div class="chrome-section">転 — 方法6 高意図広告</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:54.05%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="意図の高いキーワード">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法6 高意図広告</div><h2>「最高の◯◯」「AとBの比較」「価格」は検討の言葉</h2><div class="cards c3"><div class="card hl"><div class="ct">best ◯◯ for △△</div><div class="cb">「中小企業向け最高のCRM」「特定問題に最適なもの」「近くの最高のもの」。頭の言葉より意図が高い。</div></div><div class="card hl"><div class="ct">AとBの比較</div><div class="cb">競合名だけの検索は意図を示さない。2社を比較していれば評価段階の可能性が高い。</div></div><div class="card"><div class="ct">価格検索</div><div class="cb">強い意図の信号になり得る。ただし競合が価格調査をしている場合もある。</div></div><div class="card hl"><div class="ct">運用は専門家と</div><div class="cb">キャンペーン、広告グループ、キーワード、除外キーワード、オーディエンスと複雑。最初は経験ある運用者と組むことを強く推奨。学習の場にしない。</div></div></div><div class="judge">QuestPMの判断：検索語は意図の解像度。比較・価格・用途指定の言葉が出てきたら、その会社は候補リストを作っている最中。</div></div>
+<div class="chrome-section">転 — 方法6 高意図広告</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:56.76%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法7 AI検索対策">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法7 AI検索対策</div><h2>方法7：AI検索対策。AIが作る候補リストに入る</h2><div class="lead">Answer Engine Optimization（生成エンジン最適化とも）。B2Bの買い手がLLMに候補リストを作らせる場面が増えている。中小向けCRMの候補をAIが出す例が示された。</div><div class="cards c3"><div class="card hl"><div class="ct">🎤 トップページは15倍読まれる</div><div class="cb">LLMは通常、内部ページよりトップページを15倍多く読む。だからトップページを事実で書く。</div></div><div class="card hl"><div class="ct">事実とは何か</div><div class="cb">何をし、誰に提供し、優位は何で、製品は何か。「対応の速い優秀なチーム」は事実ではなく意見。</div></div><div class="card"><div class="ct">質問に答えるページ</div><div class="cb">顧客が実際に聞く質問そのものをFAQにし、LLMが使いそうな言葉で答える。</div></div><div class="card"><div class="ct">候補に入るか否かが分岐</div><div class="cb">冒頭の短いリストに入れるかどうかが、検討されるか否かの差になる。</div></div></div><div class="judge">QuestPMの判断：QuestPMのトップページは、対象顧客・提供価値・実績を事実として明記する。AIが引用できる文で書くことが、新しいSEO。</div></div>
+<div class="chrome-section">転 — 方法7 AI検索対策</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:59.46%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="リンクではなく言及">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法7 AI検索対策</div><h2>🎤 Googleではリンク、LLMでは言及が効く</h2><div class="cards c3"><div class="card hl"><div class="ct">他所で言及される</div><div class="cb">ゲスト投稿、ポッドキャスト出演、パートナーページ、業界団体の名簿、まとめ記事。大手ニュースだけではない。</div></div><div class="card"><div class="ct">RedditとLinkedInで専門家として</div><div class="cb">製品宣伝ではなく、専門家の内容と役立つ回答で活動する。</div></div><div class="card hl"><div class="ct">LinkedInがB2B質問の首位</div><div class="cb">LinkedIn関係者の発言として紹介。LLMからのB2B質問でLinkedInが第1の情報源になったという。</div></div><div class="card hl"><div class="ct">AI経由トラフィック+40%</div><div class="cb">同関係者は直近3ヶ月でAI経由の流入が40%増えたと述べ、勝ち筋は専門家主導の内容だとした。</div></div><div class="card"><div class="ct">数百語の教育投稿</div><div class="cb">明確な教育投稿を数百語で。一貫したメッセージと本物の関与を優先する。</div></div></div><div class="judge">QuestPMの判断：本・発信・登壇は、人の目だけでなくAIの候補生成にも効く時代。言及の蓄積が候補リスト入りの条件になる。</div></div>
+<div class="chrome-section">転 — 方法7 AI検索対策</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:62.16%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法8 支持者の転職を追う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法8 支持者の転職</div><h2>方法8：支持してくれた担当者の転職先を追う</h2><div class="lead">単なるシグナル以上のもの。支持者が移れば、一緒に移れて、元の顧客も維持できる可能性がある。スタートアップには今すぐでなくても、すぐ起きる。</div><div class="cards c3"><div class="card hl"><div class="ct">最大顧客は10億ドル企業</div><div class="cb">講師の代理店の最大顧客Lotus Developmentは当時10億ドル規模。数十のプロジェクトで多くの担当者と知り合った。</div></div><div class="card"><div class="ct">買収で人が散った</div><div class="cb">LotusがIBMに買収され、IBMで働きたくない人々が6〜9ヶ月以内に他社へ移った。</div></div><div class="card hl"><div class="ct">移籍先から複数の新規顧客</div><div class="cb">散った支持者経由で複数の新規顧客を獲得。</div></div><div class="card"><div class="ct">IBMとも数百万ドル規模を継続</div><div class="cb">元の顧客との仕事も、その後数年にわたり数百万ドル規模で続いた。</div></div></div><div class="judge">QuestPMの判断：過去に接点のある担当者の異動は最強の入口の一つ。顧客リストだけでなく「支持者リスト」を持ち、異動を追う。</div></div>
+<div class="chrome-section">転 — 方法8 支持者の転職</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:64.86%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法9 レビューサイトと業界名簿">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法9 レビューと名簿</div><h2>方法9：レビューと名簿。AIの回答にも効く</h2><div class="cards c3"><div class="card"><div class="ct">名前がAで始まる会社</div><div class="cb">全ての業界名簿の上位に載り、驚くほどの仕事が来た顧客の例。名簿が効く業界では、名前の位置まで考える価値がある。</div></div><div class="card hl"><div class="ct">LLMは名簿とレビューを使う</div><div class="cb">ベンダー推薦や比較を聞かれると、LLMは第三者の名簿・レビューサイトを参照する。直接流入と同じくらい、AI回答への登場に効く。</div></div><div class="card"><div class="ct">G2（SaaS）</div><div class="cb">確認済み顧客がレビューし、他者が検索する。ベンダーは自カテゴリや競合を検索した会社を見られ、広告も出せる。</div></div><div class="card"><div class="ct">ThomasNet／GoodFirms</div><div class="cb">製造業向け名簿／専門技術サービス向け。業界ごとに機会が違う。</div></div><div class="card hl"><div class="ct">🎤 5つの目的の1つが「今買う会社を知る」</div><div class="cb">G2掲載の目的として挙げられる5つのうち1つが、まさに今市場にいる会社を知ること。</div></div><div class="card"><div class="ct">業界依存</div><div class="cb">名簿が重要な業界とそうでない業界がある。自業界の機会を調べ、効くものを使う。</div></div></div><div class="judge">QuestPMの判断：名簿・レビューは「比較段階の買い手」と「AIの候補生成」の両方に効く二重の資産。載る場所を選んで整える。</div></div>
+<div class="chrome-section">転 — 方法9 レビューと名簿</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:67.57%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="方法10 対話型ツール">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 方法10 対話型ツール</div><h2>方法10：診断ツール。問題を相手自身に気づかせる</h2><div class="cards c3"><div class="card hl"><div class="ct">HubSpotのWebサイト診断</div><div class="cb">メールとURLを入れると評価と改善提案が返る。初期の関係者によれば、常に最も効果的なリード獲得手段だった。</div></div><div class="card hl"><div class="ct">疑似フィッシング診断</div><div class="cb">従業員リストを上げると偽フィッシングを送り、開封率を報告。高い割合なら対策を売る。</div></div><div class="card"><div class="ct">Gustoの計算機</div><div class="cb">中小事業者が時給・給与を計算できる道具。</div></div><div class="card hl"><div class="ct">共通構造</div><div class="cb">ツールが問題の有無と大きさを特定する。解決には支払いが要る。</div></div></div><div class="judge">QuestPMの判断：KPI本と連動した簡単な診断は、相談前の入口になり得る。相手が自分の数字で問題を見るから、営業トークより強い。</div></div>
+<div class="chrome-section">転 — 方法10 対話型ツール</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:70.27%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="ボーナス11 電話開拓">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — ボーナス</div><h2>ボーナス11：電話開拓。毎日、電話をかける人が要る</h2><div class="lead">10の方法に加えた2つのボーナスの1つ目。</div><div class="cards c3"><div class="card hl"><div class="ct">毎日電話する担当</div><div class="cb">電話開拓の担当がいないB2B企業は多く、それが大きく響いていると講師は言う。</div></div><div class="card"><div class="ct">前段の技法と組み合わせる</div><div class="cb">電話担当は、ここまでの方法で特定した「今関心が高い会社」に連絡する。</div></div><div class="card"><div class="ct">冷たい開拓も併用</div><div class="cb">それ以外の会社へのコールドコールも行う。今買う会社を見つけるには電話開拓が欠かせない、という主張。</div></div></div><div class="judge">QuestPMの判断：デジタル信号で絞り、最後は人が当たる。信号だけ集めて連絡しないのが最悪の無駄。</div></div>
+<div class="chrome-section">結 — ボーナス</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:72.97%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="ボーナス12 思い出される状態">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — ボーナス</div><h2>🎤「Mental availability is being top of mind when a company decides to buy」</h2><div class="lead">ボーナス2つ目。買うと決めた瞬間に真っ先に思い出される状態。候補リストに入っていることそのもの。</div><div class="cards c3"><div class="card hl"><div class="ct">認知より深い</div><div class="cb">認知・信頼・好みまで含む。単なる知名度ではない。</div></div><div class="card hl"><div class="ct">「数年フォローしていた」</div><div class="cb">講師が50人規模の代理店で事業開発VPだった頃の初回電話。「数年フォローし、CEOの講演を聞き、ブログを読み、やり方が好き。やっと一緒に仕事ができる」。これが目指す状態。</div></div><div class="card"><div class="ct">一夜では作れない</div><div class="cb">通常、数ヶ月から数年かかる。</div></div><div class="card hl"><div class="ct">保険会社が年数百万ドル使う理由</div><div class="cb">顧客が乗り換えるのは10年に一度以下でも、思い出されるために年数百万ドルを投じる。</div></div><div class="card hl"><div class="ct">実質は5%未満</div><div class="cb">今検討中の5%のうち半分は、既に候補リストか唯一の候補を決めている。だから事前に選ばれていることが巨大な優位。</div></div></div><div class="judge">QuestPMの判断：本と発信で先に信頼を作るのは、この状態への投資。買う時が来たとき、候補に入っているためにやる。</div></div>
+<div class="chrome-section">結 — ボーナス</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:75.68%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPM版シグナル設計">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの適用</div><h2>NEC依存の代替先は「今困っている日本企業」を兆候で絞る</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">新任のプロダクト責任者</div><div class="rd">着任直後は方針と体制を見直す時期。ソフトウェア部門の上級者着任と同じ構造</div></div><div class="row"><div class="n">2</div><div class="rt">AI製品の発表</div><div class="rd">発表した会社は、売り方と測り方の課題を抱え始める</div></div><div class="row"><div class="n">3</div><div class="rt">組織再編</div><div class="rd">責任範囲が変わる瞬間に、外部の目が入りやすい</div></div><div class="row"><div class="n">4</div><div class="rt">KPI見直しの公表</div><div class="rd">測り方を変えると宣言した会社は、まさに検討期</div></div><div class="row"><div class="n">5</div><div class="rt">支持者の異動</div><div class="rd">過去に接点のある担当者の異動先を追う。最強の入口</div></div></div><div class="judge">QuestPMの判断：広く探すのではなく、兆候で絞る。シグナル定義がQuestPMの営業リストそのものになる。</div></div>
+<div class="chrome-section">結 — QuestPMへの適用</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:78.38%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPM版オファー設計">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMへの適用</div><h2>痛みの記事、診断、事実のトップページ</h2><div class="cards c3"><div class="card hl"><div class="ct">購入直前の悩み記事</div><div class="cb">「KPIが現場を歪める」「AI製品が売れない」など、具体的な痛みの言葉で書く（方法5）。</div></div><div class="card hl"><div class="ct">KPI本連動の診断</div><div class="cb">簡単な診断ツールで、問題の有無と大きさを相手自身に見せる（方法10）。</div></div><div class="card"><div class="ct">事実のトップページ</div><div class="cb">対象顧客と実績を事実として明記し、AIに候補を聞かれたとき出るようにする（方法7）。</div></div><div class="card"><div class="ct">サイト訪問の急増監視</div><div class="cb">会社単位で急増を見て優先順位を付ける（方法1・3）。</div></div><div class="card hl"><div class="ct">本と発信で信頼を先に作る</div><div class="cb">買う時が来たときに候補に入るための、思い出される状態づくり（ボーナス12）。</div></div><div class="card"><div class="ct">支持者リスト</div><div class="cb">接点のある担当者の異動を追い続ける（方法8）。</div></div></div><div class="judge">QuestPMの判断：12方法のうちQuestPMに効くのは、シグナル・支持者・痛み記事・診断・AI対策・信頼蓄積の6つ。全部やらず、この6つを重ねる。</div></div>
+<div class="chrome-section">結 — QuestPMへの適用</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:81.08%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="実行順序">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行順序</div><h2>順序：見つける仕組みから、思い出される状態へ</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">シグナルを定義する</div><div class="rd">新任責任者・AI発表・再編・KPI見直し。検知の仕組みを作る</div></div><div class="row"><div class="n">2</div><div class="rt">支持者リストを作る</div><div class="rd">過去の接点者の異動を追う体制にする</div></div><div class="row"><div class="n">3</div><div class="rt">痛みの記事を置く</div><div class="rd">購入直前の悩みに答え、相談への次の一歩を置く</div></div><div class="row"><div class="n">4</div><div class="rt">トップページを事実で書く</div><div class="rd">AIの候補生成に入るための整備</div></div><div class="row"><div class="n">5</div><div class="rt">診断を入口にする</div><div class="rd">本と連動させ、問題を相手の数字で見せる</div></div></div><div class="judge">QuestPMの判断：短期はシグナルと支持者で今買う会社を捕まえ、長期は本と発信で候補リストの常連になる。二層で回す。</div></div>
+<div class="chrome-section">結 — 実行順序</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:83.78%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="cards c3"><div class="card hl"><div class="ct">95対5</div><div class="cb">5年周期の商材では、その四半期に検討するのは100社中約5社。10年周期なら98対2。</div></div><div class="card hl"><div class="ct">半分は候補1社</div><div class="cb">重要な企業ソフトウェアでも、半分の会社は1社だけ検討して買った。候補は1〜3社、多くて5社。</div></div><div class="card hl"><div class="ct">64本中22本</div><div class="cb">上部42本が集客し、下部22本が転換の大半。量と転換は逆転する。</div></div><div class="card"><div class="ct">リスト＞オファー＞表現</div><div class="cb">表現+50〜100%、オファー+500〜700%、リストは決定的。</div></div><div class="card"><div class="ct">トップページ15倍</div><div class="cb">LLMはトップページを内部ページの15倍読む。事実で書く。</div></div><div class="card"><div class="ct">AI経由+40%／3ヶ月</div><div class="cb">LinkedIn関係者の発言として紹介。専門家主導の内容が勝ち筋。</div></div></div><div class="judge">QuestPMの判断：数字は講師の説明と事例引用。トークで使う際は「ある調査では」「事例では」と出所の形を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:86.49%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト1">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（1）— 市場と検知</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">約42分／素材約40分</td><td>セッション長と講義部分。2026-12-09 10:00–11:00 PT</td></tr><tr><td class="num">数千〜数万社（稀に数十万社）／5年周期→5/100、95対5</td><td>潜在顧客の規模感。その四半期に検討する割合、約15年前に直感</td></tr><tr><td class="num">2〜3年周期→約10%</td><td>見直しが頻繁な商材</td></tr><tr><td class="num">10年以上→98対2</td><td>保険など乗り換えが稀な商材</td></tr><tr><td class="num">半分が候補1社／比較行動は半数未満</td><td>デジタル資産管理システム購入企業への調査</td></tr><tr><td class="num">候補1〜3社、多くて5社</td><td>Forresterの報告として紹介</td></tr><tr><td class="num">月約13,000ドル</td><td>カゴ落ち＋訪問者特定による医療用品会社の追加売上事例</td></tr><tr><td class="num">5,000超サイト／数万トピック</td><td>第三者データ事業者の集約規模</td></tr><tr><td class="num">5,800万人</td><td>TechTarget追跡サイトを使う専門家数</td></tr><tr><td class="num">2〜3方法の組み合わせ</td><td>最良のリード特定に必要な重ね合わせ</td></tr></table><div class="judge">QuestPMの判断：検知側の数字は「母数の小ささ」と「重ね合わせの必要性」を示す。単一指標で営業を始めるな、が結論。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:89.19%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト2">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（2）— 捕まえる・思い出される</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">8〜10要因／何千もの信号／顧客5〜10社では不足</td><td>リードスコアリング／予測分析と、その必要データ量</td></tr><tr><td class="num">約4年周期／3〜4年連絡不要／年約4分の1</td><td>学校サイト更新と電話開拓の効率</td></tr><tr><td class="num">10万超ツール</td><td>スクレイパー集積サイトの掲載数</td></tr><tr><td class="num">100人に1人以下／購入まで数年</td><td>ファネル上部から顧客になる割合と期間</td></tr><tr><td class="num">検索文は時に15語</td><td>具体的な悩みの検索の長さ</td></tr><tr><td class="num">64本＝下部22本＋上部42本</td><td>下部戦略の顧客事例</td></tr><tr><td class="num">表現+50〜100%／オファー+500〜700%</td><td>ダイレクトマーケティングの要因別改善幅</td></tr><tr><td class="num">有料15分／自然検索1〜2年／再表示30〜60日</td><td>高意図広告の速度とリマーケティング期間</td></tr><tr><td class="num">トップページ15倍／AI経由+40%（3ヶ月）</td><td>LLMの読み方とLinkedIn関係者の発言</td></tr><tr><td class="num">10億ドル企業／数十件／6〜9ヶ月／数百万ドル</td><td>Lotus→IBMと支持者の移籍事例</td></tr></table><div class="judge">QuestPMの判断：捕まえる側の数字は「意図の解像度」がテーマ。広い言葉・上部・表現より、狭い悩み・下部・リスト。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:91.89%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト3と講師・案内">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（3）— 講師の実績とコース案内</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">全国市場で上位3社</td><td>講師のSaaS会社。売却に至ったと説明</td></tr><tr><td class="num">IBM・Boston Globe等</td><td>講師の代理店の顧客として紹介</td></tr><tr><td class="num">累計2,000人超</td><td>MIT起業家コミュニティ向け講座の受講者（登壇者説明）</td></tr><tr><td class="num">50人規模の代理店</td><td>思い出される状態の実例。相手は数年フォローしていた</td></tr><tr><td class="num">年数百万ドル</td><td>保険会社が思い出されるために投じる額</td></tr><tr><td class="num">5%の半分は候補決定済み</td><td>実質の競争はさらに狭い、という講師の指摘</td></tr><tr><td class="num">2027-01-26開始／全6回</td><td>終盤に案内された講師のMavenコース</td></tr><tr><td class="num">通常150人超／評価4.6（5点満点）</td><td>MIT講座の規模と評価として案内</td></tr><tr><td class="num">定員20人／200ドル割引／5人以上で団体割引</td><td>コースの条件として案内</td></tr></table><div class="judge">QuestPMの判断：終盤は講師自身のコース勧誘。実績数字は登壇者説明として扱い、方法論の数字とは分けて引用する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:94.59%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide content" data-title="引用3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用3つ</h2><div class="cards c3"><div class="card hl"><div class="ct">“only a small part of your market is looking to buy what you're selling right now.”</div><div class="cb">今買おうとしているのは市場の一部だけ。全ての出発点。</div></div><div class="card"><div class="ct">“Predictive analytics is often based on correlation, not causation.”</div><div class="cb">予測分析は相関であって因果ではない。道具の限界を自分で言う誠実さ。</div></div><div class="card hl"><div class="ct">“Mental availability is being top of mind when a company decides that it needs to buy what you're selling from someone.”</div><div class="cb">買うと決めた瞬間に真っ先に思い出されること。候補リスト入りの定義。</div></div></div><div class="judge">QuestPMの判断：3つとも経営層に通る。特に3つ目は、本と発信への投資理由を一文で説明できる。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:97.30%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">今買う会社は、市場の5%しかいない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">全市場に売るな。<br>今買う5%を見つけ、<br>候補リストに入れ。</div>
+<div class="rule"></div>
+<div class="support">兆候を重ねて今動いている会社を特定し、<br>買う時が来る前に信頼で思い出される状態を作る。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Louie Gadima）Real Wisdom要約＋Transcript／数値は登壇者の説明・事例引用</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:16.22%"></div><div class="tick" style="left:37.84%"></div><div class="tick" style="left:70.27%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">95対5の法則</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">周期で変わる検討率</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">今買わない5つの理由</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">候補リストは1〜3社</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">12の方法の全体地図</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">方法1 自社データの種類</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">訪問の急増を見る</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">方法2 第三者データ</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">方法3 リードスコアリング</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">予測分析とその限界</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">方法4 シグナル</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">4年周期を待つ営業</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">シグナルの入手経路</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">方法5 ファネルの現実</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">ロングテールと検索意図</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">64記事の内訳</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">悩み×オファーの組み合わせ</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">リスト・オファー・クリエイティブ</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">方法6 高意図検索広告</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">意図の高いキーワード</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">方法7 AI検索対策</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">リンクではなく言及</div></button><button class="item" data-i="23"><div class="no">24 ／ 転</div><div class="ti">方法8 支持者の転職を追う</div></button><button class="item" data-i="24"><div class="no">25 ／ 転</div><div class="ti">方法9 レビューサイトと業界名簿</div></button><button class="item" data-i="25"><div class="no">26 ／ 転</div><div class="ti">方法10 対話型ツール</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">ボーナス11 電話開拓</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">ボーナス12 思い出される状態</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">QuestPM版シグナル設計</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">QuestPM版オファー設計</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">実行順序</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="32"><div class="no">33 ／ 結</div><div class="ti">全数字リスト1</div></button><button class="item" data-i="33"><div class="no">34 ／ 結</div><div class="ti">全数字リスト2</div></button><button class="item" data-i="34"><div class="no">35 ／ 結</div><div class="ti">全数字リスト3と講師・案内</div></button><button class="item" data-i="35"><div class="no">36 ／ 結</div><div class="ti">引用3つ</div></button><button class="item" data-i="36"><div class="no">37 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

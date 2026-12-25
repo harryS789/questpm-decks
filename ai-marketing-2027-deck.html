@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>白紙のチャットから始めるな — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>白紙のチャットから<br>始めるな</h1>
+<div class="sub-en">AI Marketing 2027: What Works, What's Dead and Your AI Agent</div>
+<div class="speaker">Anton（Skills Booster Academy CEO、リスボン拠点）<br>2026-12-15 Mavenセッション（本編約45分＋Q&amp;A約15分、参加者約22人）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="80%は速くなった。P&Lに届いたのは37%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 80%が「生産性が上がった」。EBITに効いたと言うのは37%、高業績者は6%</h2>
+<div class="lead">登壇者が示した現在地。早期採用者は過ぎ、早期多数派が入った段階だという。ただし個人の体感と事業の数字の間には大きな落差がある。</div>
+<div class="bars">
+<div class="bar-row"><div class="bar-lab">AIで自分の生産性が上がった</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="bar-val">80%</div></div>
+<div class="bar-row"><div class="bar-lab">マーケターでEBITへの影響を認める</div><div class="bar-track"><div class="bar-fill mid" style="width:37%"></div></div><div class="bar-val">37%</div></div>
+<div class="bar-row"><div class="bar-lab">うち高業績者</div><div class="bar-track"><div class="bar-fill soft" style="width:6%"></div></div><div class="bar-val">6%</div></div></div>
+<div class="judge">QuestPMの判断：顧問先で最初に分けるのはこの2つ。「速くなった」は入力の話で、経営が買うのはEBIT・売上・コストの話。生産性の自己申告を成果として報告させない。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の実績と、売り手であること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>受講者120万人超の講師が、初めてのMavenコホートを売る場でもある</h2>
+<div class="lead">ウクライナ出身、リスボン拠点。母国で大手ブランド（Coca-Cola等）向けデジタルマーケティング事業を築き、2022年の侵攻後に国際展開へ。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">Udemy 約120万人／Coursera 15万人</div><div class="cb">YouTube登録者10万人。GenAI Revolutionポッドキャストも主宰。母国事業では15,000人超のマーケターを卒業させたと紹介。</div></div><div class="card"><div class="ct">専門家50人超を支援</div><div class="cb">Skills Booster AcademyはマーケティングからAIエージェント工学まで、50人超の専門家の教材づくりを支援。</div></div><div class="card"><div class="ct">後半は販売</div><div class="cb">有料コホート（2027年1月26日開始）の案内が後半の相当部分。事例と時間削減の数字は、その文脈で聞く。</div></div></div><div class="judge">QuestPMの判断：実績は本物らしく、同時に売り手でもある。主張の方向（文脈・狭いエージェント・計測）は採用し、効果の数字は自社で測り直す前提で扱う。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="90%自動化の恐怖から、置き換えの実像へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 2022年「マーケター業務の90%が自動化」。実際に置き換わるのはAIを使わない人</h2>
+<div class="lead">2008年からマーケティングの現場にいる登壇者は、この発言を聞いて怖くなりAIを掘り始めたと振り返る。結論は全面置換ではなく、役割の組み替え。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">90%（2022年の発言として紹介）</div><div class="cb">Sam Altmanがマーケター業務の自動化に触れたとされる数字。恐怖の出発点。</div></div><div class="card"><div class="ct">置き換わるのは非使用者</div><div class="cb">AIを使うマーケターが、使わないマーケターの席に入る、という見立て。</div></div><div class="card"><div class="ct">forward-deployed marketer</div><div class="cb">ITのforward-deployed engineerの比喩。少数の人間がエージェント群を率い、旧マーケティング部門の仕事を担う。</div></div></div><div class="judge">QuestPMの判断：経営層への言い方は「人員削減」ではなく「席の組み替え」。誰がエージェント群を率い、誰が品質と数字に責任を持つかを先に決める。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="2027年に死ぬもの、生き残るもの">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 死んだもの</div><h2>死んだのは道具ではなく、使い方のほう</h2>
+<table><tr><th>死んだもの</th><th>置き換わる先</th><th>要点</th></tr><tr><td><b>プロンプト集</b></td><td class="num">再利用アシスタント／スキル</td><td>ブランド文脈を載せて繰り返し使う</td></tr><tr><td><b>汎用AIコンテンツ</b></td><td class="num">ブランドに合わせたコンテンツエンジン</td><td>声・対象・見た目を学習させる</td></tr><tr><td><b>毎月の新規ツール課金</b></td><td class="num">痩せたスタック（1＋1＋1）</td><td>主要アシスタント＋自動化＋メディア</td></tr><tr><td><b>散らかった工程の自動化</b></td><td class="num">工程を地図化してから自動化</td><td>text-to-workflowでも順序は同じ</td></tr><tr><td><b>全権限エージェント</b></td><td class="num">2〜3の狭い動作＋人間の確認</td><td>human in the loopが前提</td></tr><tr><td><b>数字なしの「時間短縮」</b></td><td class="num">時間・出力・CTR・コスト・売上・ROI</td><td>トークン数ではなく事業の単位で</td></tr></table><div class="judge">QuestPMの判断：顧問先の棚卸しはこの6行で足りる。各行で「今どちら側にいるか」を聞けば、次の一手がそのまま出る。</div></div>
+<div class="chrome-section">承 — 死んだもの</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="プロンプト集から、文脈を載せた再利用アシスタントへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — アシスタント</div><h2>探すプロンプト集は死んだ。繰り返し業務はスキル化する</h2>
+<div class="lead">大きなスプレッドシートのプロンプト集は、効くものを探すのが大変で使われなくなる。ChatGPTのGPTsは引退してプラグインへ、Claudeではスキルのライブラリへ移ったと説明。</div>
+<div class="cards c3"><div class="card"><div class="ct">スキル化の対象</div><div class="cb">Canva、SNS、分析、メールマーケティング、データ処理など、繰り返す業務ごとに用意する。</div></div><div class="card hl"><div class="ct">デモ：Gmailアシスタント</div><div class="cb">音声で「Chelseaへ丁寧なメールを書いて送って」と頼むと、過去メールを検索し、文脈を補って送信まで実行。</div></div><div class="card"><div class="ct">確認を挟める</div><div class="cb">送信前に下書きを見せる設定も可能。確信がある定型だけ自動送信に回す。</div></div></div><div class="judge">QuestPMの判断：QuestPMの発信でも同じ。声・対象・禁止表現を載せた再利用アシスタントにすれば、下書き品質が担当者や日によってぶれない。送信・公開の最終確認は人間が持つ。</div></div>
+<div class="chrome-section">承 — アシスタント</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="汎用AIコンテンツから、ブランドのコンテンツエンジンへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — コンテンツ</div><h2>「AIっぽい量産」は死んだ。声と対象に合わせた量産が残る</h2>
+<div class="lead">誰でも出せる汎用コンテンツ（AI slop）は価値を持たない。自分の声、対象読者の像、ブランドの細部を学習させたエンジンで作る方向へ。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">学習させるもの</div><div class="cb">声のトーン、対象読者のポートレート、ブランド資産、過去の良質な成果物。</div></div><div class="card"><div class="ct">アバターも同じ論理</div><div class="cb">顔と声を似せたアバターで量産する。ただし素材の品質が結果を決める（後述）。</div></div><div class="card"><div class="ct">量より一貫性</div><div class="cb">出す本数ではなく、毎回同じ声・同じ見た目で出続けることが資産になる。</div></div></div><div class="judge">QuestPMの判断：Harryの動画は実写の信頼そのものが資産。アバター化は量産の誘惑と引き換えに信頼を削る可能性があるため、慎重に切り分ける。文章の下書き量産とは分けて考える。</div></div>
+<div class="chrome-section">承 — コンテンツ</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="ツールは増やすな。1＋1＋1の痩せたスタック">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — スタック</div><h2>🎤 主要アシスタント1つ＋自動化1つ＋メディア1つ</h2>
+<div class="lead">毎月新しいAIサブスクを足す運用は死んだ。登壇者チーム全体では約100ツールが工程内にあり、上位5つ以外に約95ツールがぶら下がっている——だからこそ入口は絞れ、という話。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">① 主要アシスタント</div><div class="cb">Claude（MCPで接続を広げる）など中核1つ。参加者の多くもClaude利用だった。</div></div><div class="card"><div class="ct">② 自動化ツール</div><div class="cb">n8n／Zapier／Make。毎回トークンを消費しない定型処理はこちらへ。</div></div><div class="card"><div class="ct">③ メディアツール</div><div class="cb">登壇者はHeyGenが中核。ほかにElevenLabs、Gamma等も併用と紹介。</div></div></div><div class="judge">QuestPMの判断：顧問先では「何を足すか」より先に未使用課金の棚卸し。週に使われていないツールは解約候補として一覧化する。</div></div>
+<div class="chrome-section">承 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="自動化の前に、工程を地図にする">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 工程</div><h2>散らかった工程を自動化しても、散らかったまま速くなるだけ</h2>
+<div class="lead">自動化ツールには工程を言葉で説明するとワークフローを組むtext-to-workflow機能がある。ClaudeやChatGPTでも組める。それでも順序は「地図化→自動化」。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">まず工程を描く</div><div class="cb">入力・判断・確認・出力の流れを先に言語化する。ここが曖昧だと自動化は暴走する。</div></div><div class="card"><div class="ct">エージェントか自動化か</div><div class="cb">毎回トークンを払うエージェント型か、決まった処理の自動化型か。工程ごとに選ぶ。</div></div><div class="card"><div class="ct">判断が要る所に人間</div><div class="cb">分岐と例外は人間が持ち、定型の反復だけを機械へ渡す。</div></div></div><div class="judge">QuestPMの判断：提案の順序として強い。ツール選定の前に工程図を1枚描かせるだけで、自動化の失敗の大半は未然に防げる。</div></div>
+<div class="chrome-section">承 — 工程</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="全権限エージェントは死んだ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — エージェント</div><h2>🎤 “human in the loop is critical” — 2〜3の狭い動作＋人間のチェックポイント</h2>
+<div class="lead">何でも任せるエージェントは現実に耐えなかった。生き残るのは、動作を2〜3に絞り、要所で人間が確認する設計。</div>
+<div class="flow"><div class="fbox">狭い動作①<small>集める・下書きする</small></div><div class="plus">→</div><div class="fbox">人間の確認<small>公開・送信の判断</small></div><div class="plus">→</div><div class="fbox">狭い動作②<small>整える・配る</small></div></div>
+<div class="judge">QuestPMの判断：クライアント提案の型はこの3点セット——狭い業務、人間確認、計測指標。全権限の夢を売る提案は、2027年には信用を落とす。</div></div>
+<div class="chrome-section">転 — エージェント</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="「時間が浮いた」ではなく、6つの数字で測る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 計測</div><h2>測るのはトークン数ではなく、時間・出力・CTR・コスト・売上・ROI</h2>
+<div class="lead">数字のない「AIで時短」は死んだ。進んだ組織ではダッシュボードで事業の単位を追っていると紹介。</div>
+<div class="pills"><span class="pill fill">時間（hours）</span><span class="pill fill">出力（outputs）</span><span class="pill">CTR</span><span class="pill">コスト</span><span class="pill">売上</span><span class="pill">ROI</span></div>
+<div class="cards c3"><div class="card hl"><div class="ct">前後で測る</div><div class="cb">導入前後の同じ業務を時間計測する。体感ではなく時計で。</div></div><div class="card"><div class="ct">出力とセット</div><div class="cb">時間が減っても出力が減れば意味がない。両方を並べる。</div></div><div class="card"><div class="ct">KPI本と接続</div><div class="cb">測る対象の選び方そのものが経営判断。トークン数は手段の数字にすぎない。</div></div></div><div class="judge">QuestPMの判断：KPI本の主張と一致する。AI導入の成否はモデル性能ではなく、何を測ると決めたかで決まる。</div></div>
+<div class="chrome-section">転 — 計測</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="成熟の順序：プロンプト→文脈→エージェント">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 枠組み</div><h2>2025→2026の移行を、2027年に仕上げる</h2>
+<div class="lead">セッションの主枠組み。順序を飛ばしてエージェントから入ると、文脈のない自動化が量産される。</div>
+<div class="timeline">
+<div class="tstep"><div class="dot">1</div><div class="tt">プロンプト工学</div><div class="td">考えをどう言語化し、AIにどう渡すか。基礎として今も重要</div></div>
+<div class="tstep"><div class="dot">2</div><div class="tt">文脈工学</div><div class="td">ブランド・対象・用語を載せる。差がつくのはここ</div></div>
+<div class="tstep end"><div class="dot">3</div><div class="tt">エージェント工学</div><div class="td">狭い動作＋人間確認で工程を回す</div></div></div>
+<div class="judge">QuestPMの判断：顧問先の現在地診断にも使える。文脈が整っていない会社にエージェントを売らない。順序を守ることが信頼になる。</div></div>
+<div class="chrome-section">転 — 枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="プロンプトの型：役割・行動・文脈・期待する出力">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — プロンプト</div><h2>型は短く、実物は巨大。プレゼン動画エージェントの指示書</h2>
+<div class="lead">GoogleのAI for Businessでも推奨されたという型を紹介。役割、行動、文脈、期待する出力を分けて書く。</div>
+<div class="cards c3"><div class="card"><div class="ct">役割と行動</div><div class="cb">誰として、何をするか。動画エージェントでは構成・レイアウト・スライド構造まで詳細に規定。</div></div><div class="card hl"><div class="ct">文脈と素材の置き場</div><div class="cb">声データの取得元、束ね方まで指示書に含める。実物は「かなり巨大なプロンプト」。</div></div><div class="card"><div class="ct">出力の期待値</div><div class="cb">何が出来上がれば合格かを先に書く。曖昧な依頼は曖昧な出力になる。</div></div></div><div class="judge">QuestPMの判断：型そのものより「指示書を資産として書き残す」姿勢が本質。頭の中の勘を文書化した会社だけが、担当者が替わっても同じ品質を出せる。</div></div>
+<div class="chrome-section">転 — プロンプト</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="差がつくのはプロンプトより文脈パック">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 文脈</div><h2>🎤 “garbage in, garbage out” — ロゴ・色・声・用語集を1つに束ねる</h2>
+<div class="lead">文脈こそがマーケティング自動化の「大きな秘密」だと登壇者は言う。Skills Boosterの例では黒・白・緑のブランドカラー、ロゴ、写真、モーショングラフィクスまで1か所に集約。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">ブランドキット</div><div class="cb">ロゴ、色、スタイル、資産、写真。毎回渡し直さず、文脈として常駐させる。</div></div><div class="card"><div class="ct">ブランド用語集</div><div class="cb">AIが読み間違える固有名詞・姓の発音を登録して直す。音声生成では特に効く。</div></div><div class="card"><div class="ct">持ち運べる形に</div><div class="cb">ChatGPTからClaude、Geminiへ移っても文脈パックごと引っ越せる形で持つ。</div></div></div><div class="judge">QuestPMの判断：QuestPMでも声・対象・禁止表現・用語を1つの文脈パックにすれば、note／X／LinkedInの下書き品質が安定する。まず作るべき資産はこれ。</div></div>
+<div class="chrome-section">転 — 文脈</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="アバター動画の作り方と、その前提条件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 動画</div><h2>1時間のスタジオ収録が、アバターの品質を決める</h2>
+<div class="lead">HeyGenでの動画量産ワークフローを実演。台本スキル（Claude）→ブランド色のデッキ→ElevenLabsの声→アバター映像、という流れ。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">素材に投資する</div><div class="rd">スマホの自撮りでは悪い結果になる。プロのスタジオで1時間収録し、照明・色・マイクを揃える</div></div><div class="row"><div class="n">2</div><div class="rt">複数アングル</div><div class="rd">左・右・正面のカメラで撮り、編集で組み合わせると自然になる。長く凝視させない演出も有効</div></div><div class="row"><div class="n">3</div><div class="rt">台本はスキル化</div><div class="rd">自分の声に合った「カメラ前で読める台本」を書くスキルを用意し、文脈ファイルと組み合わせる</div></div></div><div class="judge">QuestPMの判断：量産の前提は素材への一度の投資。ただしHarryの場合は実写の信頼が資産なので、アバターは補助用途に限定し、顔を出す場面と分ける判断が要る。</div></div>
+<div class="chrome-section">転 — 動画</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="コンテンツ工場：道具の組み合わせと品質の証拠">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 工場</div><h2>1つの道具ではなく、エンジン同士をつないで回す</h2>
+<div class="lead">Claudeのエージェント、HeyGenのエージェント、Gamma、ElevenLabs等を組み合わせ、編集・インフォグラフィクス・アニメーションまで自動で付く構成を紹介。受講生を飽きさせないキャラクター動画もブランド体系の中で量産。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">品質の証拠として提示</div><div class="cb">Udemy等のコース評価は4.5〜4.6。HeyGen公式サイトに事例掲載があると紹介。</div></div><div class="card"><div class="ct">反復と検証</div><div class="cb">作って終わりではなく、再利用・テスト・改善を回して結果を上げる。</div></div><div class="card"><div class="ct">量産の条件</div><div class="cb">ブランド体系の中で回すから量産しても崩れない。文脈パックが先、工場は後。</div></div></div><div class="judge">QuestPMの判断：「工場」という言葉に踊らされない。回っているのは文脈と確認の仕組みで、道具の組み合わせは後から替えられる。</div></div>
+<div class="chrome-section">転 — 工場</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="まず止める3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 止める</div><h2>🎤 “stop starting every task in a blank chat”</h2>
+<div class="lead">始める前に止める。登壇者自身、2か月前にチームの誰も使っていないサブスクをまとめて解約したという。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">白紙チャット開始</div><div class="rd">毎回ゼロから説明し直す。文脈を載せたアシスタントから始める</div></div><div class="row"><div class="n">2</div><div class="rt">未使用ツールへの課金</div><div class="rd">週に誰も使っていないツールは解約する。棚卸しを定期化する</div></div><div class="row"><div class="n">3</div><div class="rt">人間確認なしのAI原稿公開</div><div class="rd">下書きのまま世に出す運用は終わった。確認の関門を置く</div></div></div><div class="judge">QuestPMの判断：3つとも今日からできる。特に白紙開始の禁止は、文脈パックを作る動機付けとして社内ルール化しやすい。</div></div>
+<div class="chrome-section">結 — 止める</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="始める3つ：文脈パック、3業務の計測、狭いエージェント1つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 始める</div><h2>小さく始めて、数字で確かめてから広げる</h2>
+<div class="lead">狭いエージェントは「腹が立つ定型業務」から選ぶ。登壇者は毎週末の動画収録がそれで、今はHeyGenとチームが回しているという。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">ブランド文脈パック1つ</div><div class="rd">道具を替えても持ち運べる形で、声・色・用語・対象を束ねる</div></div><div class="row"><div class="n">2</div><div class="rt">3業務の前後計測</div><div class="rd">AI導入前後で時間を測る。習慣が変わるのは数字を見てから</div></div><div class="row"><div class="n">3</div><div class="rt">狭いエージェント1つ</div><div class="rd">最初はうまくいかず「殺したくなる」が、テストと改善で自分のものになる</div></div></div><div class="judge">QuestPMの判断：提案書の最初の1ページはこの3つで足りる。大きく始める提案より、3業務の計測結果を持って戻る提案のほうが経営層に通る。</div></div>
+<div class="chrome-section">結 — 始める</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="止めて、始めたら、次はスケール">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — スケール</div><h2>コンテンツエンジンと、週次AIレポート</h2>
+<div class="lead">土台ができたら量産と可視化へ。登壇者は3種類のダッシュボードを毎日使い、朝10時に茶を淹れて座ると、Udemy・Coursera・社内システムの数字が1か所に揃っているという。</div>
+<div class="cards c3"><div class="card"><div class="ct">コンテンツエンジン</div><div class="cb">LinkedIn／Facebook／X／YouTube向けに、文脈を載せた量産体制を作る。</div></div><div class="card hl"><div class="ct">週次AIレポート＋3つの行動</div><div class="cb">数字の報告で終わらせず、次にやる行動を3つ添える形が効く。</div></div><div class="card"><div class="ct">定時実行のエージェント</div><div class="cb">スケジュール実行でデータを集め、ダッシュボードと資料に整える。</div></div></div><div class="judge">QuestPMの判断：レポートに「行動3つ」を義務付けるのは良い型。数字の羅列は読まれないが、行動の提案は意思決定になる。</div></div>
+<div class="chrome-section">結 — スケール</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="効果の事例：時間削減の幅が大きい">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 事例</div><h2>月15〜30時間から、週30時間まで。幅の大きさ自体が情報</h2>
+<div class="lead">登壇者が紹介した受講生・クライアントの事例。いずれも登壇者の紹介による数字。</div>
+<table><tr><th>事例</th><th>数字</th><th>中身</th></tr><tr><td><b>枠組みの標準効果</b></td><td class="num">月15〜30時間</td><td>場合により週15時間の削減も、と主張。著書の副題も「15時間の節約」</td></tr><tr><td><b>受講生Dan</b></td><td class="num">週30時間</td><td>定型業務を削減し、戦略的な仕事と新規事業へ時間を回した</td></tr><tr><td><b>製薬ブランドマネジャー</b></td><td class="num">平均週12〜20時間</td><td>研修後の平均として紹介</td></tr><tr><td><b>受講生Oksana</b></td><td class="num">約11倍／3倍</td><td>Facebookリーチが300→3,300規模へ。別案件では3倍（字幕の単位は判読不能）</td></tr></table><div class="judge">QuestPMの判断：幅が大きいのは、業務の定型度と導入前の無駄の量で効果が決まるから。自社に当てはめるには、まず3業務の前後計測で自分の幅を出すしかない。</div></div>
+<div class="chrome-section">結 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="Q&Aの実務：メモリ移行、プロジェクト、スキル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Q&A</div><h2>道具を替えるコストは、文脈の移行で決まる</h2>
+<div class="lead">参加者からの質問への回答。ChatGPTで3〜4年かけて溜まった文脈を、Claudeへどう移すかが論点になった。</div>
+<div class="cards c3"><div class="card"><div class="ct">メモリ移行</div><div class="cb">1年前は不可能だったが、今はClaudeに頼めばChatGPTのメモリを持ち込めると紹介。</div></div><div class="card hl"><div class="ct">全体指示よりプロジェクト</div><div class="cb">会社・対象・文脈はプロジェクトごとに分けて置く。全体指示はLinkedInやCVから下書きさせる手も。</div></div><div class="card"><div class="ct">反対意見も出た</div><div class="cb">参加者Xavier：新しいことを始める場合「導入前」がなく計測できない。スキル開発自体が時間を食う。</div></div></div><div class="judge">QuestPMの判断：Xavierの指摘は正しい。新規業務では時間削減ではなく、出力の量と質で測る。計測指標は業務の性質で使い分ける。</div></div>
+<div class="chrome-section">結 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="有料コホートの中身と価格（販売情報として）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — コホート</div><h2>2027年1月26日〜2月16日、主要4回＋フィードバック回</h2>
+<div class="lead">セッション後半の案内。火曜に構築、水曜ではなく木曜にフィードバック、最後にデモデイ。約1か月の実践型。</div>
+<table><tr><th>項目</th><th>数字</th><th>中身</th></tr><tr><td><b>期間・構成</b></td><td class="num">1/26〜2/16・主要4回</td><td>火曜＝本編、木曜＝実践フィードバック、最終回はデモデイ</td></tr><tr><td><b>価格</b></td><td class="num">$1,100 → $935</td><td>15%割引、期限は12月24日。2人チームにはMavenの20%割引も</td></tr><tr><td><b>中身</b></td><td class="num">第3週が山場</td><td>ブランド用ワークスペース、調査・報告・再利用の自動化、コンテンツ工場の構築</td></tr><tr><td><b>保証・特典</b></td><td class="num">返金保証</td><td>Mavenの保証付き。著書『Your AI Marketer』（15時間節約の実践書）も配布</td></tr></table><div class="judge">QuestPMの判断：買うかどうかは別として、構成は参考になる。構築→フィードバック→デモの循環は、顧問先の導入支援プログラムの型としてそのまま使える。</div></div>
+<div class="chrome-section">結 — コホート</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と一言</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">80% vs 37% vs 6%</div><div class="cb">生産性が上がった人、EBITに効いたと言うマーケター、高業績者。体感とP&Lの落差。</div></div><div class="card hl"><div class="ct">2〜3の狭い動作</div><div class="cb">全権限エージェントは死んだ。人間のチェックポイント付きが現実解。</div></div><div class="card hl"><div class="ct">約100ツールのうち95</div><div class="cb">上位5つ以外が工程にぶら下がる。入口は1＋1＋1に絞れ。</div></div><div class="card"><div class="ct">“stop starting every task in a blank chat”</div><div class="cb">白紙チャット開始の禁止。文脈パックから始める。</div></div><div class="card"><div class="ct">月15〜30時間／週30時間</div><div class="cb">標準効果の主張と受講生Danの事例。幅の大きさ込みで引用する。</div></div><div class="card"><div class="ct">3業務の前後計測</div><div class="cb">始める3点の真ん中。数字を見てから習慣が変わる。</div></div></div><div class="judge">QuestPMの判断：引用時は登壇者の主張・事例紹介であることを添える。特に時間削減は業務の定型度で大きく変わる。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（1）主張と事例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）— 主張・事例編</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">80%／37%／6%</td><td>生産性向上の自己申告／EBIT影響を認めるマーケター／高業績者</td></tr><tr><td class="num">90%（2022年）</td><td>Sam Altmanの発言として紹介されたマーケター業務の自動化率</td></tr><tr><td class="num">月15〜30時間・週15時間</td><td>枠組みによる時間削減の主張（場合により週15時間）</td></tr><tr><td class="num">週30時間／週12〜20時間</td><td>受講生Danの定型業務削減／製薬ブランドマネジャーの平均</td></tr><tr><td class="num">300→3,300規模・3倍</td><td>受講生OksanaのFacebookリーチ（単位は字幕で判読不能）／別案件</td></tr><tr><td class="num">約100ツール・上位5つ・約95</td><td>チーム全体のツール数と、その内訳</td></tr><tr><td class="num">2〜3動作／1＋1＋1</td><td>狭いエージェントの動作数／痩せたスタックの構成</td></tr><tr><td class="num">3業務／3つの行動／3ダッシュボード</td><td>前後計測の対象／週次レポートの行動／登壇者の日次ダッシュボード</td></tr><tr><td class="num">4.5〜4.6</td><td>Udemy等コース評価（品質の証拠として提示）</td></tr><tr><td class="num">1時間</td><td>アバター素材のためのスタジオ収録の目安</td></tr></table><div class="judge">QuestPMの判断：いずれも登壇者の発言・事例紹介。引用時はその旨を添え、自社の数字は3業務の計測で作る。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（2）登壇者と運営">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）— 登壇者・運営編</h2>
+<table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">約22人／45分＋15分</td><td>参加者数／本編とQ&Aの配分（2026-12-15開催）</td></tr><tr><td class="num">120万人超／15万人／10万人</td><td>Udemy受講者／Coursera受講者／YouTube登録者</td></tr><tr><td class="num">15,000人超／50人超</td><td>母国事業の卒業生／Academyが支援する専門家</td></tr><tr><td class="num">2008年〜／2018年〜／2022年〜</td><td>マーケティング歴／Jasper・Surfer SEO等の利用開始／ChatGPT以降のAI歴（約4年）</td></tr><tr><td class="num">2027年1月26日〜2月16日</td><td>有料コホート期間。主要4回、火曜本編＋木曜フィードバック、約1か月</td></tr><tr><td class="num">$1,100／15%引き$935／12月24日期限</td><td>コホート価格と割引。2人チームには追加で20%のMaven割引</td></tr><tr><td class="num">第3週</td><td>コホートでコンテンツ工場を構築する山場の週</td></tr><tr><td class="num">3〜4年／1年前</td><td>ChatGPTに溜まった文脈の年数／メモリ移行が不可能だった時期</td></tr><tr><td class="num">2か月前</td><td>未使用サブスクをまとめて解約した時期（登壇者の体験談）</td></tr><tr><td class="num">朝10時</td><td>ダッシュボードで数字を確認して仕事を始める時刻</td></tr></table><div class="judge">QuestPMの判断：運営数字は販売文脈のもの。判断材料として使うのは主張の構造（文脈・狭さ・計測）であって、価格や期限ではない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">白紙のチャットから始めるな</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">プロンプトを集めるな。<br>文脈を資産にせよ。</div>
+<div class="rule"></div>
+<div class="support">止めるのは白紙開始、未使用課金、確認なし公開。<br>始めるのは文脈パック、3業務の計測、狭いエージェント1つ。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Anton／Skills Booster Academy）Real Wisdom要約＋Transcript／数字・事例は登壇者の発言・紹介</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:34.62%"></div><div class="tick" style="left:61.54%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">80%は速くなった。P&Lに届いたのは37%</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">登壇者の実績と、売り手であること</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">90%自動化の恐怖から、置き換えの実像へ</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">2027年に死ぬもの、生き残るもの</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">プロンプト集から、文脈を載せた再利用アシスタントへ</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">汎用AIコンテンツから、ブランドのコンテンツエンジンへ</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">ツールは増やすな。1＋1＋1の痩せたスタック</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">自動化の前に、工程を地図にする</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">全権限エージェントは死んだ</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">「時間が浮いた」ではなく、6つの数字で測る</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">成熟の順序：プロンプト→文脈→エージェント</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">プロンプトの型：役割・行動・文脈・期待する出力</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">差がつくのはプロンプトより文脈パック</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">アバター動画の作り方と、その前提条件</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">コンテンツ工場：道具の組み合わせと品質の証拠</div></button><button class="item" data-i="16"><div class="no">17 ／ 結</div><div class="ti">まず止める3つ</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">始める3つ：文脈パック、3業務の計測、狭いエージェント1つ</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">止めて、始めたら、次はスケール</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">効果の事例：時間削減の幅が大きい</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">Q&Aの実務：メモリ移行、プロジェクト、スキル</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">有料コホートの中身と価格（販売情報として）</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト（1）主張と事例</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">全数字リスト（2）登壇者と運営</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

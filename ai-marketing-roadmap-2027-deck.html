@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>方向なき実験は積み上がらない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>方向なき実験は、<br>積み上がらない</h1>
+<div class="sub-en">Build your AI Marketing Roadmap for 2027</div>
+<div class="speaker">Apply the AI Academy登壇者（氏名は文字起こしで確認できず）<br>2026-12-16 Mavenセッション（約60分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:2.94%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の背景と数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 登壇者</div><h2>マーケティング歴20年、リーダー60人超を訓練した側の型</h2><div class="lead">直近10年はIntuitやEE（ASR表記）など大企業でチームを率い、英国・米国のD2Cスケールアップへ。2023年にUdemyでAI×マーケティング講座、前年はAdmiral Group傘下の保険事業でFractional CMO兼AIコンサルタント。現在はApply the AI Academyを運営。</div><div class="cards c3"><div class="card hl"><div class="ct">60人超／200人超</div><div class="cb">Agentic CMO AcceleratorでCMO・VP・ディレクター60人超、マーケター200人超を訓練したと発言。枠組みはコホート・助言・コンサルティングで60人が使用。</div></div><div class="card"><div class="ct">対象はマーケだけではない</div><div class="cb">営業・プロダクト・オペレーションでも同じ枠組みが使えると提示。CMO・マーケティングリーダー・コンサルタント向け。</div></div><div class="card"><div class="ct">勧誘は全体の約15%</div><div class="cb">冒頭と終盤に有料ワークショップ等の案内。経歴・受講者数・料金相場・事例はすべて自己申告で未検証。</div></div></div><div class="judge">QuestPMの判断：数字は実績証明ではなく「型の出所」。引用時は登壇者の自己申告であることを添える。</div></div>
+<div class="chrome-section">起 — 登壇者</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:5.88%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="AIはリーダーの仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 CVに「AI活用」と書く時代は終わった。証明が要る</h2><div class="lead">作ったもの、率いた実績、エージェント型ハッカソンの運営、チームを連れて行った過程——それが採用の前提条件になりつつある、という主張。</div><div class="cards c3"><div class="card hl"><div class="ct">技術配布の失敗</div><div class="cb">CopilotやClaudeを配って終わると、一部の上級者だけが進み、チーム全体は頭打ちになる。基準も測定もない。</div></div><div class="card"><div class="ct">エージェント型チームとは</div><div class="cb">自社データを使い、AIツールの中でエージェントが仕事をする。全員が作る会社も、AIチャンピオンが作って全体に配る会社もある。</div></div><div class="card"><div class="ct">測るもの</div><div class="cb">導入率、節約時間、影響——すべて測定されている状態が「エージェント型」。</div></div></div><div class="judge">QuestPMの判断：顧問先で最初に聞くのはツール一覧ではなく「誰が率い、何で測っているか」。配布は導入ではない。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:8.82%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="成果物は完成資産">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 欲しいのはブログ記事ではない。GEO流入だ</h2><div class="lead">“You don't need a blog post. You want geo-traffic. That is your outcome.” 成果物（output）は成果（outcome）を出すためだけに要る。</div><div class="cards c3"><div class="card"><div class="ct">生成型 vs エージェント型</div><div class="cb">Copilot Chatは生成型でエージェント能力は最小。Copilot Cowork、Claude Cowork、ChatGPT Workがエージェント型。強力なツールを自転車のように使うな、と表現。</div></div><div class="card hl"><div class="ct">成果物は完成資産</div><div class="cb">Google Docやチャットではなく、CMS上のランディングページ、送信可能なメール、完成デザイン、編集済み動画。</div></div><div class="card"><div class="ct">価値が出る流れ</div><div class="cb">計画→思考→調査→分析→起草→QA→満足できる資産、まで一つのワークフローで通す。</div></div></div><div class="judge">QuestPMの判断：KPIは成果物数でなく成果で置く。ブログ本数ではなく検索流入——KPI本の「測るもの／測らないもの」に直結する。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:11.76%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="飾りではなく組み替え">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>AIは既存業務の飾りではない。仕事の流れ自体を組み替える</h2><div class="lead">英国の言い回し「lipstick on a pig（豚に口紅）」ではない。デジタル前提で設計された仕事は人とツールの間を流れていたが、エージェント時代はエージェント・人・ソフトウェアの間を流れる。</div><div class="cards c3"><div class="card"><div class="ct">100人の解雇話ではない</div><div class="cb">AIインフルエンサーが100人のチームを解雇してエージェントに替えた話ではなく、実在チーム・実在ブランドの事例を見るべき。100人は比喩的例示。</div></div><div class="card hl"><div class="ct">類推思考で学ぶ</div><div class="cb">INSEADやHarvardの知見として、他チームがワークフローをどう組み替えたかを見ることが自社のユースケース発見を助ける。</div></div><div class="card"><div class="ct">エージェント型マーケ vs 働き方</div><div class="cb">前者はLPやウェビナーの再設計、後者は会議・プロジェクト管理・メールの再設計。「そもそも会議は要るか」まで問う。</div></div></div><div class="judge">QuestPMの判断：事例の見せ方も顧問の仕事。他社の組み替えを見せることが、自社の棚卸しより先に効く場面がある。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:14.71%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="U字カーブ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>生産性は一度落ちる。ホッケースティックは来ない</h2><div class="lead">Harvard Business Reviewも書いたとされるU字カーブ。多くのCMOは右肩上がりを期待するが、学習と実験には時間と余白が要り、減速と生産性の落ち込みが先に来る。</div><div class="cards c3"><div class="card hl"><div class="ct">許容する落ち込み</div><div class="cb">チームと自分に、探索のために遅くなる時間を与える。許容しないと実験が浅くなる。</div></div><div class="card"><div class="ct">技能は実在し、時間がかかる</div><div class="cb">エージェント型スキルは本物で、習得に時間が要る。ユースケース発見にはコミュニティも要る。</div></div><div class="card"><div class="ct">若手ほど支援が要る</div><div class="cb">CMO・リーダーは使いどころを見つけやすいが、若手は「会議フォローアップ」「調査」等の具体例をリーダーが示す必要がある。</div></div></div><div class="judge">QuestPMの判断：導入計画にU字の谷を明記する。谷を約束していない計画は、谷で止まる。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:17.65%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="Build・Architect・Lead">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 能力</div><h2>エージェント型リーダーの能力は3要素</h2><div class="cards c3"><div class="card"><div class="ct">Build（作る）</div><div class="cb">基礎はプロンプト、コンテキストエンジニアリング、コネクタ。技術が基盤なので、自分でエージェントを作れることが前提。</div></div><div class="card"><div class="ct">Architect（設計する）</div><div class="cb">ワークフロー設計、AI品質、学習ループ。自分用でなくチーム全体のシステムとして設計する。</div></div><div class="card hl"><div class="ct">Lead（率いる）</div><div class="cb">ユースケース発見と、束ねてロードマップにする技能。このセッションの主題。戦略・ロードマップ・導入・ガバナンスを全体で所有する。</div></div></div><div class="judge">QuestPMの判断：3要素のうち日本企業で欠けやすいのはLead。作れる人を雇っても、方向と順序を決める人がいなければ積み上がらない。</div></div>
+<div class="chrome-section">承 — 能力</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:20.59%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="What・Who・How">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 戦略</div><h2>戦略はWhat・Who・How。使命型の会社はWhyも</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">What（方向）</div><div class="rd">何を達成しようとしているか。このセッションの焦点</div></div><div class="row"><div class="n">2</div><div class="rt">Who（担い手）</div><div class="rd">チームとエコシステムの誰が実現できるか。能力はあるか</div></div><div class="row"><div class="n">3</div><div class="rt">How（定着）</div><div class="rd">導入と変化をどう起こすか。法務・コンプライアンス・IT・動機づけをどう舵取りするか</div></div></div><div class="small">相談に来る人は「ツールは何か」「ユースケースは何か」から始めるが、最後に残る最大の課題はHow——従来型の会社をどうエージェント型へ舵取りするか、とされた。</div><div class="judge">QuestPMの判断：提案の順序をWhat→Who→Howに固定する。ツール質問から入った相談も、まず方向に戻す。</div></div>
+<div class="chrome-section">承 — 戦略</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:23.53%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="方向の3要素">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 戦略</div><h2>🎤 方向がなければ、何も積み上がらない</h2><div class="lead">“without direction, nothing compounds.” 方向なきものは実験計画であって戦略計画ではない。3年戦略は、環境が静的だった時代の古い考え方だと切り捨てられた。</div><div class="cards c3"><div class="card hl"><div class="ct">① 戦略ナラティブ</div><div class="cb">何を達成したいかを語るマニフェスト。方向はナラティブで決める。</div></div><div class="card"><div class="ct">② 運用ロードマップ</div><div class="cb">実行はロードマップで。ユースケースの優先順位と順序。</div></div><div class="card"><div class="ct">③ 測定</div><div class="cb">追跡は測定で。導入率・節約時間・影響。</div></div></div><div class="judge">QuestPMの判断：「3年計画を捨て、方向＋ロードマップ＋測定」は経営層に通る言い換え。計画の長さでなく、積み上がるかどうかで語る。</div></div>
+<div class="chrome-section">承 — 戦略</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:26.47%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="ナラティブの実例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ナラティブ</div><h2>一文のナラティブが、思考の向きを決める</h2><table><tr><th>会社</th><th>ナラティブ</th><th>読み取れる方向</th></tr>
+<tr><td><b>Intercom</b>（Salesforceに売却と発言）</td><td>長いマニフェスト</td><td>公開文書として読んで着想を得られる</td></tr>
+<tr><td><b>Atlassian</b></td><td>「AI teammate, not just assistant」</td><td>仕事を実行する同僚として扱うエージェント</td></tr>
+<tr><td><b>Citigroup</b></td><td>技術が自分を再発明する前に、自分を再発明せよ（趣旨）</td><td>判断・審美眼・直感など人側の能力への焦点</td></tr>
+<tr><td><b>その他</b></td><td>「every workflow reinvented with AI」</td><td>全ワークフローの再設計</td></tr></table>
+<div class="small">上場企業や使命として公開している会社のナラティブは、そのまま着想源になる。全社ナラティブがあればマーケ側の仕事は楽になり、CMOが旗振り役になる会社もある。</div><div class="judge">QuestPMの判断：ナラティブは標語でなく「次の判断を決める一文」。顧問先では既存の一文が判断を決めているかで点検する。</div></div>
+<div class="chrome-section">承 — ナラティブ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:29.41%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="ナラティブの段階と数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ナラティブ</div><h2>採用→生産性→売上→変革。数字で語れるナラティブ</h2><div class="cards c3"><div class="card"><div class="ct">段階の順序</div><div class="cb">まず採用（先行指標：使える・作れる）、次に生産性の勝ち、次に売上、最後に変革・革新。</div></div><div class="card hl"><div class="ct">数字の例</div><div class="cb">マーケティング成果物の50%をエージェント型にし成果を2倍に。同じ投資でX年以内に売上2倍——最も測定しやすい例とされた。</div></div><div class="card"><div class="ct">初期の例／変革の例</div><div class="cb">売上影響のあるエージェント案件を3件走らせる。「実行から統率へ」「人が率いて作り、AIが実行・支援する」。</div></div></div><div class="judge">QuestPMの判断：指標は段階順に置く。採用率を測らずに売上効果を約束しない——KPI本の段階設計の材料。</div></div>
+<div class="chrome-section">承 — ナラティブ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:32.35%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="予算の4次元">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ナラティブ</div><h2>現代のCMOが配分するのは4つの財布</h2><div class="flow"><div class="fbox">人<small>people</small></div><div class="plus">＋</div><div class="fbox">マーケティング予算<small>marketing budget</small></div><div class="plus">＋</div><div class="fbox">ソフトウェア<small>software</small></div><div class="plus">＋</div><div class="fbox">ライセンスとトークン<small>licenses &amp; tokens</small></div></div><div class="small">売上・パイプライン・SQL目標、顧客獲得コストの削減（主にD2C）もナラティブの数字として挙げられた。初期段階の「売上影響のある案件3件」はCMO・CFO・チーム全員に明快だと評価。</div><div class="judge">QuestPMの判断：AI予算を「ライセンス費」だけで見ない。人・予算・ソフトウェア・トークンの配分として経営層と話す。</div></div>
+<div class="chrome-section">承 — ナラティブ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:35.29%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="ナラティブと運用のずれ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ナラティブ</div><h2>🎤 「AIネイティブ」と言いながら、コネクタ承認に4週間</h2><div class="lead">助言先の実例。エージェント型の時間感覚では4週間は永遠で、基準は当日1時間、遅くとも翌日。ナラティブと承認速度・データ整備がずれると、良い人材が離れる。</div><div class="cards c3"><div class="card hl"><div class="ct">4週間 vs 1時間</div><div class="cb">ツール接続の承認待ち4週間に対し、登壇者の基準は当日1時間、最大で翌日。</div></div><div class="card"><div class="ct">データのずれ</div><div class="cb">「AIネイティブ」と言いながらCRMが整っておらず、ブランドガイドラインもAI対応でない会社がある。</div></div><div class="card"><div class="ct">帰結</div><div class="cb">ガバナンス・技術支援・技能が欠けるとロードマップは弱くなる。会社を整えるか、ナラティブに正直になるか。</div></div></div><div class="judge">QuestPMの判断：日本企業の点検項目にそのまま使える。宣言と承認速度の差を数字で見せる。</div></div>
+<div class="chrome-section">承 — ナラティブ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:38.24%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="ロードマップで決めること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ロードマップ</div><h2>ロードマップは優先順位より「順序」が難しい</h2><div class="lead">ナラティブを行動に変える段階。期待ROI（節約時間か、売上か、コスト削減か）、順序、チーム依存、担当、ツールまで決める。</div><div class="cards c3"><div class="card hl"><div class="ct">順序の原則</div><div class="cb">易しいものから始め、能力を上げ、複雑さを上げる。順序付けが最も難しいと明言。</div></div><div class="card"><div class="ct">偏りの失敗</div><div class="cb">コンテンツ偏重のロードマップでは、コンテンツチームがエージェントを5つ作り、他チームは見ているだけになる。</div></div><div class="card"><div class="ct">決める項目</div><div class="cb">優先順位、期待ROI、順序、チーム依存、担当（ownership）、ツール。</div></div></div><div class="judge">QuestPMの判断：ロードマップのレビューでは「誰が何番目に作るか」と「作らないチームは何をするか」を聞く。</div></div>
+<div class="chrome-section">転 — ロードマップ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:41.18%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="2ワークショップ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ロードマップ</div><h2>発散と優先順位付けは、場を分ける（各2時間）</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">発散（2時間）</div><div class="rd">創造的に大きく考える。突飛な案も出す。脳の使う部分が違う</div></div><div class="row"><div class="n">2</div><div class="rt">優先順位付け（2時間）</div><div class="rd">分析的に絞る。枠組みと直感の両方で判断する</div></div><div class="row"><div class="n">3</div><div class="rt">範囲決め</div><div class="rd">委員会やAIチャンピオンに任せる。技術・財務と相談して確定する</div></div></div><div class="judge">QuestPMの判断：ワークショップ設計にそのまま転用できる。発散の場で絞り始めると、案の質も数も落ちる。</div></div>
+<div class="chrome-section">転 — ロードマップ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:44.12%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="上からと下から">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>ユースケースは上から（他社事例）と下から（自社棚卸し）</h2><div class="cards c2"><div class="card hl"><div class="ct">上から：類推思考</div><div class="cb">他社が実装した事例を見て着想する。真似ではなく適応——「copy with pride（誇りを持って真似る）」とも。ユースケース発見自体が技能で、チャネル選定の技能と同じ。</div></div><div class="card"><div class="ct">下から：3つのR</div><div class="cb">繰り返し（repetitive）・反復（recurrent）・ルールベース（rule-based）を探す。日次・週次の行動計画を見て、AIに「時間はどこに消えているか」と聞く手もある。</div></div></div><div class="small">小さい会社では技能のボトルネックを見る：欠けた技能は、技能を持つコンサルタントを雇って知識をエージェントに成文化する方がよい、とされた。</div><div class="judge">QuestPMの判断：棚卸しだけでは自社の現状の延長しか出ない。他社事例を先に見せる順序が効く。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:47.06%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="7分類と入口">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>主要ユースケースは7分類。入口はコンテンツかレポーティング</h2><div class="lead">受講者が作ったもの・ロードマップをAIの助けで7分類に整理。多くの会社はコンテンツ制作かレポーティングから始める。</div><div class="cards c3"><div class="card"><div class="ct">コンテンツ制作</div><div class="cb">売上と成果物を生む。公開物なので品質が決定的に重要。</div></div><div class="card"><div class="ct">レポーティング</div><div class="cb">時間を節約する。社内向けで、エージェントがデータを照合しやすい。</div></div><div class="card hl"><div class="ct">次に来るもの</div><div class="cb">キャンペーン管理、AI検索／GEO。GEOは比較対象も基準もないため、事業事例を作りやすい。</div></div></div><div class="judge">QuestPMの判断：入口は会社の成熟度で選ぶ。品質管理が弱い会社に公開コンテンツから始めさせない。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="コンテンツ制作の数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>1時間の録画が、1か月分のコンテンツになる</h2><div class="cards c3"><div class="card hl"><div class="ct">1時間 → 1か月分</div><div class="cb">ウェビナーやイベントの録画1時間を、1か月分のコンテンツに展開できる例。</div></div><div class="card"><div class="ct">QAと採点</div><div class="cb">全成果物をQAし、人が読む前にルーブリックで採点する。メール・LP・LinkedIn・動画編集まで。</div></div><div class="card"><div class="ct">商品写真</div><div class="cb">Midjourney、Figma Weave、Flora等で商品そのものは正確に保ち、クリスマス／バレンタイン撮影を数日で、本撮影の何分の一かの費用で。動画・画像生成自体はまだ十分でないと評価。</div></div></div><div class="judge">QuestPMの判断：Harry自身の発信でも試せる型。1時間の素材を複数形式へ展開する後処理をエージェント化する。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:52.94%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="レポーティングの数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>レポートは「何が起きたか」、エージェントは「何をすべきか」</h2><div class="cards c3"><div class="card hl"><div class="ct">Black Friday比較</div><div class="cb">今回と過去3回のBlack Fridayを比べ、型と落ち込みを見つけ、5年平均で予測する。人には難しく、アナリストでも数時間かかる作業。</div></div><div class="card"><div class="ct">監視の頻度</div><div class="cb">Google広告・Meta広告の監視／警告エージェント。CPAが閾値を超えたら警告し、予算の増減につなげる。人の確認は1日1回から毎時へ寄せられる。</div></div><div class="card"><div class="ct">その他の型</div><div class="cb">対話型分析、予算再配分、CPAの根本原因分析、チャネル監視と警告。チャネル運用そのものを任せるかは別のリスク判断。</div></div></div><div class="judge">QuestPMの判断：型の認識・記憶・採点はエージェントの得意分野。レポーティングは「読むもの」から「指示を出すもの」へ。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:55.88%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="キャンペーン管理と1.5日→1.5時間">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>🎤 ウェビナー後処理が1.5日から1.5時間に</h2><div class="lead">登壇者自身の実例。優秀なキャンペーンマネージャーで1.5日かかった作業（ブログ、リプレイLP、動画編集、メール連鎖、フォローアップ）がエージェントで1.5時間。YouTube公開だけは手作業が残る。</div><div class="cards c3"><div class="card"><div class="ct">AIネイティブ企業の詰まり</div><div class="cb">製品の出荷が速すぎてFAQが追いつかない。Claude自身の使い方説明すら古い、と指摘。マーケティングがボトルネックになる。</div></div><div class="card hl"><div class="ct">ローンチ用エージェント</div><div class="cb">製品ローンチ、ウェビナーローンチ、販促キャンペーン、Meta広告クリエイティブ戦略が上位ワークフロー。</div></div><div class="card"><div class="ct">残る手作業</div><div class="cb">重い動画のYouTube公開は未対応で手作業。それ以外は全工程エージェント。</div></div></div><div class="judge">QuestPMの判断：24倍（1.5日→1.5時間）は語れる数字だが登壇者の自己申告。引用時は条件を添える。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:58.82%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="GEOと代理店費用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ユースケース</div><h2>AI検索／GEOは、代理店費用との比較で事業事例が立つ</h2><div class="cards c3"><div class="card hl"><div class="ct">1万・2万・3万</div><div class="cb">GEOを代理店に頼む費用の例（通貨は不明）。自社で試し、コンサルタントに学び、エージェントやワークフローに成文化する選択肢。</div></div><div class="card"><div class="ct">基準がない強み</div><div class="cb">レガシーも比較対象も基準もない領域なので、エージェント導入の事業事例を作りやすい。</div></div><div class="card"><div class="ct">自作ツールの誘惑</div><div class="cb">AI検索の可視性ツールを自作したくなるが、既存ツールが満たすなら買う（90%ルール、後述）。</div></div></div><div class="judge">QuestPMの判断：新規領域は「やらない理由」より「代理店費用との差」で稟議が通る。数字の置き方の型として使える。</div></div>
+<div class="chrome-section">転 — ユースケース</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:61.76%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="20件集めて絞る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 優先順位</div><h2>最低20件、7分類すべてにわたって集めてから絞る</h2><div class="cards c3"><div class="card hl"><div class="ct">20件が最低線</div><div class="cb">ユースケースは最低20件、7分類すべてにわたり集めてから優先順位を付ける。</div></div><div class="card"><div class="ct">枠組み</div><div class="cb">Impact／Effort、ICE、RICE（ASRではRISE）、自社基準。会社の既存枠組みを使うのも有効。</div></div><div class="card"><div class="ct">科学と芸術</div><div class="cb">戦略は科学と芸術。ナラティブとの整合、AIチャンピオンの有無、ロードマップとの適合、そして直感でも判断する。</div></div></div><div class="judge">QuestPMの判断：20件は「選択肢の数」への最低線。3件しか出ていない場で優先順位を付けても、それは選択ではない。</div></div>
+<div class="chrome-section">転 — 優先順位</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:64.71%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="AIスタックの3要素">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スタック</div><h2>スタックは文脈層・ツール・コネクタの3要素</h2><div class="cards c3"><div class="card"><div class="ct">① コンテキスト層</div><div class="cb">ブランド・製品・顧客ファイルは揃っているか。ICPファイルがなく消費者知見が散らばっていると、整備に2か月かかる例。</div></div><div class="card"><div class="ct">② ツール</div><div class="cb">全員が最初に考える要素だが、3要素の1つに過ぎない。</div></div><div class="card hl"><div class="ct">③ コネクタ</div><div class="cb">CMS・CRM・メール・Notion・分析・広告基盤へ接続できるか。古いスタックでは接続自体ができず、技術的負債が壁になる。</div></div></div><div class="judge">QuestPMの判断：ツール選定の前に文脈層とコネクタを棚卸しする。2か月の整備は計画に入れておく。</div></div>
+<div class="chrome-section">転 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:67.65%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="定義のずれ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スタック</div><h2>変換・リード・売上の定義が、基盤ごとに違う</h2><div class="lead">分析基盤・広告基盤・CRMで「変換」の意味がずれ、「リード」も、ときには「売上」すら定義が違う。エージェント以前にデータ整備が要る。</div><div class="cards c3"><div class="card hl"><div class="ct">気づきの瞬間</div><div class="cb">「変換が基盤ごとに違う」と気づく瞬間を登壇者は好む、と発言。そこから整備が始まる。</div></div><div class="card"><div class="ct">ツール偏重の反省</div><div class="cb">人々はツールに集中しすぎる。やることはツール以外にもっとある。</div></div><div class="card"><div class="ct">整備の範囲</div><div class="cb">文脈ファイル、接続可否、定義の統一——エージェントを走らせる前の仕事。</div></div></div><div class="judge">QuestPMの判断：KPI経営で定義をそろえる重要性の具体例。定義がずれていれば、エージェントは速く間違える。</div></div>
+<div class="chrome-section">転 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:70.59%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="ツールの4分類">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スタック</div><h2>ツールは4分類。入口はエージェント型、達人はコーディング型へ</h2><table><tr><th>分類</th><th>例</th><th>使い手・注意</th></tr>
+<tr><td><b>チャットボット</b></td><td>Copilot Chat</td><td>生成型。自動化はできない。大企業で「なぜ自動化できないか」の答えはここ</td></tr>
+<tr><td><b>エージェント型ツール</b></td><td>Copilot Cowork、ChatGPT Work、Claude Cowork、Gemini Spark</td><td>業務向け汎用。どのマーケターでも使える。まずここから</td></tr>
+<tr><td><b>コーディングエージェント</b></td><td>Claude Code、Codex</td><td>上級者・チャンピオン向け。Claude→Claude Codeの移行は自然</td></tr>
+<tr><td><b>エージェントビルダー</b></td><td>（分類として提示）</td><td>マーケティング特化ツールも併せて検討</td></tr></table><div class="judge">QuestPMの判断：全員にコーディング型を配らない。入口と達人の道具を分け、移行路を用意する。</div></div>
+<div class="chrome-section">転 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:73.53%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="90%ルール">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スタック</div><h2>🎤 ユースケースの90%を満たすツールは、買う。自作しない</h2><div class="lead">登壇者のルール。作り手はそのユースケースを完璧にするために投資してきた。車輪の再発明は、楽しいからやるのであって、売上・成長・機会のためではない。</div><div class="cards c3"><div class="card hl"><div class="ct">90%が線引き</div><div class="cb">既存ツールがユースケースの90%を満たすなら買う。残り10%のために自作しない。</div></div><div class="card"><div class="ct">スタック内AI vs コネクタ</div><div class="cb">CRM内AIは手軽だが孤立。コネクタ経由ならHubSpot・GA4・Google広告を横断して集計・分析できる。</div></div><div class="card"><div class="ct">目的の確認</div><div class="cb">ここにいるのは売上・成長・機会を届けるため。自作の楽しさと混同しない。</div></div></div><div class="judge">QuestPMの判断：自作に寄りがちなAI投資を止める判断として使える。「作れる」と「作るべき」は別。</div></div>
+<div class="chrome-section">転 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:76.47%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="コネクタが前提条件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — コネクタ</div><h2>🎤 コネクタがなければ、エージェント型AIはない</h2><div class="lead">“My stance is simple. You have no agentic AI if you don't have connectors.” 規制業種・金融機関ではコネクタを許さない会社もあるが、それは前提条件を欠く状態だと明言。</div><div class="cards c2"><div class="card hl"><div class="ct">文脈の取り込み（in）</div><div class="cb">Markdownファイルは作れるが、知恵はNotion・Google Drive・Gmail・文字起こしの中にある。それを取り込むのがコネクタ。</div></div><div class="card hl"><div class="ct">承認待ちの実行（out）</div><div class="cb">CRM内でメールを下書きし、LPを作り、広告を予約して承認を待つ。完成資産まで届くのが力。</div></div></div><div class="small">コネクタがないツールでも、APIベースで作れる。何を取り込み何を更新するか決めればよく、思うほど難しくないとされた。</div><div class="judge">QuestPMの判断：顧問先の点検は「コネクタ承認に何日かかるか」から。4週間かかる会社は、ナラティブ以前の問題を抱えている。</div></div>
+<div class="chrome-section">転 — コネクタ</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:79.41%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="自動化基盤との使い分け">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — スタック</div><h2>手順が固定なら自動化基盤、揺れるならエージェント型</h2><div class="cards c3"><div class="card"><div class="ct">自動化基盤</div><div class="cb">n8n（ASRではNA10等）とMakeが好みで、ときにZapier。システム間のデータ移動、MCPコネクタの構築にも使う。</div></div><div class="card hl"><div class="ct">固定手順の例</div><div class="cb">リードが届く→調査→資格判定→担当へ渡す。フォーム送信→何かが起きる。手順が固定された処理向き。</div></div><div class="card"><div class="ct">中心ハブ化</div><div class="cb">今はエージェント型ツールに「n8nで自動化を作って」と頼み、人は検証だけする。接続されたスタックでは1つのツールが中心ハブになる。</div></div></div><div class="judge">QuestPMの判断：自動化とエージェントは競合ではなく分担。手順の固定度で振り分ける。</div></div>
+<div class="chrome-section">転 — スタック</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:82.35%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="最初の3案件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>🎤 方向を決めてから、ユースケースを決める</h2><div class="lead">“Set the direction before you define the use cases.” ツールを買ってから用途を議論する順序は、マーケティングの通常の仕事の進め方ではない。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">方向</div><div class="rd">戦略ナラティブ・ロードマップ・測定の3要素で方向を決める</div></div><div class="row"><div class="n">2</div><div class="rt">発散</div><div class="rd">上から（他社事例）と下から（3つのR）で、7分類にわたり最低20件</div></div><div class="row"><div class="n">3</div><div class="rt">優先順位</div><div class="rd">Impact／Effort・ICE・RICE等＋ナラティブ整合・チャンピオン・直感</div></div><div class="row"><div class="n">4</div><div class="rt">最初の3案件</div><div class="rd">影響・見返り・複雑さで選び、順序と担当まで決める</div></div><div class="row"><div class="n">5</div><div class="rt">範囲決め</div><div class="rd">技術・財務と相談し、ロードマップを確定する</div></div></div><div class="judge">QuestPMの判断：顧問の提案順序として固定できる型。ツール提案は最後に来る。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:85.29%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="月曜にやること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>月曜にやる順序：5手順</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">ナラティブを一文で</div><div class="rd">採用→生産性→売上→変革のどの段階か、数字（50%／2倍／3件）を添えて書く</div></div><div class="row"><div class="n">2</div><div class="rt">ずれを測る</div><div class="rd">コネクタ承認日数、文脈ファイルの有無、変換・リード・売上の定義一致を点検</div></div><div class="row"><div class="n">3</div><div class="rt">発散ワークショップ</div><div class="rd">2時間。他社事例と3つのRで、7分類にわたり最低20件</div></div><div class="row"><div class="n">4</div><div class="rt">優先順位ワークショップ</div><div class="rd">2時間。枠組み＋直感で最初の3案件を影響・見返り・複雑さで選ぶ</div></div><div class="row"><div class="n">5</div><div class="rt">順序と担当を決める</div><div class="rd">易しいものから。作らないチームの役割も決め、技術・財務と範囲を確定</div></div></div><div class="judge">QuestPMの判断：クライアントのワークショップ設計にそのまま転用できる。U字の谷も計画に明記する。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:88.24%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と一文</h2><div class="cards c3"><div class="card hl"><div class="ct">4週間 vs 1時間</div><div class="cb">「AIネイティブ」と言いながらコネクタ承認4週間。基準は当日1時間、遅くとも翌日</div></div><div class="card hl"><div class="ct">1.5日 → 1.5時間</div><div class="cb">ウェビナー後処理。YouTube公開だけ手作業が残る（自己申告）</div></div><div class="card hl"><div class="ct">90%ルール</div><div class="cb">ユースケースの90%を満たすツールは買う。自作しない</div></div><div class="card"><div class="ct">20件 → 3件</div><div class="cb">7分類にわたり最低20件集め、最初の3案件を影響・見返り・複雑さで選ぶ</div></div><div class="card"><div class="ct">1時間 → 1か月分</div><div class="cb">録画1時間を1か月分のコンテンツに展開</div></div><div class="card"><div class="ct">50%／2倍／3件</div><div class="cb">成果物の50%をエージェント型に、同じ投資で売上2倍、売上影響案件3件</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の自己申告・例示。引用時は出所と条件を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:91.18%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">20年／10年／2023年</td><td>マーケティング歴、大企業でチームを率いた期間、Udemy講座の年（自己申告）</td></tr>
+<tr><td class="num">60人超／200人超／約15%</td><td>訓練したリーダー／マーケター、勧誘・実績紹介の割合（概算）</td></tr>
+<tr><td class="num">3要素×3組</td><td>Build・Architect・Lead／What・Who・How／ナラティブ・ロードマップ・測定</td></tr>
+<tr><td class="num">50%／2倍／3件／4次元</td><td>成果物のエージェント型比率、売上目標、初期案件数、予算配分の次元</td></tr>
+<tr><td class="num">4週間 vs 1時間・翌日</td><td>コネクタ承認待ちと登壇者の基準</td></tr>
+<tr><td class="num">2時間×2／3つのR／7分類</td><td>発散・優先順位ワークショップ、棚卸しの観点、ユースケース分類</td></tr>
+<tr><td class="num">1時間→1か月分／1.5日→1.5時間</td><td>録画の展開、ウェビナー後処理（自己申告）</td></tr>
+<tr><td class="num">過去3回／5年平均／1日1回→毎時</td><td>Black Friday比較、予測、広告チャネル確認頻度</td></tr>
+<tr><td class="num">1万・2万・3万／20件／90%</td><td>GEO代理店費用の例（通貨不明）、ユースケース最低数、買う線引き</td></tr>
+<tr><td class="num">約60分／2026-12-16</td><td>セッション長と日付（09:00–10:00 PT、GTM）</td></tr></table><div class="judge">QuestPMの判断：実績・料金は自己申告で未検証。型（順序と線引き）は使えるが、数字の権威付けには使わない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:94.12%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide content" data-title="引用と勧誘・料金">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 引用4つと、勧誘・料金の数字</h2><div class="cards c3"><div class="card hl"><div class="ct">“without direction, nothing compounds.”</div><div class="cb">方向がなければ、何も積み上がらない</div></div><div class="card hl"><div class="ct">“Set the direction before you define the use cases.”</div><div class="cb">ユースケースを決める前に、方向を決めよ</div></div><div class="card"><div class="ct">“You have no agentic AI if you don't have connectors.”</div><div class="cb">コネクタがなければ、エージェント型AIはない</div></div><div class="card"><div class="ct">有料ワークショップ</div><div class="cb">1月19日火曜に3時間、10〜15人の小規模、20件超のユースケースを持ち帰る案内。特典ガイドに75ユースケース</div></div><div class="card"><div class="ct">ロードマップの市場価格</div><div class="cb">コンサルタント料金は約2万ドル。英国では監査だけで1万ポンド、ロードマップは2万ポンド前後（金額はASR不明瞭）</div></div><div class="card"><div class="ct">プログラム案内</div><div class="cb">受講60人超、推奨スコア100%と案内。2027年にマーケティングエンジニアリング特化プログラム</div></div></div><div class="judge">QuestPMの判断：料金数字は「ロードマップ作成は高単価の技能」という主張の根拠として提示されたもの。市場価格として引用しない。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:97.06%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">方向なき実験は積み上がらない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">ツール選びの前に、<br>方向・順序・測定を決める。</div>
+<div class="rule"></div>
+<div class="support">“without direction, nothing compounds.”<br>20件集めて3件を選び、コネクタ承認を1時間に縮める——そこから積み上がる。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Apply the AI Academy登壇者）Real Wisdom要約＋Transcript／ 経歴・実績・料金は登壇者の自己申告・未検証、社名・金額はASR要確認</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:17.65%"></div><div class="tick" style="left:38.24%"></div><div class="tick" style="left:82.35%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">登壇者の背景と数字</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">AIはリーダーの仕事</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">成果物は完成資産</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">飾りではなく組み替え</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">U字カーブ</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">Build・Architect・Lead</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">What・Who・How</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">方向の3要素</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">ナラティブの実例</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">ナラティブの段階と数字</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">予算の4次元</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">ナラティブと運用のずれ</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">ロードマップで決めること</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">2ワークショップ</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">上からと下から</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">7分類と入口</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">コンテンツ制作の数字</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">レポーティングの数字</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">キャンペーン管理と1.5日→1.5時間</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">GEOと代理店費用</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">20件集めて絞る</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">AIスタックの3要素</div></button><button class="item" data-i="23"><div class="no">24 ／ 転</div><div class="ti">定義のずれ</div></button><button class="item" data-i="24"><div class="no">25 ／ 転</div><div class="ti">ツールの4分類</div></button><button class="item" data-i="25"><div class="no">26 ／ 転</div><div class="ti">90%ルール</div></button><button class="item" data-i="26"><div class="no">27 ／ 転</div><div class="ti">コネクタが前提条件</div></button><button class="item" data-i="27"><div class="no">28 ／ 転</div><div class="ti">自動化基盤との使い分け</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">最初の3案件</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">月曜にやること</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="32"><div class="no">33 ／ 結</div><div class="ti">引用と勧誘・料金</div></button><button class="item" data-i="33"><div class="no">34 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>引用の90%超は自社サイトの外から来る — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>引用の90%超は、<br>自社サイトの外から来る</h1>
+<div class="sub-en">How to measure and win AI search visibility</div>
+<div class="speaker">Kevin Indig（元Atlassian・G2・Shopify グロース責任者／Growth Memo発行者）<br>2026-12-15 Mavenセッション（10:30–11:15 PT、約45分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:3.03%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="AIは2018年のTikTok">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>🎤「AIプラットフォームは、2018年のTikTokだ」</h2><div class="lead">完璧な測定を待たずに投資した企業が勝った局面、というのが登壇者の見立て。ChatGPT登場から約半年で、米国成人の約40%がすでにAIを使っていたという調査を引いた。</div><div class="cards c3"><div class="card hl"><div class="ct">約40%</div><div class="cb">ChatGPT登場（2023年初めと発言）から約半年後の調査で、米国成人の約40%がAI利用。インターネットやPCより速い普及と位置づけた。</div></div><div class="card"><div class="ct">数十億人規模</div><div class="cb">GoogleによればAI OverviewsとAI Modeの利用者は数十億人。ChatGPTも10億人超、と登壇者。</div></div><div class="card"><div class="ct">圧力は上から</div><div class="cb">投資の主因は「顧客がAI経由で来た」という下からの信号ではなく、投資家・経営層の圧力。顧客側の信号は隠れて見えにくい。</div></div></div><div class="judge">QuestPMの判断：測定が未成熟なことは、投資を遅らせる理由にならない。ただし「何で測るか」を先に決めないと、古い指標で評価されて予算を失う（結で扱う）。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:6.06%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="購買判断の半分超がAI経由に">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — なぜ今か</div><h2>大きな購買判断にAIを使う割合：約30% → 50%超</h2><div class="lead">G2の買い手調査。ソフトウェア意思決定者1,000人超を対象に年1回実施。企業向けの大きな・高額な購買判断が中心。</div><div class="bars">
+<div class="bar-row"><div class="bar-lab">2025年</div><div class="bar-track"><div class="bar-fill soft" style="width:30%"></div></div><div class="bar-val">約30%</div></div>
+<div class="bar-row"><div class="bar-lab">その1年後</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><div class="bar-val">50%超</div></div>
+<div class="bar-row"><div class="bar-lab">前年比の伸び</div><div class="bar-track"><div class="bar-fill mid" style="width:75%"></div></div><div class="bar-val">75%超増</div></div></div><div class="small">未公表のより新しい2026年の数字ではさらに高い、と登壇者。消費者側でも製品リサーチをAIから始める動きが並行して進むと述べた。</div><div class="judge">QuestPMの判断：B2Bの検討リストに入るかどうかが、営業接触の前にAIの回答で決まり始めている。顧問先には「AIに聞いたとき、御社は候補に入りますか」と聞くのが入口になる。</div></div>
+<div class="chrome-section">起 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:9.09%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="失敗は3か所。測定・修正・経営層への説明">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 失敗点</div><h2>🎤 失敗点は3つ。しかも互いに結びついている</h2><div class="lead">登壇者は過去4年、Ramp・Glean・Airbnb・Meta・Reddit等を助言。Growth Memo読者は31,000人超。過去2年のユーザー行動調査はNew York Times、Time Magazine、Business Insiderに取り上げられたと述べた。登録者は240人超。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① 測定</div><div class="rd">AI可視性をどう測るか。キーワード順位の発想のまま追っていないか</div></div><div class="row"><div class="n">2</div><div class="rt">② 修正</div><div class="rd">可視性が低いとき、何を直すか。コンテンツ量産に逃げていないか</div></div><div class="row"><div class="n">3</div><div class="rt">③ 説明</div><div class="rd">経営層にどう資源を求めるか。曖昧な要請はクリック評価を招く</div></div></div><div class="judge">QuestPMの判断：この3点は、QuestPMが顧問先のGTMを見るときの点検順序そのもの。測り方を間違えると、直す場所も予算の取り方も間違える。</div></div>
+<div class="chrome-section">起 — 失敗点</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:12.12%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="参加者の追跡方法">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>追跡はツール50%超、自社開発27%、手作業約15%</h2><div class="lead">セッション冒頭の参加者投票。「測っていない」はほぼいなかった。</div><div class="bars">
+<div class="bar-row"><div class="bar-lab">ツール利用</div><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><div class="bar-val">50%超</div></div>
+<div class="bar-row"><div class="bar-lab">自社開発</div><div class="bar-track"><div class="bar-fill mid" style="width:27%"></div></div><div class="bar-val">27%</div></div>
+<div class="bar-row"><div class="bar-lab">手作業のプロンプト確認</div><div class="bar-track"><div class="bar-fill soft" style="width:15%"></div></div><div class="bar-val">約15%</div></div></div><div class="judge">QuestPMの判断：自社開発が27%いるのは、既存ツールがまだ測定の型を固め切れていない裏返し。ツール選定より先に、何を数えるかの定義が要る。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:15.15%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="プロンプトは順位ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>🎤 同じプロンプトを5〜10回実行して、出現確率で見る</h2><div class="lead">LLMは確率的で、同じ質問でも回答は変わる。だからブランドには「回答に現れる確率」がある。複数回実行すると、ブランド・引用・回答の形が一定割合で安定して見えてくる。</div><div class="cards c3"><div class="card hl"><div class="ct">順位の階層はない</div><div class="cb">SEOでは3位→1位が15位→8位よりはるかに効いた。AI回答にはその順位構造がなく、あるのは引用と言及。</div></div><div class="card"><div class="ct">1回実行は偶然を拾う</div><div class="cb">例として6つのAIエンジンを各1回だけ回すと、結果が偶然である確率が高い。パネルのように複数回回すと、残る結果と本当の競合が見える。</div></div><div class="card"><div class="ct">トラフィックは罠</div><div class="cb">Google Search ConsoleにAIクリックが出始めたが、それは目くらまし（red herring）と登壇者。クリックだけ見るとAIチャネルを過小評価する。</div></div></div><div class="judge">QuestPMの判断：QuestPM自身の集客でも同じ。「AIに聞いたら出た／出なかった」の1回判定で一喜一憂しない。同じ問いを複数回・複数エンジンで回し、出現率で記録する。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:18.18%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="紹介のされ方が判断を左右する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>🎤 どう紹介されるかは、ブランド認知より強く効いた</h2><div class="lead">AI Modeを使ったユーザー行動調査。冷蔵庫・ノートPC・保険の候補リストを提示し、選択理由を聞いた。</div><div class="cards c3"><div class="card hl"><div class="ct">1位：紹介のされ方</div><div class="cb">AIがブランドをどう位置づけるかが、参加者の決定の最大要因。ブランド認知より前だった。</div></div><div class="card"><div class="ct">銀行の例</div><div class="cb">「信頼できる」と紹介されるか「安い」と紹介されるかで意味がまったく違う。従来の検索結果にはなかった影響。</div></div><div class="card"><div class="ct">中間ステップの消滅</div><div class="cb">検索では利用者が結果を見て自分で答えを組み立てた。今は答えが直接返るため、現れるかどうかだけでなく枠づけが効く。</div></div></div><div class="judge">QuestPMの判断：測るべきは出現の有無だけではない。「何者として紹介されているか」を属性ごとに点検する。QuestPMなら「日本企業の海外展開を測って止める顧問」として出ているかが論点。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:21.21%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="クロールの4分の1が引用、8分の1が言及">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>引用されるのは約4分の1、ブランド言及は約8分の1</h2><div class="lead">AIは多くの結果をクロールするが、引用と言及まで残るのは一部だけ。</div><div class="funnel"><div class="fstep"><div class="num">全体</div><div class="lab">クロールされた結果</div><div class="sub">AIが取得した候補</div></div><div class="farrow"><div class="a">→</div><div class="t">約4分の1</div></div><div class="fstep"><div class="num">1/4</div><div class="lab">引用される</div><div class="sub">出典として示される</div></div><div class="farrow"><div class="a">→</div><div class="t">その半分</div></div><div class="fstep last"><div class="num">1/8</div><div class="lab">ブランド言及</div><div class="sub">名前が出る</div></div></div><div class="judge">QuestPMの判断：取得されることと、名前が出ることの間には8倍の落差がある。どの段で落ちているかを分けて測らないと、打ち手がずれる。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:24.24%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="引用より推薦">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>🎤 引用への固執は過大評価。本体は推薦されること</h2><div class="cards c3"><div class="card hl"><div class="ct">推薦が残る</div><div class="cb">ユーザー行動調査では、推薦された企業が記憶に残り、引用はほとんど注意を引かなかった。</div></div><div class="card"><div class="ct">例外もある</div><div class="cb">アフィリエイトやマーケットプレイスのように、出典になること自体が売り物になる事業では引用に意味がある。</div></div><div class="card"><div class="ct">推薦はまだ測りにくい</div><div class="cb">OpenAIの事業者向け画面でも推薦はまだ報告されていない、と登壇者。だからこそ自前の測定設計が要る。</div></div></div><div class="judge">QuestPMの判断：KPIを「引用数」だけに置くと、購買に効く推薦を測り損ねる。引用は先行指標の一つとして置き、推薦の有無と順位を品質側で見る。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:27.27%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="三角測量が本体">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>🎤「三角測量が、AI可視性を理解する最善の方法だ」</h2><div class="lead">AI Visibility Ladder。魔法の単一指標ではなく、複数の数字の相関と推移で位置を知る。船乗りが星3点で位置を定めた原理になぞらえた。</div><div class="cards c3"><div class="card hl"><div class="ct">① 先行指標</div><div class="cb">ボットのクロール、引用シェア、シェア・オブ・ボイス。最も早く信号が出る。</div></div><div class="card"><div class="ct">② 品質ガードレール</div><div class="cb">推薦されているか、候補内の位置、感情、属性の一致。量だけでなく文脈を見る。</div></div><div class="card"><div class="ct">③ 遅行指標</div><div class="cb">自己申告の流入経路、営業商談での言及、勝率、売上。事業への影響。</div></div></div><div class="judge">QuestPMの判断：KPI本の「単一KPIで測るな」の具体例としてそのまま使える。先行・品質・遅行の3層を並べ、相関が崩れた場所を探す。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:30.30%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="先行指標：クロールとシェア">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>先行指標は、価値の連鎖の最も早い場所で取る</h2><table><tr><th>指標</th><th>定義・取り方</th></tr>
+<tr><td><b>ボットクロール</b></td><td>ChatGPTの3種類のユーザーエージェント等が、どのページを・どの頻度でクロールしたか。サーバーログまたはCDNで測る</td></tr>
+<tr><td><b>引用シェア</b></td><td>自社の引用数 ÷ 可能な引用の総数。プロンプト追跡ツールで測る</td></tr>
+<tr><td><b>シェア・オブ・ボイス</b></td><td>言及についての同じ比率。プロンプト追跡ツールで測る</td></tr></table><div class="judge">QuestPMの判断：分母を決めるのが肝心。「引用が増えた」ではなく「可能な引用のうち何割を取ったか」で競合と比較できる形にする。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="品質ガードレール">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>言及されても、推薦されるとは限らない</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">推薦の有無</div><div class="rd">言及されたとき、実際に推薦されているか。候補リスト内の位置はどこか</div></div><div class="row"><div class="n">2</div><div class="rt">感情</div><div class="rd">肯定的か否定的か。「信頼できない事業者」として名指しされる言及もあり得る</div></div><div class="row"><div class="n">3</div><div class="rt">属性の一致</div><div class="rd">自社が打ち出したい属性で紹介されているか。例：最安を売りにしているのに、AIがそれに触れていない</div></div></div><div class="judge">QuestPMの判断：量の指標が伸びても、文脈がずれていれば購買にはつながらない。品質ガードレールは、先行指標の暴走を止めるブレーキとして置く。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:36.36%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="遅行指標：自己申告と商談">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測定</div><h2>遅行指標は、事業の言葉で取る</h2><div class="cards c3"><div class="card hl"><div class="ct">自己申告の流入経路</div><div class="cb">申込・購入時に「どこで知りましたか」を聞く。割合だけでなく絶対数の推移も追う。</div></div><div class="card"><div class="ct">営業商談での言及</div><div class="cb">B2Bなら商談でAIが発見経路として挙がる回数をCRMにタグ付けし、勝率と売上に結びつける。</div></div><div class="card"><div class="ct">相関と予測</div><div class="cb">全指標を時系列に並べ、そろって右肩上がりなら相関を読み、予測・見通しに使える。</div></div></div><div class="judge">QuestPMの判断：問い合わせフォームに自己申告の選択肢を置くのが最小の実装。AI経由はラストクリックでは拾えないので、聞くしかない。</div></div>
+<div class="chrome-section">承 — 測定</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:39.39%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="可視性が低いとき、まず何をするか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 修正</div><h2>参加者の第一手：第三者サイト50%超が首位</h2><div class="lead">2つ目の投票。第三者プラットフォームでの言及獲得が過半数、次いで技術的アクセスの修正、既存ページの書き直し。コンテンツを増やす人は少なかった。</div><div class="cards c3"><div class="card hl"><div class="ct">50%超</div><div class="cb">第三者プラットフォームでの言及獲得から始める。</div></div><div class="card"><div class="ct">次点</div><div class="cb">技術的アクセスの修正と、既存ページの書き直しが僅差で続く。</div></div><div class="card"><div class="ct">少数派</div><div class="cb">新規コンテンツの量産から始める人は少なかった。</div></div></div><div class="judge">QuestPMの判断：現場の感覚はすでに「自社サイトの外」に寄っている。次のスライドの数字が、その感覚を裏づける。</div></div>
+<div class="chrome-section">転 — 修正</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:42.42%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="コンテンツ量産は答えではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 修正</div><h2>🎤「コンテンツを増やすことは、たいてい答えではない」</h2><div class="cards c3"><div class="card hl"><div class="ct">量産は評価を下げる</div><div class="cb">AI製の汎用コンテンツを大量に出すと、Googleに信頼できない出典と見なされ、ドメイン品質評価が下がり、fan-outクエリ経由の可視性まで落ちる。</div></div><div class="card"><div class="ct">有機順位を捨てるな</div><div class="cb">AI回答の根拠づけには今も有機検索の順位が重く使われる。AI可視性だけ追って有機流入を失う企業が増えている、と登壇者。</div></div><div class="card"><div class="ct">LLMは文と段落を見る</div><div class="cb">ページ全体ではなく、プロンプトの含意する問いに答える文・段落が対象。成熟企業なら既存コンテンツの最適化だけで1年以上忙しくできる。</div></div></div><div class="small">例外：資金豊富なスタートアップで本当にコンテンツ投資が不足している場合は量が要る、と登壇者は留保した。本当の問題が未解決のまま作業だけ増えるのが典型的な失敗。</div><div class="judge">QuestPMの判断：顧問先で「AI記事を量産しましょう」と言われたら止める。まず取得・引用・信頼のどこで落ちているか診断し、既存資産の書き直しから入る。</div></div>
+<div class="chrome-section">転 — 修正</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:45.45%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="取得・引用・信頼の順に診断する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 修正</div><h2>Retrieved → Cited → Trusted</h2><div class="funnel"><div class="fstep"><div class="num">取得</div><div class="lab">Retrieved</div><div class="sub">ボットが入れて、内容を抽出できる</div></div><div class="farrow"><div class="a">→</div><div class="t">関連性</div></div><div class="fstep"><div class="num">引用</div><div class="lab">Cited</div><div class="sub">新しく、独自で、関連がある</div></div><div class="farrow"><div class="a">→</div><div class="t">裏づけ</div></div><div class="fstep last"><div class="num">信頼</div><div class="lab">Trusted</div><div class="sub">主張が第三者で裏づけられる</div></div></div><div class="judge">QuestPMの判断：価値の連鎖を上流から点検する順序。上流が詰まっているのに下流（信頼づくり）に投資しても効かない。</div></div>
+<div class="chrome-section">転 — 修正</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:48.48%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="fan-out順位が取得を決める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 取得</div><h2>🎤 fan-outで平均1位のブランドは、10位の4倍の引用</h2><div class="lead">fan-outクエリとは、LLMが回答を事実で根拠づけるために裏側で実行する検索。大規模分析で、取得に最も影響する要因はfan-out順位だったと登壇者。</div><div class="cards c3"><div class="card hl"><div class="ct">4倍</div><div class="cb">平均1位のブランドが得る引用は、平均10位のブランドの4倍。</div></div><div class="card"><div class="ct">意味すること</div><div class="cb">AI可視性の土台は、裏側の検索で上位に来ること。有機検索の実力がそのまま効く。</div></div><div class="card"><div class="ct">測り方</div><div class="cb">プロンプト追跡で、どのfan-outクエリで何位に来ているかを見る。</div></div></div><div class="judge">QuestPMの判断：「SEOは終わった」ではなく、SEOの順位がAI回答の入口になった。既存の検索資産を守ることがAI対策の第一歩になる。</div></div>
+<div class="chrome-section">転 — 取得</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:51.52%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="学習ボットのブロックは引用30%減">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 取得</div><h2>学習ボットをブロックする企業は、引用が平均30%少ない</h2><div class="cards c3"><div class="card hl"><div class="ct">−30%</div><div class="cb">学習用ボットをブロックする企業の引用数は、しない企業より平均30%少なかった。登壇者自身も驚いた結果と述べた。</div></div><div class="card"><div class="ct">検索ボットはもっと重い</div><div class="cb">OpenAIの検索用ボット等をブロックすると、LLM検索の結果自体に含まれなくなる。影響はさらに悪い。</div></div><div class="card"><div class="ct">判断は事業モデル次第</div><div class="cb">出版業のようにブロックせざるを得ない事情もある。ただし意図せずブロックしている顧客も多い、と登壇者。</div></div></div><div class="judge">QuestPMの判断：robots設定の点検は顧問先の初回チェック項目に入れる。守りたいものと、失う引用を天秤にかけて意図的に決める。</div></div>
+<div class="chrome-section">転 — 取得</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:54.55%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="エージェントが止まる3か所">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 取得</div><h2>AIエージェントの詰まりは3種類</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① 不透明さ</div><div class="rd">価格が公開されていない等、情報が出ていない。エージェントは第三者サイトに頼ることになる</div></div><div class="row"><div class="n">2</div><div class="rt">② 機械可読性</div><div class="rd">価格表がJavaScriptの表の中にある等、エージェントが描画・抽出できない。エージェントはJavaScript描画が苦手。実際にエージェントに抽出させて試すのが早い。Vercelのエージェント用ブラウザも紹介された</div></div><div class="row"><div class="n">3</div><div class="rt">③ アクセス摩擦</div><div class="rd">入れて描画もできるが、サーバーが遅い・制限がかかる・ポップアップが塞ぐ</div></div></div><div class="judge">QuestPMの判断：自社サイトの価格・サービス内容が、エージェントに読める形で置かれているか。QuestPMのサイトでも冒頭に結論・要約・価格を置く点検が要る。</div></div>
+<div class="chrome-section">転 — 取得</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:57.58%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="引用の44%はページ冒頭30%から">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 引用</div><h2>🎤 引用の44%は、ページの最初の30%から来た</h2><div class="cards c3"><div class="card hl"><div class="ct">44% ／ 冒頭30%</div><div class="cb">ページ冒頭3分の1が、引用されるかどうかと、どこが引用されるかに不釣り合いな影響を持つ。</div></div><div class="card"><div class="ct">理由</div><div class="cb">結論を先に置く、要約（TL;DR）や要点を冒頭に置く記事が多いため。良いジャーナリズムの型がそのまま効く。</div></div><div class="card"><div class="ct">引用の条件</div><div class="cb">プロンプトとfan-outクエリへの関連性に加え、新しさと独自性。新しいもの・他にないものが選ばれる。</div></div></div><div class="judge">QuestPMの判断：書き直しの型は単純。冒頭に結論と要約を置き、独自の数字や事例を早い位置に出す。noteやサイトの記事すべてに適用できる。</div></div>
+<div class="chrome-section">転 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:60.61%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="引用の90%超は他サイトから">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 引用</div><h2>🎤 8社の分析で、引用の平均90%超は自社以外のサイト由来</h2><div class="lead">関与した・関与している8社について、引用元上位3つの出典を集計。自社サイトが無意味なのではない。同じ池で誰が泳いでいるかを見よ、という話。</div><div class="cards c3"><div class="card hl"><div class="ct">90%超</div><div class="cb">引用の本体は第三者サイト。自社サイトの改善だけでは届かない領域が大半。</div></div><div class="card"><div class="ct">投資先の問い</div><div class="cb">YouTubeか、他の第三者資源か。引用元データから投資先を決める。</div></div><div class="card"><div class="ct">本当の競合</div><div class="cb">AI回答の池の中で競っている相手は、従来の競合リストと一致しないことがある。</div></div></div><div class="judge">QuestPMの判断：第三者メディアへの掲載・登壇・レビューは、営業資産であると同時にAI引用の本体。QuestPMの発信も、自社サイトより外側の積み上げが効く。</div></div>
+<div class="chrome-section">転 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:63.64%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="ブランド認知はチートコード">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 信頼</div><h2>🎤「強いブランドは、たいていチートコードだ」</h2><div class="cards c3"><div class="card hl"><div class="ct">2位がブランド認知</div><div class="cb">AI Modeの購買調査で、紹介のされ方に次ぐ要因がブランド認知だった。AIの答えへの信頼が高い分、ブランドへの信頼も高いと有利になる。</div></div><div class="card"><div class="ct">信頼が最初のフィルター</div><div class="cb">AI Overviewsの観察調査（前年）では、利用者が最初に見るのは答えに合うかどうかではなく、出典を信頼できるかどうかだった。</div></div><div class="card"><div class="ct">LLMも主張を検める</div><div class="cb">LLMは主張が正当かどうかをかなり見分けられる、と登壇者。利用者の信頼とLLMの信頼の両方が要る。</div></div></div><div class="judge">QuestPMの判断：ブランド投資はAI時代に効き方が増えた。ただし測り方は出現率と紹介のされ方で裏づける。感覚のブランド論にしない。</div></div>
+<div class="chrome-section">転 — 信頼</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="信頼の層は4種類">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 信頼</div><h2>第三者の裏づけは、問いの種類で分かれる</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">レビューサイト</div><div class="rd">「自分に合うか」。検証済みで比較的客観的なレビュー。B2BならG2、消費者向けならTrustpilot</div></div><div class="row"><div class="n">2</div><div class="rt">YouTube・クリエイター</div><div class="rd">「動くところを見たい」。一部のAIエンジンでは最も引用されるドメインで、引用を大量に集める島のようになっている</div></div><div class="row"><div class="n">3</div><div class="rt">コミュニティ</div><div class="rd">「同僚・同類は何と言うか」。Reddit等。AI結果が出るとYouTubeとRedditへのクリックが増えるという調査結果も紹介</div></div><div class="row"><div class="n">4</div><div class="rt">出版社・アフィリエイト</div><div class="rd">専門家のレビュー。比較の文脈で引用元として使われやすい</div></div></div><div class="judge">QuestPMの判断：4つの問いのどれで自社が弱いかを特定し、そこに投資する。全部に薄く広げるより、引用元データで効いている層から厚くする。</div></div>
+<div class="chrome-section">転 — 信頼</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:69.70%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="曖昧な要請が予算を失わせる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 経営層</div><h2>要請が曖昧だと、古い指標で評価される</h2><div class="lead">経営層への説明の投票では、最大の障壁はデータ、次いで「どこから始めるか」。予算と賛同は同点で最小だった。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">要請が曖昧</div><div class="rd">ツールを買うのか、SNS支援が要るのか、どこから始めるのかが決まっていない</div></div><div class="row"><div class="n">2</div><div class="rt">経営層が自説を作る</div><div class="rd">空白を経営層が埋め、クリックのような古い指標でAI検索チームを評価し始める</div></div><div class="row"><div class="n">3</div><div class="rt">結果</div><div class="rd">クリックは例外を除き全体に下がっているため未達に見え、賛同も予算も失い、競合に取られる確率が上がる</div></div></div><div class="judge">QuestPMの判断：提案の失敗は数字不足ではなく、要請の曖昧さから始まる。何を・いくらで・どう測るかを先に言い切る。</div></div>
+<div class="chrome-section">結 — 経営層</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:72.73%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="クリック1%の裏側">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 経営層</div><h2>🎤 クリックは1%。だが推薦の1番目は74%が選ぶ</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">1%</td><td>Pew Research（2025年と発言）：AI回答内の引用・リンクをクリックする人の割合。これだけで判断すると過小評価になる</td></tr>
+<tr><td class="num">74%</td><td>Growth Memoの調査：推薦の候補リストが出たとき、1番目を選ぶ人の割合</td></tr>
+<tr><td class="num">62%</td><td>ソフトウェアベンダーを選んだ買い手のうち、そのベンダーがAIの最初の回答で推薦されていた割合</td></tr>
+<tr><td class="num">10倍／4倍</td><td>Graphite調査：ラストクリック帰属はAI検索（ChatGPT）を10倍、Google検索を4倍過小評価していた。自己申告帰属との比較</td></tr></table><div class="judge">QuestPMの判断：帰属（アトリビューション）は線形ではなくなった。クリックの数字でAI投資を裁くと、効いているものを切ることになる。</div></div>
+<div class="chrome-section">結 — 経営層</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:75.76%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="経営層の4つの問いに答える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 経営層</div><h2>なぜ今か／何が要るか／効くとどう分かるか／待つ代償は</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① なぜ今か</div><div class="rd">実証データも使えるが、最も効くのは競合の動き。シェア・オブ・ボイスで遅れを示すと、少なくともCMOは注意を払う</div></div><div class="row"><div class="n">2</div><div class="rt">② 何が要るか</div><div class="rd">緊急性を語る人は多いが、必要な資源を言える人は少ない。プロンプト追跡データから資源計画を導く</div></div><div class="row"><div class="n">3</div><div class="rt">③ 効くとどう分かるか</div><div class="rd">三角測量の枠組み。先行・品質・遅行で早期信号を示し、信頼を取る／保つ</div></div><div class="row"><div class="n">4</div><div class="rt">④ 待つ代償</div><div class="rd">競合の速度、有機流入の減少速度、顧客獲得コストの上昇速度。いずれも測って報告できる</div></div></div><div class="judge">QuestPMの判断：提案書の目次はこの4問で足りる。各問に数字を1つずつ置く。</div></div>
+<div class="chrome-section">結 — 経営層</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:78.79%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="提案の言い方：具体例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 経営層</div><h2>🎤「競合は我々のほぼ2倍のシェア・オブ・ボイスだ」</h2><div class="cards c3"><div class="card hl"><div class="ct">競合との差</div><div class="cb">最接近の競合が自社のほぼ2倍のシェア・オブ・ボイスを持つ、という言い方。</div></div><div class="card"><div class="ct">$60,000の内訳</div><div class="cb">例として、独自調査・レビュー・YouTubeデモに$60,000。プロンプト追跡で引用元として見えたものに紐づける。</div></div><div class="card"><div class="ct">12か月先の投影</div><div class="cb">競合の動きを12か月先まで投影して緊急性を示す。目標が置けなければ、少なくとも先行指標の推移を報告する。</div></div></div><div class="judge">QuestPMの判断：金額は「AI対策費」ではなく、引用元データに紐づいた使途で出す。経営層が承認できるのは使途と測定方法がセットのとき。</div></div>
+<div class="chrome-section">結 — 経営層</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:81.82%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="モデルが変わったら測り直す">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 運用</div><h2>Q&A：エンジンではなくモデル版を追う</h2><div class="cards c3"><div class="card hl"><div class="ct">モデル版を記録</div><div class="cb">ChatGPTを追うなら、どの版を追っているかを記録し、新モデルが出たら並行して追い始める。版ごとにfan-outの数が変わる。</div></div><div class="card"><div class="ct">再ベースライン</div><div class="cb">モデル変更時は基準を取り直すのが理想。自社開発ならなおさら。fan-outの変化やモデルの振る舞いの変化が見つかる。</div></div><div class="card"><div class="ct">変更履歴を持つ</div><div class="cb">少なくともモデル公開を追い、回答の変化を記録する変更履歴（change log）を持つ。8週間の施策の3週目でモデルが変わる、という質問への答え。</div></div></div><div class="judge">QuestPMの判断：測定の連続性は、モデル版と変更履歴の記録で守る。数字が動いたとき、自社の施策かモデル側の変化かを切り分けられる状態にしておく。</div></div>
+<div class="chrome-section">結 — 運用</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:84.85%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="売上は「既知のAI経由」で見る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 運用</div><h2>Q&A：自己申告はエンジン別に分ける</h2><div class="cards c3"><div class="card hl"><div class="ct">既知のAI経由売上</div><div class="cb">遅行指標の売上は総売上ではなく、既知のAI経由の売上を見る。</div></div><div class="card"><div class="ct">エンジン別に分離</div><div class="cb">「AI」と一括りにせず、ChatGPT、Geminiのように分けて聞く。営業のCRM記録も同じ分け方にする。</div></div><div class="card"><div class="ct">聞き方</div><div class="cb">「どこで私たちを知りましたか」という自己申告調査が土台になる。</div></div></div><div class="judge">QuestPMの判断：QuestPMの問い合わせでも、流入経路をエンジン別に聞く選択肢を置く。分けて聞かないと、どの池で勝っているか分からない。</div></div>
+<div class="chrome-section">結 — 運用</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:87.88%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="他のトークで使える数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="cards c3"><div class="card hl"><div class="ct">90%超</div><div class="cb">引用の平均90%超は自社以外のサイト由来（8社分析）。「自社サイトを直すだけでは届かない」</div></div><div class="card hl"><div class="ct">74% ／ 62%</div><div class="cb">推薦リストの1番目を74%が選び、選んだベンダーの62%はAIの最初の回答で推薦されていた</div></div><div class="card hl"><div class="ct">1% ／ 10倍</div><div class="cb">AI回答のリンクをクリックするのは1%。ラストクリックはAI検索を10倍過小評価</div></div><div class="card"><div class="ct">約30% → 50%超</div><div class="cb">大きな購買判断にAIを使う割合（G2、意思決定者1,000人超）。前年比75%超増</div></div><div class="card"><div class="ct">4倍 ／ −30%</div><div class="cb">fan-out平均1位は10位の4倍の引用。学習ボットをブロックすると引用は平均30%減</div></div><div class="card"><div class="ct">44% ／ 冒頭30%</div><div class="cb">引用の44%はページ冒頭30%から。結論と要約を先に置く</div></div></div><div class="judge">QuestPMの判断：引用時は調査名と条件を添える。G2、Pew Research、Graphite、Growth Memoの別を混ぜない。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:90.91%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">240人超／31,000人超／4年</td><td>登録者、Growth Memo読者、助言歴（Ramp・Glean・Airbnb・Meta・Reddit等）</td></tr>
+<tr><td class="num">約40%／数十億人／10億人超</td><td>ChatGPT登場約半年後の米国成人のAI利用率、AI Overviews・AI Mode利用者、ChatGPT利用者</td></tr>
+<tr><td class="num">1,000人超／約30%→50%超／75%超</td><td>G2調査の意思決定者数、大きな購買判断へのAI利用率、その前年比増</td></tr>
+<tr><td class="num">約15%／50%超／27%</td><td>参加者の追跡方法：手作業／ツール／自社開発</td></tr>
+<tr><td class="num">5〜10回／6エンジン</td><td>同じプロンプトの実行回数の目安、1回実行の危うさの例</td></tr>
+<tr><td class="num">約1/4／約1/8</td><td>クロール結果のうち引用される割合、ブランド言及の割合</td></tr>
+<tr><td class="num">4倍／−30%／44%・冒頭30%</td><td>fan-out平均1位対10位の引用比、学習ボットブロック時の引用減、引用の出所位置</td></tr>
+<tr><td class="num">8社／90%超／50%超</td><td>引用元分析の対象社数、他サイト由来の引用割合、第三者言及から始める参加者割合</td></tr>
+<tr><td class="num">1%／74%／62%／10倍・4倍</td><td>Pewのクリック率、推薦1番目の選択率、最初の回答で推薦されていた割合、Graphiteの過小評価倍率</td></tr>
+<tr><td class="num">ほぼ2倍／$60,000／12か月</td><td>提案例：競合のシェア・オブ・ボイス比、資源額の例、投影期間</td></tr>
+<tr><td class="num">3種類／8週間・3週目</td><td>ChatGPTのユーザーエージェント数、モデル変更のQ&A例</td></tr>
+<tr><td class="num">20枚超／4時間／$100</td><td>有料資料の提案デッキ枚数、翌年3月24日のワークショップ時間、12月22日までの割引額</td></tr></table><div class="judge">QuestPMの判断：数字は登壇者と各調査の提示として扱い、引用時は調査名・母数・条件を添える。枠組み自体も半年〜1年で変わりうると登壇者が断った。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:93.94%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide content" data-title="引用と留保">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 引用4つと、この枠組みの留保</h2><div class="cards c3"><div class="card hl"><div class="ct">“AI platforms are really the TikTok of 2018.”</div><div class="cb">完璧な測定を待たず投資する局面、という比喩。</div></div><div class="card hl"><div class="ct">“More content generally is rarely the answer.”</div><div class="cb">量産ではなく、取得・引用・信頼の診断から入る。</div></div><div class="card"><div class="ct">“Nobody has really figured this out.”</div><div class="cb">誰も完全には解けていない。枠組みは6か月・12か月で変わりうると冒頭で断った。</div></div><div class="card"><div class="ct">“Triangulation is the best way to make sense of AI visibility.”</div><div class="cb">単一指標ではなく、先行・品質・遅行の相関で読む。</div></div></div><div class="small">有料メンバーシップとワークショップの案内も含まれた（要約では全体の1割弱と概算）。提案デッキ20枚超やブランド権威のデッキは有料会員向けの案内として提示された。</div><div class="judge">QuestPMの判断：留保を添えて使うのが誠実さになる。「解けた」と言い切らず、測りながら直す型として提示する。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:96.97%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">引用の90%超は自社サイトの外から来る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">順位ではなく、推薦される確率と<br>紹介のされ方で測る。</div>
+<div class="rule"></div>
+<div class="support">引用の90%超は自社サイトの外から来る。クリック1%で裁かず、<br>先行・品質・遅行の三角測量で、競合との差と待つ代償を語る。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-15、Kevin Indig）Real Wisdom要約＋Transcript／数値は登壇者・各調査の発言として提示</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:12.12%"></div><div class="tick" style="left:39.39%"></div><div class="tick" style="left:69.70%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">AIは2018年のTikTok</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">購買判断の半分超がAI経由に</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">失敗は3か所。測定・修正・経営層への説明</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">参加者の追跡方法</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">プロンプトは順位ではない</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">紹介のされ方が判断を左右する</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">クロールの4分の1が引用、8分の1が言及</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">引用より推薦</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">三角測量が本体</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">先行指標：クロールとシェア</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">品質ガードレール</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">遅行指標：自己申告と商談</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">可視性が低いとき、まず何をするか</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">コンテンツ量産は答えではない</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">取得・引用・信頼の順に診断する</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">fan-out順位が取得を決める</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">学習ボットのブロックは引用30%減</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">エージェントが止まる3か所</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">引用の44%はページ冒頭30%から</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">引用の90%超は他サイトから</div></button><button class="item" data-i="21"><div class="no">22 ／ 転</div><div class="ti">ブランド認知はチートコード</div></button><button class="item" data-i="22"><div class="no">23 ／ 転</div><div class="ti">信頼の層は4種類</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">曖昧な要請が予算を失わせる</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">クリック1%の裏側</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">経営層の4つの問いに答える</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">提案の言い方：具体例</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">モデルが変わったら測り直す</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">売上は「既知のAI経由」で見る</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">他のトークで使える数字</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">引用と留保</div></button><button class="item" data-i="32"><div class="no">33 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

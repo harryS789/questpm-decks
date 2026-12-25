@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIは下書き、人間が決める — 5つのプロンプト — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style>
+</head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>AIは下書き、<br>人間が決める</h1>
+<div class="sub-en">5 Prompts Every People Leader Should Steal</div>
+<div class="speaker">Sheila Joy Vance（Rebel Leader Lab 創業者・CEO）<br>2026-12-10 Mavenセッション（09:00–09:45 PT、約45分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:4.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="5つのプロンプト全体像">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 主張</div><h2>🎤 盗むべきは5つ。ただし「自分の声」を入れてから使う</h2><div class="lead">1on1準備／フィードバック／難しい会話／チーム更新／公平な評価。共通するのは、AIに判断を渡さず、準備と下書きだけを速くすること。</div><div class="cards c3"><div class="card"><div class="ct">① 1on1準備</div><div class="cb">質問3つ・承認1つ・リスク1つ。出力は1画面まで。</div></div><div class="card"><div class="ct">② フィードバック</div><div class="cb">60秒で言える形に。状況→行動→影響。</div></div><div class="card hl"><div class="ct">③ 難しい会話</div><div class="cb">最初の2文＋反発3つ＋締めの質問1つ。</div></div><div class="card"><div class="ct">④ チーム更新</div><div class="cb">150語以内。変化→意味→依頼と期限。</div></div><div class="card hl"><div class="ct">⑤ 公平な評価</div><div class="cb">月別メモを仕分け、例のない意見と直近2か月への偏りを指摘させる。</div></div><div class="card"><div class="ct">前提の3問</div><div class="cb">判断が要るか／AIと知ったら傷つくか／事実を全部確認できるか。</div></div></div><div class="judge">QuestPMの判断：顧問先に渡せるのは「プロンプト集」ではなく、この境界線。5つとも、決めるのは人間という設計になっている。</div></div>
+<div class="chrome-section">起 — 主張</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:8.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="AIっぽさの正体">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問題</div><h2>AIっぽさは文法ではなく、「誰も書いていない」感じ</h2><div class="lead">登壇者の観察：AI文は正しくても個性がない。原因の一つは、設定（settings）でパーソナライズしていない人が大半だという実感。チャット内ではなく設定側を変える。</div><div class="cards c3"><div class="card hl"><div class="ct">兆候</div><div class="cb">誰が書いたか分からない／全員が書いたように読める。文法の誤りではない。</div></div><div class="card"><div class="ct">設定を変える</div><div class="cb">ChatGPT・Claude等の設定で自分の声・目指すリーダー像を入れる。</div></div><div class="card"><div class="ct">登壇者自身</div><div class="cb">約1年前にClaudeへ移行。情報を1か所に集めるため、ChatGPTはあまり使わない。</div></div></div><div class="judge">QuestPMの判断：日本企業のAI導入でも同じ。ツール配布の前に「自社の声・判断基準」を設定に入れる工程が要る。</div></div>
+<div class="chrome-section">起 — 問題</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:12.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="使う前の3問">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — ガードレール</div><h2>使う前の3問。1つでも引っかかれば、AIは準備まで</h2><div class="lead">年末評価・格付け・昇進・給与は判断そのもの。AIには「忘れてはいけないことのチェックリスト」まで。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">自分の判断が要るか</div><div class="rd">格付け・昇進・給与は人間が決める。AIは会話の準備とチェックリストまで。</div></div><div class="row"><div class="n">2</div><div class="rt">AIと知ったら傷つくか</div><div class="rd">承認・謝罪・悪い知らせ・解雇。登壇者はAI台本で解雇された経験を語った。画面を読み上げるだけでは伝わる。</div></div><div class="row"><div class="n">3</div><div class="rt">事実を全部確認できるか</div><div class="rd">是正措置や解雇につながる会話では、感情ではなく事実が揃っているか検証する。</div></div></div><div class="judge">QuestPMの判断：この3問は、そのまま顧問先のAI利用ポリシーの最小版になる。会社のAIポリシー遵守が前提。</div></div>
+<div class="chrome-section">起 — ガードレール</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="AI drafts, we decide">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — ガードレール</div><h2>🎤 “AI drafts everything, right? And we decide.”</h2><div class="lead">下書きはAI、決定は人間。難しい会話をAI台本で済ませると、相手は気づく。登壇者自身、AI台本と分かる解雇通告を受けた。</div><div class="cards c3"><div class="card"><div class="ct">下書き</div><div class="cb">準備・言い回し・チェックリストはAIに任せてよい。</div></div><div class="card hl"><div class="ct">決定</div><div class="cb">格付け・昇進・給与・解雇の判断は人間。</div></div><div class="card"><div class="ct">声</div><div class="cb">盗んだプロンプトに自分の声を入れる。AIが全部やったと思わせない。</div></div></div><div class="judge">QuestPMの判断：KPI経営と同じ構造。測る・下書きする機械と、決めて責任を持つ人間を分ける。</div></div>
+<div class="chrome-section">起 — ガードレール</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="① 1on1は頻度を一緒に決める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ① 1on1準備</div><h2>1on1は毎週でなくてよい。頻度を部下と一緒に決め、見直す</h2><div class="lead">毎週・隔週・月1回。何度会うべきかを二人で決め、その運用自体を定期的に棚卸しする。</div><div class="cards c3"><div class="card"><div class="ct">頻度</div><div class="cb">毎週／隔週／月1回。話すことがない週に無理に開かない。</div></div><div class="card hl"><div class="ct">合意</div><div class="cb">「どれくらい会いたいか・会う必要があるか」を一緒に決める。</div></div><div class="card"><div class="ct">見直し</div><div class="cb">決めた頻度が合っているか、二人で監査する。</div></div></div><div class="judge">QuestPMの判断：会議体の設計は頻度の固定からではなく、目的と合意から。1on1もKPIと同じで、運用を見直す仕組みが本体。</div></div>
+<div class="chrome-section">承 — ① 1on1</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:24.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="① 1on1準備のレシピ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ① 1on1準備</div><h2>🎤 質問3つ・承認1つ・リスク1つ、1画面まで</h2><div class="lead">入力：直近2〜3回の1on1メモ＋相手の今の仕事（戦略策定、出張、カンファレンス等）。出力の型と量を先に縛る。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">質問 3つ</div><div class="rd">次回聞くべき質問を3つに絞る。</div></div><div class="row"><div class="n">2</div><div class="rt">承認 1つ</div><div class="rd">具体的に認めることを1つ。</div></div><div class="row"><div class="n">3</div><div class="rt">リスク 1つ</div><div class="rd">確認すべきリスクを1つ。</div></div><div class="row"><div class="n">4</div><div class="rt">1画面まで</div><div class="rd">AIは長くなる。「1画面」「1段落」と明示する。会話の準備であって原稿ではない。</div></div></div><div class="judge">QuestPMの判断：出力の型（3・1・1）と上限（1画面）を先に決めるのが効く。顧問の議事メモ・面談準備にもそのまま使える型。</div></div>
+<div class="chrome-section">承 — ① 1on1</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:28.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="直近4〜6週間の罠">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ① 1on1準備</div><h2>人の記憶は直近4〜6週間。だからメモは2〜3回分入れる</h2><div class="lead">直近の出来事だけが1on1にも年末評価にも入り込む。登壇者の例：Labor Dayのバーベキューで誰が何を持ってきたか、誰も覚えていない。</div><div class="cards c3"><div class="card hl"><div class="ct">4〜6週間</div><div class="cb">脳が引っ張るのは直近のスナップショット。</div></div><div class="card"><div class="ct">2〜3回分</div><div class="cb">過去メモを入れて、偏りを薄める。蓄積すれば毎回貼らなくて済む。</div></div><div class="card"><div class="ct">年末まで波及</div><div class="cb">同じ偏りが評価・査定に入る。1on1の準備が評価の公平さにつながる。</div></div></div><div class="judge">QuestPMの判断：recency biasは評価だけでなく、週次の経営会議でも起きる。直近の数字だけで判断していないか、過去分を並べて見る。</div></div>
+<div class="chrome-section">承 — ① 1on1</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:32.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="② 60秒フィードバック">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ② フィードバック</div><h2>🎤 フィードバックは60秒。3ページは長さしか記憶に残らない</h2><div class="lead">20分の会話に膨らむ前に、60秒で言える形へ圧縮させる。良い知らせにも悪い知らせにも同じ型を使う。</div><div class="cards c3"><div class="card hl"><div class="ct">60秒以内</div><div class="cb">言える長さに圧縮する。3ページ分は誰も覚えない。</div></div><div class="card"><div class="ct">両方向</div><div class="cb">指摘だけでなく承認にも使う。フィードバック＝悪い知らせ、という連想を断つ。むしろ肯定的な場面で多く。</div></div><div class="card"><div class="ct">受け手の側</div><div class="cb">フィードバックは受け取り、自分で取捨を決めるもの、という前提。</div></div></div><div class="judge">QuestPMの判断：長さの上限は品質管理。顧問の提言も、まず60秒で言える核があるかを試す価値がある。</div></div>
+<div class="chrome-section">承 — ② フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:36.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="状況→行動→影響">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ② フィードバック</div><h2>型は3つ：状況／具体的な行動／影響。会社言葉は禁止</h2><div class="lead">「直接だが優しく」「corporate speakなし」と指示する。評価制度のコアコンピテンシー用語を持ち込まない。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">状況</div><div class="rd">いつ・どこで起きたか。</div></div><div class="row"><div class="n">2</div><div class="rt">具体的な行動</div><div class="rd">何をしたか。曖昧な性格評価ではなく、観察できる行動。</div></div><div class="row"><div class="n">3</div><div class="rt">影響</div><div class="rd">自分・チーム・事業・利用者への影響。</div></div><div class="row"><div class="n">4</div><div class="rt">トーン指定</div><div class="rd">直接だが優しく。会社言葉・専門用語なし。</div></div></div><div class="judge">QuestPMの判断：「性格」ではなく「行動＋影響」で語る。これは評価の公平さ（⑤）にも直結する、組織の言語設計。</div></div>
+<div class="chrome-section">承 — ② フィードバック</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="③ 難しい会話の範囲">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ③ 難しい会話</div><h2>法務の台本がない難しい会話こそ、準備が要る</h2><div class="lead">一時帰休・レイオフは法務等の指針が付く。指針のないもの——昇進できなかった、希望のチーム／プロジェクトに入れない、外れる——が対象。</div><div class="cards c3"><div class="card"><div class="ct">指針あり</div><div class="cb">一時帰休・レイオフ等。法務の必須文言と書面を添える。</div></div><div class="card hl"><div class="ct">指針なし</div><div class="cb">昇進見送り、チーム／プロジェクトからの離脱。例：マーケティング担当をGTMチームから外す。</div></div><div class="card"><div class="ct">反応は読めない</div><div class="cb">驚き・怒り・悲しみ・涙・沈黙。感情の出方は人それぞれ。</div></div></div><div class="judge">QuestPMの判断：制度が用意した台本の外側に、リーダーの実力が試される場面がある。そこを準備で支える。</div></div>
+<div class="chrome-section">承 — ③ 難しい会話</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:44.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="③ 最初の2文と反発3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ③ 難しい会話</div><h2>🎤 最初の2文＋反発3つ＋締めの質問1つ。反応を変えて2回回す</h2><div class="lead">予想反応（怒り／涙）を変えて同じプロンプトを2回実行し、それぞれ反発3つと落ち着いた応答を得る。沈黙の相手には、見解を招く締めの質問1つ。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">最初の2文</div><div class="rd">切り出しを2文だけ書かせる。台本全部は書かせない。</div></div><div class="row"><div class="n">2</div><div class="rt">反発 3つ×2回</div><div class="rd">怒り版と涙版で2回回し、各3つの反発と冷静な応答を用意。</div></div><div class="row"><div class="n">3</div><div class="rt">締めの質問 1つ</div><div class="rd">相手の見解を招く質問。沈黙でも会話を続けられるように。</div></div><div class="row"><div class="n">4</div><div class="rt">言葉の先</div><div class="rd">AIは言葉を出せるが、冷静に言う練習は人間側。相手が泣くと自分も泣く、という登壇者の自覚も含め。</div></div></div><div class="judge">QuestPMの判断：シナリオを2分岐で用意する型は、交渉・取締役会・顧客への悪い知らせにも転用できる。</div></div>
+<div class="chrome-section">承 — ③ 難しい会話</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:48.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="④ 150語のチーム更新">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ④ チーム更新</div><h2>🎤 チーム更新は150語以内。500語のメールは失礼</h2><div class="lead">登壇者は大企業で15年。長文メールを受け取る側の問い——「自分に関係あるか」「何かすべきか」「このメールは要ったか」。150語は思ったより短く、自分のメールを数えると大抵超えている。</div><div class="cards c3"><div class="card hl"><div class="ct">150語以内</div><div class="cb">箇条書きを渡し、150語以内の更新文に変換させる。</div></div><div class="card"><div class="ct">500語との差</div><div class="cb">長いほど不明確。関係ない読者の時間を奪う。チャットでも「長いメールは失礼」と同意が集まった。</div></div><div class="card"><div class="ct">入口として最適</div><div class="cb">参加者は④を選んだ。手直しが少なく、試しやすい。</div></div></div><div class="judge">QuestPMの判断：短さは相手の時間への敬意。経営層向け報告も、まず150語版を作れるかが論点の明確さのテストになる。</div></div>
+<div class="chrome-section">承 — ④ チーム更新</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:52.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="変化→意味→依頼">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ④ チーム更新</div><h2>型は3つ：何が変わるか／チームへの意味／期限つきの依頼</h2><div class="lead">自分の関心に寄りがちな視点を、AIに広げさせる。箇条書きを貼るだけ。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">変化</div><div class="rd">何が変わるかを冒頭に。</div></div><div class="row"><div class="n">2</div><div class="rt">意味</div><div class="rd">チーム／受け手にとって何を意味するか。</div></div><div class="row"><div class="n">3</div><div class="rt">依頼＋期限</div><div class="rd">何をしてほしいか、いつまでか。</div></div><div class="row"><div class="n">4</div><div class="rt">効果の主張</div><div class="rd">明確で簡潔な発信には、明確で簡潔な返信が返る、と登壇者。</div></div></div><div class="judge">QuestPMの判断：「変化・意味・依頼」は顧問の週次報告の型としても強い。期限のない依頼は依頼ではない。</div></div>
+<div class="chrome-section">承 — ④ チーム更新</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:56.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="⑤ 月別メモが公平さを作る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑤ 公平な評価</div><h2>🎤 評価メモは月別に。9月以降だけが評価になるのを防ぐ</h2><div class="lead">月別に整理すると、各時期が同じ重みで扱われる。整理しないと直近（9月〜現在）が大半を占め、Q1・Q2（1〜3月等）の成果が消える。</div><div class="cards c3"><div class="card hl"><div class="ct">月別整理</div><div class="cb">自分にも相手にもAIにも分かりやすい。時期ごとの重みが均等になる。</div></div><div class="card"><div class="ct">直近2か月</div><div class="cb">最後の8週間に重みを置きすぎていないか、AIに判定させる。</div></div><div class="card"><div class="ct">驚きゼロ</div><div class="cb">評価にサプライズはあってはならない、が前提。</div></div></div><div class="judge">QuestPMの判断：KPIも同じ。直近の月だけ見て年を語らない。月別に並べるだけで、判断の偏りは減る。</div></div>
+<div class="chrome-section">転 — ⑤ 公平な評価</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="⑤ 評価プロンプトのレシピ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ⑤ 公平な評価</div><h2>仕分け3分類＋例のない意見へのフラグ＋直近偏重チェック</h2><div class="lead">散らかったメモを月別に貼り、3つの仕事をさせる。自分の評価を書くのは別クラス、と登壇者は切り分けた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">成果つきの勝ち</div><div class="rd">結果のある成果に仕分ける。</div></div><div class="row"><div class="n">2</div><div class="rt">成長領域</div><div class="rd">伸ばすべき領域と、その根拠。</div></div><div class="row"><div class="n">3</div><div class="rt">引用できる例</div><div class="rd">評価文にそのまま引ける具体例。</div></div><div class="row"><div class="n">4</div><div class="rt">意見フラグ</div><div class="rd">例のない意見にフラグ。意見自体は悪くないが、どこで・どう起きたか言えない評価は是正につながらない。</div></div><div class="row"><div class="n">5</div><div class="rt">直近チェック</div><div class="rd">直近2か月（8週間）に重みを置きすぎていないか判定。</div></div></div><div class="judge">QuestPMの判断：「例のない意見にフラグ」は、経営会議の発言にも使える監査。根拠のない評価語を機械に炙り出させる。</div></div>
+<div class="chrome-section">転 — ⑤ 公平な評価</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:64.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="実演：2・1・2・1の分類">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>実演結果：測定可能な成果2件・懸念1件・主観的観察2件・志向1件</h2><div class="lead">架空の月別メモをChatGPTに入れた実演。情報が足りなければ「評価会話には不十分」と返ることもある、と登壇者——HRに差し戻される前に自分で気づける。</div><div class="cards c3"><div class="card hl"><div class="ct">2件</div><div class="cb">測定可能な成果（1月と5月）。</div></div><div class="card"><div class="ct">1件</div><div class="cb">記録された懸念。</div></div><div class="card"><div class="ct">2件＋1件</div><div class="cb">主観的観察2件、キャリア志向1件。</div></div><div class="card"><div class="ct">不足判定</div><div class="cb">測定可能なものが少なければ、材料不足と警告される。</div></div></div><div class="judge">QuestPMの判断：材料の充足度を先に判定させる順序が良い。評価文を書かせる前に、証拠の棚卸し。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:68.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="実演：測定可能な成果の中身">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>🎤 2週間前倒し／新人3名を育成／30日チェック合格率100%</h2><div class="lead">実演メモ内の具体例。成果は組織のコアコンピテンシー（例：ownership≒self-leadership）に対応づけられる、と登壇者。成長領域は根拠と推奨アクションつきの表で返った。</div><div class="cards c3"><div class="card hl"><div class="ct">2週間前倒し</div><div class="cb">予定より2週間早く完了した成果。</div></div><div class="card"><div class="ct">新人3名</div><div class="cb">3名の新入社員をトレーニング。</div></div><div class="card"><div class="ct">100%</div><div class="cb">30日チェックの合格率100%。</div></div></div><div class="judge">QuestPMの判断：数字のある成果は、そのまま評価文にも昇進資料にも使える。日頃から数字で残す習慣が、年末の公平さになる。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:72.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="バイアス・フラグの実例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実演</div><h2>🎤 最重要はバイアス・フラグ：「great team player」は根拠なき意見</h2><div class="lead">主観的言語と潜在的バイアスの指摘が実演の核。性格への言及と、行動への言及を分ける。</div><div class="cards c3"><div class="card hl"><div class="ct">“great team player”</div><div class="cb">裏付けのない意見。もう使うべきでない、と登壇者。</div></div><div class="card"><div class="ct">“push back hard…difficult”</div><div class="cb">計画に強く反対し「扱いにくい」と映った——その瞬間の自分の受け取りかもしれない。</div></div><div class="card"><div class="ct">recency判定</div><div class="cb">直近2か月に寄りすぎ、年初の成果が薄い、と指摘された。曖昧さ・性格寄り・直近偏重の3点が捕まった。</div></div></div><div class="judge">QuestPMの判断：褒め言葉も根拠がなければ評価にならない。良い評価語ほど、具体例とセットで残す。</div></div>
+<div class="chrome-section">転 — 実演</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:76.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="6件・10件・20件・40件">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 規模と宣伝</div><h2>評価を6件抱える参加者、製造・物流では40件の人も</h2><div class="lead">参加者Kimberlyは年末までに6件。登壇者は6・10・20件、製造・物流の知人では40件という規模感を示し、自社（Rebel Leader Lab）が1月に評価支援を出すと予告した。</div><div class="cards c3"><div class="card"><div class="ct">6件</div><div class="cb">参加者の年末までの評価件数。まだ着手していない、との声。</div></div><div class="card hl"><div class="ct">10・20・40件</div><div class="cb">件数が増えるほど、月別整理と仕分けの価値が上がる。</div></div><div class="card"><div class="ct">自社宣伝</div><div class="cb">プロンプトパック（recency check／fairness check／曖昧表現の書き換え）配布、翌週クラス、1月の新製品予告が随所に入る。</div></div></div><div class="judge">QuestPMの判断：件数の多さは本物の痛み。ただし効果の裏付けデータは示されていない。痛みの提示と効果の証明を分けて読む。</div></div>
+<div class="chrome-section">転 — 規模と宣伝</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と型</h2><div class="lead">外部の定量データはほぼないセッション。使えるのは、型に埋め込まれた数字のほう。</div><div class="cards c3"><div class="card hl"><div class="ct">3問</div><div class="cb">判断が要るか／傷つくか／事実確認できるか。AI利用の境界線。</div></div><div class="card"><div class="ct">3・1・1／1画面</div><div class="cb">1on1準備の出力設計。</div></div><div class="card hl"><div class="ct">60秒／150語</div><div class="cb">フィードバックとチーム更新の長さの上限。</div></div><div class="card"><div class="ct">2文・3反発・1質問</div><div class="cb">難しい会話。反応を変えて2回回す。</div></div><div class="card hl"><div class="ct">直近2か月・8週間</div><div class="cb">recency biasの判定対象。記憶は4〜6週間。</div></div><div class="card"><div class="ct">2・1・2・1</div><div class="cb">実演の分類。成果2・懸念1・主観2・志向1。</div></div></div><div class="judge">QuestPMの判断：数字は実測ではなく設計値。引用時は「型の数字」として使うと正確。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:84.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（前半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（前半：型と上限）</h2><div class="lead">要約＋Transcriptから拾える数字を網羅。外部データではなく、プロンプト設計値と登壇者の経験値が中心。</div><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">5つ／3問</td><td>盗むべきプロンプト／使う前のガードレール</td></tr><tr><td class="num">約45分</td><td>2026-12-10 09:00–09:45 PT</td></tr><tr><td class="num">2〜3回分／4〜6週間</td><td>1on1メモの範囲／記憶が引っ張る直近期間</td></tr><tr><td class="num">質問3・承認1・リスク1／1画面</td><td>①1on1準備の出力</td></tr><tr><td class="num">60秒／3ページ／20分</td><td>②フィードバックの上限と、避けたい長さ</td></tr><tr><td class="num">最初の2文・反発3つ・質問1つ／2回</td><td>③難しい会話。反応を変えて2回実行</td></tr><tr><td class="num">150語／500語</td><td>④チーム更新の上限／長すぎるメールの例</td></tr><tr><td class="num">15年</td><td>登壇者の大企業経験</td></tr></table><div class="judge">QuestPMの判断：設計値の数字は、そのまま自社の型に移植できる。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:88.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト（後半）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（後半：評価と実演）</h2><div class="lead">実演は架空メモ。数字はデモ内のものとして扱う。</div><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">直近2か月＝8週間</td><td>⑤recency biasの判定対象。9月以降への偏重、Q1・Q2の消失</td></tr><tr><td class="num">3分類＋フラグ</td><td>成果／成長領域／引用できる例＋例のない意見へのフラグ</td></tr><tr><td class="num">2・1・2・1</td><td>実演分類：測定可能な成果2・懸念1・主観的観察2・キャリア志向1（1月と5月の成果）</td></tr><tr><td class="num">2週間前倒し／新人3名／30日・100%</td><td>実演メモ内の測定可能な成果</td></tr><tr><td class="num">6件／10・20・40件</td><td>参加者の評価件数／登壇者が示した規模感（製造・物流で40件）</td></tr><tr><td class="num">約1年前</td><td>登壇者がClaudeへ移行した時期</td></tr><tr><td class="num">約2日後／翌週／1月</td><td>録画配信／次回クラス「Don't Be the Bad Boss This Review Season」／自社新製品予告</td></tr></table><div class="judge">QuestPMの判断：効果を裏付ける外部データは提示されていない。型の良さと効果の証明は別、と分けて引用する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="引用と注意点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用2つと、このセッションの読み方</h2><div class="lead">自社宣伝が随所に入る構成。プロンプトパックは当日のrecapメールで配布と案内された。</div><div class="cards c3"><div class="card hl"><div class="ct">“AI drafts everything, right? And we decide.”</div><div class="cb">下書きはAI、決定は人間。セッション全体の核。</div></div><div class="card hl"><div class="ct">“Steal the prompt… but put your voice in.”</div><div class="cb">盗んでよいが、自分の声を入れる。AIが全部やったと思わせない。</div></div><div class="card"><div class="ct">読み方</div><div class="cb">型（3問・上限・仕分け）は移植可能。効果の裏付けデータはないため、成果の主張としては引用しない。</div></div></div><div class="judge">QuestPMの判断：無料クラスの構造として、価値提供と次回・製品への導線が一体。顧問の発信設計としても観察に値する。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIは下書き、人間が決める</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">下書きはAIに、<br>決定と声は人間に。</div>
+<div class="rule"></div>
+<div class="support">“AI drafts everything, right? And we decide.”<br>3問で境界を引き、60秒・150語・1画面で長さを縛り、例のない意見と直近2か月への偏りを機械に指摘させる。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Sheila Joy Vance／Rebel Leader Lab）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:56.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">5つのプロンプト全体像</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">AIっぽさの正体</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">使う前の3問</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">AI drafts, we decide</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">① 1on1は頻度を一緒に決める</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">① 1on1準備のレシピ</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">直近4〜6週間の罠</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">② 60秒フィードバック</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">状況→行動→影響</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">③ 難しい会話の範囲</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">③ 最初の2文と反発3つ</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">④ 150語のチーム更新</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">変化→意味→依頼</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">⑤ 月別メモが公平さを作る</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">⑤ 評価プロンプトのレシピ</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">実演：2・1・2・1の分類</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">実演：測定可能な成果の中身</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">バイアス・フラグの実例</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">6件・10件・20件・40件</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">全数字リスト（前半）</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字リスト（後半）</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">引用と注意点</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

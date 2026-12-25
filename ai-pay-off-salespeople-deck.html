@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIはトップ営業だけを強くする — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>AIはトップ営業だけを<br>強くする</h1>
+<div class="sub-en">Make AI Pay Off for Your Salespeople</div>
+<div class="speaker">David McCann（BCX Design、応用行動科学）<br>2026-12-09 Mavenセッション（約53分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="結論：中間層が動かないと目標に届かない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 結論</div><h2>🎤 AIの恩恵はトップに偏る。チーム目標は中間層で決まる</h2><div class="lead">営業リーダーの期待は「AIで全員が伸びる」。講師の調査・プロジェクトで見えたのは逆で、もともとのトップ層＝早期採用者がさらに速く・多く受注し、より大きく複雑な案件と手数料を集めていく構図だった。</div><div class="cards c3"><div class="card hl"><div class="ct">偏りの正体</div><div class="cb">トップは新しい売り方を発明していない。面談前リサーチ、通話記録の振り返り、資料送付、契約のパーソナライズという基本動作をAIで速く・丁寧にやっている。</div></div><div class="card"><div class="ct">なぜ経営課題か</div><div class="cb">10人の営業それぞれに目標がある。少数派のトップだけではチーム目標に届かず、中間層が引き上げないと数字は未達になる。</div></div><div class="card"><div class="ct">処方の方向</div><div class="cb">ライセンス配布でも一斉研修でもない。3つの信頼、個人別ファネル診断、タイプ別処方、そして学習時間の確保。</div></div></div><div class="judge">QuestPMの判断：AI導入支援で経営層に最初に警告すべきは「平均が上がる」ではなく「格差が広がる」。KPIは全体平均でなく中間層の変化で見る。</div></div>
+<div class="chrome-section">起 — 結論</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:6.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="講師とBCX Design">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 講師</div><h2>買ったか作ったかは問わない。人が使える形にするのが仕事</h2><div class="lead">David McCannは応用行動科学の会社BCX Designを共同創業者Rupaliと運営。世界中の金融機関で約20年、消費財、TorontoからBangkokまでのテックスタートアップ、政府、UN機関のAI導入・技術戦略助言。</div><div class="cards c3"><div class="card hl"><div class="ct">事業モデル</div><div class="cb">ツール購入・自社開発・バイブコーディングの別を問わず、人がどこで詰まるかを見つけ、正しい使い方を「楽なやり方」にして定着させる。</div></div><div class="card"><div class="ct">なぜ営業か</div><div class="cb">売上を増やす機会が今いちばん大きい領域として営業チームに集中している。</div></div><div class="card"><div class="ct">🎤 敵の定義</div><div class="cb">“The enemy isn't your team. It's the clock.”（敵はチームではなく時計）——この一文がセッション全体の軸。</div></div></div><div class="judge">QuestPMの判断：ツール選定の前に「詰まりの場所」を特定する。BCXの立ち位置は、QuestPMがGTM助言で取るべき診断者ポジションそのもの。</div></div>
+<div class="chrome-section">起 — 講師</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:9.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="10人のチームで起きること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 格差</div><h2>トップが案件も手数料も集め、テーブルが傾く</h2><div class="lead">架空の10人チームでの説明。トップは受注が多く速いため、上司はより高額で複雑な案件を任せる。結果として手数料シェアも担当アカウントも、AI以前よりトップに寄る。</div><div class="funnel"><div class="fstep"><div class="num">10人</div><div class="lab">架空の営業チーム</div><div class="sub">全員に個別目標</div></div><div class="farrow"><div class="a">→</div><div class="t">少数派が加速</div></div><div class="fstep"><div class="num">トップ</div><div class="lab">受注増・速度増</div><div class="sub">早期採用者でもある</div></div><div class="farrow"><div class="a">→</div><div class="t">案件配分が寄る</div></div><div class="fstep last"><div class="num">中間層</div><div class="lab">置いていかれる</div><div class="sub">目標未達の主因</div></div></div><div class="judge">QuestPMの判断：格差はAIの性能差ではなく、案件配分というマネジメントの増幅器で広がる。配分ルールも導入設計の一部。</div></div>
+<div class="chrome-section">起 — 格差</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:12.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="トップ営業のAIの使い方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 格差</div><h2>やっているのは基本動作の高速化・徹底</h2><div class="lead">トップ層の行動は地味で再現可能。だからこそ中間層に移せる。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">面談前リサーチ</div><div class="rd">初回面談の前にAIで顧客・業界・買い手を調べ、準備の質を上げる</div></div><div class="row"><div class="n">2</div><div class="rt">通話記録→コーチング</div><div class="rd">顧客の同意を得て録音し、文字起こしをAIと振り返って見逃した機会を探す。傾聴と機会発見が良くなる</div></div><div class="row"><div class="n">3</div><div class="rt">面談後の即応</div><div class="rd">約束した資料を速く送り、契約書を速く・丁寧にパーソナライズする</div></div></div><div class="judge">QuestPMの判断：「AI活用事例」として派手な自動化より、この3動作を中間層の週次ルーティンに落とす方が売上に直結する。</div></div>
+<div class="chrome-section">起 — 格差</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:15.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="会場ポールと認知オフロード">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 現場の声</div><h2>「使っている」と「うまく使っている」は違う</h2><div class="lead">講師の定義：ライセンス保有ではなく、重要な営業タスクで毎週使っているか。会場の半数が「チームの半数超がうまく使っている」、1名は「誰も使えていない」と回答。</div><div class="cards c3"><div class="card"><div class="ct">参加者の実例</div><div class="cb">40代以上3名＋Gen Z 3名のチーム。英語・タイ語の顧客対応で全員がメール等にAIを使用。本人は「自分がいちばん弱い」と自覚。</div></div><div class="card"><div class="ct">過剰使用の指摘</div><div class="cb">年長者は「使い過ぎ」と言い、本人はメールや対立の収め方に役立つと実感。</div></div><div class="card hl"><div class="ct">認知オフロード</div><div class="cb">考えるのが面倒なタスクを丸ごとAIに渡す現象。常に良いことではない、と講師が釘を刺した。</div></div></div><div class="judge">QuestPMの判断：利用率KPIは「毎週・重要タスクで」という定義まで含めて設計する。丸投げ利用は利用率を上げても判断力を下げる。</div></div>
+<div class="chrome-section">起 — 現場の声</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:18.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="3つの信頼フレーム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの信頼</div><h2>🎤 “Trust is the bottleneck.” 導入の成否は3つの信頼</h2><div class="lead">AIに限らずCRM導入や売り方の変更でも同じ。人は新しいやり方の前に3つの問いを自問する。</div><div class="cards c3"><div class="card"><div class="ct">① 自分を信じられるか</div><div class="cb">「うまく使いこなせるか」。スキルギャップの問題で、研修で解ける。</div></div><div class="card"><div class="ct">② ツールを信じられるか</div><div class="cb">「ちゃんと動くか、安全か」。仕組みと作り方の説明＝コミュニケーションで解ける。</div></div><div class="card hl"><div class="ct">③ 上司・職場を信じられるか</div><div class="cb">学習期に成績が下がっても罰されないか。これはマネージャーの手にある鍵。</div></div></div><div class="judge">QuestPMの判断：3つ目が最も見落とされる。学習期の成績低下を評価で罰する組織では、研修を増やしても定着しない。</div></div>
+<div class="chrome-section">承 — 3つの信頼</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:21.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="信頼ごとに直し方が違う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの信頼</div><h2>スキル不足に説明を、信頼不足に研修をしても効かない</h2><table><tr><th>信頼</th><th>本人の問い</th><th>効く手</th><th>効かない手</th></tr><tr><td><b>自分</b></td><td>使いこなせるか</td><td>研修・練習・コーチング</td><td>ツールの安全性説明</td></tr><tr><td><b>ツール</b></td><td>動くか、安全か</td><td>仕組み・構築方法の説明</td><td>操作研修の追加</td></tr><tr><td><b>上司・職場</b></td><td>学習期に罰されないか</td><td>評価の猶予・支援の明示</td><td>利用率のノルマ化</td></tr></table><div class="judge">QuestPMの判断：顧問先では「AI研修をやったのに使われない」の前に、3つのうちどれが欠けているかを診断する。処方の取り違えが最大の無駄。</div></div>
+<div class="chrome-section">承 — 3つの信頼</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="営業の6つの仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 営業の6つの仕事</div><h2>CRMのステージ名を外すと、営業の仕事は6つ</h2><div class="lead">B2Bソフト、B2Gサービス、B2Cでも共通。AIは各段階に入る。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① 買い手探し</div><div class="rd">時間を使う価値のある買い手＝見込み客を見つける</div></div><div class="row"><div class="n">2</div><div class="rt">② 準備して臨む</div><div class="rd">業界・会社・買い手本人の世界を知って面談に入る</div></div><div class="row"><div class="n">3</div><div class="rt">③ ニーズ把握</div><div class="rd">相手が本当に必要としているものを理解する</div></div><div class="row"><div class="n">4</div><div class="rt">④ 機会全体の把握</div><div class="rd">最初のニーズの先にある全体像を見つける</div></div><div class="row"><div class="n">5</div><div class="rt">⑤ 案件を前に進める</div><div class="rd">CRMで追跡されていないことが多い、停滞を防ぐ仕事</div></div><div class="row"><div class="n">6</div><div class="rt">⑥ 勝ち取る</div><div class="rd">意思決定を勝ち取る</div></div></div><div class="judge">QuestPMの判断：⑤「前に進める」はCRMに項目がない会社が多い。測っていない仕事は、AI支援の対象にもならない。</div></div>
+<div class="chrome-section">承 — 営業の6つの仕事</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:28.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="ファネル診断：38%が30日以上停滞">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ファネル診断</div><h2>🎤 提案後の案件の38%が、30日以上止まっていた</h2><div class="lead">匿名化されたB2Bソフト企業の事例。2回目の面談と提案提出の後、案件が30日超そのまま滞留。業界平均と比べても、チーム全体の分析では打ち手が決まらない。</div><div class="bars"><div class="bar-row"><div class="bar-lab">提案後に30日超停滞</div><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="bar-val">38%</div></div></div><div class="cards c2"><div class="card"><div class="ct">チーム平均の限界</div><div class="cb">「停滞率が高い」までしか分からず、誰の・どの段階の問題かが見えない。</div></div><div class="card hl"><div class="ct">次の一手</div><div class="cb">個人別にファネルを分解し、チームと比較して詰まりの場所を特定する。</div></div></div><div class="judge">QuestPMの判断：38%は講師のクライアント事例の数字。引用時は条件を添える。型として使えるのは「全体→個人」の掘り下げ順序。</div></div>
+<div class="chrome-section">承 — ファネル診断</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:31.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="同じ停滞率でも、理由は正反対">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ファネル診断</div><h2>PriyaとTom：停滞率は同じでも処方は違う</h2><div class="lead">2人ともチームで最も停滞率が高かったが、詰まっている場所が違った。</div><div class="cards c2"><div class="card hl"><div class="ct">Priya：準備不足</div><div class="cb">初回面談後のメールに返信が来ない。面談前の顧客リサーチが弱く、準備不足で臨み、顧客が興味を持たなかった。処方は②準備へのAI支援。</div></div><div class="card hl"><div class="ct">Tom：ディスカバリー不足</div><div class="cb">初回面談は良好で資料も送るが、2回目面談に進めない率はチーム最低。通話を聞く／同席して③ニーズ把握の何が欠けるかを見る必要がある。</div></div></div><div class="judge">QuestPMの判断：同じKPI悪化に同じ研修を当てるのは誤診。ファネルを個人別に診て、詰まりごとに処方を変えるのがGTM助言の型になる。</div></div>
+<div class="chrome-section">承 — ファネル診断</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:34.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="Arjunと4人目：詰まりは全段階に散らばる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ファネル診断</div><h2>勝率最低の人と、入口が細い人</h2><div class="lead">個人別ファネルで見ると、問題の場所は人ごとに全段階へ散らばる。</div><div class="cards c3"><div class="card"><div class="ct">Arjun</div><div class="cb">全段階を人よりうまく進めるのに、勝率はチーム最低。詰まりは⑥勝ち取る段階。</div></div><div class="card"><div class="ct">4人目の担当者</div><div class="cb">ファネル上部に問題。見込み客が足りず、平均案件額もチーム最小。詰まりは①買い手探し。</div></div><div class="card hl"><div class="ct">診断の原則</div><div class="cb">利用状況・定着・スキルは個人別に、チームとの比較で見る。結果（outcome）が問題の在り処を示す。</div></div></div><div class="judge">QuestPMの判断：「営業全員にAI研修」は、入口が細い人にも勝率が低い人にも同じ薬を出すこと。診断→処方の順序を守る。</div></div>
+<div class="chrome-section">承 — ファネル診断</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:37.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="トップは段階ごとにAIを使い分けている">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — トップの実践</div><h2>①買い手探しは、ほぼ自動化できる</h2><div class="lead">講師は今年だけでAI搭載メール自動化サービス2社を助言。ICP・買い手ペルソナを渡せば見込み客発掘はほぼAIに外注でき、営業は面談に集中できる。マーケが既に担っている会社もある。</div><div class="cards c3"><div class="card hl"><div class="ct">① 買い手探し</div><div class="cb">自動化。対象・ICP・ペルソナを渡し、リードを供給させる。</div></div><div class="card"><div class="ct">②③④ 準備・把握・機会</div><div class="cb">AIリサーチ、通話記録、AIコーチングで会話の質を上げる。</div></div><div class="card"><div class="ct">⑤⑥ 推進・受注</div><div class="cb">事務作業の肩代わり、コミュニケーションのパーソナライズと加速。</div></div></div><div class="judge">QuestPMの判断：自動化してよいのは①。②〜④は人の判断を強める使い方で、ここを丸投げすると認知オフロードに陥る。</div></div>
+<div class="chrome-section">転 — トップの実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="Salesforce統計：トップはプロスペクティング利用が約2倍">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — トップの実践</div><h2>🎤 トップ営業はAIをプロスペクティングに使う確率が約2倍</h2><div class="lead">Salesforceの統計として紹介（講師自身がバイアスの可能性に言及）。対象は①〜③の段階。面談前に深く準備できることが差になる。</div><div class="cards c2"><div class="card hl"><div class="ct">買い手側もAIで武装</div><div class="cb">買い手は面談前にAIで何社でも比較し、これまでになく準備して、より良い質問を持って来る。</div></div><div class="card"><div class="ct">営業側の条件</div><div class="cb">その質問に答えるには、営業もAIで準備していなければならない。事前リサーチ支援は優先度が高い。</div></div></div><div class="judge">QuestPMの判断：2倍は出典のバイアス込みで扱う。使える主張は「買い手の準備水準が上がった以上、営業の準備支援は防御として必須」。</div></div>
+<div class="chrome-section">転 — トップの実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:43.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="営業の3タイプ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 3タイプ</div><h2>成績ではなく、向き合い方で3つに分ける</h2><div class="lead">製品採用サイクルに似た分類。パフォーマンスの分類ではない。</div><div class="cards c3"><div class="card"><div class="ct">Hard-problem seekers</div><div class="cb">新技術を分解して組み立て直し、仕事に使う先行者。ただし学びを共有しない。「まだ共有できる状態じゃない」と抱え込む。</div></div><div class="card hl"><div class="ct">The middle（中間層）</div><div class="cb">自分に関係するときに動く。学習時間と、同僚の実例＝社会的証明がないと動けない。会場でも「最大勢力」との回答が最多。</div></div><div class="card"><div class="ct">Effort-avoiders（回避型）</div><div class="cb">使わない、または使っても隠す。AIを自分の地位への脅威と感じる。Amazonのエンジニアが「AIより自分のコードが上」と誇りを語った例が紹介された。</div></div></div><div class="judge">QuestPMの判断：タイプは性格の烙印ではなく、処方を選ぶための仮説。次の行動質問で検証する。</div></div>
+<div class="chrome-section">転 — 3タイプ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:46.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="タイプ判定は意見でなく行動で聞く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 3タイプ</div><h2>🎤 “Walk me through the last time you used AI on a deal.”</h2><div class="lead">「最後にAIを案件で使った場面を順に話して」。行動ベースの質問5つのうち1つが詳説された。意見ではなく、実際に何をしたかを聞く。アンケート形式でも使える。</div><div class="cards c3"><div class="card"><div class="ct">先行者の答え</div><div class="cb">興奮して、顧客について発見した面白い細部を語る。</div></div><div class="card hl"><div class="ct">中間層の答え</div><div class="cb">「試したがうまくいかなかった」「面白かったが結局使わなかった」。</div></div><div class="card"><div class="ct">回避型の答え</div><div class="cb">「自分は仕事ができている。AIは要らない」。</div></div></div><div class="judge">QuestPMの判断：「AIをどう思うか」は聞かない。直近の行動を再生させる質問は、顧問先の現場ヒアリングでもそのまま使える。</div></div>
+<div class="chrome-section">転 — 3タイプ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="処方の前に、問題の種類を分ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 3タイプ</div><h2>スキルか、機会か、動機か</h2><div class="lead">タイプが分かったら、上司・コーチとして何が欠けているかを見極め、合った処方を当てる。</div><table><tr><th>タイプ</th><th>欠けているもの</th><th>処方</th></tr><tr><td><b>先行者</b></td><td>機会（見せる場）</td><td>既存会議に定例スロットを作り、学びを披露させる</td></tr><tr><td><b>中間層</b></td><td>構造・コーチング・時間</td><td>自分の案件で練習させる／やって見せる。学習時間を切り分ける</td></tr><tr><td><b>回避型</b></td><td>動機（社会的証明）</td><td>尊敬する同僚の成功を見せる。短期で意味のある見返りを示す</td></tr></table><div class="judge">QuestPMの判断：3タイプ全員に共通して必要なのは「時間」。それを渡せるのはマネージャーだけ。</div></div>
+<div class="chrome-section">転 — 3タイプ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:53.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="タイプ別処方の実装">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 3タイプ</div><h2>先行者に演壇を、中間層に構造を、回避型に実例を</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">先行者：演壇</div><div class="rd">週次営業会議など既存の場に定例スロット。ベストプラクティスや新しい使い方を披露させ、学びを個人の中に閉じ込めない</div></div><div class="row"><div class="n">2</div><div class="rt">中間層：構造</div><div class="rd">コーチングと研修、やって見せる人、そして予定表に学習時間を切り分ける手伝い</div></div><div class="row"><div class="n">3</div><div class="rt">回避型：社会的証明</div><div class="rd">立派な論理では説得できない。信頼し尊敬する先行者の披露を見せ、学ぶ機会を十分に与え、なだめながら動かす。最も動かしにくい層</div></div></div><div class="judge">QuestPMの判断：先行者の披露は、回避型への社会的証明と中間層への実例を兼ねる。一つの仕組みで3タイプに効く設計。</div></div>
+<div class="chrome-section">転 — 3タイプ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:56.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="プリンストンの神学生実験">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 時計</div><h2>🎤 時間がある条件では63%が助け、遅刻条件では10%だけ</h2><div class="lead">1970年、プリンストンの神学校。善きサマリア人のたとえ話（隣人を愛し、見知らぬ人を助ける話）について講演する直前の神学生が、廊下でうずくまる人に出会う実験。</div><div class="bars"><div class="bar-row"><div class="bar-lab">時間に余裕がある条件</div><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><div class="bar-val">63%が助けた</div></div><div class="bar-row"><div class="bar-lab">遅刻して急ぐ条件</div><div class="bar-track"><div class="bar-fill soft" style="width:10%"></div></div><div class="bar-val">10%だけ</div></div></div><div class="judge">QuestPMの判断：助けることを信じ、その講演に向かう人ですら、急ぐと人をまたいで進んだ。信念の問題ではなく、時間の問題。</div></div>
+<div class="chrome-section">転 — 時計</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:59.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="トンネリング：時間不足が視野を奪う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 時計</div><h2>資源が欠けると、認知は目の前の問題に集中する</h2><div class="lead">時間・お金・カロリー・社会的つながりが欠けると、脳は認知能力を当面の問題に全振りし、視野の外のものは認識すらされない。神学生は倒れた人に気づいていなかった可能性が高い。</div><div class="cards c3"><div class="card hl"><div class="ct">🎤 一文で</div><div class="cb">“The enemy isn't your team. It's the clock.” 敵はチームではなく時計。</div></div><div class="card"><div class="ct">営業現場の翻訳</div><div class="cb">時間に追われる営業は、学習時間を確保していても、それ自体に気づけない。スタートアップの火消し（firefighting）と同じ構造。</div></div><div class="card"><div class="ct">マルチタスクの限界</div><div class="cb">人はうまくマルチタスクできない。時間の欠乏は「やるべきだと信じていること」すら見えなくする。</div></div></div><div class="judge">QuestPMの判断：「やる気がない」と人を責める前に、時計を見る。学習時間の確保は意欲施策ではなく、視野を取り戻す施策。</div></div>
+<div class="chrome-section">転 — 時計</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:62.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="中間層の一日：45分の学習枠は消える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 時計</div><h2>火曜日の現実が、学習計画を飲み込む</h2><div class="lead">中間層は怠け者ではない。仕事が好きで、有能で勝ちたいが、仕事は良い人生のための手段。毎日、達成感を求めて出社する忙しい人たち。</div><div class="timeline"><div class="tstep"><div class="dot">10時</div><div class="tt">会議が長引く</div><div class="td">10時の会議が延び、気づけば11:25</div></div><div class="tstep"><div class="dot">17時</div><div class="tt">経費の締切</div><div class="td">上司から催促。17時でポータルが閉まり精算不可</div></div><div class="tstep"><div class="dot">昼</div><div class="tt">机でプロテインバー</div><div class="td">13:30の会議準備も残っている</div></div><div class="tstep end"><div class="dot">45分</div><div class="tt">学習枠は消える</div><div class="td">予定していたAI学習45分は、気づかれもしない</div></div></div><div class="judge">QuestPMの判断：学習枠を「予定表に入れる」だけでは足りない。既存の会議の中に組み込み、追加の時間を作らない設計が要る。</div></div>
+<div class="chrome-section">転 — 時計</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:65.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="習慣化には約60日の反復">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 習慣化</div><h2>🎤 新しいスキルが直感になるまで、毎日の反復で約60日</h2><div class="lead">テンプレートやマニュアル、同僚に聞かずにできるようになるまでの期間。頻度で変わり、毎日リサーチするなら約2か月、週に数回ならもっと長くかかる。</div><div class="cards c2"><div class="card hl"><div class="ct">学習期は高負荷</div><div class="cb">中間層と回避型にとって、AIを使う全ての作業は意識的な努力を要する。雑にやると認知オフロードに陥る。</div></div><div class="card"><div class="ct">研修単発では足りない</div><div class="cb">ワークショップはスキルを渡せるが、定着は1on1・コーチング・週次会議・月次スキル共有の積み重ね。</div></div></div><div class="judge">QuestPMの判断：導入計画は「研修日」ではなく「60日の伴走」で立てる。予算も評価猶予も60日単位で設計する。</div></div>
+<div class="chrome-section">結 — 習慣化</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:68.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="既存の場に組み込む">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 習慣化</div><h2>新しい会議を作らず、今ある場を使う</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">週次営業会議</div><div class="rd">先行者の披露スロット＋今週のミッション確認</div></div><div class="row"><div class="n">2</div><div class="rt">1on1・コーチング</div><div class="rd">個人別ファネルの詰まりに合わせた練習</div></div><div class="row"><div class="n">3</div><div class="rt">月次スキル共有</div><div class="rd">ベストプラクティスの横展開と社会的証明</div></div><div class="row"><div class="n">4</div><div class="rt">評価の猶予</div><div class="rd">学習期（約60日）の成績低下を罰しない明示</div></div></div><div class="judge">QuestPMの判断：追加の時間を作る施策はトンネリングで消える。既存の場への組み込みが、時間の壁への唯一の現実解。</div></div>
+<div class="chrome-section">結 — 習慣化</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:71.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="事前コミットメント：週にミッション1つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>🎤 月曜の営業会議で「今週のミッション1つ」を決める</h2><div class="lead">事前コミットメント装置。文章を完成させ、チャットに公開するか自分にメールする。例：「月曜朝の営業会議で毎週、チームにミッションを1つ出す。AIで新しい面談を1件取る、AIで顧客を深く調べる。12月14日から始める」。翌週、何が起きたかを聞く。</div><div class="cards c3"><div class="card hl"><div class="ct">ミッションは1つだけ</div><div class="cb">一度に1つ。AIで面談1件、顧客リサーチ1件など、具体的で小さいもの。</div></div><div class="card"><div class="ct">開始日を決める</div><div class="cb">「12月14日から」のように日付まで言い切るのがコミットメントの肝。</div></div><div class="card"><div class="ct">既存会議を使う</div><div class="cb">今ある会議・活動を使えば、マネージャーも続けやすく、チームも成功しやすい。追加時間ゼロ。</div></div></div><div class="judge">QuestPMの判断：顧問先への提案は「AI活用推進」ではなく「月曜会議でミッション1つ、開始日は○日」まで具体化して渡す。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="Q&A①：CRMの案件ランキングと屋根のソーラー">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Q&A</div><h2>参加者企業の実践：AIが現場の見落としを拾う</h2><div class="lead">エネルギー系企業の参加者。AIアシスタントでCRMの案件を段階別にランキングし、初回接触から面談・最終段階までの期間（6か月〜2年）や受注率を見て優先順位付け。</div><div class="cards c3"><div class="card hl"><div class="ct">屋根のソーラー検知</div><div class="cb">Googleマップが更新されていなくても、AIが座標とネット情報から屋根の太陽光パネルを検知し、見込みの低さを示す。</div></div><div class="card"><div class="ct">現場アプリ</div><div class="cb">運用・保守チーム向けに、AIが顧客向けレポートを自動生成するアプリを展開中。</div></div><div class="card"><div class="ct">残る課題</div><div class="cb">営業チームへの教え方と、エネルギー業界向けの営業研修の価値。45分のセッションで改善余地の大きさに気づいた、との発言。</div></div></div><div class="judge">QuestPMの判断：案件ランキングは⑤「前に進める」仕事のAI支援。停滞期間を測る仕組みが、ファネル診断の入口になる。</div></div>
+<div class="chrome-section">結 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:78.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="Q&A②：バンコクのコールドメールが刺さらない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Q&A</div><h2>AIで書けても、届かなければ面談は取れない</h2><div class="lead">参加者はClaude Proでメール・文書・スライドを作成。ピッチまで行けばほぼ決まるが、バンコクではコールドメールが面談につながらない。</div><div class="cards c2"><div class="card hl"><div class="ct">講師の答え</div><div class="cb">市場ごとに効くアプローチは違う。タイではメールはそこそこ。LINEやLinkedInなど他チャネルが取れれば確率が上がる。詳細はオフラインで、との回答。</div></div><div class="card"><div class="ct">録画の案内</div><div class="cb">録画と文字起こしは約2日後にMavenからメール。タイ語表示も可能。1月の有料ワークショップ（4時間、主にアジアの営業責任者対象、個別計画と1on1付き）の案内も送付。</div></div></div><div class="judge">QuestPMの判断：①買い手探しの自動化は、チャネル適合が前提。メール自動化を入れる前に、その市場でメールが届くかを確かめる。</div></div>
+<div class="chrome-section">結 — Q&A</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:81.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMのGTM助言の型">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPMの型</div><h2>診断→処方→時間→習慣の順序で提案する</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① 格差を可視化</div><div class="rd">トップと中間層のAI活用・成果の差を、チーム平均でなく分布で見せる</div></div><div class="row"><div class="n">2</div><div class="rt">② 3つの信頼を診断</div><div class="rd">自分／ツール／上司のどれが欠けているかを分ける</div></div><div class="row"><div class="n">3</div><div class="rt">③ 個人別ファネル</div><div class="rd">6つの仕事のどこで詰まっているかを人ごとに特定する（38%停滞の掘り下げ）</div></div><div class="row"><div class="n">4</div><div class="rt">④ タイプ判定</div><div class="rd">行動質問で先行者／中間層／回避型を見分け、スキル・機会・動機で処方を分ける</div></div><div class="row"><div class="n">5</div><div class="rt">⑤ 時間と習慣</div><div class="rd">既存会議に組み込み、週1ミッション、約60日の伴走と評価猶予をセットにする</div></div></div><div class="judge">QuestPMの判断：ツール選定から入らない。この5段の診断順序自体が、QuestPMのGTM助言の差別化になる。</div></div>
+<div class="chrome-section">結 — QuestPMの型</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:84.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="測るべきKPIと、測ってはいけないKPI">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — KPI設計</div><h2>ライセンス数ではなく、中間層の行動変化を測る</h2><table><tr><th>測る</th><th>測らない／単独で使わない</th></tr><tr><td><b>中間層の週次利用</b>（重要タスクで毎週使っているか）</td><td>ライセンス配布数・ログイン率</td></tr><tr><td><b>個人別ファネルの詰まり</b>（段階別の停滞率・30日超滞留）</td><td>チーム平均の停滞率だけ</td></tr><tr><td><b>週1ミッションの実行と結果</b></td><td>研修受講率</td></tr><tr><td><b>学習時間の確保</b>（既存会議内の実施有無）</td><td>利用回数のノルマ（丸投げ利用を増やす）</td></tr></table><div class="judge">QuestPMの判断：KPI本の題材として強い。「利用率を測ると認知オフロードが増える」は、測り方自体が行動を歪める好例。</div></div>
+<div class="chrome-section">結 — KPI設計</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:87.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="🎤 他のトークで使える数字と一文">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>数字は条件とセットで引用する</h2><div class="cards c3"><div class="card hl"><div class="ct">38%／30日超</div><div class="cb">提案後の案件の38%が30日以上停滞（B2Bソフト企業の事例）。同じ停滞率でも理由は人ごとに正反対。</div></div><div class="card hl"><div class="ct">63% vs 10%</div><div class="cb">神学生実験。時間があると63%が助け、遅刻条件では10%。信念より時計。</div></div><div class="card"><div class="ct">約2倍</div><div class="cb">トップ営業のプロスペクティングAI利用率（Salesforce統計、バイアスの可能性は講師も言及）。</div></div><div class="card"><div class="ct">約60日</div><div class="cb">新スキルが直感になるまでの毎日の反復。週数回ならさらに長い。</div></div><div class="card"><div class="ct">10人と中間層</div><div class="cb">トップ少数派ではチーム目標に届かない。中間層が引き上げないと未達。</div></div><div class="card hl"><div class="ct">🎤 一文</div><div class="cb">“The enemy isn't your team. It's the clock.”／“Trust is the bottleneck.”</div></div></div><div class="judge">QuestPMの判断：38%と2倍は出典条件を添えて使う。63%対10%と60日は、経営層の「やる気」議論を「時間と設計」の議論に変える数字。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:90.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="このセッションの全数字（要約＋Transcript）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字リスト</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">2026-12-09／約53分</td><td>セッション日時と長さ。David McCann（BCX Design）</td></tr><tr><td class="num">約20年</td><td>講師の金融機関での経験。Toronto〜Bangkokのスタートアップ、政府・UN助言</td></tr><tr><td class="num">10人</td><td>架空の営業チーム。全員に個別目標、トップ少数派では未達</td></tr><tr><td class="num">3つ／6つ／3タイプ／5問</td><td>信頼、営業の仕事、営業タイプ、行動ベース判定質問</td></tr><tr><td class="num">38%／30日超</td><td>提案後案件の停滞（B2Bソフト事例）</td></tr><tr><td class="num">約2倍／2社</td><td>トップのプロスペクティングAI利用（Salesforce）、講師が今年助言したAIメール自動化</td></tr><tr><td class="num">1970年／63% vs 10%</td><td>プリンストン神学生実験（時間あり／遅刻条件）</td></tr><tr><td class="num">11:25／17時／13:30／45分</td><td>中間層の火曜日：会議延長、経費締切、次会議、消える学習枠</td></tr><tr><td class="num">約60日／約2か月</td><td>習慣化までの毎日の反復。週数回ではさらに長い</td></tr><tr><td class="num">週1ミッション／12月14日</td><td>事前コミットメントの例と開始日</td></tr><tr><td class="num">4時間／約2日後</td><td>1月有料ワークショップ、録画・文字起こしの送付</td></tr><tr><td class="num">6か月〜2年</td><td>参加者企業の案件期間レンジ（CRMランキングの対象）</td></tr></table><div class="judge">QuestPMの判断：事例数字（38%）と統計（約2倍）は出典条件付きで引用する。実験と習慣化の数字は行動科学の知見として使える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:93.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="引用3つと注意点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 引用</div><h2>🎤 引用はスライド表記で確認済みのものを使う</h2><div class="cards c3"><div class="card hl"><div class="ct">“The enemy isn't your team. It's the clock.”</div><div class="cb">敵はチームではなく時計。スライド表記で確認。</div></div><div class="card hl"><div class="ct">“Trust is the bottleneck.”</div><div class="cb">信頼がボトルネック。スライド表記で確認。</div></div><div class="card"><div class="ct">“Walk me through the last time you used AI on a deal.”</div><div class="cb">タイプ判定の行動質問。意見でなく行動を聞く。</div></div><div class="card"><div class="ct">事例数字の扱い</div><div class="cb">38%停滞は講師のクライアント事例。Salesforce統計は講師自身がバイアスの可能性に言及。条件を添えて引用する。</div></div><div class="card"><div class="ct">終盤の案内</div><div class="cb">1月の有料ワークショップ（4時間）の案内あり。内容の主張とは分けて扱う。</div></div><div class="card"><div class="ct">文字起こし</div><div class="cb">録画音声からの自動文字起こしで誤認あり。主要数値と引用はスライド画像でも照合済み。</div></div></div><div class="judge">QuestPMの判断：引用3つは経営層にそのまま通る。数字の引用条件を明示する姿勢自体が、顧問としての信頼になる。</div></div>
+<div class="chrome-section">結 — 引用</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIはトップ営業だけを強くする</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">AI導入の成否は、<br>中間層の時計で決まる。</div>
+<div class="rule"></div>
+<div class="support">“The enemy isn't your team. It's the clock.”<br>3つの信頼を診断し、個人別に処方し、既存の会議に週1ミッションを組み込む。約60日の伴走で、中間層を動かす。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、David McCann／BCX Design）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">結論：中間層が動かないと目標に届かない</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">講師とBCX Design</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">10人のチームで起きること</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">トップ営業のAIの使い方</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">会場ポールと認知オフロード</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">3つの信頼フレーム</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">信頼ごとに直し方が違う</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">営業の6つの仕事</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">ファネル診断：38%が30日以上停滞</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">同じ停滞率でも、理由は正反対</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">Arjunと4人目：詰まりは全段階に散らばる</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">トップは段階ごとにAIを使い分けている</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Salesforce統計：トップはプロスペクティング利用が約2倍</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">営業の3タイプ</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">タイプ判定は意見でなく行動で聞く</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">処方の前に、問題の種類を分ける</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">タイプ別処方の実装</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">プリンストンの神学生実験</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">トンネリング：時間不足が視野を奪う</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">中間層の一日：45分の学習枠は消える</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">習慣化には約60日の反復</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">既存の場に組み込む</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">事前コミットメント：週にミッション1つ</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">Q&A①：CRMの案件ランキングと屋根のソーラー</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">Q&A②：バンコクのコールドメールが刺さらない</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">QuestPMのGTM助言の型</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">測るべきKPIと、測ってはいけないKPI</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">🎤 他のトークで使える数字と一文</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">このセッションの全数字（要約＋Transcript）</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">引用3つと注意点</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

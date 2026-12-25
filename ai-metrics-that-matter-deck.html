@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eval合格率94%でも、製品は失敗している — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>Eval合格率94%でも、<br>製品は失敗している</h1>
+<div class="sub-en">AI metrics that matter</div>
+<div class="speaker">Valerio Zanini<br>2026-12-21 07:30–08:00 PT Mavenセッション（約23分・録画視聴）要約・全数字版<br>※数値は登壇者の例示目標とシミュレーション。実測値ではない</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:4.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="立派なAI、誰も使わない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「We have built a great AI system, but nobody's using it.」</h2><div class="lead">Evalは「システムが設計どおり動いているか」を教えてくれる。だが顧客が使っているかは教えてくれない。ここがこのセッション全体の出発点。</div><div class="cards c3">
+ <div class="card hl"><div class="ct">Evalが緑でも</div><div class="cb">出力品質の評価テストが合格していても、製品として失敗していることがある。</div></div>
+ <div class="card"><div class="ct">欠けているのは組み合わせ</div><div class="cb">AI指標（eval）とプロダクト指標（利用・継続・収益）のバランスが要る。</div></div>
+ <div class="card"><div class="ct">顧問現場で🎤</div><div class="cb">「PoCの精度は何%ですか」の次に「で、現場の人は2週目も使っていますか」と聞く。この2問目が差になる。</div></div></div><div class="judge">QuestPMの判断：精度の報告を受けたら、必ず利用の報告を並べて要求する。片方だけのダッシュボードは判断材料にならない。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:8.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="指標が多すぎる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>指標は山ほどある。大半は要らない</h2><div class="lead">プロダクト指標、AI指標、eval、value指標 vs vanity指標、ビジネス指標、テレメトリ、品質指標、ガードレール——登壇者いわく「全部は混乱のもとで、大半は不要かもしれない」。</div><div class="cards c3">
+ <div class="card"><div class="ct">従来のプロダクト指標</div><div class="cb">人々が製品で何をしているかを示す。</div></div>
+ <div class="card"><div class="ct">AI指標・eval</div><div class="cb">非決定的なシステムの出力品質を測るために出てきた。</div></div>
+ <div class="card hl"><div class="ct">このセッションの提案</div><div class="cb">🎤「You need four metrics, one for each level. You don't need 25.」4階層に各1指標、合計4つ。</div></div></div><div class="judge">QuestPMの判断：指標の数ではなく「その指標が変わったら何を決めるか」で選ぶ。判断とセットでない指標はダッシュボードから外す。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:12.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="エンゲージメントの反転">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 前提の変化</div><h2>🎤 エンゲージメントの意味が反転した</h2><div class="lead">従来のソフトウェア：アプリに長くいるほど「価値を感じている」信号。AI：良い答えに速く着くほど嬉しい。滞在時間はもはや成功の尺度ではない。</div><div class="funnel">
+ <div class="fstep"><div class="num" style="font-size:2.6cqw">従来</div><div class="lab">滞在が長い＝良い</div><div class="sub">時間を費やすことが価値の証拠</div></div>
+ <div class="farrow"><div class="a">→</div><div class="t">反転</div></div>
+ <div class="fstep last"><div class="num" style="font-size:2.6cqw">AI</div><div class="lab">速く終わる＝良い</div><div class="sub">良い答えに最短で着くことが価値</div></div></div>
+ <div class="small">顧問現場で🎤：AI機能のKPIに「利用時間」「セッション長」を置いている会社には、まずこの反転を説明する。長く使わせる設計は、答えが悪いことの裏返しかもしれない。</div><div class="judge">QuestPMの判断：AI製品では「速く終わったか」「1回で終わったか」を見る。滞在時間を伸ばす施策は、AIでは逆効果になり得る。</div></div>
+<div class="chrome-section">起 — 前提の変化</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:16.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="前提の変化3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 前提の変化</div><h2>AIで変わった前提は3つ</h2><div class="lead">指標の設計を変える理由は、この3つの変化に集約される。</div><div class="rows">
+ <div class="row"><div class="n">1</div><div class="rt">品質がドリフトする</div><div class="rd">出力は非決定的。自分たちが何も変えなくてもモデル品質は動き得るので、測定は継続が前提</div></div>
+ <div class="row"><div class="n">2</div><div class="rt">使うたびにコスト</div><div class="rd">推論コストはAPIコールごと。1タスクに複数回のコール、ユーザーの再試行でも増える</div></div>
+ <div class="row"><div class="n">3</div><div class="rt">新規性で初週が跳ねる</div><div class="rd">新しいAIツールには皆が飛びつく。初週の登録は大きくても、2週目に誰も戻らないことがある（tourist traffic）</div></div></div><div class="judge">QuestPMの判断：この3つが、後述の4階層（eval継続測定／完了タスクあたりコスト／2週目再利用）の設計理由。顧問先には理由から説明すると納得が速い。</div></div>
+<div class="chrome-section">起 — 前提の変化</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="4階層の全体像">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 4階層</div><h2>4階層、各1指標。合計4指標で判断する</h2><div class="lead">システムが動くか → 仕事が終わるか → 人が戻るか → 事業として成り立つか。下の階層が緑でも、上の階層が赤なら失敗。</div><div class="flow">
+ <div class="fbox">Level 1<br>システム<small>AIは正しく動いているか<br>eval合格率 90%以上</small></div><div class="plus">→</div>
+ <div class="fbox">Level 2<br>タスク<small>仕事は終わったか<br>受入率 40%以上</small></div><div class="plus">→</div>
+ <div class="fbox">Level 3<br>プロダクト<small>人は戻ってくるか<br>2週目再利用率 50%</small></div><div class="plus">→</div>
+ <div class="fbox">Level 4<br>ビジネス<small>採算は合うか<br>完了タスクあたり15セント未満</small></div></div>
+ <div class="small">目標値はすべて登壇者の例示。「1,000個の指標でなく、各階層に鍵となる1指標」が設計原則。</div><div class="judge">QuestPMの判断：クライアントのAI PoC評価にはこの4階層ダッシュボードをそのまま提案できる。各階層1指標、判断とセットで。</div></div>
+<div class="chrome-section">承 — 4階層</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:24.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Level 1 システム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 1 システム</div><h2>Level 1：AIは、数週間後も正しく動いているか</h2><div class="lead">問い：設計どおり動いているか。モデルドリフトはないか。最近のプロンプト変更が出力を壊していないか。</div><table><tr><th>項目</th><th>内容</th></tr>
+ <tr><td><b>鍵指標</b></td><td class="num">eval合格率 90%以上（例示目標）</td></tr>
+ <tr><td><b>補助指標</b></td><td>幻覚率（hallucination rate）・レイテンシ・拒否率（refusal）</td></tr>
+ <tr><td><b>この指標で決めること</b></td><td>出荷を続ける／ロールバックする／システムを修正する</td></tr>
+ <tr><td><b>測り方の注意</b></td><td>何も変えていない期間も継続測定。ドリフトは「変更したとき」だけ起きるのではない</td></tr></table><div class="judge">QuestPMの判断：evalは「出荷判断」の道具。だがLevel 1が緑なのは必要条件でしかない。緑を見て安心する組織に、Level 2〜4を並べて見せる。</div></div>
+<div class="chrome-section">承 — Level 1</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:28.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Level 2 タスク">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 2 タスク</div><h2>Level 2：ユーザーの仕事は終わったか</h2><div class="lead">問い：AIは顧客の問題を解けたか。鍵指標は受入率（acceptance rate）——ユーザーが出力をそのまま受け入れた割合（「完了」マーク、thumbs up等の信号）。</div><table><tr><th>項目</th><th>内容</th></tr>
+ <tr><td><b>鍵指標</b></td><td class="num">受入率 40%以上（例示目標）</td></tr>
+ <tr><td><b>補助指標</b></td><td>編集距離・再試行回数・結果までの時間</td></tr>
+ <tr><td><b>この指標で決めること</b></td><td>体験を直す／トーンを直す／ワークフローの組み方を直す</td></tr>
+ <tr><td><b>測る単位</b></td><td>個別タスクでなくワークフロー全体の完了。顧客が欲しいのはワークフローの完了</td></tr></table><div class="judge">QuestPMの判断：受入率40%は「6割は手直しが要る」状態でも目標になり得る、という読み方が大事。100%を狙う設計は確率的システムでは破綻する（次スライド）。</div></div>
+<div class="chrome-section">承 — Level 2</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:32.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="100%目標は置かない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 2 タスク</div><h2>🎤 100%目標は置かない。偽の正確さを与えるから</h2><div class="lead">確率的システムで100%は到達不能で、目標に置くと「正確に測れている」という錯覚を生む。</div><div class="cards c3">
+ <div class="card hl"><div class="ct">目標値の決め方</div><div class="cb">「どこまでの失敗を受け入れられるか」というリスク許容度で決める。良い体験を保てる失敗率はいくらか、が問い。</div></div>
+ <div class="card"><div class="ct">例：受入率40%</div><div class="cb">残り60%は編集・再試行が起きる。それでも体験として成立するなら、その40%が正しい目標。</div></div>
+ <div class="card"><div class="ct">顧問現場で🎤</div><div class="cb">「精度100%を目指します」と言う計画には「失敗した○%のとき、ユーザーは何をしますか」と聞く。答えが設計になる。</div></div></div><div class="judge">QuestPMの判断：目標値は技術の限界でなく、事業が受け入れる失敗の量で決める。KPI本の「測るべきでない目標」の材料として強い。</div></div>
+<div class="chrome-section">承 — Level 2</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:36.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Level 3 プロダクト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 3 プロダクト</div><h2>Level 3：人は戻ってくるか。見るのは2週目</h2><div class="lead">初週は物珍しさ（tourist traffic）で跳ねる。本当の信号は2週目に戻るかどうか。鍵はリテンション——新規獲得だけでは製品は成立しない。</div><table><tr><th>項目</th><th>内容</th></tr>
+ <tr><td><b>鍵指標</b></td><td class="num">2週目の再利用率 50%（例示目標）</td></tr>
+ <tr><td><b>なぜ初週を見ないか</b></td><td>新規性で皆が試す。初週の活性化数は「使いたい」の証拠にならない</td></tr>
+ <tr><td><b>「投資」の中身</b></td><td>戻ることは、時間や自社システム内の場所（real estate）を投じること</td></tr>
+ <tr><td><b>この指標で決めること</b></td><td>価値が継続利用に足りているか。足りなければ機能追加より先に価値の再設計</td></tr></table><div class="judge">QuestPMの判断：パイロット評価の合否基準として「2週目再利用率」は契約前に合意しやすい。初週の登録数を成果として報告させない。</div></div>
+<div class="chrome-section">承 — Level 3</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="Level 4 ビジネス">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 4 ビジネス</div><h2>Level 4：採算は合うか。数えるのは完了タスクあたり</h2><div class="lead">推論コストはAPIコールごとにかかる。だが1タスクに何回コールが要るかは読めない——ユーザーが気に入らず再試行し、新しいプロンプトを書き直すから。</div><table><tr><th>項目</th><th>内容</th></tr>
+ <tr><td><b>鍵指標</b></td><td class="num">完了タスクあたり推論コスト 15セント未満（例示目標）</td></tr>
+ <tr><td><b>なぜコール単価でないか</b></td><td>コール回数が予測不能。再試行込みの累積を平均で見積もる</td></tr>
+ <tr><td><b>積み上がり方</b></td><td>日次・月次で積み上がり、購読料（subscription revenue）で賄えるかが基準</td></tr>
+ <tr><td><b>典型的な落とし穴</b></td><td>🎤 顧客に愛される機能でも、使うたび赤字なら事業として成立しない</td></tr></table><div class="judge">QuestPMの判断：完了タスクあたりコストは、日本企業のAI導入ROI議論で欠けがちな視点。提案の差別化になる。</div></div>
+<div class="chrome-section">承 — Level 4</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:44.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="15セントの積み上がり試算">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — Level 4 ビジネス</div><h2>試算：15セントは、月でいくらになるか</h2><div class="lead">以下は登壇者の例示目標（15セント未満）を使ったQuestPM側の試算。セッション内の数字ではない。</div><table><tr><th>利用量（試算条件）</th><th>完了タスクあたり15セントの場合</th><th>読み方</th></tr>
+ <tr><td><b>1日20タスク × 20営業日</b></td><td class="num">月400タスク ＝ $60／ユーザー</td><td>月額購読料がこれを下回れば、使われるほど赤字</td></tr>
+ <tr><td><b>再試行で実質2倍（30セント）</b></td><td class="num">月 $120／ユーザー</td><td>トーンが合わず書き直しが増えると、単価は静かに倍になる</td></tr>
+ <tr><td><b>逆算</b></td><td class="num">購読料 ÷ 月間タスク数 ＝ 許容単価</td><td>目標値は価格設計から逆算して決める</td></tr></table>
+ <div class="small">顧問現場で🎤：「1回いくら」ではなく「完了1件いくらで、月いくら積み上がり、購読料の何割を食うか」まで言えると、財務の議論に入れる。</div><div class="judge">QuestPMの判断：Level 4の目標値は技術部門でなく価格・原価の議論から決める。15セントという数字自体より、逆算の型を持ち帰る。</div></div>
+<div class="chrome-section">承 — Level 4</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:48.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="シミュレーション1：94%でも赤3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ダッシュボード実例</div><h2>シミュレーション①：eval 94%で緑、他3階層は赤</h2><div class="lead">AIメール下書きアシスタントのシミュレーション例。eval合格率94%は目標90%超え。だがタスク・プロダクト・ビジネスは目標未達（ビジネスはコスト超過）。</div><div class="bars">
+ <div class="bar-row"><div class="bar-lab">L1 システム<br>eval合格率（目標90%以上）</div><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><div class="bar-val">94% 緑</div></div>
+ <div class="bar-row"><div class="bar-lab">L2 タスク<br>受入率（目標40%以上）</div><div class="bar-track"><div class="bar-fill soft" style="width:25%"></div></div><div class="bar-val">目標未達 赤</div></div>
+ <div class="bar-row"><div class="bar-lab">L3 プロダクト<br>2週目再利用（目標50%）</div><div class="bar-track"><div class="bar-fill soft" style="width:25%"></div></div><div class="bar-val">目標未達 赤</div></div>
+ <div class="bar-row"><div class="bar-lab">L4 ビジネス<br>完了タスクあたり（目標15セント未満）</div><div class="bar-track"><div class="bar-fill soft" style="width:85%"></div></div><div class="bar-val">超過 赤</div></div></div>
+ <div class="small">※L2〜L4の実数値はセッションで示されていない（赤であることのみ）。バーの長さは模式図。</div><div class="judge">QuestPMの判断：🎤「AIシステムは動いている。製品は動いていない」。この一文がダッシュボードの読み方。</div></div>
+<div class="chrome-section">転 — ダッシュボード</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:52.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーンが合わない連鎖">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ダッシュボード実例</div><h2>なぜ赤になるか：文面は正しいが、トーンが合わない</h2><div class="lead">下書きは内容として正しい（eval合格）。だがトーンが合わず、ユーザーが書き直しを繰り返す。その連鎖が3階層を同時に赤くする。</div><div class="flow">
+ <div class="fbox">トーンが合わない<small>L2 受入率が落ちる</small></div><div class="plus">→</div>
+ <div class="fbox">書き直しを繰り返す<small>再試行でAPIコール増</small></div><div class="plus">→</div>
+ <div class="fbox">推論コスト上昇<small>L4 完了タスク単価が超過</small></div><div class="plus">→</div>
+ <div class="fbox">やがて戻らなくなる<small>L3 2週目再利用が落ちる</small></div></div>
+ <div class="small">顧問現場で🎤：品質問題に見えるものが、実は体験（トーン）問題で、請求書に現れる。直す場所はモデルでなくトーンとワークフロー適合——Level 2の判断そのもの。</div><div class="judge">QuestPMの判断：赤の原因は階層をまたいで連鎖する。1階層だけ見ると、直す場所を間違える。</div></div>
+<div class="chrome-section">転 — ダッシュボード</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:56.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="シミュレーション2：81%への低下">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ダッシュボード実例</div><h2>シミュレーション②：モデルを替えたら eval 81%に低下</h2><div class="lead">逆のケース。製品は愛され、安くもなった。だがモデル入替でeval合格率が81%（目標90%未満）に落ち、品質が静かに劣化した。</div><div class="cards c3">
+ <div class="card"><div class="ct">見かけは良い</div><div class="cb">ユーザーは製品を好み、コストも下がった。L2〜L4は当面緑に見える。</div></div>
+ <div class="card hl"><div class="ct">L1だけが赤</div><div class="cb">eval合格率81%。品質劣化はまだ利用データに現れていない。</div></div>
+ <div class="card"><div class="ct">先行指標としてのeval</div><div class="cb">🎤 放置すれば、タスク完了 → 再利用 → 収益の順に落ちる。eval低下はその予告。</div></div></div><div class="judge">QuestPMの判断：evalの価値は「今の合格」より「劣化の早期検知」。コスト削減のモデル入替は、evalの継続測定とセットでしか安全にできない。</div></div>
+<div class="chrome-section">転 — ダッシュボード</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="劣化の伝播順序">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ダッシュボード実例</div><h2>劣化は下の階層から上の階層へ伝播する</h2><div class="lead">2つのシミュレーションを重ねると、4階層は因果の鎖として読める。</div><div class="timeline">
+ <div class="tstep"><div class="dot">L1</div><div class="tt">eval低下<br>81%</div><div class="td">品質が静かに劣化。最初にここに現れる</div></div>
+ <div class="tstep"><div class="dot">L2</div><div class="tt">タスク完了が落ちる</div><div class="td">受入率低下、編集・再試行が増える</div></div>
+ <div class="tstep"><div class="dot">L3</div><div class="tt">再利用が落ちる</div><div class="td">2週目に戻らなくなる</div></div>
+ <div class="tstep end"><div class="dot">L4</div><div class="tt">収益が落ちる</div><div class="td">最後に財務に現れる。ここで気づくと遅い</div></div></div><div class="judge">QuestPMの判断：監視の順序はL1から、投資判断の重みはL3・L4。先行指標と最終成果を混同しない。</div></div>
+<div class="chrome-section">転 — ダッシュボード</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:64.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="全部緑の状態">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ダッシュボード実例</div><h2>シミュレーション③：4階層すべて緑</h2><div class="lead">目標を設定し、現在値が全階層で目標を満たす状態。「happy, happy time」と登壇者。ダッシュボードはこの4マスで完結する。</div><div class="cards c2">
+ <div class="card hl"><div class="ct">ダッシュボードの形</div><div class="cb">4階層 ×（目標値／現在値／緑・赤）。それ以上増やさない。補助指標は原因調査のときだけ開く。</div></div>
+ <div class="card"><div class="ct">ベースラインの作り方</div><div class="cb">まず今日の値を測ってベースラインにする。そこからダッシュボードを育てる。完璧な計測基盤を待たない。</div></div></div><div class="judge">QuestPMの判断：「まず今日測る」が導入の第一歩。計測基盤の整備を理由に先送りする組織への切り返しになる。</div></div>
+<div class="chrome-section">転 — ダッシュボード</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:68.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="平均して1つにしない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 平均しない</div><h2>🎤 4指標を平均して1つの数字にしない</h2><div class="lead">「Don't bundle everything together into just one number, because then you risk hiding individual changes.」平均すると階層ごとの変化が隠れる。</div><div class="cards c3">
+ <div class="card"><div class="ct">隠れる変化の例</div><div class="cb">evalが94%→81%に落ちても、コスト改善と相殺されれば総合スコアは横ばいに見える。</div></div>
+ <div class="card hl"><div class="ct">4指標・4階層・4判断</div><div class="cb">各階層に判断が1つ対応する。平均した数字には、対応する判断がない。</div></div>
+ <div class="card"><div class="ct">顧問現場で🎤</div><div class="cb">総合スコア・健康度指数を見たら「内訳の4マスを見せてください」と言う。指数は会議を短くするが、判断を消す。</div></div></div><div class="judge">QuestPMの判断：KPI本の核に直結：1つの数字に束ねることは、変化を見えなくすること。束ねない勇気が設計。</div></div>
+<div class="chrome-section">転 — 平均しない</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:72.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="PMF信号1〜3">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — PMF信号</div><h2>製品が合っているか：PMF信号（前半）</h2><div class="lead">システムが動いても製品は失敗し得る。では「合っている」信号は何か。登壇者の挙げた信号は5つ。</div><div class="rows">
+ <div class="row"><div class="n">1</div><div class="rt">仕事の周期での再訪</div><div class="rd">初週の活性化でなく、2週目・仕事の自然な周期（natural cadence）で戻る。touristと実ユーザーの区別</div></div>
+ <div class="row"><div class="n">2</div><div class="rt">編集率の低下</div><div class="rd">出力を信頼すれば、同じプロンプトの再実行・画像の再生成・下書きの作り直しが減る。1回で終わって前に進む</div></div>
+ <div class="row"><div class="n">3</div><div class="rt">ワークフローへの組込み</div><div class="rd">単体ツールで出力がどこにも使われなければ無意味。例：ChatGPTで作った文書をWordに移して提案書を編集し続ける＝組込み</div></div></div><div class="judge">QuestPMの判断：編集率の低下は「信頼」の測定可能な形。パイロット合否基準に2週目再利用と並べて置ける。</div></div>
+<div class="chrome-section">転 — PMF信号</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:76.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="PMF信号4〜5">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — PMF信号</div><h2>PMF信号（後半）：無言の要望と、問い合わせの変化</h2><div class="rows">
+ <div class="row"><div class="n">4</div><div class="rt">無言の他社・他市場からの要望</div><div class="rd">互いを知らない別会社・別市場・別地域のユーザーから、促されずに要望が来る（unprompted request）</div></div>
+ <div class="row"><div class="n">5</div><div class="rt">サポートの問いが変わる</div><div class="rd">🎤「動かない（it does not work）」という苦情から「これもできる？（can you also do this?）」という拡張の質問へ。好奇心とワークフロー拡張の信号</div></div></div>
+ <div class="small">顧問現場で🎤：サポートチケットのテーマ推移は、計測基盤がなくても今日から読めるPMF信号。分類を「故障」と「拡張希望」に分けるだけでよい。</div><div class="judge">QuestPMの判断：数字のダッシュボード（4階層）と定性信号（5つ）は補完関係。どちらか一方で判断しない。</div></div>
+<div class="chrome-section">転 — PMF信号</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="クライアント用ダッシュボード雛形">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>そのまま提案できる：4階層ダッシュボード雛形</h2><div class="lead">目標値は登壇者の例示を初期値とし、クライアントのリスク許容度と価格設計で置き換える。</div><table><tr><th>階層</th><th>問い</th><th>鍵指標（例示目標）</th><th>赤のときの判断</th></tr>
+ <tr><td><b>L1 システム</b></td><td>AIは正しく動いているか</td><td class="num">eval合格率 90%以上</td><td>出荷継続／ロールバック／修正</td></tr>
+ <tr><td><b>L2 タスク</b></td><td>仕事は終わったか</td><td class="num">受入率 40%以上</td><td>体験・トーン・ワークフローを直す</td></tr>
+ <tr><td><b>L3 プロダクト</b></td><td>人は戻るか</td><td class="num">2週目再利用率 50%</td><td>価値の再設計。初週数字で誤魔化さない</td></tr>
+ <tr><td><b>L4 ビジネス</b></td><td>採算は合うか</td><td class="num">完了タスクあたり15セント未満</td><td>価格・原価・再試行の削減。愛されても赤字なら止める</td></tr></table><div class="judge">QuestPMの判断：導入手順：①今日の値を測ってベースライン ②目標をリスク許容度で合意 ③赤のときの判断を先に決める。③が「止める判断」の材料になる。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:84.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="止める判断">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>🎤 Level 3・4が赤なら、Level 1が緑でも疑う</h2><div class="lead">投資継続の判断は、最も上の階層の赤で決める。精度が上がり続けていても、戻らない・赤字なら止める理由になる。</div><div class="cards c3">
+ <div class="card hl"><div class="ct">止める根拠の型</div><div class="cb">「evalは94%で目標超え。だが2週目再利用と完了タスク単価が赤。直すのはモデルでなくトーンと価格」——止める／直す場所を特定できる。</div></div>
+ <div class="card"><div class="ct">続ける根拠の型</div><div class="cb">L1だけ赤（81%）でL2〜L4緑なら、製品は捨てずモデル側を直す。先行指標への対処で済む。</div></div>
+ <div class="card"><div class="ct">KPI本への接続</div><div class="cb">「測るべきでない指標」の反例：eval合格率だけ見る組織。4階層はその処方箋として使える。</div></div></div><div class="judge">QuestPMの判断：判断の質は、どの階層の赤を重く見るかで決まる。技術の緑に引っ張られない。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:88.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える材料</h2><div class="lead">数字はすべて例示目標・シミュレーション。引用時は「あるセッションの例示では」と条件を添える。</div><div class="cards c3">
+ <div class="card hl"><div class="ct">94%でも失敗</div><div class="cb">eval合格率94%（目標90%超え）でも、他3階層が赤なら製品は失敗。「立派なAI、誰も使わない」</div></div>
+ <div class="card hl"><div class="ct">4指標、25個は要らない</div><div class="cb">4階層に各1指標。平均して1つにすると変化が隠れる</div></div>
+ <div class="card hl"><div class="ct">81%は予告</div><div class="cb">モデル入替でeval 81%。安くなり愛されても、劣化はタスク→再利用→収益の順に伝播</div></div>
+ <div class="card"><div class="ct">エンゲージメント反転</div><div class="cb">滞在が長い＝良い、から、速く終わる＝良い、へ</div></div>
+ <div class="card"><div class="ct">2週目を見る</div><div class="cb">初週はtourist traffic。再利用率50%（例示）を2週目で測る</div></div>
+ <div class="card"><div class="ct">「これもできる？」</div><div class="cb">サポートが「動かない」から「これもできる？」に変わるのがPMF信号</div></div></div><div class="judge">QuestPMの判断：Competency/Aweの核は「94%でも失敗」と「平均しない」。経営層の前ではこの2つから入る。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:92.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字リスト（summary＋transcriptの全数値）</h2><div class="lead">すべて登壇者の例示目標・シミュレーション・発言中の数字。実測・検証済みの数値はない。末尾のブートキャンプ案内は全体の約1割。</div><div class="cards c2" style="margin-top:1.6cqw">
+ <div class="card" style="padding:1.2cqw 1.5cqw"><div class="cb" style="font-size:1.08cqw;line-height:1.75">
+ <b>セッション</b>：2026-12-21 07:30–08:00 PT／約23分／シリーズ第4回（part four）／案内は全体の約1割<br>
+ <b>枠組み</b>：4階層／各1指標／合計4指標／25個は要らない／1,000個の指標は不要／平均して1つにしない<br>
+ <b>L1</b>：eval合格率 90%以上（例示目標）／補助3つ（幻覚率・レイテンシ・拒否率）<br>
+ <b>L2</b>：受入率 40%以上（例示目標）／100%目標は置かない</div></div>
+ <div class="card" style="padding:1.2cqw 1.5cqw"><div class="cb" style="font-size:1.08cqw;line-height:1.75">
+ <b>L3</b>：初週（tourist）でなく2週目／再利用率 50%（例示目標）<br>
+ <b>L4</b>：完了タスクあたり15セント未満（例示目標）／日次・月次で積み上がる／1タスク複数回コール<br>
+ <b>シミュレーション</b>：メール下書き eval 94%（目標90%超え）・他3階層赤／モデル入替で eval 81%／全部緑の第3例<br>
+ <b>PMF信号</b>：5つ（周期再訪・編集率低下・組込み・無言の要望・サポートの変化）</div></div></div><div class="judge">QuestPMの判断：数字の出所は例示とシミュレーションのみ。実案件では自社のベースライン測定に置き換えて使う。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:96.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">Eval合格率94%でも、製品は失敗している</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">4指標、4階層、4つの判断。<br>平均しない。</div>
+<div class="rule"></div>
+<div class="support">“You need four metrics, one for each level. You don't need 25.”<br>evalが緑でも、2週目に戻らず、完了タスクが赤字なら、製品は失敗している。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-21、Valerio Zanini）Real Wisdom要約＋Transcript／数値は登壇者の例示目標・シミュレーション</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:48.00%"></div><div class="tick" style="left:80.00%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">立派なAI、誰も使わない</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">指標が多すぎる</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">エンゲージメントの反転</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">前提の変化3つ</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">4階層の全体像</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">Level 1 システム</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Level 2 タスク</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">100%目標は置かない</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">Level 3 プロダクト</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">Level 4 ビジネス</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">15セントの積み上がり試算</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">シミュレーション1：94%でも赤3つ</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">トーンが合わない連鎖</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">シミュレーション2：81%への低下</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">劣化の伝播順序</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">全部緑の状態</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">平均して1つにしない</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">PMF信号1〜3</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">PMF信号4〜5</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">クライアント用ダッシュボード雛形</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">止める判断</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
