@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>沈黙は同意ではない。仕事ではなく、働き方を知る — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div><h1>沈黙は同意ではない。<br>仕事ではなく、働き方を知る</h1><div class="sub-en">Move From Doing the Work to Leading It</div><div class="speaker">Leslie Ferry（リーダー経験30年／『The Career Edge』著者）<br>2026-12-17 Mavenセッション（09:00–09:45 PT・約42分）要約・全数字版</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:3.70%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="人を率いる出発点は働き方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「人を率いる出発点は、仕事の中身ではなく、その人の働き方を知ること」</h2><div class="lead">冒頭の診断は3つの問い。チーム全員について答えられるか——全員か、大多数か、数人か、正直あまりいないか。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">どう決めるか</div><div class="rd">意思決定の仕方。直感で速く決めるのか、根拠が見えてから決めるのか</div></div><div class="row"><div class="n">2</div><div class="rt">注意はどこへ向くか</div><div class="rd">新しい案を聞いたとき、最初に注意が向く先。目標か、人か、細部か、全体像か</div></div><div class="row"><div class="n">3</div><div class="rt">何に動機づけられるか</div><div class="rd">所属感か、承認か、専門家と見られることか、測れる進捗か</div></div></div><div class="judge">QuestPMの判断：組織診断の最初の3問としてそのまま使える。答えられない相手が、次に理解すべき相手。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:7.41%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="自分でやった方が速い、という罠">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>「自分でやった方が速い」は、働き方を知らないサイン</h2><div class="lead">これまでは自分の仕事の質と中身の理解で報われてきた。それが率いる側に呼ばれた理由でもある。だが成果の出所は変わる。</div><div class="cards c3"><div class="card"><div class="ct">これまで</div><div class="cb">自分の手作業と、仕事を隅々まで知っていることが評価された。</div></div><div class="card hl"><div class="ct">これから</div><div class="cb">成果は、信頼できる人々を通して出る。CEOが経営陣の全決定を精査することはない。</div></div><div class="card"><div class="ct">罠</div><div class="cb">相手の働き方を知らないと「自分でやる方が速くて簡単だ」に落ちる。</div></div></div><div class="judge">QuestPMの判断：Fractional CPOも同じ。自分で直す誘惑を断ち、相手チームを通して成果を出すのが仕事。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:11.11%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="沈黙を同意と受け取った失敗">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 失敗談</div><h2>🎤 会議は静かだった。沈黙を同意と理解と受け取ったが、双方に不満があった</h2><div class="lead">講師は新しい会社でマーケティング部門長になった。既存チームの多くは人優先型、自分は仕事優先型。目標を明確にし、根拠と結果像を見るために質問を重ねた。</div><div class="cards c3"><div class="card"><div class="ct">講師の読み</div><div class="cb">静か＝同意と理解。やがて「能力の問題ではないか」と考えた。</div></div><div class="card"><div class="ct">チームの読み</div><div class="cb">根拠を聞く質問は「仕事を信頼していない」サインに感じられた。</div></div><div class="card hl"><div class="ct">実際</div><div class="cb">能力不足ではなく、互いの強みの誤読。信頼を反対の出発点から築いていた。</div></div></div><div class="judge">QuestPMの判断：質問攻めは根拠確認のつもりでも、不信と誤読されうる。質問の前に目的を一言添える。</div></div>
+<div class="chrome-section">起 — 失敗談</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:14.81%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="チームは大きくなっている">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 規模</div><h2>チームは大きくなっている。全部を自分でやる前提が崩れる</h2><div class="lead">Gallupの数字として講師が提示。1人増えただけに見えるが、測り始めた2013年と比べると約50%増。</div><div class="bars"><div class="bar-row"><div class="bar-lab">2024年 リーダー1人当たり平均</div><div class="bar-track"><div class="bar-fill mid" style="width:88%"></div></div><div class="bar-val">11人弱</div></div><div class="bar-row"><div class="bar-lab">2025年 リーダー1人当たり平均</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">12人超</div></div><div class="bar-row"><div class="bar-lab">2013年（測定開始）比</div><div class="bar-track"><div class="bar-fill soft" style="width:50%"></div></div><div class="bar-val">約50%増</div></div></div><div class="judge">QuestPMの判断：12人全員の仕事は抱えられない。抱えるべきは12人分の「働き方の地図」の方。</div></div>
+<div class="chrome-section">起 — 規模</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:18.52%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="2軸・4パターン">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 枠組み</div><h2>働き方は2軸・4パターン。ただし出発点であって全体像ではない</h2><div class="lead">向き（仕事優先か人優先か）×ペース（速いか着実か）。全員が両方を気にかける。違いは、自然にどちらから始めるか。</div><table><tr><th></th><th>速いペース</th><th>着実なペース</th></tr><tr><td><b>仕事優先</b></td><td class="num"><b>Captain</b>：根拠が見えれば速く決める</td><td><b>Introspective</b>：話す前に考え、細部を見る</td></tr><tr><td><b>人優先</b></td><td class="num"><b>Energizer</b>：全体像を広げ、人を巻き込む</td><td><b>Harmonizer</b>：人への影響に気づき、守る</td></tr></table><div class="small">パターンは全体像ではない。役割の圧力、締切、キャリア段階、在籍期間、仕事の外の事情も表れ方を変える。複数パターンの要素を持ち、主として1つで率いる。</div><div class="judge">QuestPMの判断：4パターンは診断ではなく仮説として使う。当たりを付け、観察で更新する。ラベルで固定しない。</div></div>
+<div class="chrome-section">承 — 枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:22.22%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Harmonizer">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 4パターン ①</div><h2>Harmonizer：仕事が人に与える影響に最初に気づく</h2><div class="lead">人優先×着実。「これはチームにどう影響するか」「今のプロセスはどうなるか」。会議後に様子がおかしい人に声をかける。</div><div class="cards c3"><div class="card hl"><div class="ct">強み</div><div class="cb">人とプロセスを守る。忠誠心と結束を生む。</div></div><div class="card"><div class="ct">動機</div><div class="cb">所属感、感謝されること、安定。チームが落ち着き、配慮に気づかれるとき最良の仕事をする。</div></div><div class="card"><div class="ct">注意の向き</div><div class="cb">人への影響と、既存プロセスへの波及。</div></div></div><div class="judge">QuestPMの判断：KPIの話では現場への影響を先に出す。影響を後回しにすると、この人の早期警告を失う。</div></div>
+<div class="chrome-section">承 — 4パターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.93%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Energizer">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 4パターン ②</div><h2>Energizer：全体像を広げ、数分で案を増やし、人を巻き込む</h2><div class="lead">人優先×速い。案を聞くと目に見えて熱を帯び、考えながら話す。決まれば部屋全体を奮い立たせて連れて行く。</div><div class="cards c3"><div class="card hl"><div class="ct">強み</div><div class="cb">新しい可能性を見て、選択肢を広げ、勢いを作る。</div></div><div class="card"><div class="ct">動機</div><div class="cb">承認、影響力、熱量の共有。全体像を形作れると分かるとき光る。</div></div><div class="card"><div class="ct">決め方</div><div class="cb">直感で速く決める。細部は自然には向かわない。</div></div></div><div class="judge">QuestPMの判断：理由と裁量の範囲を先に渡す。細部を求めるなら集中先を1〜2か所に絞る（後述）。</div></div>
+<div class="chrome-section">承 — 4パターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:29.63%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Introspective">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 4パターン ③</div><h2>Introspective：話す前に考え、抜けとリスクを見る</h2><div class="lead">仕事優先×着実。ブレストでは静かで、後から「考えていない点がある」と戻ってくる。細部と徹底が大事。</div><div class="cards c3"><div class="card hl"><div class="ct">強み</div><div class="cb">抜け、リスク、意図せぬ結果を、高くつく前に見つける。</div></div><div class="card"><div class="ct">動機</div><div class="cb">専門家と見られること、正しくやること。役割の明確さと、頼りがい・高品質への承認。</div></div><div class="card"><div class="ct">注意の向き</div><div class="cb">細部と、まだ検討されていない点。</div></div></div><div class="judge">QuestPMの判断：定義と抜けを先に。KPIでは「良い状態」の定義を示すと、この人の強みが使える。</div></div>
+<div class="chrome-section">承 — 4パターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Captain">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 4パターン ④</div><h2>Captain：根拠が見えれば速く決め、前に進める</h2><div class="lead">仕事優先×速い。会議が20分ほど堂々巡りすると「現在地はここ、決めるべきはこれ」と整理する。締切が危うければ優先順位を組み替える。</div><div class="cards c3"><div class="card hl"><div class="ct">強み</div><div class="cb">目標への道筋を見て、人を連れて進む。</div></div><div class="card"><div class="ct">動機</div><div class="cb">締切による達成感と、測れる進捗。成長と前進の機会。</div></div><div class="card"><div class="ct">決め方</div><div class="cb">事実と根拠と論理が見えれば即決。見るために質問が多い。</div></div></div><div class="judge">QuestPMの判断：講師自身もCaptain。目標・締切・決められる範囲を示し、細かく管理しない。</div></div>
+<div class="chrome-section">承 — 4パターン</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:37.04%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="1行のメッセージの誤読">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 誤読の入口</div><h2>🎤「1時間後に話せるか」——1行の意図と、受け取りは別物</h2><div class="lead">本当は短い確認のつもり。数日会っていない、必要なものが揃っているか確かめたいだけ。</div><div class="funnel"><div class="fstep"><div class="num">1行</div><div class="lab">送った意図</div><div class="sub">短い確認</div></div><div class="farrow"><div class="a">→</div><div class="t">パターン次第</div></div><div class="fstep"><div class="num">悪い知らせ？</div><div class="lab">受け取り</div><div class="sub">何か間違えたのか</div></div><div class="farrow"><div class="a">→</div><div class="t">来ない会話の準備</div></div><div class="fstep last"><div class="num">1時間</div><div class="lab">身構える時間</div><div class="sub">実際には来なかった重い話に備える</div></div></div><div class="judge">QuestPMの判断：全員が本当に求めているのは、理解されること。送る前に「相手はどう読むか」を1秒考える。</div></div>
+<div class="chrome-section">承 — 誤読の入口</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:40.74%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="誤読で失われるのは強みそのもの">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誤読</div><h2>強みは、相手のパターン次第で弱みに誤読される</h2><div class="lead">誤読は双方向に起きる。相手が私たちを誤読し、私たちも相手を誤読する。そして代償は決まっている。</div><div class="cards c3"><div class="card"><div class="ct">Captainの質問</div><div class="cb">不信・支配・無関心と読まれる。</div></div><div class="card"><div class="ct">Introspectiveの沈黙</div><div class="cb">同意、または無関心・離脱と読まれる。</div></div><div class="card"><div class="ct">Harmonizerの配慮／Energizerの熱量</div><div class="cb">前進を止める障害・優柔不断／無謀・見た目だけと読まれる。</div></div></div><div class="summary-bar">誤読で失われるのは、その人の一番の強みそのもの</div><div class="judge">QuestPMの判断：「能力の問題」と切り捨てる前に、誤読を疑う。切り捨てた強みは、チームに二度と出てこない。</div></div>
+<div class="chrome-section">転 — 誤読</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:44.44%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Captainの誤読">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誤読 ① Captain</div><h2>Captainの質問は、相手には不信に聞こえる</h2><div class="lead">根拠・事実・論理が見えるまでは乗れないから聞く。だが先に価値を感じたい人には、能力への疑いに感じられる。速く進めて案への言及がないと「聞いてもらえなかった」になる。</div><div class="cards c3"><div class="card hl"><div class="ct">本当の意味</div><div class="cb">質問は、乗るための方法。全員を連れて目標を達成することへのコミットメント。</div></div><div class="card"><div class="ct">誤読</div><div class="cb">信頼していない、支配的、無関心。思慮深い質問が反発に見えることもある。</div></div><div class="card"><div class="ct">失われるもの</div><div class="cb">全員を連れて進み、全員を最良の状態にする力。</div></div></div><div class="judge">QuestPMの判断：顧問の質問も同じ構造。目的を先に言うだけで、同じ質問が不信から共同作業に変わる。</div></div>
+<div class="chrome-section">転 — 誤読</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:48.15%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Introspectiveの誤読">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誤読 ② Introspective</div><h2>🎤「沈黙は、思考の途中だった。同意ではない」</h2><div class="lead">速いブレストで決まっていく。まだ処理し切れていないから発言しない。沈黙は同意と読まれ、チームは進む。2日後、進み方を変える懸念を持って戻る。</div><div class="cards c3"><div class="card"><div class="ct">その場の反応</div><div class="cb">「なぜ今言うのか。もう始まっている」——全員が苛立つが、誰も間違っていない。各自の自然なペースで動いただけ。</div></div><div class="card hl"><div class="ct">沈黙の正体</div><div class="cb">同意でも無関心でもない。細部を考え、抜けを探している途中。</div></div><div class="card"><div class="ct">失われるもの</div><div class="cb">一番安く直せる時点で見つかっていたはずのリスク。</div></div></div><div class="judge">QuestPMの判断：静かな相手を同意とみなさない。決める前に考えを聞き、考える期限も示す（次々スライド）。</div></div>
+<div class="chrome-section">転 — 誤読</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:51.85%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Harmonizerの誤読">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誤読 ③ Harmonizer</div><h2>配慮は、前進を止める障害に見えることがある</h2><div class="lead">人やプロセスへの質問は、仕事優先の人には外部への前進を妨げる障害に感じられる。解決策なしに懸念を出すと、優柔不断・非戦略的と見られる。</div><div class="cards c3"><div class="card"><div class="ct">一言で片付けられると</div><div class="cb">「後で扱う」で退けられると静かになる。その変化が、また誤読を生む。</div></div><div class="card hl"><div class="ct">失われるもの①</div><div class="cb">内部影響の早期警告。例：既に手一杯の2人に足せば、仕事全体の質が落ちる。</div></div><div class="card hl"><div class="ct">失われるもの②</div><div class="cb">プロセスが新案の中で壊れ、結局遅れるという警告。</div></div></div><div class="judge">QuestPMの判断：現場負荷の警告は、計画の遅延を防ぐ情報。障害ではなく、安いうちの検知として扱う。</div></div>
+<div class="chrome-section">転 — 誤読</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:55.56%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="Energizerの誤読と沈黙の2型">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 誤読 ④ Energizer</div><h2>Energizerの速さと熱量は、無謀に見えることがある</h2><div class="lead">考えながら話し、速く自信を持って決める。細部を見る時間も、自然な関心もない。検討中の人には、その速さが無謀・危険・見た目だけに見える。</div><div class="cards c3"><div class="card hl"><div class="ct">失われるもの</div><div class="cb">まだ誰も見ていない機会、選択肢、案。</div></div><div class="card"><div class="ct">沈黙の2型</div><div class="cb">着実なペースの2型（Introspective／Harmonizer）は対立を避けがち。沈黙は「まだ考え中」か「出す準備ができていない／先に確認したい」。</div></div><div class="card hl"><div class="ct">結論</div><div class="cb">その静けさは「はい」ではない。</div></div></div><div class="judge">QuestPMの判断：速い人の案は、細部の検討と分けて評価する。案の新規性と実行リスクは別の物差し。</div></div>
+<div class="chrome-section">転 — 誤読</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:59.26%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="沈黙への一手">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 処方</div><h2>誤読は、見えれば避けられる。多くは小さな一手で足りる</h2><div class="lead">決める前に静かな人へ声をかける。考える時間を与えつつ、期限も示す。</div><div class="big-quote">「確定する前に、あなたの考えを聞きたい。<br>考える時間を取ってよい。ただし開始は2日後だ」</div><div class="small">Introspectiveには考える時間を、チームには抜けや意図せぬ結果に気づく時間を、開始前に確保する。時間・ペース・処理の仕方がここで噛み合う。</div><div class="judge">QuestPMの判断：会議運営の型として持ち帰れる。声かけ＋期限のセットが、沈黙を情報に変える。</div></div>
+<div class="chrome-section">転 — 処方</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:62.96%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="自分のパターンはレンズ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 自分を見る</div><h2>自分のパターンは、チーム全体を見るレンズになる</h2><div class="lead">圧力がかかったときの動きで見分けやすい。自分のパターンの誤読こそ、部下が自分をどう誤読しているかを示す。</div><div class="cards c3"><div class="card"><div class="ct">講師の場合</div><div class="cb">Captain。根拠と事実を見て戦略を作るため質問が多い。</div></div><div class="card hl"><div class="ct">変えた一言</div><div class="cb">「入力の考え方を理解するために聞いている。疑っているのではない」</div></div><div class="card"><div class="ct">起きた変化</div><div class="cb">今のチームでは頻繁に言う必要がない。相手が根拠を持ってくるようになり、伝え方を調整してくれる。</div></div></div><div class="judge">QuestPMの判断：自分の強みの誤読を先回りして言語化すると、初回面談の信頼構築に使える。</div></div>
+<div class="chrome-section">転 — 自分を見る</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="全員に何と理由、パターンごとに一要素">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 伝え方</div><h2>🎤「自分のメッセージの準備をやめ、相手のメッセージの準備を始めた」</h2><div class="lead">全員に何（what）と理由（why）・文脈を伝える。その上で、パターンごとに必要な一要素を足す。チーム会議でも、一対一ではなお直接に効く。</div><div class="flow"><div class="fbox">何<small>what：全員に</small></div><div class="plus">＋</div><div class="fbox">理由・文脈<small>why：全員に</small></div><div class="plus">＋</div><div class="fbox">パターン別の一要素<small>相手が受け取れる形に</small></div></div><div class="judge">QuestPMの判断：提案の順番を相手で変える。影響、理由、完成形、目標——どれを先に出すかで通り方が変わる。</div></div>
+<div class="chrome-section">結 — 伝え方</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.37%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="HarmonizerとEnergizerへの伝え方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 伝え方 ①②</div><h2>Harmonizerには影響を、Energizerには理由と裁量を</h2><div class="lead">各パターンは、聞き取るものが違う。</div><div class="cards c3"><div class="card hl"><div class="ct">Harmonizerが聞くもの</div><div class="cb">人への影響。誰に影響し、なぜ起きるのか。安定した期待と、後から懸念を出せる余地を示す。</div></div><div class="card hl"><div class="ct">Energizerが聞くもの</div><div class="cb">まず理由。次に、形作れる裁量の範囲。どこまで大きくできるか。</div></div><div class="card"><div class="ct">Energizerに細部を求めるなら</div><div class="cb">できないのではない。自然には向かわないだけ。集中先を1〜2か所に絞って示す。</div></div></div><div class="judge">QuestPMの判断：変革提案では、影響の説明を省略しない。省略した分だけ、現場の早期警告が返ってこない。</div></div>
+<div class="chrome-section">結 — 伝え方</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:74.07%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="IntrospectiveとCaptainへの伝え方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 伝え方 ③④</div><h2>Introspectiveには完成形を、Captainには目標と締切を</h2><div class="lead">依頼の出し方で、返ってくるものの質が決まる。</div><div class="cards c3"><div class="card hl"><div class="ct">Introspectiveが聞くもの</div><div class="cb">「良い状態」とは何か。短い案なら3〜4点、詳細計画なら抜けの指摘まで——完成形を先に示す。締切も先に。</div></div><div class="card hl"><div class="ct">Captainが聞くもの</div><div class="cb">成果・目標と締切。締切はむしろ燃える材料。自分で決められる範囲も示す。</div></div><div class="card"><div class="ct">Captainへの禁じ手</div><div class="cb">細かく管理しない。走らせて、解かせる。</div></div></div><div class="judge">QuestPMの判断：依頼文に「完成形」と「決められる範囲」を書く習慣は、顧問先でも自社でもそのまま効く。</div></div>
+<div class="chrome-section">結 — 伝え方</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:77.78%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="一文に落とす">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>次の一手は一文に落とす：誰と、何を話すとき、何を含めるか</h2><div class="lead">最もつながれていない相手を1人選ぶ。年内か1月上旬の会話——2027年の目標設定、プロジェクト開始、年初の一対一。パターンが不確かでも、当たりを1つに決める。</div><div class="big-quote">「（誰）と（何）について話すとき、（相手が聞く一要素）を含める」</div><div class="small">持ち帰りは3つ：全員について冒頭3問への強い第一の答え、自分のパターンとその誤読、そして年内〜1月に実行する変更1つ。</div><div class="judge">QuestPMの判断：限定クラブの設計でも、参加者のパターンの多様性そのものが価値になると説明できる。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:81.48%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="まだ表面をかすっただけ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 深層</div><h2>今日触れたのは表面。深層には、信頼・対立・変化・恐れがある</h2><div class="lead">各パターンについて、動機、聞くもの、決め方、誤読を扱った。だが表にはまだ行がある。</div><div class="cards c3"><div class="card"><div class="ct">未カバーの行</div><div class="cb">信頼の築き方とその方向、対立への反応、変化への反応、心配事と恐れ。</div></div><div class="card hl"><div class="ct">「1時間後に話せるか」の読み</div><div class="cb">Harmonizerは「何か悪いことが起きたか」、Captainは「何が必要なのか」。行ごとに誤読の場所がある。</div></div><div class="card"><div class="ct">習熟の比喩</div><div class="cb">専門知識が第二の天性になるように、パターンも接するうち自然に気づくようになる。</div></div></div><div class="judge">QuestPMの判断：AIは各人の配線までは教えてくれない。人間理解は一人ずつ築くもの——この主張がセッションの芯。</div></div>
+<div class="chrome-section">結 — 深層</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:85.19%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="ツールZと1月ワークショップ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 案内</div><h2>後半の案内：AI支援ツール「Z」と1月ワークショップ（販売部分）</h2><div class="lead">セッション後半の約15%は、ツールとワークショップの案内・販売が中心だった。数字は案内内容として記録する。</div><table><tr><th>項目</th><th>数字</th><th>中身</th></tr><tr><td><b>Z（参加者特典）</b></td><td class="num">1か月無料</td><td>主パターンと副パターン、強み、誤読され方、メンバーとの関係の強さを確認</td></tr><tr><td><b>Zの観察エクササイズ</b></td><td class="num">約3日間</td><td>メンバーのパターンを確かめる。会話の組み立て（引き継ぎ・新プロジェクト・役割・フィードバック・対立緩和）まで支援</td></tr><tr><td><b>Zの設定メール</b></td><td class="num">24時間以内</td><td>アカウント設定の案内が届く</td></tr><tr><td><b>次回ワークショップ</b></td><td class="num">1月14日 12:00–14:00 東部</td><td>「Trust Your Team's Judgment」。信頼・心配事など表の残りの行を扱う</td></tr><tr><td><b>価格</b></td><td class="num">$200 → $100</td><td>コードLEAD2027で50%引き。申込期限は1月15日頃と曖昧に案内。Zがさらに2か月付く</td></tr><tr><td><b>特典</b></td><td class="num">30分の一対一</td><td>ワークショップ後、講師と自分のマップを点検できる</td></tr></table><div class="judge">QuestPMの判断：枠組みの購入判断は別として、観察約3日で仮説を確かめる手順自体は、道具なしでも真似できる。</div></div>
+<div class="chrome-section">結 — 案内</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:88.89%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="引用4つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える引用4つ</h2><div class="lead">いずれも講師の言葉。会議の具体例とセットで使うと強い。</div><div class="cards c3"><div class="card hl"><div class="ct">“Leading someone starts with knowing how they work, not what they're working on.”</div><div class="cb">人を率いる出発点は、仕事の中身ではなく働き方を知ること。</div></div><div class="card hl"><div class="ct">“I stopped preparing my message and started preparing theirs.”</div><div class="cb">自分のメッセージの準備をやめ、相手のメッセージの準備を始めた。</div></div><div class="card hl"><div class="ct">“The silence was thinking in progress, not agreement.”</div><div class="cb">沈黙は思考の途中だった。同意ではない。</div></div><div class="card"><div class="ct">“When people feel understood, trust starts.”</div><div class="cb">理解されていると感じたとき、信頼が始まる。</div></div></div><div class="judge">QuestPMの判断：「沈黙は同意ではない」は、静かな会議の具体例とセットで一文になる。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:92.59%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td><b>30年</b></td><td class="num">講師のリーダー経験。CPA出身、マーケティング／プロダクト／営業／カスタマーサービス、American UniversityのMBAプログラムで講義</td></tr><tr><td><b>約42分／09:00–09:45 PT</b></td><td class="num">2026-12-17のセッション長と時間帯。後半約15%はツールとワークショップの案内</td></tr><tr><td><b>3つの問い</b></td><td class="num">意思決定の仕方、新しい案で注意が向く先、動機。全員について答えられるか</td></tr><tr><td><b>11人弱→12人超／約50%増</b></td><td class="num">Gallupとして提示された平均チーム人数（2024年→2025年）。2013年の測定開始比で約50%増</td></tr><tr><td><b>2軸・4パターン</b></td><td class="num">仕事優先／人優先 × 速い／着実。Captain、Energizer、Introspective、Harmonizer</td></tr><tr><td><b>20分／1時間／2日後</b></td><td class="num">堂々巡りの会議の例／「1時間後に話せるか」で身構える時間／沈黙の後に懸念を持って戻る例と、開始期限の例</td></tr><tr><td><b>3〜4点／1〜2か所</b></td><td class="num">Introspectiveへの短い案の完成形／Energizerに細部を求めるときの集中先</td></tr><tr><td><b>1か月無料／約3日／24時間以内</b></td><td class="num">ツール「Z」の特典期間、観察エクササイズ、設定メールの到着</td></tr><tr><td><b>1月14日 12:00–14:00 東部／30分</b></td><td class="num">次回ワークショップと、後の講師との一対一</td></tr><tr><td><b>$200→$100（50%引き）／+2か月</b></td><td class="num">ワークショップ価格（コードLEAD2027、期限は1月15日頃）と、追加のZ利用期間</td></tr></table><div class="judge">QuestPMの判断：数字の多くは講師の提示と例示。引用時は「講師がGallupの数字として提示」など出所を添える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:96.30%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">沈黙は同意ではない。仕事ではなく、働き方を知る</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div><div class="stmt">自分のメッセージではなく、<br>相手のメッセージを準備する。</div><div class="rule"></div><div class="support">“When people feel understood, trust starts.”<br>全員に何と理由を伝え、パターンごとに一要素を足す。沈黙は同意ではない。</div><div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-17、Leslie Ferry）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:18.52%"></div><div class="tick" style="left:40.74%"></div><div class="tick" style="left:66.67%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">人を率いる出発点は働き方</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">自分でやった方が速い、という罠</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">沈黙を同意と受け取った失敗</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">チームは大きくなっている</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">2軸・4パターン</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">Harmonizer</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">Energizer</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">Introspective</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">Captain</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">1行のメッセージの誤読</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">誤読で失われるのは強みそのもの</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">Captainの誤読</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Introspectiveの誤読</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">Harmonizerの誤読</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">Energizerの誤読と沈黙の2型</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">沈黙への一手</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">自分のパターンはレンズ</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">全員に何と理由、パターンごとに一要素</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">HarmonizerとEnergizerへの伝え方</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">IntrospectiveとCaptainへの伝え方</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">一文に落とす</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">まだ表面をかすっただけ</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">ツールZと1月ワークショップ</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">引用4つ</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>エージェントは終わった。定着は終わっていない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ GTM</div>
+<h1>エージェントは終わった。<br>定着は終わっていない。</h1>
+<div class="sub-en">GTM AI: Year in Review — Zime x Venture Dock</div>
+<div class="speaker">Zime × Venture Dock ラウンドテーブル（Chatham House・発言者匿名）<br>2026-12-03 Palo Alto／write-up要約のみ・transcriptなし・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:4.35%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="30秒でわかる3点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 結論</div><h2>2026年の勝敗は、ツールではなく「顧客との時間」で決まった</h2>
+<div class="lead">閉じた部屋のwrite-upが残した結論は3つ。どれも「何を買ったか」ではなく「何が変わったか」の話である。</div>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">Agents are done.<br>Adoption is not.</div><div class="rd">エージェント自体は揃った。残るボトルネックは、現場が実際に使うかどうか——定着である。</div></div>
+<div class="row"><div class="n">2</div><div class="rt">勝ちは顧客との時間から</div><div class="rd">浮いた時間そのものではない。生産性30–40%増（部屋の報告値）の出所は「顧客の前にいる時間が増えたこと」と明言された。</div></div>
+<div class="row"><div class="n">3</div><div class="rt">2027年、買い手の<br>エージェントが先に読む</div><div class="rd">人間の前に、買い手側のボットが証拠を読む。ブランドストーリーはボットに効かない。</div></div></div>
+<div class="judge">QuestPMの判断：能力（capability）と権限・定着（adoption）は別物。AI導入の評価軸を「導入した機能数」から「現場の行動がどう変わったか」へ移す。</div></div>
+<div class="chrome-section">起 — 結論</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:8.70%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="部屋の条件と、この資料の限界">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 部屋の条件</div><h2>閉じた部屋、匿名の発言、ベンダーのwrite-up</h2>
+<div class="lead">2026-12-03、Palo Alto。Zime × Venture Dock、closed door、Chatham House Rule。参加者はCRO、創業者、GTMリーダー。Harryは登録したが席がなく、Pramodが12月7日7:22 AMにwrite-upを送った。</div>
+<div class="cards c3">
+<div class="card"><div class="ct">名指しされた会社（7社）</div><div class="cb">Skan AI、ServiceNow、Docusign、JLL、Furiosa AI、Hakimo、Bicycle AI。ただし発言者は匿名で、誰の発言かは辿れない。</div></div>
+<div class="card hl"><div class="ct">このデッキの出典</div><div class="cb">Real Wisdom要約のみ。transcriptはない。引用は要約内に残った英語の数文だけを🎤で使う。</div></div>
+<div class="card"><div class="ct">数字の格付け</div><div class="cb">30–40%、250%、80–90%、約60%、20–30%——すべて部屋の報告値で、独立検証はない。引用時はその条件を添える。</div></div></div>
+<div class="judge">QuestPMの判断：匿名の部屋の数字は「方向の証拠」として使い、実績の証明には使わない。顧問先では自社の数字で測り直す前提で提示する。</div></div>
+<div class="chrome-section">起 — 部屋の条件</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:13.04%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="エージェントは終わった、とは何か">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「Agents are done. Adoption is not.」</h2>
+<div class="lead">2026年のGTM AI総括の第一声。技術の供給側は一段落し、勝敗は需要側——営業現場が日々の仕事の中で使うかどうか——に移った、という部屋の共通認識。</div>
+<div class="cards c2">
+<div class="card"><div class="ct">終わった側：供給</div><div class="cb">エージェント、prep notes、propensityスコア、通話インサイト——作る・買う段階は越えた。新しいツールを買い集める行為自体が、後述の「止まったもの」に入っている。</div></div>
+<div class="card hl"><div class="ct">終わっていない側：定着</div><div class="cb">同じツールを配っても、トップ担当はquotaの250%、下位はまったく動かなかった。差はツールではなく判断力（judgment）だと部屋は結論づけた。</div></div></div>
+<div class="judge">QuestPMの判断：「何を導入するか」の相談はもう古い。顧問の仕事は「誰が、どの仕事で、実際に使っているか」を測る設計に移っている。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:17.39%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="効いた形①：営業のコックピット">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 効いたもの</div><h2>あるrevenue leaderのコックピット：共有artifact 25個</h2>
+<div class="lead">営業担当が情報をかき集める作業をやめられるように作られた、シンプルな「コックピット」が成功例として挙がった。</div>
+<div class="funnel">
+<div class="fstep"><div class="num">3</div><div class="lab">仕事場は3つだけ</div><div class="sub">Claude／Teams・Slack／メール</div></div>
+<div class="farrow"><div class="a">→</div><div class="t">集約</div></div>
+<div class="fstep"><div class="num">25</div><div class="lab">共有Claude artifacts</div><div class="sub">法務・InfoSec・アカウントプラン・フォーキャスト</div></div>
+<div class="farrow"><div class="a">→</div><div class="t">結果</div></div>
+<div class="fstep last"><div class="num">探さない</div><div class="lab">文脈が向こうから届く</div><div class="sub">担当は顧客との会話に集中</div></div></div>
+<div class="judge">QuestPMの判断：設計原則は「足す」ではなく「仕事場を減らす」。新しい画面を増やす導入は、定着の敵として疑ってかかる。</div></div>
+<div class="chrome-section">承 — 効いたもの</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:21.74%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="効いた形②：文脈は届くもの">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 効いたもの</div><h2>prep notesは会議の24時間前と1時間前に届く</h2>
+<div class="lead">Zimeのprep notesが顧客会議の24時間前と1時間前に自動で届く。部屋の他の参加者も同じパターンを報告した。</div>
+<div class="cards c3">
+<div class="card hl"><div class="ct">届く形だと定着する</div><div class="cb">通話のインサイト、購買propensityスコア、顧客履歴が、担当の仕事の流れの中に組み立て済みで届くとadoptionが上がった。</div></div>
+<div class="card"><div class="ct">探しに行かせると下がる</div><div class="cb">タブを切り替えて自分で探しに行く設計では定着しなかった。情報の質以前に、届き方の問題。</div></div>
+<div class="card"><div class="ct">2回のタイミング</div><div class="cb">24時間前＝準備の時間、1時間前＝直前の確認。同じ情報を2回、仕事のリズムに合わせて配る。</div></div></div>
+<div class="judge">QuestPMの判断：AI機能のレビューでは「精度」より先に「担当の1日のどの瞬間に、どの画面に届くか」を聞く。届かない高精度は使われない。</div></div>
+<div class="chrome-section">承 — 効いたもの</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:26.09%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="生産性30–40%増、その出所">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 効いたもの</div><h2>🎤 生産性は30–40%増。出所は「顧客の前にいる時間」</h2>
+<div class="lead">部屋で報告された生産性向上は30–40%（未検証）。重要なのは数字より、その出所の特定の仕方である。</div>
+<div class="cards c2">
+<div class="card hl"><div class="ct">“it came from one place:<br>more time in front of customers”</div><div class="cb">向上は一か所から来た——顧客の前にいる時間が増えたこと。部屋は出所をここまで絞って明言した。</div></div>
+<div class="card"><div class="ct">測るべきは浮いた時間の行き先</div><div class="cb">「何時間浮いたか」ではなく、浮いた時間が顧客との時間に変わったか、前はできなかったことに使われたか。</div></div></div>
+<div class="judge">QuestPMの判断：AI導入KPIをsaved hoursに置くと、この部屋で失敗側に分類された測り方になる。KPIは「顧客接点時間の変化」に置く。</div></div>
+<div class="chrome-section">承 — 効いたもの</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:30.43%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="浮いた時間は売上ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 効いたもの</div><h2>🎤「Time saved is not revenue.」</h2>
+<div class="lead">部屋がわざわざ区別した一文。要約に残った数少ない原文引用である。</div>
+<div class="big-quote">“Time saved is not revenue. It only becomes an outcome when sellers spend it with customers, or use it to do things they could not do before.”</div>
+<div class="cards c2" style="margin-top:2.4cqw">
+<div class="card"><div class="ct">成果になる条件は2つ</div><div class="cb">①顧客と過ごす時間に変わる、②前はできなかったことに使う。どちらでもなければ、節約は成果ではない。</div></div>
+<div class="card hl"><div class="ct">KPI設計への直結</div><div class="cb">「浮いた時間」を成果として報告するダッシュボードは、行き先を測っていない限り自己申告に過ぎない。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先への問いは1つに絞れる。「浮いた時間は、顧客との時間になりましたか」。答えられない組織は、AIの成果をまだ測れていない。</div></div>
+<div class="chrome-section">承 — 効いたもの</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:34.78%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="同じツール、割れた結果">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 分かれた結果</div><h2>トップはquotaの250%、下位はまったく動かなかった</h2>
+<div class="lead">同じツールを配っても結果は割れた（いずれも部屋の報告値）。AIは格差を縮めず、広げた。</div>
+<div class="bars">
+<div class="bar-row"><div class="bar-lab">トップ担当</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">quotaの250%</div></div>
+<div class="bar-row"><div class="bar-lab">下位担当</div><div class="bar-track"><div class="bar-fill soft" style="width:4%"></div></div><div class="bar-val">動きなし</div></div>
+<div class="bar-row"><div class="bar-lab">生産性（部屋全体の報告）</div><div class="bar-track"><div class="bar-fill mid" style="width:35%"></div></div><div class="bar-val">+30–40%</div></div></div>
+<div class="small">平均の+30–40%は、分布を隠す。誰が動いて誰が動かなかったかを見なければ、次の一手は決まらない。</div>
+<div class="judge">QuestPMの判断：平均値でAI導入を評価しない。担当者別の分布——特に上位と下位の開き——を最初に見る。</div></div>
+<div class="chrome-section">承 — 分かれた結果</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:39.13%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="差はツールではなく判断力">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 分かれた結果</div><h2>🎤「AI made good reps faster. It did not make average reps good.」</h2>
+<div class="lead">良い担当を速くしただけで、平均的な担当を良くはしなかった。部屋の結論は、格差の正体は判断力（judgment）であってツールではない、というもの。</div>
+<div class="cards c3">
+<div class="card"><div class="ct">速さは増幅器</div><div class="cb">もともと良い判断をしていた担当は、その判断をより速く・多く実行できるようになった。</div></div>
+<div class="card hl"><div class="ct">判断は代替されない</div><div class="cb">どの顧客に何を言うか、いつ引くか——その判断自体はツールが肩代わりしなかった。</div></div>
+<div class="card"><div class="ct">育成への含意</div><div class="cb">下位を動かすにはツール追加ではなく、判断の型——トップ担当の意思決定の可視化——が要る。</div></div></div>
+<div class="judge">QuestPMの判断：「AIで底上げ」という提案は、この部屋の証拠と逆向き。まずトップの判断を型にしてから、AIで配る順序を勧める。</div></div>
+<div class="chrome-section">承 — 分かれた結果</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:43.48%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="止まったもの3つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 止まったもの</div><h2>失敗側のパターンは3つに絞られた</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">新しいツールを<br>買い集める</div><div class="rd">出るたびに買う。仕事場が増え、どれも定着しない。コックピット型（仕事場3つ）の正反対。</div></div>
+<div class="row"><div class="n">2</div><div class="rt">エージェントを<br>一度に増やしすぎる</div><div class="rd">同時投入は定着の学習コストを跳ね上げる。1つ定着させてから次へ、が部屋の含意。</div></div>
+<div class="row"><div class="n">3</div><div class="rt">汎用AIアウトリーチの<br>大量送信</div><div class="rd">温かい紹介と実際の会話の方がはるかに成果を出した。量の自動化は、信頼の自動化ではない。</div></div></div>
+<div class="judge">QuestPMの判断：3つとも「供給側の都合」で買う・増やす・送る行為。止める判断——買わない・増やさない・送らない——が顧問の価値になる。</div></div>
+<div class="chrome-section">承 — 止まったもの</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:47.83%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="紹介は80–90%前に進む">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 買い手の変化</div><h2>買い手側：紹介と対面が、意思決定を動かす</h2>
+<div class="lead">AIアウトリーチが溢れるほど、逆に人間の経路の価値が上がった、という部屋の観測。</div>
+<div class="cards c3">
+<div class="card hl"><div class="ct">80–90%</div><div class="cb">紹介（referrals）は80–90%の確率で前に進む（部屋の報告値）。コールドな自動送信との対比で語られた。</div></div>
+<div class="card"><div class="ct">対面が決める</div><div class="cb">in-personの会議が意思決定を動かす。オンラインと自動化が増えるほど、対面の希少性が効く。</div></div>
+<div class="card"><div class="ct">含意</div><div class="cb">パイプラインの質は、送信量ではなく「誰からの紹介か」「会えているか」で決まる局面に入った。</div></div></div>
+<div class="judge">QuestPMの判断：QuestPM自身のパイプラインも紹介優先（80–90%が前に進む）。量の施策より、紹介される理由——証拠と実績の提示——に投資する。</div></div>
+<div class="chrome-section">転 — 買い手の変化</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:52.17%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="パイプラインの約60%はボットが事前審査">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 買い手の変化</div><h2>🎤 約60%はボットprequalified。ボットは検証できる証拠を求める</h2>
+<div class="lead">部屋の1つの推定では、パイプラインの約60%がすでにボットによる事前審査（prequalification）を通っている。</div>
+<div class="cards c3">
+<div class="card hl"><div class="ct">約60%</div><div class="cb">bot-prequalifiedなパイプラインの割合（部屋の1推定、未検証）。買い手の最初の読者は人間ではない。</div></div>
+<div class="card"><div class="ct">ボットが求めるもの</div><div class="cb">自分で確認できる証拠（proof they can check）。数字、実績、検証可能な主張。</div></div>
+<div class="card"><div class="ct">効かないもの</div><div class="cb">ブランドストーリーはボットに効かない。人間の感情に訴える物語は、機械の審査を通らない。</div></div></div>
+<div class="judge">QuestPMの判断：自社サイトとllms.txtには、ボットが検証できる数字を載せる。物語は人間の面談用、証拠は機械の審査用——二層で用意する。</div></div>
+<div class="chrome-section">転 — 買い手の変化</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:56.52%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="2027年の3つのシフト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 2027年</div><h2>2027年、部屋が見た3つの変化</h2>
+<div class="timeline">
+<div class="tstep"><div class="dot">1</div><div class="tt">エージェントが<br>エージェントを評価する</div><div class="td">買い手のエージェントが、売り手の証拠を先に読んで審査する</div></div>
+<div class="tstep"><div class="dot">2</div><div class="tt">文脈がフロンティア<br>モデルから離れる</div><div class="td">顧客文脈の所有権が、モデル提供者ではなく自社側へ移る</div></div>
+<div class="tstep end"><div class="dot">3</div><div class="tt">定着は上位20–30%の<br>担当を通らねばならない</div><div class="td">トップ層が使わないものは、組織に広がらない</div></div></div>
+<div class="judge">QuestPMの判断：3つとも「誰が判断するか」の移動——買い手の機械、自社の文脈、現場の上位層。2027年のGTM設計はこの3点で点検できる。</div></div>
+<div class="chrome-section">転 — 2027年</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:60.87%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="シフト①：エージェントがエージェントを評価する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 2027年</div><h2>🎤「In 2027, buyers' agents will read your evidence first.」</h2>
+<div class="lead">要約の30秒結論の3点目。約60%がボット事前審査という現状の延長線上にある予測。</div>
+<div class="cards c3">
+<div class="card"><div class="ct">審査の順序が変わる</div><div class="cb">人間の担当者が読む前に、買い手のエージェントが証拠を読み、ふるいにかける。</div></div>
+<div class="card hl"><div class="ct">通るのは検証可能な主張</div><div class="cb">数字・実績・出典のある主張は機械が確認できる。形容詞と物語は確認できない。</div></div>
+<div class="card"><div class="ct">売り手側の宿題</div><div class="cb">Webサイト、資料、llms.txt——機械が読む場所に、機械が検証できる形で証拠を置く。</div></div></div>
+<div class="judge">QuestPMの判断：「誰に読まれるか」の設計に、機械の読者を正式に追加する。QuestPMのサイトも同じ基準で点検する。</div></div>
+<div class="chrome-section">転 — 2027年</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:65.22%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="シフト②：文脈の所有権">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 2027年</div><h2>文脈はフロンティアモデルから離れる——所有するか、借りるか</h2>
+<div class="lead">顧客文脈（context）がモデル提供者の側に溜まる形から、自社が所有する形へ移る、という見立て。</div>
+<div class="cards c2">
+<div class="card hl"><div class="ct">Own the context, rent the model</div><div class="cb">文脈の所有はベンダー依存の縮小版。文脈を自社で持ち、モデルは借り物として差し替え可能にする。</div></div>
+<div class="card"><div class="ct">注意：Zimeの「our take」</div><div class="cb">「behavior over context（文脈より行動）」はZime自身の売り文句で、部屋の合意ではない。ベンダーの主張として読む。</div></div></div>
+<div class="judge">QuestPMの判断：契約・設計の点検項目に「文脈データはどこに溜まり、持ち出せるか」を入れる。モデルの性能比較より先に聞く価値がある。</div></div>
+<div class="chrome-section">転 — 2027年</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:69.57%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="シフト③：定着は上位20–30%を通る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 2027年</div><h2>定着の関門は、上位20–30%の担当者</h2>
+<div class="lead">新しいやり方が組織に広がるかどうかは、まず上位20–30%の担当が使うかどうかで決まる、という部屋の見立て。</div>
+<div class="cards c3">
+<div class="card hl"><div class="ct">20–30%</div><div class="cb">定着が通過すべき上位層の割合（部屋の報告値）。全員一斉展開の前に、この層で試す。</div></div>
+<div class="card"><div class="ct">250%との接続</div><div class="cb">トップ担当はすでにquotaの250%。彼らが使わない道具は、下位にも広がらない。</div></div>
+<div class="card"><div class="ct">展開の順序</div><div class="cb">上位層で型を作り、その判断と使い方を下位へ配る。一斉配布は「止まったもの」側のやり方。</div></div></div>
+<div class="judge">QuestPMの判断：導入計画の最初のマイルストーンは「全社展開」ではなく「上位20–30%が毎日使っているか」。ここを通らないものは止める。</div></div>
+<div class="chrome-section">転 — 2027年</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:73.91%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="クライアントに聞く、1つの問い">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問の問い</div><h2>🎤「どの担当が動いたか。浮いた時間は顧客との時間になったか」</h2>
+<div class="lead">この部屋の知見を顧問の現場に持ち込むなら、問いは1つに絞れる。</div>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">どの担当が動いたか</div><div class="rd">平均+30–40%ではなく分布を見る。250%の層と、動かなかった層の差は何か。</div></div>
+<div class="row"><div class="n">2</div><div class="rt">浮いた時間の行き先</div><div class="rd">顧客との時間に変わったか、前はできなかったことに使われたか。saved hoursの報告で止まっていないか。</div></div>
+<div class="row"><div class="n">3</div><div class="rt">上位20–30%は使っているか</div><div class="rd">定着の関門を通ったか。通っていなければ、展開を広げる前に止めて設計を直す。</div></div></div>
+<div class="judge">QuestPMの判断：この3問に数字で答えられる組織は、AI導入を経営できている。答えられない組織への最初の提案は、計測の設計である。</div></div>
+<div class="chrome-section">結 — 顧問の問い</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:78.26%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPM自身への適用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — QuestPM自身</div><h2>紹介優先、証拠優先——自社のパイプラインにも同じ物差し</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">紹介が80–90%前に進む</div><div class="cb">量のアウトリーチより、紹介される理由を作る。対面の場——ラウンドテーブルや登壇——の価値が上がる。</div></div>
+<div class="card"><div class="ct">ボットの読者に証拠を</div><div class="cb">サイトとllms.txtに、検証できる数字を載せる。約60%がボット事前審査という推定が正しければ、最初の審査員は機械。</div></div>
+<div class="card"><div class="ct">文脈は自分で持つ</div><div class="cb">Real Wisdomの蓄積は自社所有の文脈。モデルは借り物——差し替え可能に保つ。</div></div></div>
+<div class="judge">QuestPMの判断：他社に勧める物差しを自社にも当てる。紹介経路の割合と、サイトの検証可能数字の有無を定期点検する。</div></div>
+<div class="chrome-section">結 — QuestPM自身</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:82.61%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="トークで使える数字">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字（部屋の報告値）</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">30–40%</div><div class="cb">生産性向上の報告値。出所は「顧客の前にいる時間の増加」と特定された点が本体</div></div>
+<div class="card hl"><div class="ct">250% vs 動きなし</div><div class="cb">同じツールでトップはquotaの250%、下位は無変化。差は判断力</div></div>
+<div class="card hl"><div class="ct">80–90%</div><div class="cb">紹介が前に進む割合。汎用AIアウトリーチ大量送信との対比で</div></div>
+<div class="card"><div class="ct">約60%</div><div class="cb">ボット事前審査済みパイプラインの推定。ブランドストーリーはボットに効かない</div></div>
+<div class="card"><div class="ct">25個／24時間前・1時間前</div><div class="cb">共有artifact 25個のコックピット、prep notesの2回配信。定着する設計の具体形</div></div>
+<div class="card"><div class="ct">上位20–30%</div><div class="cb">定着の関門。ここが使わないものは組織に広がらない</div></div></div>
+<div class="judge">QuestPMの判断：引用時は必ず「閉じたラウンドテーブルの報告値、独立検証なし」を添える。数字の強さと、格付けの正直さはセットで出す。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:86.96%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このwrite-upの全数字（要約のみ・transcriptなし）</h2>
+<table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">2026-12-03／Palo Alto</td><td>Zime × Venture Dock、closed door、Chatham House。CRO・創業者・GTMリーダー</td></tr>
+<tr><td class="num">7社</td><td>名指しされた会社：Skan AI、ServiceNow、Docusign、JLL、Furiosa AI、Hakimo、Bicycle AI</td></tr>
+<tr><td class="num">25個／3つ</td><td>共有Claude artifacts（法務・InfoSec・アカウントプラン・フォーキャスト）／仕事場（Claude、Teams・Slack、メール）</td></tr>
+<tr><td class="num">24時間前・1時間前</td><td>Zime prep notesが顧客会議前に届くタイミング</td></tr>
+<tr><td class="num">30–40%</td><td>生産性向上（部屋の報告値）。出所は顧客の前にいる時間の増加</td></tr>
+<tr><td class="num">250%／動きなし</td><td>トップ担当のquota達成率／下位担当の変化。同じツールでの分布</td></tr>
+<tr><td class="num">80–90%</td><td>紹介が前に進む割合（部屋の報告値）</td></tr>
+<tr><td class="num">約60%</td><td>ボット事前審査済みパイプライン（部屋の1推定）</td></tr>
+<tr><td class="num">上位20–30%</td><td>2027年、定着が通過すべき担当層</td></tr>
+<tr><td class="num">12月7日7:22 AM／12月10日</td><td>Pramodがwrite-upを送付（Harryは席なし）／次回ラウンドテーブル（San Francisco、TrueFoundry）</td></tr></table>
+<div class="judge">QuestPMの判断：全数字は部屋の報告値で独立検証なし。方向の証拠として使い、自社の数字で測り直す前提を添える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:91.30%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="出典の注意と、次の一手">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 注意</div><h2>この資料で言えること、言えないこと</h2>
+<div class="cards c3">
+<div class="card"><div class="ct">要約のみ、transcriptなし</div><div class="cb">出典はZimeのwrite-upを基にしたReal Wisdom要約。発言の原文は要約に残った数文のみで、文脈の検証はできない。</div></div>
+<div class="card"><div class="ct">Chatham House</div><div class="cb">発言者は匿名。会社名は参加者として名指しされたが、どの発言が誰のものかは辿れない。</div></div>
+<div class="card hl"><div class="ct">ベンダーの主張を分ける</div><div class="cb">「behavior over context」はZimeの売り文句で部屋の合意ではない。部屋の観測とベンダーの主張を混ぜない。</div></div>
+<div class="card"><div class="ct">数字はすべて報告値</div><div class="cb">30–40%、250%、80–90%、約60%、20–30%——独立検証はない。</div></div>
+<div class="card"><div class="ct">次回ラウンドテーブル</div><div class="cb">12月10日、San Francisco、TrueFoundry。Pramodが次回を知らせると申し出た。登録は未実施——Harryが決める。</div></div>
+<div class="card"><div class="ct">出典URL</div><div class="cb">zime.ai/blogs/gtm-ai-year-in-review-what-earned-its-place-in-2026-and-where-gtm-ai-is-heading-in-2027</div></div></div>
+<div class="judge">QuestPMの判断：格付けを明示した上で使えば、匿名の部屋の知見も顧問の材料になる。隠すと、数字の信用ごと失う。</div></div>
+<div class="chrome-section">結 — 注意</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:95.65%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">エージェントは終わった。定着は終わっていない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">浮いた時間ではなく、<br>顧客との時間で測る。</div>
+<div class="rule"></div>
+<div class="support">“Time saved is not revenue.”<br>エージェントは終わった。定着と判断——そこが2027年の勝負どころ。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Zime × Venture Dock ラウンドテーブル write-up（2026-12-03、Palo Alto）Real Wisdom要約のみ／transcriptなし・Chatham House（発言者匿名）／数値は部屋の報告値、独立検証なし</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">30秒でわかる3点</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">部屋の条件と、この資料の限界</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">エージェントは終わった、とは何か</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">効いた形①：営業のコックピット</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">効いた形②：文脈は届くもの</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">生産性30–40%増、その出所</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">浮いた時間は売上ではない</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">同じツール、割れた結果</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">差はツールではなく判断力</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">止まったもの3つ</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">紹介は80–90%前に進む</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">パイプラインの約60%はボットが事前審査</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">2027年の3つのシフト</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">シフト①：エージェントがエージェントを評価する</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">シフト②：文脈の所有権</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">シフト③：定着は上位20–30%を通る</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">クライアントに聞く、1つの問い</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">QuestPM自身への適用</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">トークで使える数字</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">出典の注意と、次の一手</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

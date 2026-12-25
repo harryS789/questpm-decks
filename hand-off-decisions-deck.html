@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>渡した判断が、戻ってこない渡し方 — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>渡した判断が、<br>戻ってこない渡し方</h1>
+<div class="sub-en">Hand off decisions that stay handed off</div>
+<div class="speaker">Shauna Curran<br>2026-12-10 Mavenセッション（約60分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:4.35%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="戻ってくる仕事には鍵が2つある">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 戻ってくる仕事には、鍵が2つある。人と仕組みだ</h2><div class="lead">ほとんどのチームは繰り返す問題に「人」か「仕組み」のどちらか一方を投げる。片方の鍵しか回っていないから、問題は戻ってくる。11月は人の鍵（任せられる人を見つける）、今回はその後半（何を、どう渡すか）、1月は仕組みの鍵、2月は両方を回す終日ワークショップという設計。</div><div class="cards c3"><div class="card"><div class="ct">人の鍵（11月）</div><div class="cb">capacity gridで「もっと担える人」を見つける。今回の前提。</div></div><div class="card hl"><div class="ct">人の鍵・後半（今回）</div><div class="cb">その人に何を渡し、どう渡せば定着するか。</div></div><div class="card"><div class="ct">仕組みの鍵（1月〜2月）</div><div class="cb">判断でない繰り返し仕事（依頼・更新・レポート・フォローアップ）を止める。</div></div></div><div class="judge">QuestPMの判断：委譲が失敗したとき「人の問題か、仕組みの問題か」の二択で切らない。両方の鍵が回っているかを見る。責任の真空は、たいてい片方だけ回した結果だ。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:8.70%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="数千人が少数の審査を待っていた">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 事例</div><h2>数千人が、少数のシニアリーダーの審査を待っていた</h2><div class="lead">講師の過去事例（自己申告）：大規模ソフトウェア組織で、少数のシニアリーダーがほぼ全ての開発判断を審査。数千人がその審査待ちで、迂回しようとした者は列に戻された。</div><div class="funnel"><div class="fstep"><div class="num">数千人</div><div class="lab">審査待ち</div><div class="sub">迂回は差し戻し</div></div><div class="farrow"><div class="a">→</div><div class="t">分割</div></div><div class="fstep"><div class="num">5〜10人</div><div class="lab">複数グループ</div><div class="sub">領域ごとに同じ決定権</div></div><div class="farrow"><div class="a">→</div><div class="t">横展開</div></div><div class="fstep last"><div class="num">数千人規模</div><div class="lab">第2の開発領域</div><div class="sub">同じ方式を採用へ</div></div></div><div class="judge">QuestPMの判断：審査の集中は品質管理ではなく待ち行列。元グループには競争上の動きや長年要望の機能など、少数の高リスク判断だけを残した。「全部見る」を「少数だけ見る」に変えるのが設計だ。</div></div>
+<div class="chrome-section">起 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:13.04%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="最初の2つの失敗">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 事例</div><h2>🎤 最初の2手は失敗した。既出の手と、根回し不足</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">失敗1：既出の手</div><div class="rd">最初に試した変更は、着任前に既に試され、効かなかったものだった。現場の履歴を知らずに始めた。</div></div><div class="row"><div class="n">2</div><div class="rt">失敗2：単独の地ならし</div><div class="rd">シニアリーダーを巻き込む前に自分で下調べを進めた。一部には「自分たちを迂回した」と受け取られ、反感を買った。</div></div><div class="row"><div class="n">3</div><div class="rt">立て直し</div><div class="rd">審査に最も近い人々に履歴（何を試し、何が効かなかったか）を聞き、反感を持ったシニアリーダー自身をプロセスに引き込んだ。</div></div></div><div class="judge">QuestPMの判断：判断の渡し方は、組織で今どう判断されているかという文化の中でしか変えられない。顧問が最初にやるべきは提案ではなく、過去の試行錯誤の聞き取りだ。</div></div>
+<div class="chrome-section">起 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:17.39%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="4枚のカードの順序">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 型</div><h2>渡し方は4手。順序に意味がある</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">① 近い人と仕分ける</div><div class="rd">仕事に最も近い人々と一緒に判断を仕分ける</div></div><div class="row"><div class="n">2</div><div class="rt">② 残す少数を名指しする</div><div class="rd">自分が本当に持つべき少数の判断と、渡す判断を名指しする</div></div><div class="row"><div class="n">3</div><div class="rt">③ 基準を置く</div><div class="rd">渡す判断には基準（standard）を定義する</div></div><div class="row"><div class="n">4</div><div class="rt">④ 線を守る</div><div class="rd">最も重要。誰が持とうと、その判断を手放す覚悟を持つ</div></div></div><div class="summary-bar">残すのは少数。残りは、基準を定義して渡す。</div><div class="judge">QuestPMの判断：多くの委譲は③で止まる。だが定着を決めるのは④。小さいチームで滑るのは、まさにこの最後の一手だと講師は言う。</div></div>
+<div class="chrome-section">承 — 型</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:21.74%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="3つのテスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 型</div><h2>判断は3つのテストで仕分ける</h2><div class="cards c3"><div class="card hl"><div class="ct">テスト1：回復可能性</div><div class="cb">最悪の現実的な結果は何か。どれだけ戻しにくいか。通常の価格帯内の値引き、通常リリース、定型投稿は外れても直せる。前例になる契約条項は直せない。</div></div><div class="card"><div class="ct">テスト2：文脈</div><div class="cb">誰が最も近いか。普通の日にその人の読みを信頼できるか。多くの場合、本人は頭の中で既に判断していて、確認待ちなだけ。</div></div><div class="card"><div class="ct">テスト3：基準</div><div class="cb">一文で渡せるか。言えれば判断はその一文と一緒に移動する。頭の中だけなら、書いてから渡す。時間はかからない。</div></div></div><div class="judge">QuestPMの判断：3テストは再利用可能。次に来た新しい判断にも同じ読みを当てる。「誰に聞くか」ではなく「どのテストで落ちるか」で議論できるようになる。</div></div>
+<div class="chrome-section">承 — 型</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:26.09%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="4つの行き先">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 型</div><h2>行き先は4つ。Move／窓付き／Yours／Keep for now</h2><div class="cards c3"><div class="card hl"><div class="ct">Move（渡す）</div><div class="cb">戻せる・文脈を持つ人がいる・基準を名指しできる。書いて、渡す。</div></div><div class="card"><div class="ct">Move with a window（窓付き）</div><div class="cb">時間があれば口を出したい中間の判断。例：2日の窓。意見がなければ出荷。橋であって最終形ではないので、控えめに使う。</div></div><div class="card"><div class="ct">Yours（自分のもの）</div><div class="cb">高リスクで戻しにくい。自分に残る。体感より数は少ない。</div></div><div class="card"><div class="ct">Keep for now（今は保持）</div><div class="cb">担う人がまだ育っていない、または基準が頭の中だけ。今は残し、次に何を整えるかを示す。</div></div><div class="card"><div class="ct">窓の長さは案件次第</div><div class="cb">顧客案件なら2日より短く、その日の終わりまで、という調整も出た。</div></div><div class="card"><div class="ct">仕分けのズレは情報</div><div class="cb">投票が割れたら、判断に欠けている情報が何かを示している。</div></div></div><div class="judge">QuestPMの判断：「渡す／渡さない」の二択を4分類にすると、保持にも理由と次の手が付く。Keep for nowは先送りではなく、整備課題の宣言だ。</div></div>
+<div class="chrome-section">承 — 型</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:30.43%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="bring it back if が全て">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — ガードレール</div><h2>🎤 「bring it back if」の条件を決めるのが全て</h2><div class="lead">定着させるのはガードレール。所有者は「チーム」ではなく個人名。そして文を完成させる——「bring it back if（〜なら戻して）」。このエスカレーション条件が全て（the whole game）だ。</div><div class="cards c3"><div class="card hl"><div class="ct">所有者は個人名</div><div class="cb">「チーム」は所有者ではない。本当に所有する一人の名前を置く。</div></div><div class="card hl"><div class="ct">条件は「戻せなくなる境目」</div><div class="cb">通常は、戻せる判断が戻せなくなる縁。自分の答えが実際に変わる条件を名指しし、それ未満は全部渡す。</div></div><div class="card"><div class="ct">例：定型投稿</div><div class="cb">「法務・政治的に敏感な話題に触れたら戻して」。それ未満は本人確認なしで公開。</div></div><div class="card"><div class="ct">窓（任意）</div><div class="cb">口を出したい判断用。期限内に意見がなければ出荷。</div></div><div class="card"><div class="ct">境界（任意）</div><div class="cb">金額・範囲の上限。アカウント当たりの金額など、事業に合う数字で。</div></div><div class="card"><div class="ct">紙に書くのは5分</div><div class="cb">書いて伝えるのは5分。難しいのは、跳び込みたくなる最初の瞬間に線を守ること。</div></div></div><div class="judge">QuestPMの判断：承認フローの設計は「誰が承認するか」ではなく「何が起きたら戻すか」。条件未満の全てを渡し切るから、所有者が育つ。</div></div>
+<div class="chrome-section">承 — ガードレール</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:34.78%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="Annaの4つの判断">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>事例：Annaに来る4つの判断は、4つの行き先に散る</h2><div class="lead">Annaはサポートリード。判断力は良いが、判断がチームの前で覆され続けてきた。capacity gridでは「閉じ込められた能力（trapped capability）」の象限。所有権を与えることが解放の条件。</div><table><tr><th>判断</th><th>行き先</th><th>理由</th></tr><tr><td><b>goodwillクレジット</b></td><td class="num">Move</td><td>外れても小さい直せるコスト。顧客と毎日話すのはAnna。基準も名指し可能（「クレジットは影響に見合う、通常帯の中」）</td></tr><tr><td><b>怒った顧客への返信</b></td><td class="num">窓付きMove</td><td>トーンは見たいが常に余裕はない。Annaが起案し、その日の終わりまでに意見がなければ送る（顧客案件なので2日より短い窓）</td></tr><tr><td><b>契約を変えるクレジット</b></td><td class="num">Yours</td><td>重要アカウントで前例になる。持つ価値のある判断</td></tr><tr><td><b>キューの優先順位</b></td><td class="num">Keep for now</td><td>Annaは担えるが、何を先にするかの基準が書かれていない。頭の中にある。書けば渡せる</td></tr></table><div class="judge">QuestPMの判断：同じ人の同じ領域でも、判断ごとに行き先は違う。人単位で「任せる／任せない」を決めるのが誤りで、判断単位で仕分けるのが型だ。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:39.13%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="Annaのガードレール">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 事例</div><h2>Annaのガードレールは、こう書かれる</h2><div class="cards c3"><div class="card hl"><div class="ct">所有者</div><div class="cb">Anna（個人名）</div></div><div class="card hl"><div class="ct">bring it back if</div><div class="cb">クレジットが顧客の契約内容を変える場合。それはYoursに残した判断への境目そのもの</div></div><div class="card"><div class="ct">境界</div><div class="cb">アカウント当たりの金額（事業に合う数字を使う）</div></div><div class="card"><div class="ct">窓</div><div class="cb">なし。文脈はAnnaにあり、リスクは低い。窓を付けると自分がまたループに戻る</div></div></div><div class="summary-bar">“Everything short of that trigger is Anna's call.”（その条件未満は全部、Annaの判断だ）</div><div class="judge">QuestPMの判断：窓を付けない判断も設計のうち。低リスク案件に確認窓を付けると、委譲したはずの自分がボトルネックに戻る。</div></div>
+<div class="chrome-section">転 — 事例</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:43.48%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="なぜ戻ってくるのか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 定着</div><h2>🎤 委譲は、公の場で一度覆されると戻ってくる</h2><div class="lead">Annaが自分で動かなくなった理由は、所有していた判断がチームの前で覆されたこと。誰も意地悪で取り返しているのではない。一度覆される、余分な確認や調整が入る——すると全員が「本当の判断はどこにあるか」を学習する。</div><div class="cards c3"><div class="card hl"><div class="ct">学習が起きる</div><div class="cb">覆された本人だけでなく、見ていた全員が「結局あの人に聞く」と学ぶ。</div></div><div class="card"><div class="ct">信頼も同時に崩れる</div><div class="cb">所有権を与えて能力を解放しようとした信頼が、公の場の覆しで削れる。</div></div><div class="card"><div class="ct">紙の上では完了している</div><div class="cb">ガードレールを書いた時点で書類上は終わり。定着するかどうかは、その後で決まる。</div></div></div><div class="judge">QuestPMの判断：責任の真空は、組織図ではなく学習で生まれる。一度の公の覆しが、文書化された委譲を無効化する。</div></div>
+<div class="chrome-section">転 — 定着</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:47.83%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="線を守る3手">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 定着</div><h2>線を守る3手：声に出す、チームに言う、最初の判断を通す</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">条件を声に出す</div><div class="rd">Annaに「何が起きたら戻すか」を一度、はっきり伝える</div></div><div class="row"><div class="n">2</div><div class="rt">チームに伝える</div><div class="rd">チームが「クレジットは今Annaのもの」と知らなければ、皆が自分に来続け、自分も答え続ける</div></div><div class="row"><div class="n">3</div><div class="rt">最初の判断を通す</div><div class="rd">自分ならしなかった判断でも、線の内側なら通す。基準に一文足すべきかは、本人と非公開で話す</div></div></div><div class="judge">QuestPMの判断：非公開の振り返りと公の覆しは別物。前者は基準を育て、後者は所有権を殺す。顧問先では「最初の3件は覆さない」くらいの約束に落とすと運用できる。</div></div>
+<div class="chrome-section">転 — 定着</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:52.17%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="自分の3判断を仕分ける">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実践</div><h2>実践：自分に来る判断を3つ仕分ける</h2><div class="lead">セッション内のワーク：最も頻繁に自分に来る判断を3つ選ぶ（承認、サインオフ、来るたびに苛立つもの）。各々に3テスト（回復可能性・文脈・基準）を当て、行き先に丸を付ける。決められないテストには「？」を付けて進む。</div><div class="cards c3"><div class="card hl"><div class="ct">「？」は有用</div><div class="cb">迷いは失敗ではなく、欠けている情報の所在表示。</div></div><div class="card"><div class="ct">文脈テストの材料</div><div class="cb">capacity gridをやっていれば、閉じ込められた能力の人は既に分かっている。やっていなくても最善の判断でよい。</div></div><div class="card"><div class="ct">参加者の仕分け結果</div><div class="cb">「Keep for nowが数件」「MoveとKeep for nowが1件ずつ」等の声。多くがYours／Keepでも問題ない。ただし1件でも境界を押し広げる。</div></div></div><div class="judge">QuestPMの判断：棚卸しは網羅より頻度。週に何度も来る3件から始めるのが、経営者の時間の取り戻し方として正しい。</div></div>
+<div class="chrome-section">転 — 実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:56.52%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="テストで詰まったら">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実践</div><h2>テストで詰まったら：回復可能性・文脈・基準の処方箋</h2><div class="cards c3"><div class="card"><div class="ct">回復可能性で詰まる</div><div class="cb">通常は直感で分かる。分からなければリーダーシップチームに「何が回復不能とみなされるか」を聞く。</div></div><div class="card"><div class="ct">文脈で詰まる</div><div class="cb">渡す相手に「どう判断するか」を聞く。その答えで担えるかがすぐ分かる。</div></div><div class="card hl"><div class="ct">基準で詰まる（最頻）</div><div class="cb">多くは未文書化の好み。「見れば分かるが言葉にしていない」。約1週間、「not quite（惜しい）」と差し戻す場面を観察する。その瞬間に基準が現れる。</div></div></div><div class="judge">QuestPMの判断：基準の言語化は会議室では進まない。差し戻しの瞬間を1週間記録するのが最速。KPIの定義も同じで、違和感の記録からしか言語化できない。</div></div>
+<div class="chrome-section">転 — 実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:60.87%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="ガードレールを書き、カレンダーに入れる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実践</div><h2>5分でガードレールを書き、カレンダーに入れる</h2><div class="lead">Moveの列から1件、できればKeep for nowからも1件。所有者に名前を付け、条件（trigger）を1つ置き、カレンダーに入れる。チームに伝える日時も計画する。</div><div class="summary-bar">切り出しの一文：「これからはXの判断を所有してほしい。良い判断とはこういうもので、戻してほしいのはこういう時だ」</div><div class="cards c3"><div class="card hl"><div class="ct">作業時間は5分</div><div class="cb">書くこと自体は5分で終わる。先送りの理由は作業量ではない。</div></div><div class="card"><div class="ct">カレンダーに入れる</div><div class="cb">「いつか伝える」を日時に変える。チームへの告知も含めて計画する。</div></div><div class="card"><div class="ct">今週1件渡す</div><div class="cb">締めの宿題は今週1件だけ渡し、チームに知らせ、最初の意外な判断を通すこと。</div></div></div><div class="judge">QuestPMの判断：委譲は宣言ではなく予定。カレンダーに入っていない委譲は、忙しさに負ける。</div></div>
+<div class="chrome-section">転 — 実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:65.22%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="空席と新入社員">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 応用</div><h2>空席が多い、新入社員が来る。それでも渡せる</h2><div class="lead">参加者Catherineの状況：チームに複数の空席、新入社員はやり方をまだ知らない。講師の答えは「だからこそcapacity gridを先に」。採用で埋める前に、今いる人々の閉じ込められた能力を探す。</div><div class="cards c3"><div class="card hl"><div class="ct">採用前に棚卸し</div><div class="cb">このプロセスを採用前にやると、思ったほど採用しなくて済むことがある。</div></div><div class="card"><div class="ct">新入社員は訓練機会</div><div class="cb">渡したいタスクで新入社員を訓練できる。基準が整っていれば、文化の型付けにもなる。</div></div><div class="card"><div class="ct">熱意と方向</div><div class="cb">新入社員は熱意はあるが方向がまだない、という型が11月の回で扱われた。</div></div></div><div class="judge">QuestPMの判断：「人が足りないから任せられない」は順序が逆のことが多い。判断の棚卸しが先で、採用計画はその後でよい。</div></div>
+<div class="chrome-section">結 — 応用</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:69.57%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="上司から判断を取り戻す">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 応用</div><h2>🎤 席を替える：上司の皿から判断を1つ取る</h2><div class="lead">参加者の多くは、自分も上司を持ち、判断がその人のサインオフ待ちで止まっている。6分のワークで、上に回っている判断を1つ選び、相手側から3テストを当てる。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">ガードレールを持参する</div><div class="rd">上司の躊躇の底にある問いは「うまくいかなかったらどうする」。条件を先に名指しすれば、聞かれる前に答えている</div></div><div class="row"><div class="n">2</div><div class="rt">窓を提案する</div><div class="rd">例：「最初の1か月は2日の窓で送ります。意見がなければ出荷します」。発言権は残し、ボトルネックにはならない。Yesと言いやすくなる</div></div><div class="row"><div class="n">3</div><div class="rt">「まだ」と言われたら</div><div class="rd">「何が真になれば渡せますか」と聞く。その答えが欠けている情報で、次に整えるものが分かる</div></div></div><div class="judge">QuestPMの判断：委譲は下向きだけの技術ではない。上向きに使えば、自分の待ち時間を自分で設計できる。窓の提案は、信頼がまだ無い段階の橋として合理的だ。</div></div>
+<div class="chrome-section">結 — 応用</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:73.91%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="新入社員への渡し方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 応用</div><h2>新入社員に、急がず、しかし所有権を持たせる</h2><div class="lead">Catherineの質問：新入社員に基準と境界をどう置けば、支えていると伝わりつつ、最初から所有権を持ってもらえるか。押し付けすぎたくない。</div><div class="cards c3"><div class="card"><div class="ct">動機を聞く</div><div class="cb">「全ての決定権があったら、あなたの仕事はどうなりますか」。日々の仕事をその形に寄せると、関与と熱量が上がる。</div></div><div class="card"><div class="ct">得意で振り分ける</div><div class="cb">細部と仕組みが好きな人にスプレッドシートの構築・維持、視覚的な人にそれをレポート化、という振り分けの例。</div></div><div class="card hl"><div class="ct">1〜2件から試す</div><div class="cb">判断を1つか2つ置き「試してみよう。どう感じるか聞かせて」と進める。</div></div><div class="card hl"><div class="ct">聞くこと自体が信号</div><div class="cb">渡した後に「どうですか」と聞く。聞かなければ本人は抱え込む。調整すれば真剣に受け止めていると伝わり、信頼が育つ。</div></div><div class="card"><div class="ct">やがて向こうから来る</div><div class="cb">信頼が育つと「これもできるかも」と本人が言い始める。想定外の委譲が開く。</div></div><div class="card"><div class="ct">Catherineの自己認識</div><div class="cb">「全部自分で持ち、やがて『なぜ何でも聞くのか』と苛立つ。その循環は自分が始めた」</div></div></div><div class="judge">QuestPMの判断：所有権は与えるものではなく、聞いて調整する往復で育つもの。渡して放置は委譲ではなく放棄に映る。</div></div>
+<div class="chrome-section">結 — 応用</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:78.26%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="効果は1〜2週間で感じられる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 効果</div><h2>🎤 効果は1〜2週間で感じられる、と講師は言う</h2><div class="lead">参加者Samanthaの声：「プロセス・手順・文書化に集中してきた。これからは基準（standard）を加える。仲間が仕事をできるだけでなく、自信を持って判断できるようになる」。</div><div class="cards c3"><div class="card hl"><div class="ct">1〜2週間</div><div class="cb">判断を通し続けると、聞く側・聞かれる側双方のストレスが和らぐのを、1週間、長くて2週間で感じ始める（講師の経験則）。</div></div><div class="card"><div class="ct">自信への転化</div><div class="cb">所有権が自信に変わる。文書化だけでは判断の自信は生まれない。</div></div><div class="card"><div class="ct">文書化との関係</div><div class="cb">手順書は仕組みの鍵。判断がどこで起きるか（人の鍵）が、定着させる部分。</div></div></div><div class="judge">QuestPMの判断：効果測定は四半期ではなく週単位で置ける。「今週、自分に来た判断の件数」を数えるだけでも、委譲の成否は見える。</div></div>
+<div class="chrome-section">結 — 効果</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:82.61%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="仕組みの鍵と案内">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全体像</div><h2>判断でないものは仕組みの鍵へ。案内の数字</h2><div class="lead">自分に来る全てが判断ではない。依頼、更新、複数システムから引くレポート、所有者が誰でも戻ってくるフォローアップ——それが仕組みの鍵の対象。</div><table><tr><th>案内</th><th>数字</th><th>中身</th></tr><tr><td><b>終日ワークショップ</b></td><td class="num">2月25日（木）10:00–16:00 ET</td><td>人・プロセス・ツールを投げ続けた問題を持参。両方の鍵を回し、変更を圧力テストし、ノーコードの仕組みをその場で組む</td></tr><tr><td><b>価格</b></td><td class="num">$800／コードで$500</td><td>コード「decision」、2月中。チーム参加はMaven経由で20%以上割引</td></tr><tr><td><b>持ち帰り</b></td><td class="num">30日計画</td><td>問題の地図、過去の修正が定着しなかった理由の図、名指しされた所有者、ノーコードの流れ、翌週開始の30日計画</td></tr><tr><td><b>無料レッスン</b></td><td class="num">1月14日</td><td>仕組みの鍵の無料ライトニングレッスン（ライブデモ付き）。11月のCapacity Readはリプレイあり</td></tr></table><div class="judge">QuestPMの判断：後半約1割は有料ワークショップ案内。ただし「判断と繰り返し仕事を分ける」という切り分け自体は、顧問先の課題整理にそのまま使える。</div></div>
+<div class="chrome-section">結 — 全体像</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:86.96%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">約60分／最後の15分／48時間</td><td>セッション長、質疑の時間、録画送付の目安</td></tr><tr><td class="num">2つの鍵／4枚のカード</td><td>人と仕組み。仕分ける・名指しする・基準を置く・線を守る</td></tr><tr><td class="num">3テスト／4つの行き先</td><td>回復可能性・文脈・基準 → Move／窓付き／Yours／Keep for now</td></tr><tr><td class="num">数千人／5〜10人</td><td>審査待ちの規模、分割後の審査グループ（講師の過去事例、自己申告）</td></tr><tr><td class="num">2日／その日の終わり</td><td>窓の例。顧客案件では短縮。上向き提案では最初の1か月・2日窓</td></tr><tr><td class="num">Annaの4判断</td><td>クレジット=Move、返信=窓付き、契約変更=Yours、優先順位=Keep for now</td></tr><tr><td class="num">3判断／5分／6分／約1週間</td><td>仕分ける判断数、ガードレール作成、上向きワーク、「not quite」観察期間</td></tr><tr><td class="num">1〜2週間</td><td>効果を感じ始めるまでの目安（講師の経験則）</td></tr><tr><td class="num">2月25日 10:00–16:00 ET</td><td>終日ワークショップ。$800／コードで$500、チーム20%以上割引、30日計画付き</td></tr><tr><td class="num">1月14日／11月</td><td>仕組みの鍵の無料レッスン、capacity gridの回（リプレイあり）</td></tr></table><div class="judge">QuestPMの判断：数字の多くは手順の単位（3テスト、4分類、5分、1週間）。事例の規模数字は自己申告として扱い、型の数字と分けて引用する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:91.30%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える一文と数字</h2><div class="cards c3"><div class="card hl"><div class="ct">“Everything short of that trigger is Anna's call.”</div><div class="cb">条件未満は全部、所有者の判断。委譲の定義として使える。</div></div><div class="card hl"><div class="ct">「bring it back if」が全て</div><div class="cb">エスカレーション条件を決めることが委譲設計の本体。</div></div><div class="card hl"><div class="ct">公の場で一度覆すと戻る</div><div class="cb">全員が「本当の判断の場所」を学習する。責任の真空の作られ方。</div></div><div class="card"><div class="ct">5〜10人×複数グループ</div><div class="cb">数千人の審査待ちを、同じ決定権を持つ小グループに分割した事例（自己申告）。</div></div><div class="card"><div class="ct">1週間「not quite」を観察</div><div class="cb">頭の中の基準を言語化する最速の方法。</div></div><div class="card"><div class="ct">書くのは5分、守るのが仕事</div><div class="cb">ガードレール作成5分。定着は最初の意外な判断を通すかどうか。</div></div></div><div class="judge">QuestPMの判断：責任の真空テーマと直結する回。クライアントの意思決定委譲ワークに、そのまま型として持ち込める。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:95.65%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">渡した判断が、戻ってこない渡し方</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">今週1件渡し、チームに知らせ、<br>最初の意外な判断を通す。</div>
+<div class="rule"></div>
+<div class="support">“Everything short of that trigger is Anna's call.”<br>条件を決め、それ未満は全部渡す。線の内側の判断は、自分の好みと違っても通す。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Shauna Curran）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:34.78%"></div><div class="tick" style="left:65.22%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">戻ってくる仕事には鍵が2つある</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">数千人が少数の審査を待っていた</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">最初の2つの失敗</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">4枚のカードの順序</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">3つのテスト</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">4つの行き先</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">bring it back if が全て</div></button><button class="item" data-i="8"><div class="no">9 ／ 転</div><div class="ti">Annaの4つの判断</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">Annaのガードレール</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">なぜ戻ってくるのか</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">線を守る3手</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">自分の3判断を仕分ける</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">テストで詰まったら</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">ガードレールを書き、カレンダーに入れる</div></button><button class="item" data-i="15"><div class="no">16 ／ 結</div><div class="ti">空席と新入社員</div></button><button class="item" data-i="16"><div class="no">17 ／ 結</div><div class="ti">上司から判断を取り戻す</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">新入社員への渡し方</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">効果は1〜2週間で感じられる</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">仕組みの鍵と案内</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

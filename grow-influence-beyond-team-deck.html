@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>社内の評判は、会社を出ると持っていけない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style>
+</head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>社内の評判は、<br>会社を出ると持っていけない</h1>
+<div class="sub-en">Grow Your Influence Beyond Your Team</div>
+<div class="speaker">TownでGoToMarketを率い、Moxie／CareerYapを運営する登壇者<br>2026-12-17 Mavenセッション（約51分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:4.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="個人ブランドは最大のてこ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 個人ブランドは、キャリアで持てる最大のてこ</h2><div class="lead">登壇者の中心主張。会社員としてキャリアを作る人ほど、社外の発信を始めるべきだという。申込約500人、開始直後13人→17人という12月下旬の小さな会で語られた。</div><div class="cards c3"><div class="card hl"><div class="ct">MoxieはLinkedInだけ</div><div class="cb">女性向けAIクラブMoxieは、Instagramなど他を使わずLinkedInのつながりだけで育てたと登壇者は述べた。</div></div><div class="card"><div class="ct">Townの仕事もLinkedIn経由</div><div class="cb">入社2か月未満。その仕事はLinkedInがなければ得られなかったと述べた。</div></div><div class="card"><div class="ct">投稿収入も副収入に</div><div class="cb">投稿で収入を得ており、副収入の道が増えると述べた。金額は示されなかった。</div></div></div><div class="judge">QuestPMの判断：QuestPMの集客は、まさにこの「チームの外の評判」そのもの。Xとnoteを続ける根拠は、届く人数より先に「持っていける資産か」で測る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:8.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者の現在地">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>クリエイター専業ではない。会社員が発信する話</h2><div class="lead">登壇者はSF拠点のAIパーソナルアシスタント企業TownでGoToMarketを率い、MoxieとCareerYapを運営。以前はLemonade欧州事業GM、その前はDeloitte戦略コンサルタントと自己紹介した。</div><div class="cards c3"><div class="card hl"><div class="ct">現在：Town／Moxie／CareerYap</div><div class="cb">本業＋コミュニティ＋発信の3つを並行。発信は本業の代替ではなく、本業への入口になっている。</div></div><div class="card"><div class="ct">開始時は1本に約2時間</div><div class="cb">何を書くか悩み、いいねは4つ、うち1つは母親だった。それでも続けたことが後の入口になった。</div></div><div class="card"><div class="ct">ゆっくり積み上がる</div><div class="cb">上下がありながら時間をかけて伸びた、という自己申告。権威は一夜では作れない。</div></div></div><div class="judge">QuestPMの判断：顧問先の経営層に刺さるのは「インフルエンサーになれ」ではない。本業を持つ人が、社外にも評判を置く話として語る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:12.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="社内評判と業界評判">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>社内の評判は閉じる。業界の評判は付いてくる</h2><div class="lead">良い仕事を一社の中でするだけでは足りない、という問題提起。転職・独立・副業の場面で効くのは、チームの外で知られているかどうか。</div><div class="cards c3"><div class="card"><div class="ct">社内の評判</div><div class="cb">上司とチームの中だけに閉じる。会社を出ると一緒に持っていけない。</div></div><div class="card hl"><div class="ct">業界の評判</div><div class="cb">転職しても付いてくる。次の仕事、相談、登壇の入口になる。</div></div><div class="card"><div class="ct">選択肢が増える</div><div class="cb">上司が合わない、辞めたい、引っ越す、家族の事情。発信は人生の選択肢を増やす。</div></div></div><div class="judge">QuestPMの判断：QuestPMの資産も同じ構造。クライアント内評価は売上を守るが、新規獲得は社外の評判でしか起きない。両方を別KPIで見る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="作るより信頼と配信">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — なぜ今か</div><h2>🎤 AIで製品は作りやすくなった。詰まるのは信頼と配信</h2><div class="lead">会社が苦しむのは「どう信頼を得るか、どう届けるか、どう関心を持ってもらうか」。クリエイターやコミュニティリーダーへの依存に加え、社員クリエイター（employee creators）という言葉が今年伸びているとされた。</div><div class="cards c3"><div class="card hl"><div class="ct">配信力を持つ人を採用</div><div class="cb">Lovable、Notion、Clay、Townの4社が、配信力（distribution）を持つ人を採用していると登壇者は述べた。</div></div><div class="card"><div class="ct">社内にも期待が移る</div><div class="cb">外部クリエイターだけでなく、社員自身が届ける力を持つことが期待され始めている。</div></div><div class="card"><div class="ct">9-to-5でも効く</div><div class="cb">クリエイター志望でなくても、配信力は本業のキャリアのてこになる。</div></div></div><div class="judge">QuestPMの判断：日本企業のAI導入支援でも同じ。製品より信頼と届け方が詰まる。顧問の提案に「誰が届けるか」を必ず入れる。</div></div>
+<div class="chrome-section">承 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="必要になる前に始める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — なぜ今か</div><h2>🎤 始める最適な時期は、本当に必要になる前</h2><div class="lead">必要になってからでは遅い。効くまでに時間がかかる。副業、フラクショナル、フリーランス、起業のいずれでも、まずブランドが要る。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">先に積む</div><div class="rd">評判は複利のように遅れて効く。開始を遅らせるほど、必要な時点に間に合わない。</div></div><div class="row"><div class="n">2</div><div class="rt">理由を先に決める</div><div class="rd">続ける理由があると、反応の薄いつらい時期も続けられる。</div></div><div class="row"><div class="n">3</div><div class="rt">宣言して約束にする</div><div class="rd">誰かに宣言すると続けやすい。約束が自分を動かす。</div></div></div><div class="judge">QuestPMの判断：KPI本（2027年5月）も同じ。発売時に集めるのではなく、発売前に評判を積む。発信は出版の販促ではなく、出版前の資産形成。</div></div>
+<div class="chrome-section">承 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="会社員はバズ狙いできない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — なぜ今か</div><h2>会社員は、バズ狙いの誇張フックを使いにくい</h2><div class="lead">リーダーやオペレーターは、バイラル前提の極端なフックに頼れない。権威は時間をかけて積み上がるものとして設計する。</div><div class="cards c3"><div class="card"><div class="ct">例：10万→50万</div><div class="cb">「上司との1回の会話で10万から50万に増えた」型。実績ではなく、会社員には向かない誇張フックの例示。</div></div><div class="card"><div class="ct">例：週50時間→10時間</div><div class="cb">「AIプロンプトで週50時間が10時間になった」型。これも誇張フックの例示。</div></div><div class="card hl"><div class="ct">代わりに積むもの</div><div class="cb">検証できる数字、具体例、判断の理由。派手さではなく信頼の蓄積。</div></div></div><div class="judge">QuestPMの判断：QuestPMの発信規律と一致する。数字は文脈付き、誇張フックは使わない。短期の伸びより、相談が来る信頼を優先する。</div></div>
+<div class="chrome-section">承 — なぜ今か</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:29.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="なぜLinkedInか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 場の選び方</div><h2>週1回以上投稿する人は1%未満。だから目立てる</h2><div class="lead">登壇者はLinkedInを2026年も2027年も、購買力のある人がいる場として最適だと述べた。動画編集も機材も要らず、忙しい会社員に向く。</div><div class="funnel"><div class="fstep"><div class="num">1%未満</div><div class="lab">週1回以上投稿する人</div><div class="sub">登壇者の発言</div></div><div class="farrow"><div class="a">→</div><div class="t">大半は見るだけ</div></div><div class="fstep"><div class="num">2020</div><div class="lab">TikTokの比喩</div><div class="sub">まだ手つかずの面がある</div></div><div class="farrow"><div class="a">→</div><div class="t">今入る価値</div></div><div class="fstep last"><div class="num">購買力</div><div class="lab">上位層がいる場</div><div class="sub">仕事とお金が動く</div></div></div><div class="judge">QuestPMの判断：場の選び方は「人が多いか」ではなく「決裁と購買力があるか」。QuestPMの読者は経営層と事業責任者。その密度で場を選ぶ。</div></div>
+<div class="chrome-section">承 — 場の選び方</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="YouTubeとニュースレター">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 場の選び方</div><h2>ニュースレターは受け皿。入口が別に要る</h2><div class="lead">YouTubeは2027年にさらに大きくなると登壇者は予測した。ただし長尺動画は時間がかかる。忙しい人向けに最適化するなら、まずLinkedIn。</div><div class="cards c3"><div class="card hl"><div class="ct">LinkedIn＝入口</div><div class="cb">購買力のある層に、文章だけで届く。機材も編集も要らない。</div></div><div class="card"><div class="ct">ニュースレター＝中間</div><div class="cb">中間の受け皿として優れるが、入口にはLinkedInやInstagramなどの発信が要る。</div></div><div class="card"><div class="ct">YouTube＝将来の伸び</div><div class="cb">2027年にさらに大きくなる予測。ただし制作時間が重い。余力がある人向け。</div></div></div><div class="judge">QuestPMの判断：note会員制を考える場合も同じ順序。受け皿を作る前に、入口（X／LinkedIn）で誰が来るかを先に決める。</div></div>
+<div class="chrome-section">承 — 場の選び方</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:37.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="ポジショニング一文の型">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ポジショニング</div><h2>🎤 誰に、何の成果を、なぜ自分が、他と何が違うか</h2><div class="lead">何で知られたいかを一文にする型。セッション中、書く演習に約3分（2分半とも発言）が取られた。</div><div class="flow"><div class="fbox">特定の相手<small>誰に</small></div><div class="plus">＋</div><div class="fbox">成果<small>何を変えるか</small></div><div class="plus">＋</div><div class="fbox">経験・証拠<small>なぜ自分が</small></div><div class="plus">＋</div><div class="fbox">違い<small>他と何が違うか</small></div></div>
+ <div class="pills"><span class="pill fill">一文にする</span><span class="pill">将来像でよい</span><span class="pill">完璧より開始</span><span class="pill">後から直す</span></div><div class="judge">QuestPMの判断：QuestPMの自己紹介を点検する物差し。誰に、何の成果を、なぜ自分が、他と何が違うか。答えられない要素が、発信で埋めるべき空白。</div></div>
+<div class="chrome-section">転 — ポジショニング</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:41.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者自身の例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ポジショニング</div><h2>登壇者の例：混雑した市場で、信頼を作る</h2><div class="lead">初期テック企業が混雑した市場で信頼を作る支援を、コミュニティ、クリエイター、社員クリエイター経由で行う、と説明した。</div><div class="cards c3"><div class="card hl"><div class="ct">相手と成果</div><div class="cb">初期テック企業に、混雑した市場での信頼を。相手も成果も具体的。</div></div><div class="card"><div class="ct">経路の明示</div><div class="cb">コミュニティ／クリエイター／社員クリエイター。届け方まで含めて名乗る。</div></div><div class="card"><div class="ct">自分の違い</div><div class="cb">クリエイター側とマーケティング側の両方を経験したことが違いだと述べた。</div></div></div><div class="judge">QuestPMの判断：違いは肩書きではなく「両側を知っている」こと。QuestPMなら、事業側とプロダクト側、米国と日本の両側が違いになる。</div></div>
+<div class="chrome-section">転 — ポジショニング</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:45.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="将来像で名乗ってよい">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ポジショニング</div><h2>ポジショニングは将来像でよい。今の仕事と違ってよい</h2><div class="lead">今の仕事と違う分野を名乗って育ててもよい。完璧なポジショニングより、始めることが大事で、後から直せばよい。自分のブランドを会社として考え、自分はその会社の製品だと捉えると実験しやすい。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">名乗って育てる</div><div class="rd">将来なりたい姿を先に置き、発信で近づく。現職の説明に縛られない。</div></div><div class="row"><div class="n">2</div><div class="rt">AIに壁打ちする</div><div class="rd">書いた一文をClaudeなどに投げ、「私に挑戦して」と磨く手順が勧められた。</div></div><div class="row"><div class="n">3</div><div class="rt">実験として扱う</div><div class="rd">製品だと思えば、反応を見て直すことが失敗ではなく検証になる。</div></div></div><div class="judge">QuestPMの判断：Fractional CPOという名乗りも、実績の説明ではなく将来像の宣言。発信はその宣言を裏付ける証拠集めとして設計する。</div></div>
+<div class="chrome-section">転 — ポジショニング</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="読者を絞りすぎない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — ポジショニング</div><h2>読者は1つに絞らなくてよい。柱を複数持つ</h2><div class="lead">質疑では、発信テーマがキャリア全般から、創業者・VC向けのGoToMarketとAIへ移ったと述べた。読者の共通点で束ねるか、柱を複数持つ。</div><div class="cards c3"><div class="card hl"><div class="ct">柱の例</div><div class="cb">広い読者向け／採用担当向け／フラクショナル案件向け。目的別に柱を分ける。</div></div><div class="card"><div class="ct">共通点で束ねる</div><div class="cb">属性が違っても、抱える課題の共通点で束ねれば一文は成立する。</div></div><div class="card"><div class="ct">2年前の自分</div><div class="cb">「数年前の自分」を読者に想定する見方。例として2年前の自分が挙げられた。</div></div></div><div class="judge">QuestPMの判断：経営層とPMの両方に届けたいKPI本の読者設計と重なる。絞るのではなく、共通の課題で束ね、柱を分ける。</div></div>
+<div class="chrome-section">転 — ポジショニング</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:54.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="Cringe Mountain">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 恥ずかしさ</div><h2>🎤 越えた人は笑わない。笑うのは登らない人</h2><div class="lead">「Cringe Mountain（恥ずかしさの山）」は登壇者の造語ではなく、Courtney Johnson経由で聞いた概念。質疑で原作者はEricaだと参加者が補足した。</div><div class="cards c3"><div class="card hl"><div class="ct">差は開始だけ</div><div class="cb">憧れる人との差は、恥ずかしくても始めたかどうかだけだ、というのが登壇者の見方。</div></div><div class="card"><div class="ct">登り始めを笑わない</div><div class="cb">山を越えた人は、登り始めた人を笑わない。笑うのは登らない人だ。</div></div><div class="card"><div class="ct">時期の後押し</div><div class="cb">12月下旬に考え、1月に本格化する、という年末年始の区切りも勧められた。</div></div></div><div class="judge">QuestPMの判断：顧問先の経営層が発信をためらう理由もここ。恥ずかしさは能力の問題ではなく、通過点として名前を与えるだけで扱いやすくなる。</div></div>
+<div class="chrome-section">転 — 恥ずかしさ</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:58.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="作る人か消費する人か">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 恥ずかしさ</div><h2>🎤 作る人か、消費する人か</h2><div class="lead">「時間がない」と言う人ほど画面時間は長い。消費の時間を制作に替える、という問いかけ。数週間前に読んだ記事として、ダ・ヴィンチが10年考えて観察するだけだったら巨匠にならなかった、という話が引かれた。</div><div class="cards c3"><div class="card hl"><div class="ct">画面時間を見る</div><div class="cb">スクロールしていた時間を、そのまま制作に替える。新しい時間は作らなくてよい。</div></div><div class="card"><div class="ct">回数を稼ぐ</div><div class="cb">観察とメモだけでは巨匠にならない。作る回数が上達を作る。</div></div><div class="card"><div class="ct">二択で動かす</div><div class="cb">作る人か消費する人か。自分への問いを二択にすると行動が決まる。</div></div></div><div class="judge">QuestPMの判断：発信の時間は「確保するもの」ではなく「置き換えるもの」。QuestPMの毎日投稿も、消費時間の転換として設計すると続く。</div></div>
+<div class="chrome-section">転 — 恥ずかしさ</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:62.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="まずコメントで見える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>最初は投稿より、コメントで見える練習</h2><div class="lead">投稿していない人は、まず他者へのコメントで「見える」練習をする。自分のコメントが自分の投稿より伸びたことがある、と登壇者は述べた。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">業界の人にコメント</div><div class="rd">自分の考えを短く出す。投稿より心理的負荷が低く、入口になる。</div></div><div class="row"><div class="n">2</div><div class="rt">通知をオンにする</div><div class="rd">知られたい相手の通知をオンにして毎回反応する。「この人は誰だ」と思わせる。</div></div><div class="row"><div class="n">3</div><div class="rt">次に簡単な投稿</div><div class="rd">コメントで慣れてから、自分の投稿へ進む。順序が恥ずかしさを下げる。</div></div></div><div class="judge">QuestPMの判断：LinkedIn版の発信でも試せる具体策。投稿本数だけでなく、誰の場で見えるかを設計する。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="簡単な投稿から始める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>簡単な投稿で、投稿する頭に切り替える</h2><div class="lead">イベント参加、新しい役割、仕事の小さな勝ち、学んだこと。バズらなくてよい。投稿を考える習慣を作ることが目的。</div><div class="cards c3"><div class="card"><div class="ct">イベント参加</div><div class="cb">行った場、聞いた話、気づき。材料が手元にある。</div></div><div class="card hl"><div class="ct">小さな勝ち</div><div class="cb">仕事の進展を短く。誇張せず、事実と学びで書く。</div></div><div class="card"><div class="ct">学んだこと</div><div class="cb">日々の会議や顧客との会話は投稿の材料になる。顧客名を出さず、気づきや業界の見方に変える。</div></div></div><div class="judge">QuestPMの判断：材料不足は、材料がないのではなく変換していないだけ。会議の気づきを匿名化して発信材料にする型を持つ。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="会議メモから投稿案">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>会議録をLLMに入れて、投稿案を出す</h2><div class="lead">登壇者は、会議録（Granolaなど）をLLM（Claudeなど）に入れて投稿案を出す手順のガイドを作り、参加者に共有すると述べた。会社員を辞めて専業になった人が「投稿材料が減った」と言うほど、日常業務は材料の宝庫だとされた。</div><div class="cards c3"><div class="card hl"><div class="ct">よく聞かれる質問</div><div class="cb">繰り返し聞かれる質問に答える投稿は作りやすく、反応もよい。</div></div><div class="card"><div class="ct">AIツールの使い方</div><div class="cb">時短の工夫など、今の読者が知りたがる題材。</div></div><div class="card"><div class="ct">失敗と学び</div><div class="cb">失敗だけでなく、次はどう変えるかまで書く。</div></div></div><div class="judge">QuestPMの判断：相談で繰り返し出る問いを、noteやXの題材にする型。顧問の現場知が、そのまま発信の在庫になる。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="本数を決めて実験にする">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>🎤 本数を決めると、投稿は実験になる</h2><div class="lead">週1本、2本、3本、4本。自分の時間に合わせて決めて、その場で約束する。</div><div class="funnel"><div class="fstep"><div class="num">週1〜4本</div><div class="lab">コミットする本数</div><div class="sub">時間に合わせて決める</div></div><div class="farrow"><div class="a">→</div><div class="t">データ点が増える</div></div><div class="fstep"><div class="num">実験</div><div class="lab">1本への執着が減る</div><div class="sub">反応で一喜一憂しない</div></div><div class="farrow"><div class="a">→</div><div class="t">回数が質を作る</div></div><div class="fstep last"><div class="num">継続</div><div class="lab">理由と約束で回す</div><div class="sub">宣言が自分を動かす</div></div></div><div class="judge">QuestPMの判断：Xの毎日投稿の運用に合う。評価単位は1本の反応ではなく、一定期間のデータ点の集合。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:79.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="投稿日の20〜30分">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>投稿してすぐ離れると、反応は約90%少ない</h2><div class="lead">登壇者の実践：投稿日に合計20〜30分を確保し、投稿前5〜10分に他者へコメントし、投稿後10〜15分交流する。すぐ離れた投稿は、交流した場合より反応が約90%少なかったという自分のテスト結果。</div><div class="bars">
+ <div class="bar-row"><div class="bar-lab">投稿前：他者へコメント</div><div class="bar-track"><div class="bar-fill soft" style="width:33%"></div></div><div class="bar-val">5〜10分</div></div>
+ <div class="bar-row"><div class="bar-lab">投稿後：交流する</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val">10〜15分</div></div>
+ <div class="bar-row"><div class="bar-lab">投稿日の合計</div><div class="bar-track"><div class="bar-fill mid" style="width:100%"></div></div><div class="bar-val">20〜30分</div></div></div><div class="judge">QuestPMの判断：LinkedInは交流を好む、という前提の時間配分。投稿は公開の瞬間ではなく、前後の交流まで含めた一連の作業として予定に入れる。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:83.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="フックと読みやすさ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>フックに時間をかける。リンクは本文に入れない</h2><div class="lead">中身が良くても冒頭で読まれなければ届かない。AIが作ったフック案は1000%書き直すべきだと登壇者は述べた（強調表現であり実測値ではない）。</div><div class="cards c3"><div class="card hl"><div class="ct">リンクはコメント欄へ</div><div class="cb">本文にリンクを入れると伸びにくい。コメント欄に置く方がよいとされた。</div></div><div class="card"><div class="ct">箇条書きと余白</div><div class="cb">文字の塊は読まれない。箇条書き、余白、改行で流し読みできる形に。</div></div><div class="card"><div class="ct">フックは自分の言葉で</div><div class="cb">AI案は材料。自分の経験と数字で書き直して初めて信頼になる。</div></div></div><div class="judge">QuestPMの判断：Xの作法（1行目に数字・具体、本文にリンクなし、図で見せる）とほぼ一致する。場が違っても、冒頭と読みやすさの原則は共通。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:87.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と一文</h2><div class="cards c3"><div class="card hl"><div class="ct">1%未満</div><div class="cb">LinkedInで週1回以上投稿する人は1%未満。目立つための競争は、思ったより薄い。</div></div><div class="card hl"><div class="ct">約90%少ない</div><div class="cb">投稿してすぐ離れると反応は約90%少ない。交流までが投稿。</div></div><div class="card hl"><div class="ct">2時間でいいね4つ</div><div class="cb">うち1つは母親。始めた頃の反応の小ささと、それでも続けた結果の対比。</div></div><div class="card"><div class="ct">週1〜4本</div><div class="cb">本数を決めると投稿は実験になる。1本の反応で判断しない。</div></div><div class="card"><div class="ct">20〜30分</div><div class="cb">投稿前5〜10分、投稿後10〜15分。時間配分まで示された実践。</div></div><div class="card"><div class="ct">作る人か消費する人か</div><div class="cb">画面時間を制作に替える二択。行動を決める問い。</div></div></div><div class="judge">QuestPMの判断：数字は登壇者の発言と実践に基づく。引用時は「登壇者のテストでは」「登壇者によれば」と条件を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:91.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">約500人／13人→17人</td><td>申込者と開始直後の参加者。12月下旬で参加が少ない文脈</td></tr>
+<tr><td class="num">2か月未満</td><td>Townへの入社からの期間。その仕事もLinkedIn経由</td></tr>
+<tr><td class="num">約2時間／いいね4つ</td><td>投稿開始時の悩む時間と反応（うち1つは母親）</td></tr>
+<tr><td class="num">4社</td><td>配信力を持つ人を採用しているとされたLovable、Notion、Clay、Town</td></tr>
+<tr><td class="num">10万→50万／週50→10時間</td><td>誇張フックの例示。実績ではない</td></tr>
+<tr><td class="num">2026年・2027年／2020年</td><td>LinkedIn最適とYouTube拡大の予測年、TikTokの比喩の年</td></tr>
+<tr><td class="num">1%未満</td><td>LinkedInで週1回以上投稿する人の割合（登壇者の発言）</td></tr>
+<tr><td class="num">約3分（2分半）／10年</td><td>ポジショニング演習の時間、ダ・ヴィンチの例の年数</td></tr>
+<tr><td class="num">週1・2・3・4本</td><td>投稿本数のコミット例</td></tr>
+<tr><td class="num">20〜30分（前5〜10／後10〜15）</td><td>投稿日の交流時間の配分</td></tr>
+<tr><td class="num">約90%少ない／1000%</td><td>すぐ離れた場合の反応差（登壇者のテスト）、AIフック書き直しの強調表現</td></tr>
+<tr><td class="num">2年前／約51分／約5%</td><td>読者に想定する「数年前の自分」の例、セッション長、勧誘の割合（概算）</td></tr></table><div class="judge">QuestPMの判断：全数字は登壇者の発言・実践・予測が中心。外部引用時は出典と条件を添え、予測は予測として語る。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:95.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">社内の評判は、会社を出ると持っていけない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">必要になる前に、<br>チームの外に評判を置く。</div>
+<div class="rule"></div>
+<div class="support">“the best time to start building is honestly before you really need it”<br>誰に、何の成果を、なぜ自分が、他と何が違うか。本数を決めて、実験として回す。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション「Grow Your Influence Beyond Your Team」（2026-12-17、Leadership）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:37.50%"></div><div class="tick" style="left:62.50%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">個人ブランドは最大のてこ</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">登壇者の現在地</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">社内評判と業界評判</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">作るより信頼と配信</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">必要になる前に始める</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">会社員はバズ狙いできない</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">なぜLinkedInか</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">YouTubeとニュースレター</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">ポジショニング一文の型</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">登壇者自身の例</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">将来像で名乗ってよい</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">読者を絞りすぎない</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">Cringe Mountain</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">作る人か消費する人か</div></button><button class="item" data-i="15"><div class="no">16 ／ 結</div><div class="ti">まずコメントで見える</div></button><button class="item" data-i="16"><div class="no">17 ／ 結</div><div class="ti">簡単な投稿から始める</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">会議メモから投稿案</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">本数を決めて実験にする</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">投稿日の20〜30分</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">フックと読みやすさ</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
