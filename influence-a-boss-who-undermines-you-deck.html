@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>仕事は、自分では語らない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>仕事は、<br>自分では語らない。</h1>
+<div class="sub-en">How to Influence a Boss Who Undermines You</div>
+<div class="speaker">Dr Mrinalini Garv<br>2026-12-09 09:00–09:30 PT Mavenセッション（約39分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:4.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="30秒でわかる3点">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「キャリアの支配権を、上司1人に渡すな」</h2><div class="lead">冒頭の線引き：ときには「できるだけ遠く、速く逃げよ」と助言する。ときには戦略的な伝え方で事態が変わる。どちらでも、応援してくれる人を複数持つ社会的資本が要る。</div><div class="cards c3"><div class="card hl"><div class="ct">① 仕事は語らない</div><div class="cb">苦労と判断を言葉にする。「問題なく終わらせました」だけでは、上司には何が見えないか。</div></div><div class="card"><div class="ct">② 評価は見え方で決まる</div><div class="cb">成果だけでなく、見え方（perception）と関係で決まる。政治は参加しなくても巻き込まれる。</div></div><div class="card"><div class="ct">③ 預け先を分散する</div><div class="cb">上司1人にキャリアを預けず、自分のいない部屋で名前を挙げる人を複数作る。</div></div></div><div class="judge">QuestPMの判断：顧問の仕事も同じ構造。成果物だけでなく「判断の証拠」を言語化して見せることが、紹介・推薦の経路を1人・1社に依存しない設計になる。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:8.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="講師の経歴：4つのキャリア">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 講師</div><h2>家庭医→医療経営→ビジネス教授→起業。共通項は1つ</h2><div class="lead">自己紹介によれば、家庭医として診療し、医療経営で組織パフォーマンス・プロセス改善・リーダーシップに携わり、ビジネス教授としてリーダーシップと経営戦略をEMBA等で教えた。学生は新人から中堅、C-suiteまで。その後、自分のビジネスを始めた。</div><div class="cards c3"><div class="card"><div class="ct">紙の上では4キャリア</div><div class="cb">医師／医療経営／教授／起業家。経歴の並びだけでは一貫性が見えない。</div></div><div class="card hl"><div class="ct">共通の糸</div><div class="cb">「優秀な人を、足かせになっている信念から解き放ち、目標達成を助ける」こと。</div></div><div class="card"><div class="ct">今日の約束</div><div class="cb">企業で意思決定がどう行われるかの「30,000フィート（俯瞰）」図。持ち帰りは1つでよい、と明言。</div></div></div><div class="judge">QuestPMの判断：経歴の羅列でなく「共通の糸」で語る型は、顧問の自己紹介そのもの。20年の経験を、相手の課題を解く一文に変換できるかが勝負。</div></div>
+<div class="chrome-section">起 — 講師</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:12.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="昇進見送りは個人的否定ではない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 会社論理</div><h2>🎤 持ち帰りは1つ：「個人的なことではない」</h2><div class="lead">昇進が見送られても、職を失っても、それは「自分が足りない／もっと学ばねば／別のやり方があったはず」という話ではない、というのが講師の主張。安全網は自分で作れる。</div><div class="cards c3"><div class="card hl"><div class="ct">会社の第一目的は利益</div><div class="cb">営利企業はもちろん、非営利でも利益は事業に戻す前提で稼がねばならない。収入を増やし、支出を削る。</div></div><div class="card"><div class="ct">あなたは資産であり、支出</div><div class="cb">自分の給与は自分の収入だが、雇用主にとっては支出。会社は支出を低く保とうとする。</div></div><div class="card"><div class="ct">キャリアは自分の事業</div><div class="cb">「スキルを使えば会社がいつか認める」は親世代の論理。今は競争と技術変化が速く、主導権を取る人が伸びる。自分のキャリアのCEO／起業家になれ。</div></div></div><div class="judge">QuestPMの判断：「頑張れば評価される」という前提を崩す対話材料。ただし冷笑で終わらせず、安全網＝見せ方と応援者の設計に話を進めるのが顧問の仕事。</div></div>
+<div class="chrome-section">起 — 会社論理</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:16.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="例示計算：半数に5%昇給で年2,500万ドル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 費用論理</div><h2>🎤 5,000人 × 平均10万ドル。半数に5%で、追加2,500万ドル／年</h2><div class="lead">講師の例示計算。平均昇給10%は「非常識」と自ら引き下げ、5%でも「かなり寛大」と置いた上での数字。全員昇給・全員10%昇給・20%ボーナスを一斉発表する会社はない、という論証。</div><div class="funnel"><div class="fstep"><div class="num">5,000人</div><div class="lab">従業員</div><div class="sub">平均年収10万ドル</div></div><div class="farrow"><div class="a">→</div><div class="t">給与総額</div></div><div class="fstep"><div class="num">5億ドル</div><div class="lab">現在の給与総額</div><div class="sub">5,000 × 10万ドル</div></div><div class="farrow"><div class="a">→</div><div class="t">半数に5%昇給</div></div><div class="fstep last"><div class="num">+2,500万ドル</div><div class="lab">追加の年間支出</div><div class="sub">新しい給与総額は5億2,500万ドル</div></div></div><div class="judge">QuestPMの判断：昇進の議論は「値するか」だけでなく「費用として通るか」。経営層に語るときは、自分の案件も相手の損益の言葉で置く。</div></div>
+<div class="chrome-section">承 — 費用論理</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:20.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="上司は自分の成功を先に守る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 上司の論理</div><h2>CEOへの報告：「50万ドル節約した」か「50万ドル増やした」か</h2><div class="lead">上司の椅子に座れば、どちらを報告したいかは自明。講師によれば、解雇の95%は利益動機で、より経験の浅い人を雇って支出を下げる（講師の提示）。例外は「片手で数えられる」ほど少ない。</div><div class="cards c3"><div class="card hl"><div class="ct">上司の3つの仕事</div><div class="cb">成果を出す、支出を管理する、リスクを最小化する。自分の在籍を危うくしない範囲で、部下を引き留めるのに十分なことだけをする。</div></div><div class="card"><div class="ct">成長に本気の上司は少数</div><div class="cb">講師のクライアントで「上司が自分の成長に本当に投資してくれた」と言えたのは、片手で数えられる人数。特に今の経済環境では、皆が自分の成功を守る。</div></div><div class="card"><div class="ct">だから悪意と決めつけない</div><div class="cb">上司の行動は、費用と自己防衛の論理で説明できる部分が大きい。相手の損得を読めば、打ち手が見える。</div></div></div><div class="judge">QuestPMの判断：上司を「敵」ではなく「制約の中で動く意思決定者」として読む。KPI設計でも、相手が何を報告したいかから逆算すると通りが変わる。</div></div>
+<div class="chrome-section">承 — 上司の論理</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="見出しの外に市場がある">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 市場</div><h2>🎤 ディレクター級 約40,000件、VP級 約8,500件の求人（講師提示）</h2><div class="lead">大量解雇やAIの混乱という「一番うるさい見出し」が労働市場の全体ではない、という主張。Openings First（名称は字幕表記）掲載分は雇用主が報告した求人のみで、米国の全求人ではない、と講師自身が限定した。</div><div class="cards c3"><div class="card"><div class="ct">安定した業界もある</div><div class="cb">保証された安定はないが、見出しの会社よりずっと安定した業界・会社は多い。専門性は、見ていない場所でより高く評価され得る。</div></div><div class="card hl"><div class="ct">問いは可視性</div><div class="cb">求人はある。問題は「あなたを探している人に、あなたが見えているか」。探しているものも、あなたを探している、という講師の信念。</div></div><div class="card"><div class="ct">最後は自分の望み</div><div class="cb">政治や上司対応を学んでも、結局は自分が何を望むかを見て、取りに行くこと。</div></div></div><div class="judge">QuestPMの判断：市場数字は講師提示として扱い、断定に使わない。使えるのは「見出しで市場を判断するな／可視性が制約」という構造の指摘。</div></div>
+<div class="chrome-section">承 — 市場</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:29.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="成功の感じ方は自分で決める">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 成功の定義</div><h2>速い世界か、安定した世界か。先に決めるのは「成功の感じ方」</h2><div class="lead">講師の整理：どちらが正しいかではなく、自分が望む成功の形を先に決めること。そして「今の専門性は、望む機会を開くのに十分すぎる。金鉱の上に座っている。知るべき人に存在を知らせるだけだ」。</div><div class="cards c3"><div class="card"><div class="ct">速く冒険的な世界</div><div class="cb">急速な革新、絶え間ない変化、高いリスク許容、急成長の可能性。リスクは解雇や収入の振れも含む。</div></div><div class="card"><div class="ct">安定して充実した環境</div><div class="cb">予測可能性、意味のある貢献、承認と感謝、人生を楽しむ時間。</div></div><div class="card hl"><div class="ct">専門性は既に十分</div><div class="cb">足りないのは資格ではなく、誰に知ってもらうか。機会もあなたを探している。</div></div></div><div class="judge">QuestPMの判断：顧問先の経営者にも同じ問いが立つ。成長速度のKPIを置く前に、「成功をどう感じたいか」を言語化しないと、数字が人を追い立てるだけになる。</div></div>
+<div class="chrome-section">承 — 成功の定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:33.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="3万ドルを10人で分けるなら">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予算配分</div><h2>🎤 昇進・ボーナス予算3万ドル、対象10人。誰に、いくら渡すか</h2><div class="lead">講師がチャットで集めた即答：最も勤勉で生産的な人、コミュニケーションが上手い人、自分に役立つ人、会社に利益を返す人、最も革新的な人、そして「ベストパフォーマンス」。</div><div class="cards c3"><div class="card hl"><div class="ct">答えは全て「成果」</div><div class="cb">勤勉さそのものではなく、届けた成果（outcome）が基準。成果を大きく明確に語れるほど、昇給・昇進の確率が上がる。</div></div><div class="card"><div class="ct">勤勉 ≠ ベストパフォーマンス</div><div class="cb">午前2時まで働く、休暇中に電話に出る。それで昇進するわけではない。パフォーマンスは主観的で、上司の目にどう映るかで決まる。</div></div><div class="card"><div class="ct">裏側で働くと見えない</div><div class="cb">上司が見ているのは美しいPowerPointと47ページの報告書だけ、ということもある。成し遂げていても、脇に置かれる。</div></div></div><div class="judge">QuestPMの判断：予算配分の演習は、評価会議の実像そのもの。成果を「相手が使える形」で語れる人が配分を受ける。報告書の厚さは成果ではない。</div></div>
+<div class="chrome-section">承 — 予算配分</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:37.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="成果で競う人、見え方で競う人">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 見え方</div><h2>政治を分かっている人は、可視性・関係・見え方・影響力に投資する</h2><div class="lead">多くの人はパフォーマンス（何件届けたか、どれだけ働いたか）だけで競う。一方で、政治の仕組みを知る人は別の場所に時間を使う。</div><div class="flow"><div class="fbox">可視性<small>visibility</small></div><div class="plus">＋</div><div class="fbox">関係<small>relationships</small></div><div class="plus">＋</div><div class="fbox">見え方<small>perception</small></div><div class="plus">＋</div><div class="fbox">影響力<small>influence</small></div></div><div class="judge">QuestPMの判断：実力の上にこの4つを積むのが「政治」。誠実さを捨てる必要はない、と講師は繰り返す。顧問の発信も、可視性と見え方の設計である。</div></div>
+<div class="chrome-section">承 — 見え方</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:41.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="政治の三角形：上司・自分・優遇される同僚">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 政治の三角形</div><h2>🎤 一度見えると、見えなくできない構図</h2><div class="lead">心理学でいう三角関係（triangulation）。政治は常に対等な誰かとの比較を含み、割を食うのは自分。家族でも友人関係でも起きる。参加しなくても当事者なので、学んで生き残る方がよい。誠実さ・正気・心の平穏・喜びを守りながら。</div><div class="cards c3"><div class="card"><div class="ct">上司</div><div class="cb">優遇同僚と過去に一緒に働いた、上司の嫌な仕事を引き取ってくれる、CEO／CMOの縁故など、理由は様々。</div></div><div class="card hl"><div class="ct">自分</div><div class="cb">正直に、勤勉に、成果に投資し、「仕事が自分を語る」と信じる。親世代はそれで昇進した。だが今は、それが弱みとして読まれる。</div></div><div class="card"><div class="ct">優遇される同僚</div><div class="cb">仕事は「十分な分だけ」。ただし、直面した困難を一つひとつ上司に説明する。直属チーム内でも、同僚3人の間でも同じ構図が起きる（受講者の質問への回答）。</div></div></div><div class="judge">QuestPMの判断：コーチング案件の構図診断として使える。誰が誰と結び、自分がどこに置かれているかを図にすると、感情論が構造論に変わる。</div></div>
+<div class="chrome-section">転 — 政治の三角形</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:45.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="「問題ありません」vs 30分の苦労話">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 伝え方の差</div><h2>同じ仕事でも、語り方で「働いている人」が決まる</h2><div class="lead">自分の報告：「課題はありましたが、制御できています。期限までに届けます」。優遇同僚の報告は30分続く。</div><div class="cards c3"><div class="card hl"><div class="ct">優遇同僚の30分</div><div class="cb">「Jamesは全く賛成しなかった。オペレーション担当ディレクターは空きがない。優先事項が多く、説得に苦労した。データシステムには重複があり、どれが正しいか分からず、ほぼ2週間かけて解明した。ようやくチームが乗ってきた」。</div></div><div class="card"><div class="ct">上司の目に映る姿</div><div class="cb">苦労を語る人が英雄に見える。チェックボックスを埋めて「やりました」と言うだけでは、どこにも行けない。</div></div><div class="card"><div class="ct">資格も件数も関係ない</div><div class="cb">証明書・学位・抱えるプロジェクト数ではなく、どう伝え、どう位置づけるかが、上司からの扱いを決める。</div></div></div><div class="judge">QuestPMの判断：苦労話を真似るのではない。判断・障害・乗り越え方を具体的に語ることが、成果の証拠になる。顧問の報告も「完了しました」で終わらせない。</div></div>
+<div class="chrome-section">転 — 伝え方の差</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="引き取れば引き取るほど、仕事が増える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 三角形の毒</div><h2>三角形の中で起きる悪循環：評価の代わりに仕事が来る</h2><div class="lead">優遇同僚への苛立ちを抱えたまま一緒に働くよう言われると、相手の遅さと質問の多さに辟易して、自分で引き取ってしまう。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">自分で引き取る</div><div class="rd">「袖をまくって自分でやる」。上司は「余力があるのだな」と読み、さらに仕事を渡す。見せているものが、そのまま返ってくる。</div></div><div class="row"><div class="n">2</div><div class="rt">上司に相談する</div><div class="rd">「2人で話して解決して」。上司は優遇同僚を手放さず、介入もしない。</div></div><div class="row"><div class="n">3</div><div class="rt">同僚と直接話す</div><div class="rd">相手は「なぜあなたが言うのか、上司が言うべきだ」と反発し、関係はさらに壊れる。</div></div><div class="row"><div class="n">4</div><div class="rt">残るもの</div><div class="rd">自分だけが多くの仕事を抱え、承認は優遇同僚に注がれ続ける。「何をしても評価されない」と感じ、燃え尽きる。</div></div></div><div class="judge">QuestPMの判断：「引き取る」優しさが、自分の容量表示になってしまう。組織でも、止める・断る判断を言語化しない部門に仕事が集まる。</div></div>
+<div class="chrome-section">転 — 三角形の毒</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:54.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="資格を増やすほど、仕事が増える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 資格の罠</div><h2>🎤「もう1つ資格を」「AIも学ばねば」——それでは何も変わらない</h2><div class="lead">評価されないと、人は自分の不足を探す。だが上司の読みは逆になる。</div><div class="cards c3"><div class="card hl"><div class="ct">上司の読み</div><div class="cb">「知識もスキルも増えた。では、こちらのプロジェクトも任せよう」。承認ではなく、追加の仕事が来る。</div></div><div class="card"><div class="ct">既に入った建物の鍵</div><div class="cb">学位・資格・技術的専門性・経験年数・実行力は、ドアを開けて建物に入るためのもの。もう中に入っているのに、鍵をもう1本買うようなもの。</div></div><div class="card"><div class="ct">中で伸びる条件</div><div class="cb">戦略的な位置づけ、思考の明晰さと表現、ビジネス判断と問題解決を「持つ」だけでなく「示す」こと、関係と影響力。</div></div></div><div class="judge">QuestPMの判断：学びの追加投資が、評価の制約を外さないことがある。制約は能力ではなく見え方と関係、という診断を先に置く。</div></div>
+<div class="chrome-section">転 — 資格の罠</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:58.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="仕事に口はない。語るのは自分">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 仕事は語らない</div><h2>🎤「our work does not have a mouth」</h2><div class="lead">問題を解く人が黙り、優遇される人が苦労を語る。だから後者が「より働いている」と知覚される。1対1の場で、課題・袖をまくった場面・誰かが落とした球を歩いて見せ、上司の助けも求めること。</div><div class="cards c3"><div class="card hl"><div class="ct">上司の仕事を楽にしすぎる罠</div><div class="cb">シニアマネージャーがディレクター級の仕事をして上司を輝かせれば、上司はなぜ昇進させるのか。楽にすること自体は昇進を生まない。</div></div><div class="card"><div class="ct">楽にしたことを、見せる</div><div class="cb">どう楽にしたかを示せば、上司は努力と成果を認識する。「リーダーシップの器ではない」「コミュニケーションを磨け」とは言えなくなる。</div></div><div class="card"><div class="ct">権限なしで人を動かした証拠</div><div class="cb">権限もなく大きなチームを動かして成果を出している人に、コミュニケーション能力がないはずがない。問題は能力ではなく、上司が見ていないこと。</div></div></div><div class="judge">QuestPMの判断：判断の証拠を見せる型は、顧問の価値証明そのもの。「やったこと」ではなく「何を判断し、何を止め、何が変わったか」を語る。</div></div>
+<div class="chrome-section">転 — 仕事は語らない</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:62.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="静かな有能さは、待遇を固定する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 静かな有能さ</div><h2>🎤「Silent competence trains leadership to expect director level output at a manager level tag」</h2><div class="lead">LinkedInのコメントで講師が気に入った一文。頼れる、黙って解く、常に一歩先を行く、ほとんど何も求めない——その人に来るのは「ニンジン」だけ。</div><div class="cards c3"><div class="card hl"><div class="ct">返ってくる言葉</div><div class="cb">「今の調子で続けて。来年か、次の6か月で考えよう」。約束はない。</div></div><div class="card"><div class="ct">野心を言わない代償</div><div class="cb">「シニアマネージャーになりたい」「ディレクターになりたい」と言わなければ、上司は野心がないと読む。心の中では燃えていても、上司には見えない。</div></div><div class="card"><div class="ct">逆の人の条件</div><div class="cb">成果を伝え、自信を示し、関係を育て、野心を明言する人。</div></div></div><div class="judge">QuestPMの判断：待遇と肩書きは、成果の量ではなく「期待の置き方」で固定される。顧問の単価も、静かな有能さのままでは上がらない。</div></div>
+<div class="chrome-section">転 — 静かな有能さ</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:66.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="作業の報告か、判断の提示か">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — リーダーの言語</div><h2>🎤「分析を完了し、報告書を作り、PowerPointを送りました」vs</h2><div class="lead">講師の対比。後者は嘘ではなく、やったことを分解して正確に語っているだけ。どちらを昇進させるかは自明、という問い。</div><div class="cards c3"><div class="card"><div class="ct">作業者の語り</div><div class="cb">「分析を完了し、報告書を準備し、PowerPointを送りました」。何をしたかは分かるが、判断が見えない。</div></div><div class="card hl"><div class="ct">リーダーの語り</div><div class="cb">「根本問題を特定し、3つの解決策を評価し、この案を推奨します。コストを下げながら、納期を守れるからです」。</div></div><div class="card"><div class="ct">リーダーシップは学べる</div><div class="cb">生まれつきではない。そう見える人は、親を手本として吸収して育った。学べば政治も「ゲーム」として楽しめ、個人的に受け取らなくなる。</div></div></div><div class="judge">QuestPMの判断：顧問の報告文の型そのもの。作業の列挙を、問題・選択肢・推奨・根拠の順に組み替えるだけで、意思決定者の言葉になる。</div></div>
+<div class="chrome-section">転 — リーダーの言語</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:70.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="「まだ早い」への返し方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 返し方</div><h2>「素晴らしい仕事だが、ディレクターにはまだ早い」と言われたら</h2><div class="lead">受講者の答え「何の基準に基づくのか」が核心。基準が分からなければ、取り組む対象がない。</div><div class="cards c3"><div class="card hl"><div class="ct">推奨スクリプト</div><div class="cb">「あなたの評価を理解したい。私に示してほしい具体的なディレクター級の能力は何か。それを示す機会は、どれか」。</div></div><div class="card"><div class="ct">立証責任を上司に置く</div><div class="cb">能力を見たいなら、示す機会を与える側の責任も問う。逃げ道を与えると、上司は毎年同じ理由で返してくる。</div></div><div class="card"><div class="ct">宙吊りの代償</div><div class="cb">「残るべきか、去るべきか」で迷い続け、苛立ちだけが増える。基準と機会を具体化すれば、判断材料になる。</div></div></div><div class="judge">QuestPMの判断：評価面談だけでなく、顧問契約の更新・値上げ交渉にも使える型。「まだ早い」を、基準と機会の具体論に変換する。</div></div>
+<div class="chrome-section">結 — 返し方</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="自分のいない部屋で、誰が語るか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 応援者</div><h2>🎤「When your name comes up in a room you're not in, who makes the case for you?」</h2><div class="lead">講師の答え：上司ではない。上司はあなたの名前を口に出していない。経済環境の中で「自分が賢い、チームにやらせて届けた」と示したいからだ。</div><div class="cards c3"><div class="card hl"><div class="ct">関係を上に広げる</div><div class="cb">直属の上司だけでなく、その上（skip level）、さらにその上、Cレベルの経営層まで関係を作る。</div></div><div class="card"><div class="ct">Cレベルの方が与える</div><div class="cb">直属の上司はあなたを競争相手と見ることがある。Cレベルは機会を探し、適切な人につないでくれる、という講師の経験則。</div></div><div class="card"><div class="ct">社会的資本の設計</div><div class="cb">応援し、次の段階へ引き上げてくれる人を複数持つこと。それが冒頭の「キャリアを1人に渡すな」の中身。</div></div></div><div class="judge">QuestPMの判断：紹介・推薦の経路を1人・1社に依存しない設計は、事業の安全網。誰が、自分のいない部屋で語ってくれるかを棚卸しする。</div></div>
+<div class="chrome-section">結 — 応援者</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:79.17%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="カリスマは、会話の積み重ねで作られる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 感情の距離</div><h2>その場で言えるか。3時間後の車の中で思いつくか</h2><div class="lead">講師自身の経験：会議では舌がもつれ、シャワーや壁に向かっては雄弁だった。三角形と政治を理解し、巻き込まれずに離れて見られると、感情の管理ができ、下向きの螺旋に入らない。</div><div class="cards c3"><div class="card hl"><div class="ct">離れて見る力</div><div class="cb">ゲームの進行が見えれば、自分の役割を果たせる。自信が人を惹きつけ、「カリスマ的」と呼ばれる。</div></div><div class="card"><div class="ct">カリスマは生まれつきではない</div><div class="cb">1回1回の力強い会話で築かれる。リーダーシップとは、力強い会話を1つずつ重ねること。</div></div><div class="card"><div class="ct">想像の問い</div><div class="cb">誰が昇進に影響するか分かり、意見を退けられたときの言葉を持ち、大事な会話に招かれ、準備ができている理由を語れる。瞬きする前に考えなくてよい働き方は、どれほど楽しいか。</div></div></div><div class="judge">QuestPMの判断：感情の距離は、経営判断でも同じ。構造が見えれば、個人的な受け取り方が減り、その場で言葉が出る。</div></div>
+<div class="chrome-section">結 — 感情の距離</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:83.33%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="後半はワークショップの案内（1月13日）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 案内</div><h2>販売案内の部分は、主張と分けて読む</h2><div class="lead">講師は1月13日（年は字幕で不明）のワークショップで深掘りすると案内した。内容と特典は次の通り。</div><div class="cards c3"><div class="card"><div class="ct">ワークショップ内容</div><div class="cb">職場のパワーマップ、難しい会話のスクリプト（力や主導権を渡さない会話）、席を取る戦略、差別化のための「tiny purple frog」ポジショニング文。</div></div><div class="card hl"><div class="ct">30日計画</div><div class="cb">昇進・影響力の30日計画（転職成功か、職場での昇進かを含む）を作成する。</div></div><div class="card"><div class="ct">特典</div><div class="cb">人気コース「Speak Up Where It Really Matters」への30日間アクセスと、講師とのライブ・グループコーチング。</div></div></div><div class="judge">QuestPMの判断：案内部分の数字（1月13日、30日、30日間）は講師の提示として分離する。本編の主張の評価とは混ぜない。</div></div>
+<div class="chrome-section">結 — 案内</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:87.50%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と言葉</h2><div class="lead">数字は例示計算と講師提示が中心。引用時は条件を添える。</div><div class="cards c3"><div class="card hl"><div class="ct">5,000人・半数・5%</div><div class="cb">平均10万ドル、給与総額5億ドル→5億2,500万ドル。追加2,500万ドル／年。「全員昇給」は費用論理で消える。</div></div><div class="card hl"><div class="ct">3万ドルを10人で</div><div class="cb">昇進・ボーナス予算の配分演習。答えは全て成果。勤勉さではなく、語れる成果が配分を受ける。</div></div><div class="card"><div class="ct">約40,000件／約8,500件</div><div class="cb">ディレクター級／VP級の求人（講師提示、報告分のみ）。見出しの外に市場がある。</div></div><div class="card"><div class="ct">30分 vs 一言</div><div class="cb">優遇同僚の苦労話30分、ほぼ2週間のデータ解明。自分の「問題ありません」との対比。</div></div><div class="card hl"><div class="ct">静かな有能さ</div><div class="cb">「director level output at a manager level tag」。待遇は期待の置き方で固定される。</div></div><div class="card"><div class="ct">鍵をもう1本</div><div class="cb">既に入った建物の鍵を買い足す資格取得。制約は能力ではなく見え方と関係。</div></div></div><div class="judge">QuestPMの判断：使えるのは数字そのものより構造。費用論理・配分論理・見え方の論理として、経営層の対話に持ち込める。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:91.67%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><div class="lead">例示計算・講師提示・案内を区別して並べる。</div><table><tr><th>数字</th><th>文脈</th></tr>
+<tr><td class="num">2026-12-09 09:00–09:30 PT／約39分</td><td>セッション日時と長さ（Leadership）</td></tr>
+<tr><td class="num">30,000フィート／4キャリア</td><td>企業意思決定の俯瞰図、講師の経歴（医師・医療経営・教授・起業）</td></tr>
+<tr><td class="num">5,000人×10万ドル＝5億ドル</td><td>例示計算：半数に5%昇給で追加2,500万ドル／年、新総額5億2,500万ドル（10%昇給・20%ボーナスは非現実例）</td></tr>
+<tr><td class="num">95%／50万ドル</td><td>解雇は利益動機という講師提示、CEO報告「50万ドル節約 vs 50万ドル増加」</td></tr>
+<tr><td class="num">約40,000件／約8,500件</td><td>ディレクター級／VP級求人（講師提示、雇用主報告分のみ）</td></tr>
+<tr><td class="num">3万ドル／10人</td><td>昇進・ボーナス予算の配分演習。午前2時まで勤務・休暇中の電話・47ページ報告書は評価に直結しない例</td></tr>
+<tr><td class="num">30分／ほぼ2週間</td><td>優遇同僚の苦労話の長さ、重複データ解明にかかった期間</td></tr>
+<tr><td class="num">3つの解決策</td><td>リーダーの語りの例：問題特定→3案評価→推奨（コスト減＋納期維持）</td></tr>
+<tr><td class="num">来年／次の6か月</td><td>静かな有能さへの「ニンジン」の言葉。約束なし</td></tr>
+<tr><td class="num">3時間後／1月13日／30日</td><td>言い返しを思いつくまでの時間、ワークショップ日（年は字幕で不明）、30日計画と特典コース30日間</td></tr></table><div class="judge">QuestPMの判断：数字の出所（例示・提示・案内）を分けて引用する。構造の主張と、数字の確からしさは別々に評価する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:95.83%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">仕事は、自分では語らない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">仕事は語らない。<br>判断を語るのは、自分だ。</div>
+<div class="rule"></div>
+<div class="support">“you should never give control of your career to one person, your boss”<br>成果・苦労・判断を言葉にし、自分のいない部屋で語る人を複数作る。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-09、Dr Mrinalini Garv）Real Wisdom要約＋Transcript</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:16.67%"></div><div class="tick" style="left:41.67%"></div><div class="tick" style="left:70.83%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">30秒でわかる3点</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">講師の経歴：4つのキャリア</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">昇進見送りは個人的否定ではない</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">例示計算：半数に5%昇給で年2,500万ドル</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">上司は自分の成功を先に守る</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">見出しの外に市場がある</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">成功の感じ方は自分で決める</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">3万ドルを10人で分けるなら</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">成果で競う人、見え方で競う人</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">政治の三角形：上司・自分・優遇される同僚</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">「問題ありません」vs 30分の苦労話</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">引き取れば引き取るほど、仕事が増える</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">資格を増やすほど、仕事が増える</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">仕事に口はない。語るのは自分</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">静かな有能さは、待遇を固定する</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">作業の報告か、判断の提示か</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">「まだ早い」への返し方</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">自分のいない部屋で、誰が語るか</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">カリスマは、会話の積み重ねで作られる</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">後半はワークショップの案内（1月13日）</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

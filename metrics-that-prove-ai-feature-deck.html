@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>使われているは、効いているではない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">起</div>
+<div class="body">
+<div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>使われているは、<br>効いているではない</h1>
+<div class="sub-en">The Metrics That Prove Your AI Feature Worked</div>
+<div class="speaker">Aki（姓・所属は録画内で未確認／スライド表記：TAI LABS）<br>2026-12-12 Mavenセッション（約19分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:5.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="90%長くかかった、という主張">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">起</div>
+<div class="body">
+<div class="eyebrow">起 — 問い</div><h2>🎤 AIツールでタスク完了まで「90%長くかかった」</h2>
+<div class="lead">登壇者が冒頭に置いた数字。対象はエンジニアの作業と説明された。ただし調査名は示されず、出典確認はできていない。</div>
+<div class="funnel"><div class="fstep"><div class="num">90%</div><div class="lab">完了までの時間増</div><div class="sub">⚠ 登壇者の発言・未検証</div></div><div class="farrow"><div class="a">→</div><div class="t">問い</div></div><div class="fstep"><div class="num">?</div><div class="lab">速くなったはずでは</div><div class="sub">ニュースの印象と実測のずれ</div></div><div class="farrow"><div class="a">→</div><div class="t">本題</div></div><div class="fstep last"><div class="num">完了</div><div class="lab">見るべきはタスク完了</div><div class="sub">利用量ではない</div></div></div>
+<div class="judge">QuestPMの判断：この90%は引用しない。使うなら「出典のない数字を経営会議に持ち込むな」という反面教師としてだけ使う。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:10.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="冒頭の3数字は全部未検証">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">起</div>
+<div class="body">
+<div class="eyebrow">起 — 問い</div><h2>冒頭の3数字は、すべて出典名なし・未検証</h2>
+<table><tr><th>数字</th><th>主張の中身</th><th>検証状態</th></tr>
+<tr><td class="num">90%長く</td><td>AIツール使用でタスク完了まで。対象はエンジニアの作業</td><td>⚠ 調査名なし・未検証</td></tr>
+<tr><td class="num">7.2%低下</td><td>配送の安定性（delivery stability）。AIを適切に導入しないと不安定になる例</td><td>⚠ 出典なし・未検証。字幕は「72% 7.2%」と揺れ、ASR誤認識の可能性</td></tr>
+<tr><td class="num">15%増／5,000人超</td><td>サポート担当5,000人超の規模で課題（issues）が15%増</td><td>⚠ 何の課題か字幕不明瞭で特定不可・未検証</td></tr></table>
+<div class="judge">QuestPMの判断：数字の文脈（誰の・何の・いつ・比べた相手）を言えない数字は、判断材料にしない。顧問先でも最初にここを聞く。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:15.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="セッションの4つの問い">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">起</div>
+<div class="body">
+<div class="eyebrow">起 — 問い</div><h2>セッションは4つの問いで進む</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">効いている証拠</div><div class="rd">何をもって「働いている」と言えるか。成果（インパクト）で示す</div></div>
+<div class="row"><div class="n">2</div><div class="rt">利用と価値の違い</div><div class="rd">使う人が多くても、価値がなければすぐ離れる</div></div>
+<div class="row"><div class="n">3</div><div class="rt">信号の捉え方</div><div class="rd">効いている／いないを証明・反証する信号をどう集めるか</div></div>
+<div class="row"><div class="n">4</div><div class="rt">意思決定レビュー</div><div class="rd">経営層・チームが方向を決められる文書の作り方</div></div></div>
+<div class="judge">QuestPMの判断：AI機能の相談はこの順で聞く。特に4「止めるか続けるかを決める文書があるか」が分かれ目。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="よく見る利用指標5つ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">承</div>
+<div class="body">
+<div class="eyebrow">承 — 利用指標の裏側</div><h2>よく見る利用指標5つ。どれも価値の証明にならない</h2>
+<table><tr><th>指標</th><th>分かること</th><th>分からないこと（裏側）</th></tr>
+<tr><td><b>週間アクティブユーザー</b></td><td>見つけて起動した</td><td>タスクが終わったか。結果を却下して他へ移ったか</td></tr>
+<tr><td><b>セッション当たりのメッセージ／プロンプト数</b></td><td>質問している</td><td>欲しい結果が得られず聞き直しているだけかもしれない</td></tr>
+<tr><td><b>アカウント内の浸透</b></td><td>他の人も使い始めた</td><td>働き方そのものが変わったか（変革が起きたか）</td></tr>
+<tr><td><b>thumbs up率</b></td><td>押した人の満足</td><td>分布を代表しない。何に答えられていないかが残る</td></tr>
+<tr><td><b>機能内の滞在時間</b></td><td>注意を向けて操作している</td><td>仕事が終わっていないだけかもしれない</td></tr></table>
+<div class="judge">QuestPMの判断：経営層には「その数字は何を証明していないか」を並べて見せる。利用指標は手がかり（breadcrumbs）であって結論ではない。</div></div>
+<div class="chrome-section">承 — 利用指標の裏側</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="WAUとプロンプト数の裏側">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">承</div>
+<div class="body">
+<div class="eyebrow">承 — 利用指標の裏側</div><h2>🎤 プロンプトが多いのは、答えが外れているからかもしれない</h2>
+<div class="cards c2">
+<div class="card"><div class="ct">週間アクティブユーザー</div><div class="cb">ChatGPTと話した後、結局ほかの場所へ行って仕事を終えているかもしれない。起動は完了ではない。</div></div>
+<div class="card hl"><div class="ct">メッセージ／プロンプト数</div><div class="cb">質問の多さは関心の証拠にも、欲しい結果に届いていない証拠にもなる。同じ数字が正反対を意味する。</div></div></div>
+<div class="summary-bar">“you always think about the flip side of that metric — what's the part that you're not seeing because of that.”</div>
+<div class="judge">QuestPMの判断：指標を1つ提案されたら、必ず裏側を1つ書く。「増えたら良い」と言い切れるかを確認する。</div></div>
+<div class="chrome-section">承 — 利用指標の裏側</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:30.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="浸透・thumbs up・滞在時間の裏側">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">承</div>
+<div class="body">
+<div class="eyebrow">承 — 利用指標の裏側</div><h2>浸透しても、働き方が変わったとは限らない</h2>
+<div class="cards c3">
+<div class="card"><div class="ct">アカウント内の浸透</div><div class="cb">良い信号ではある。ただし問いは「変革が起きたか」。人数が増えても手順が同じなら、価値は小さい。</div></div>
+<div class="card"><div class="ct">thumbs up率</div><div class="cb">比較的ましな信号だが分布を代表しない。掘るべきは「何に答えられていないか」。</div></div>
+<div class="card hl"><div class="ct">滞在時間</div><div class="cb">集中して使っている証拠にも、仕事が終わらない証拠にもなる。</div></div></div>
+<div class="judge">QuestPMの判断：thumbs up率は単独で報告させない。押されなかった理由・答えられなかった問いとセットで見る。</div></div>
+<div class="chrome-section">承 — 利用指標の裏側</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:35.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="間違ったKPIは北極星になる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">承</div>
+<div class="body">
+<div class="eyebrow">承 — 間違ったKPI</div><h2>🎤 間違ったKPIは、数週間で理由を忘れて最適化だけが残る</h2>
+<div class="lead">だから指標の定義には時間をかけてよい。選んだ瞬間、それがチーム全体の北極星になる。</div>
+<div class="timeline">
+<div class="tstep"><div class="dot">選ぶ</div><div class="tt">KPIを置く</div><div class="td">理由はその場では明確</div></div>
+<div class="tstep"><div class="dot">数週</div><div class="tt">最適化が始まる</div><div class="td">チームは数字を追う</div></div>
+<div class="tstep"><div class="dot">数か月</div><div class="tt">理由を忘れる</div><div class="td">なぜ作ったか誰も覚えていない</div></div>
+<div class="tstep end"><div class="dot">全体</div><div class="tt">組織横断の悪影響</div><div class="td">行きたい場所に着かない</div></div></div>
+<div class="small">“if you come up with a wrong KPI, you try to optimize for that. And that is like a bad way to run your business”</div>
+<div class="judge">QuestPMの判断：KPI本の核心そのもの。指標は「測る道具」ではなく「組織の行動を決める命令」。副作用を先に書く。</div></div>
+<div class="chrome-section">承 — 間違ったKPI</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="指標は4層で見る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 4層の枠組み</div><h2>指標は4層で見る：品質・定着・成果・コストとリスク</h2>
+<div class="cards c2">
+<div class="card"><div class="ct">① 品質</div><div class="cb">出力が使える水準か。ユーザーが結果を拒否して他へ行っていないか。</div></div>
+<div class="card"><div class="ct">② 定着（adoption）</div><div class="cb">促されずに戻ってくるか。他の人を連れてくるか（紹介）。</div></div>
+<div class="card hl"><div class="ct">③ 成果（outcome）</div><div class="cb">完了したタスク数、回答できた問い合わせ数。品質とは別に数える。</div></div>
+<div class="card"><div class="ct">④ コストとリスク</div><div class="cb">コストを下げ、リスクを下げる。会社にも顧客にも良い形か。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先のAI機能はこの4層で点検する。利用量だけの報告は、②の一部しか見ていない。</div></div>
+<div class="chrome-section">転 — 4層の枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:45.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="品質と定着の見方">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 4層の枠組み</div><h2>品質は「拒否されていないか」、定着は「促されず戻るか」</h2>
+<div class="cards c2">
+<div class="card"><div class="ct">① 品質</div><div class="cb">出力が使える水準か。結果を却下して別の場所へ移っていないか。ここが崩れると他の層は意味を持たない。</div></div>
+<div class="card hl"><div class="ct">② 定着</div><div class="cb">こちらが促さなくても戻ってくるか。他の人を連れてくるか（紹介・referral）。キャンペーンで来た人数と分ける。</div></div></div>
+<div class="summary-bar">使う人が多くても、価値がなければすぐ離れる。利用と価値は別物。</div>
+<div class="judge">QuestPMの判断：「促されずに戻るか」は強い質問。通知・キャンペーン由来の利用を除いて数え直させる。</div></div>
+<div class="chrome-section">転 — 4層の枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="成果で定義すると価格が付けやすい">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 4層の枠組み</div><h2>🎤 成果で定義できると、価格も付けやすい</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">③ 成果の単位</div><div class="cb">完了したタスク数、回答できた顧客の問い合わせ数。品質（使えるか）とは別の数。</div></div>
+<div class="card"><div class="ct">価格への接続</div><div class="cb">成果の単位で定義できれば、その単位で値付けできる。利用量課金より顧客の納得が得やすい。</div></div>
+<div class="card"><div class="ct">④ コストとリスク</div><div class="cb">成果が増えても、コストとリスクが増えれば事業にならない。4層はセットで見る。</div></div></div>
+<div class="judge">QuestPMの判断：AI機能の価格相談は「完了1件いくらか」に寄せる。成功1件当たりコスト（後段）と対になる。</div></div>
+<div class="chrome-section">転 — 4層の枠組み</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:55.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="利用の瞬間に記録する5信号">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 利用の瞬間の信号</div><h2>利用の瞬間に記録する5信号</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">採用した</div><div class="rd">結果をそのまま受け入れたか</div></div>
+<div class="row"><div class="n">2</div><div class="rt">編集した</div><div class="rd">直して使ったか。直しの量が品質の手がかりになる</div></div>
+<div class="row"><div class="n">3</div><div class="rt">破棄した</div><div class="rd">捨てたか。却下の直接の証拠</div></div>
+<div class="row"><div class="n">4</div><div class="rt">上書きした</div><div class="rd">結果を自分で書き換えたか（override）</div></div>
+<div class="row"><div class="n">5</div><div class="rt">人間を求めた</div><div class="rd">「人間に代わって」と求めたか。AIで足りなかった証拠</div></div></div>
+<div class="judge">QuestPMの判断：クライアント診断の質問項目にそのまま使える。「この5つを記録していますか」で計測の成熟度が分かる。</div></div>
+<div class="chrome-section">転 — 利用の瞬間の信号</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="アンケートより行動、観察も併用">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 利用の瞬間の信号</div><h2>事後アンケートでは、人は面接官に良く見せようとする</h2>
+<div class="cards c3">
+<div class="card"><div class="ct">事後アンケート／インタビュー</div><div class="cb">人は本音を言わず、良く見せようとして良いフィードバックを返す。良い信号ではない。</div></div>
+<div class="card hl"><div class="ct">背景で行動を記録</div><div class="cb">採用・編集・破棄・上書き・人間への切替要求を、利用の瞬間に記録する。</div></div>
+<div class="card"><div class="ct">実際の使い方を見る</div><div class="cb">画面録画や同席観察で、使っている場面そのものを見る。記録と観察、両方が要る。</div></div></div>
+<div class="judge">QuestPMの判断：満足度アンケートの結果を根拠に継続を決めさせない。行動記録＋観察の2点セットを提案する。</div></div>
+<div class="chrome-section">転 — 利用の瞬間の信号</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:65.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="季節性・他機能・初期採用者が指標を濁らせる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">転</div>
+<div class="body">
+<div class="eyebrow">転 — 指標を濁らせるもの</div><h2>何が崩れ、何が持ちこたえるかを見る</h2>
+<div class="cards c3">
+<div class="card"><div class="ct">季節性</div><div class="cb">例：Walmartのホリデー期間はモデル化が難しく指標が崩れる（仮定の例として語られた）。期間に合った指標を選ぶ。</div></div>
+<div class="card"><div class="ct">他の機能の追加</div><div class="cb">新機能が入ると指標が濁る（muddle）。影響を均して読む必要がある。</div></div>
+<div class="card hl"><div class="ct">誰が先に使い始めたか</div><div class="cb">初期採用者（early adopters）の結果を、そのまま全体に広げて読めない。長期で使う層が続くかを見る。</div></div></div>
+<div class="judge">QuestPMの判断：数字が動いたら、まず「季節・他機能・利用者の顔ぶれ」の3つで説明できないか確認する。機能の功績にするのはその後。</div></div>
+<div class="chrome-section">転 — 指標を濁らせるもの</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:70.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="レビュー文書は判断を先頭に置く">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">結 — 意思決定レビュー</div><h2>レビュー文書は、判断を先頭に置く</h2>
+<div class="rows">
+<div class="row"><div class="n">1</div><div class="rt">判断（冒頭）</div><div class="rd">続けるか、止める（切る）か。文書でもメールでも一番上に書く</div></div>
+<div class="row"><div class="n">2</div><div class="rt">成果と指標</div><div class="rd">追った指標、その理由、実績値</div></div>
+<div class="row"><div class="n">3</div><div class="rt">品質評価</div><div class="rd">ラベルと検証（evaluation）ができているか</div></div>
+<div class="row"><div class="n">4</div><div class="rt">成功1件当たりコスト</div><div class="rd">cost per successful outcome</div></div>
+<div class="row"><div class="n">5</div><div class="rt">止める条件</div><div class="rd">どの閾値（benchmark／threshold）を下回ったら切るか</div></div></div>
+<div class="judge">QuestPMの判断：この型はそのまま提案できる。判断を先頭に置く文書は、止めた判断・切った判断を示す見せ方と一致する。</div></div>
+<div class="chrome-section">結 — 意思決定レビュー</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="成功1件当たりコストと止める閾値">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">結 — 意思決定レビュー</div><h2>🎤 「何が起きたら切るか」を、先に書いておく</h2>
+<div class="cards c2">
+<div class="card hl"><div class="ct">成功1件当たりコスト</div><div class="cb">完了タスク1件・回答1件にいくらかかったか。価格設定とROIの議論を成果単位に寄せる道具。</div></div>
+<div class="card"><div class="ct">止める条件（閾値）</div><div class="cb">続ける／止めるを分ける基準値を先に決める。文書に残せば、後で戻って判断できる。チームの参照点になる。</div></div></div>
+<div class="summary-bar">閾値を先に書かないと、止める判断は毎回その場の空気で決まる。</div>
+<div class="judge">QuestPMの判断：AI機能の継続会議では「止める条件は事前に決めましたか」と聞く。決めていないなら、まず決めることが仕事。</div></div>
+<div class="chrome-section">結 — 意思決定レビュー</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="Facebookの例と、未成熟なAI指標">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">結 — 指標の定義</div><h2>指標の定義は難しい。だから選ぶのに時間をかける</h2>
+<div class="cards c3">
+<div class="card"><div class="ct">Facebookの例（⚠ 不確か）</div><div class="cb">加入後短期間に一定数の友達を作ると定着する指標があった。ただし登壇者自身が「7人・30日か、30人・7日か正確に覚えていない」と明言。</div></div>
+<div class="card"><div class="ct">AI指標は未成熟</div><div class="cb">業界としてまだ成熟しておらず、信号が足りない。人間の行動自体がAIで変わっている。</div></div>
+<div class="card hl"><div class="ct">共通から用途別へ</div><div class="cb">共通の指標はあるが、時間とともに業界・用途（vertical）ごとの指標に分かれていく。</div></div></div>
+<div class="small">“the metrics themselves need to be carefully chosen because when you are selecting something, that's going to be the north star for the entire team.”</div>
+<div class="judge">QuestPMの判断：Facebookの数字は引用しない（登壇者本人が不確かと認めた）。「定着を決める初期行動を探す」という考え方だけ借りる。</div></div>
+<div class="chrome-section">結 — 指標の定義</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:85.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字一覧（検証状態つき）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">結 — 全数字</div><h2>全数字一覧：検証できたものは、ひとつもない</h2>
+<table><tr><th>数字</th><th>文脈</th><th>状態</th></tr>
+<tr><td class="num">90%長く</td><td>AIツールでタスク完了まで（エンジニアの作業）</td><td>⚠ 調査名なし・未検証</td></tr>
+<tr><td class="num">7.2%低下</td><td>配送の安定性（delivery stability）</td><td>⚠ 出典なし・未検証、ASR揺れあり</td></tr>
+<tr><td class="num">15%増／5,000人超</td><td>サポート担当規模で課題が増加</td><td>⚠ 課題の中身不明・未検証</td></tr>
+<tr><td class="num">7人・30日／30人・7日</td><td>Facebookの定着指標の記憶</td><td>⚠ 登壇者本人が不確かと明言</td></tr>
+<tr><td class="num">4／5／5／5</td><td>セッションの問い4、利用指標5、瞬間の信号5、レビュー文書5要素</td><td>構成の数（実績値ではない）</td></tr>
+<tr><td class="num">約19分／2026-12-12</td><td>セッション長と日付。質疑応答なし、売り込みほぼなし</td><td>要約の記録</td></tr></table>
+<div class="judge">QuestPMの判断：実プロダクトの実績値を追った具体例はない。枠組みの概論として使い、数字は自社の計測で置き換える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:90.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える切り口</h2>
+<div class="cards c3">
+<div class="card hl"><div class="ct">プロンプト数の裏側</div><div class="cb">多いのは関心か、答えが外れているか。同じ数字が正反対を意味する。</div></div>
+<div class="card hl"><div class="ct">間違ったKPIの寿命</div><div class="cb">数週間・数か月で理由を忘れ、最適化だけが組織横断で続く。</div></div>
+<div class="card hl"><div class="ct">5信号の質問</div><div class="cb">採用・編集・破棄・上書き・人間要求。「記録していますか」で成熟度が分かる。</div></div>
+<div class="card"><div class="ct">アンケートの嘘</div><div class="cb">事後アンケートでは人は面接官に良く見せようとする。行動と観察で見る。</div></div>
+<div class="card"><div class="ct">止める条件を先に書く</div><div class="cb">閾値と成功1件当たりコストまで書いたレビュー文書の型。</div></div>
+<div class="card"><div class="ct">出典のない3数字</div><div class="cb">90%・7.2%・15%。数字の文脈を問う姿勢の反面教師として。</div></div></div>
+<div class="judge">QuestPMの判断：KPI本の「指標の裏側＝副作用」の章に直結。4層は自社の枠組みとの突き合わせ材料にする。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:95.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">使われているは、効いているではない</div><div class="chrome-chapter">結</div>
+<div class="body">
+<div class="eyebrow">CLOSING</div>
+<div class="stmt">利用量ではなく、<br>終わったタスクで測る。</div>
+<div class="rule"></div>
+<div class="support">品質・定着・成果・コストとリスクの4層で見て、<br>止める条件（閾値）を先に書く。指標はチームの北極星になる。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-12、Aki／スライド表記TAI LABS、姓・所属未確認）Real Wisdom要約＋Transcript ※数字は出典名なし・未検証</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:20.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:70.00%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">90%長くかかった、という主張</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">冒頭の3数字は全部未検証</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">セッションの4つの問い</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">よく見る利用指標5つ</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">WAUとプロンプト数の裏側</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">浸透・thumbs up・滞在時間の裏側</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">間違ったKPIは北極星になる</div></button><button class="item" data-i="8"><div class="no">9 ／ 転</div><div class="ti">指標は4層で見る</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">品質と定着の見方</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">成果で定義すると価格が付けやすい</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">利用の瞬間に記録する5信号</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">アンケートより行動、観察も併用</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">季節性・他機能・初期採用者が指標を濁らせる</div></button><button class="item" data-i="14"><div class="no">15 ／ 結</div><div class="ti">レビュー文書は判断を先頭に置く</div></button><button class="item" data-i="15"><div class="no">16 ／ 結</div><div class="ti">成功1件当たりコストと止める閾値</div></button><button class="item" data-i="16"><div class="no">17 ／ 結</div><div class="ti">Facebookの例と、未成熟なAI指標</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">全数字一覧（検証状態つき）</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

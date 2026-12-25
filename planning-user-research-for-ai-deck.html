@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIでは「5人ルール」は効かない — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>AIでは「5人ルール」は<br>効かない</h1>
+<div class="sub-en">Planning User Research for AI — 10 → 30 → 100 の梯子</div>
+<div class="speaker">Frank Spillers（Transcript内の自己紹介・連絡先より／要約では登壇者名未確認）<br>2026-12-10 Mavenセッション（09:00–09:45 PT予定・約66分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:4.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="5人で足りるのか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤「5人でテストすれば十分では？」— 英国政府の大型AI案件で出た問い</h2><div class="lead">講師は英国政府（UK government）の高注目AIプロジェクトでこの問いに直面し、2年先行していた別チームに聞きに行った。その答えが本セッションの骨格。参加者の直近テスト人数は1〜5人／6〜10人が通常で、20人は「かなり良いサンプル」と評価された。</div><div class="cards c3"><div class="card hl"><div class="ct">出発点</div><div class="cb">UX業界が長年しがみついてきたJacob Nielsenの「5人ルール」。AIでこれが崩れる、というのが主題。</div></div><div class="card"><div class="ct">もう一つの主題</div><div class="cb">エッジケース、トラウマ配慮（trauma-informed）、ニュースで読むような害（harms）を製品に入れない方法。</div></div><div class="card"><div class="ct">到達点</div><div class="cb">10（共設計）→30（失敗発見）→100（頻度測定）の梯子と、自治体向けAIアシスタントのサンプル調査計画。</div></div></div><div class="judge">QuestPMの判断：顧問先で「5人テスト済みです」と聞いたら、まず何を測ったのかを聞く。AIでは人数の問題以前に、測る対象が変わっている。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:8.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="AIで3つ変わる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>AIで変わるのは3つ：出力が揺れる、失敗が稀、端に集まる</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">出力が毎回違う</div><div class="rd">同じ質問を2回聞けば2つの答えが返る。1タスク1回実行では、分布から1回引いただけ。</div></div><div class="row"><div class="n">2</div><div class="rt">大事な失敗は稀</div><div class="rd">資格判定の誤答が、捏造されたルール（hallucination）から出る。頻度が低いからこそ見逃す。</div></div><div class="row"><div class="n">3</div><div class="rt">失敗は端に集まる</div><div class="rd">珍しい事情、アクセシビリティ需要のある人、障害のある人、言い回しの違う人。小さく便利なサンプルは全部見逃す。</div></div></div><div class="judge">QuestPMの判断：「平均的なユーザーで問題なし」はAIの安全証明にならない。失敗の分布の端を意図的に探しに行く設計が要る。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:12.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="5人ルールの前提">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>5人ルールの前提：問題は31%の人に起き、5人で85%発見</h2><div class="lead">Jacob NielsenとThomas Landauerが1990年代初頭（コールセンター用ソフト等の時代）にモデル化。安定した画面の反復的な定性テストには有効だった。</div><div class="cards c3"><div class="card hl"><div class="ct">31% ／ 85%</div><div class="cb">各問題が約31%のユーザーに影響するという前提で、5人で問題の約85%を発見できる計算。</div></div><div class="card"><div class="ct">12〜15回が本来の使い方</div><div class="cb">原典は小さな5人テストを12〜15回反復せよと言っていた。実際は誰もやらず、1回で終わる。</div></div><div class="card"><div class="ct">NN/gでも定量は40人以上</div><div class="cb">定量サンプルについてはNN/g自身が最低40人を推奨。決定的（deterministic）な画面から確率的（probabilistic）なLLMへ移った。</div></div></div><div class="judge">QuestPMの判断：5人ルール自体が間違いなのではない。前提（31%の頻度・安定した出力・反復）がAIでは全部崩れている。KPI本でも「前提が崩れた指標」の例として使える。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:16.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="数字1：稀な失敗の発見確率">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの数字</div><h2>🎤 20回に1回の失敗：5人では約4分の1しか見えない</h2><div class="lead">計算式は「1 −（1−発生率）^人数」。少なくとも1回観測できる確率。</div><div class="funnel"><div class="fstep"><div class="num">約1/4</div><div class="lab">5人</div><div class="sub">20回に1回の失敗</div></div><div class="farrow"><div class="a">→</div><div class="t">30人</div></div><div class="fstep"><div class="num">約4/5</div><div class="lab">30人</div><div class="sub">それでも5回に1回は見逃す</div></div><div class="farrow"><div class="a">→</div><div class="t">100人</div></div><div class="fstep last"><div class="num">ほぼ確実</div><div class="lab">100人</div><div class="sub">100回に1回の失敗でも100人で2〜3回程度しか捕まらない</div></div></div><div class="judge">QuestPMの判断：「テストで出なかった」は「存在しない」ではない。発生率を仮置きして、見逃し確率を数字で示すのが経営層への説明になる。</div></div>
+<div class="chrome-section">承 — 3つの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:20.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="数字2：ゼロ件の意味">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの数字</div><h2>🎤 有害回答ゼロ／30回でも、真の率は最大約10%と両立する</h2><div class="lead">“Zero bad answers in 30 tries is still consistent with a true rate of up to 10%.”（セッション引用）</div><div class="cards c3"><div class="card hl"><div class="ct">30回ゼロ → 最大約10%</div><div class="cb">「有害な答えは出なかった＝安全」という報告は統計的に成り立たない。</div></div><div class="card"><div class="ct">約300回ゼロ → 1%未満</div><div class="cb">率がおそらく1%未満と言えるには約300回のクリーンな試行が必要。</div></div><div class="card"><div class="ct">rule of three</div><div class="cb">上限はおおよそ「3 ÷ 試行回数」で暗算できる。30回なら3/30＝10%、300回なら3/300＝1%。</div></div></div><div class="judge">QuestPMの判断：安全主張には分母を付けさせる。「問題ゼロ」ではなく「300回中ゼロ、よって上限約1%」まで言えて初めて主張になる。</div></div>
+<div class="chrome-section">承 — 3つの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:24.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="数字3：割合の誤差幅">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 3つの数字</div><h2>8/10が「役立った」でも、本当は約半分〜ほぼ全員</h2><table><tr><th>サンプル</th><th>観測値</th><th>正直な範囲</th></tr><tr><td><b>10人</b></td><td class="num">8/10＝80%</td><td>約半分〜ほぼ全員（half to nearly all）</td></tr><tr><td><b>30人</b></td><td class="num">80%相当</td><td class="num">約62〜91%</td></tr><tr><td><b>100人</b></td><td class="num">80%相当</td><td class="num">約71〜87%</td></tr></table><div class="small">Jeff Sauro（MeasuringU）がNielsenの統計を手計算で検証。誤差を半分にするにはサンプルを4倍にし、ステークホルダーへの全数字に範囲を付ける、が彼の助言として紹介された。</div><div class="judge">QuestPMの判断：点推定だけの報告は受け取らない。go/no-goは見出しの数字でなく範囲の下端で判断する（後段のサンプル計画でも同じ原則）。</div></div>
+<div class="chrome-section">承 — 3つの数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:28.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="人と出力の2軸">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 測る対象</div><h2>AIではサンプルは「人」だけでなく「出力」も数える</h2><div class="lead">1シナリオ1回実行は分布からの引き1回。各シナリオを複数回実行し、出力を採点し、誤差棒（error bars）を報告する。</div><div class="cards c3"><div class="card"><div class="ct">Anthropic Millerの主張</div><div class="cb">モデル評価を実験として扱い、標準誤差を報告し、回答を再サンプルしてノイズを減らせ、と紹介された（講師経由・原典未確認）。</div></div><div class="card hl"><div class="ct">音声LLMはテキストより危険</div><div class="cb">テキストは目で見て「間違いだ」と気づける。音声は声の調子（tone）の誤解など変数が増える。ログが残っても気づきにくい。</div></div><div class="card"><div class="ct">定性から定量への転換</div><div class="cb">UXは長年「定性こそ」と定量バイアスと戦ってきた。AIの不確実性が定量（quant）を必須にした、という講師の見立て。</div></div></div><div class="judge">QuestPMの判断：評価設計では「何人」だけでなく「1シナリオ何回」を決める。音声インターフェースの案件では検証を厚くする理由をここから説明できる。</div></div>
+<div class="chrome-section">承 — 測る対象</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:32.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="参加型AIとArnstein">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 誰が決めるか</div><h2>「良い答え」を決めるのは誰か：影響を受ける人へ移す</h2><div class="lead">現状はプロダクトチーム、法務、モデルのデフォルト、SME、データチームが決めている。参加型AI（participatory AI）は決定を最も影響を受ける人々へ移す。</div><div class="cards c3"><div class="card"><div class="ct">Arnsteinの梯子（1969）</div><div class="cb">Sherry Arnsteinの参加の梯子。現行UX調査の大半は「相談（consult）」段階：完成品を見せて感想を聞く。</div></div><div class="card hl"><div class="ct">共設計は協働・権限移譲</div><div class="cb">co-design／co-production（英国公共部門の語）は「協働（collaborate）」「権限移譲（empower）」段階。参加者が評価基準とレッドラインを定義する。</div></div><div class="card"><div class="ct">推奨書</div><div class="cb">共設計の決定版として『Beyond Sticky Notes』（副題はco-design for real、と紹介）。講師自身も当初は誤用して「効かない」と判断していた。</div></div></div><div class="judge">QuestPMの判断：評価基準（ルーブリック）の出所を問う。「誰の言葉で書かれているか」が、後の全測定の妥当性を決める。</div></div>
+<div class="chrome-section">承 — 誰が決めるか</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:36.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="参加の規模例と形骸化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 誰が決めるか</div><h2>参加の規模例：10〜12人、50〜60人、1,000人</h2><table><tr><th>事例</th><th>規模</th><th>中身</th></tr><tr><td><b>プロジェクト規模のパネル</b></td><td class="num">10〜12人</td><td>住民・市民・利用者＋現場スタッフ、アドボケイト、SME。Keely Crockett教授（Manchester Polytechnic University、と紹介）の参加型AI研究が参照された</td></tr><tr><td><b>Ada Lovelace Institute</b></td><td class="num">50〜60人</td><td>ロンドンでCitizens Biometric Council。1週間超かけたと紹介（講師の記憶ベース）</td></tr><tr><td><b>Anthropic × CIP</b></td><td class="num">1,000人</td><td>Collective Intelligence Projectと米国全土でAI原則を起草。Anthropicサイトで公開、と紹介</td></tr></table><div class="small">警告：参加は形骸化（tokenistic）に転びやすい（Birhaneら、と聞き取れるが綴り未確認）。夜にドーナツとクッキーを出して薄めたフォーカスグループを回し「市民参加をやった」と言うのは共設計ではない。決定権を文書化し、何が変わったかを報告する。</div><div class="judge">QuestPMの判断：「ユーザー参加済み」の看板でなく、決定権の所在と変更履歴を見る。形だけの参加は、やらないより悪い免罪符になる。</div></div>
+<div class="chrome-section">承 — 誰が決めるか</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:40.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="Harms modeling">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 害と配慮</div><h2>Microsoftのharms modeling：UX版レッドチーミング</h2><div class="lead">講師が少なくとも6年参照しているというチェックリスト。設計の最初に害のケースから始める。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">誰が傷つくか</div><div class="rd">質問を打つ人だけでなく、AIが判断を形作る対象者、答えに頼って後片付けをするスタッフも含める。</div></div><div class="row"><div class="n">2</div><div class="rt">どう傷つくか</div><div class="rd">金銭損失、サービス拒否、精神的苦痛、プライバシー侵害、間違った答えを信じること。各害を深刻さ×到達人数で評価。</div></div><div class="row"><div class="n">3</div><div class="rt">3点セットに変換</div><div class="rd">深刻な害ごとに「レッドライン」「テストシナリオ」「ルーブリック基準」を作り、最悪のものからテストする。</div></div></div><div class="judge">QuestPMの判断：エッジケースは後付けでなく設計の起点。顧問先では「最悪ケース3件とそのテスト」を最初に書かせる。</div></div>
+<div class="chrome-section">転 — 害と配慮</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:44.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="トラウマ配慮">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 害と配慮</div><h2>🎤「一部の利用者は戦争から来たと思え」— トラウマ配慮</h2><div class="lead">UXは医療から「エビデンスベース」は盗んだが「トラウマ配慮（trauma-informed）」は盗まなかった、という指摘。</div><div class="cards c3"><div class="card hl"><div class="ct">疲弊の具体例</div><div class="cb">銀行に10回連絡、アプリを4回ダウンロード、QRコードを7回スキャン、コールセンター／アプリ／Webの3チャネルをたらい回し。信頼は既に削れている。</div></div><div class="card"><div class="ct">現場の声</div><div class="cb">共設計の場でアフリカ系団体の女性が「私たちはここで歓迎されていない」と発言。それが中核課題そのものだった。ホームレスの参加者、社会的孤立、メンタルヘルス、文化的多様性。</div></div><div class="card"><div class="ct">原則と運用</div><div class="cb">安全・信頼性・選択・協働・エンパワーメント・文化的配慮（書籍『Trauma-Informed Design』、1時間〜複数時間のコース）。自分の質問とペルソナを選べ、理由なくスキップ可、謝礼を払う。</div></div></div><div class="small">講師の逸話：ホームレスの参加者から金曜21時にロンドンの大型店で家族といる時に電話があり、その場でリクルートした。相手が可能な時間が自分の時間になる。</div><div class="judge">QuestPMの判断：リクルートの都合は参加者側に合わせる。失敗しやすい人を集めるほど、運用の柔軟さが調査品質になる。</div></div>
+<div class="chrome-section">転 — 害と配慮</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:48.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="梯子の全体像">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 10・30・100</div><h2>10 → 30 → 100 の梯子：段ごとに答える問いが違う</h2><div class="funnel"><div class="fstep"><div class="num">10</div><div class="lab">共設計</div><div class="sub">「良い」の定義とレッドラインを作る</div></div><div class="farrow"><div class="a">→</div><div class="t">なぜ失敗するか</div></div><div class="fstep"><div class="num">30</div><div class="lab">モデレートテスト</div><div class="sub">ルーブリックで失敗を発見する</div></div><div class="farrow"><div class="a">→</div><div class="t">どれくらい起きるか</div></div><div class="fstep last"><div class="num">100</div><div class="lab">頻度測定＋LLM判定</div><div class="sub">専門家評価者込み。誰にどれだけ失敗するか</div></div></div><div class="small">上段では自動評価（evals）が引き継ぎ、LLMが会話を採点する。人間の評価者で較正し、週次でサンプルを監査する。各段で必要な洞察が得られてから次へ登る。</div><div class="judge">QuestPMの判断：人数の議論を「どの問いに答えるか」に変換する。定義・発見・頻度は別のサンプル設計。</div></div>
+<div class="chrome-section">転 — 10・30・100</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:52.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="10人：共設計">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 10・30・100</div><h2>10人：ルーブリックとレッドラインを「彼らの言葉」で作る</h2><div class="lead">目安は10〜12人。多すぎると集団力学が働く。利用者・市民・現場スタッフ・アドボケイト・SME・活動家（lived experience＝生きた経験の持ち主）。</div><div class="cards c3"><div class="card"><div class="ct">進め方</div><div class="cb">参加者が自分の質問を持ち寄り、AIに一緒に入力し、答えを「助かる／混乱する／害になる」に仕分ける。その理由がルーブリックになる。</div></div><div class="card hl"><div class="ct">決めること</div><div class="cb">AIが絶対にしてはならないこと（レッドライン）と、人間へ引き継ぐ条件。講師の講座では前夜にmust／must-notを書いたという。</div></div><div class="card"><div class="ct">限界と継続</div><div class="cb">頻度は分からない。それは次の段の仕事。接触は最低2セッション、できれば3回・5回・6回、ライフサイクル全体を通して。</div></div></div><div class="small">逸話：プライバシー調査に偶然入ったプライバシー活動家が、歴史と傷跡を知る最高の情報源だった。</div><div class="judge">QuestPMの判断：基準作りに活動家・当事者を入れる。チームの知識ベースより生きた経験が勝つ場面を意図的に作る。</div></div>
+<div class="chrome-section">転 — 10・30・100</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:56.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="30人：失敗発見">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 10・30・100</div><h2>30人：悪い答えを意図的に混ぜ、失敗カタログを作る</h2><div class="lead">モデレートテスト約30人。自分の質問と用意した質問を混ぜ、間違った答えを数件仕込む（Wizard of Oz方式も可）。</div><div class="cards c3"><div class="card hl"><div class="ct">🎤 政府デジタルサービスの逸話</div><div class="cb">演劇の素養ある会話デザイナーがカメラオフで音声ボットを演じ、利用者は人か機械か分からなかった。ある利用者が「このやり取りの文字起こしが見たい」と言い、チーム全員が考えていなかった要件が判明。</div></div><div class="card"><div class="ct">聞くのは次の行動</div><div class="cb">「次に何をしますか」で理解度を見る。並行して評価者3人がルーブリックで出力を採点し、不一致箇所から基準の曖昧さを見つけてパネルと書き直す。</div></div><div class="card"><div class="ct">得られるもの</div><div class="cb">失敗カタログ、磨かれたルーブリック、失敗率の初期値（±約17ポイント程度の幅）。</div></div></div><div class="judge">QuestPMの判断：仕込んだ誤答に気づくかどうかが、満足度より重要な指標になる（後段の「較正された信頼」）。</div></div>
+<div class="chrome-section">転 — 10・30・100</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:60.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="100人とLLM判定">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 10・30・100</div><h2>100人とLLM判定：移行条件はKrippendorff α 0.67以上</h2><div class="lead">LLM判定者は基準を1つずつ採点する（全部同時ではない）。次の3条件が揃って初めて任せる。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">人間評価者が一致する</div><div class="rd">Krippendorff α が最低0.67、理想は0.8。一致しないなら基準を書き直す。</div></div><div class="row"><div class="n">2</div><div class="rt">判定者が人間並みに一致する</div><div class="rd">LLM判定者の一致度が、人間同士の一致度以上であること。</div></div><div class="row"><div class="n">3</div><div class="rt">全サブグループで成り立つ</div><div class="rd">平均でなく方言・言い回し・英語が第二言語の人など、影響を受ける全集団で確認。判定者は集団によって性能が落ちる。</div></div></div><div class="small">逸話：図書館プロジェクトでイラン人女性が「入っていいんですか？ イランでは図書館は有料で私的です」と聞いた。メンタルモデル自体が違う。下の2段を飛ばしてevalsだけやると、レッドラインも安全上の論点も分からない。</div><div class="judge">QuestPMの判断：LLM判定への移行は自動化の宣言でなく、一致度という合格条件付きの委任。サブグループ別に条件を課す。</div></div>
+<div class="chrome-section">転 — 10・30・100</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:64.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="7つのテストのコツ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 実践</div><h2>AI体験テストの7つのコツ</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">台本タスクだけにしない</div><div class="rd">台本化した課題は台本化した答えを生む。自分の質問を持ち込ませる。</div></div><div class="row"><div class="n">2</div><div class="rt">各シナリオを複数回</div><div class="rd">出力が揺れる以上、1回実行は分布からの引き1回。</div></div><div class="row"><div class="n">3</div><div class="rt">失敗経路を意図的に</div><div class="rd">誤答、拒否、人間への引き継ぎ、回復をテストする。</div></div><div class="row"><div class="n">4</div><div class="rt">エラーを仕込む</div><div class="rd">レッドチーミングとして誤答を混ぜ、気づくかを見る。</div></div><div class="row"><div class="n">5</div><div class="rt">失敗しやすい人を多めに</div><div class="rd">AIが最も失敗しそうな人々を意図的にオーバーサンプルする。</div></div><div class="row"><div class="n">6</div><div class="rt">ルーブリックは1つ</div><div class="rd">参加者・評価者・LLM判定者が同じ基準を使い、数字が揃う。</div></div><div class="row"><div class="n">7</div><div class="rt">新奇さが消えた後に戻る</div><div class="rd">信頼は時間で変わる。30分／60分のセッションでなく、日記調査（diary studies）で自宅での使用を見る。</div></div></div><div class="judge">QuestPMの判断：7項目はそのまま顧問先の調査計画レビューのチェックリストにできる。特に⑤と⑦は通常のUX計画から欠けやすい。</div></div>
+<div class="chrome-section">転 — 実践</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:68.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="較正された信頼">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 信頼の測り方</div><h2>🎤 測るのは満足度でなく「較正された信頼」</h2><div class="lead">間違った答えで満足している人の満足度スコアは高く出る。正しいときに頼り、重要なときに確認する状態を測る。</div><div class="cards c3"><div class="card hl"><div class="ct">エラー検出率</div><div class="cb">仕込んだ誤答に気づく割合。低ければ、設計が不確実性をより明確に見せる必要がある（透明性・確信度表示の問題）。</div></div><div class="card hl"><div class="ct">次の行動の正しさ</div><div class="cb">「今、何をしますか」への答えが正しい次の一手と一致するか（next-step accuracy）。</div></div><div class="card"><div class="ct">⚠ 未検証：97%が素通り</div><div class="cb">Anthropicの新研究として「職員の約97%がレビューをそのまま受け入れる」と紹介されたが、要約でも未検証と明記。空港の荷物スキャナー係がパターン検出をやめる自動化の話と並べて語られた。引用時は要原典確認。</div></div></div><div class="judge">QuestPMの判断：「人間が確認するから安全」は設計にならない。確認者が実際に誤りを捕まえる率を測って初めて安全策になる。97%は未検証のため数字として使わない。</div></div>
+<div class="chrome-section">結 — 信頼の測り方</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:72.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="人間レビュー自体のバイアス">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 信頼の測り方</div><h2>人間レビュー自体がバイアスを持つ、という現場の声</h2><div class="lead">質疑で参加者Kinseyが提起。講師は「人間レビューを問題化する組織・研究は思い当たらない」と回答し、翌月（1月）のhuman-in-the-loop講座へ接続した。</div><div class="cards c3"><div class="card"><div class="ct">25年の専門領域</div><div class="cb">アフリカ研究を約25年。代替的視点のコンテンツが、モデルが妥当と受け入れても、人間レビューで支配的視点のバイアスにより却下される、という主張。</div></div><div class="card"><div class="ct">⚠ 未検証：95%がLLM生成</div><div class="cb">数千人の専門家がいる大規模プロジェクトで、自分のもとに来るものの約95%がLLM生成で、前段の人間レビューを通過してくる、という参加者の自己申告。検証なし。</div></div><div class="card hl"><div class="ct">基準の出所問題</div><div class="cb">別の質問：評価基準を定義した人々の視点とバイアスを、一致度の高さがそのまま反映していないか。答えは「生きた経験がチームの知識に勝つ」共設計の設計そのもの。</div></div></div><div class="judge">QuestPMの判断：一致度（α）は「正しさ」でなく「同じ見方」の指標。基準を作った集団の偏りは、一致度を上げても消えない。</div></div>
+<div class="chrome-section">結 — 信頼の測り方</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:76.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="自治体AIのサンプル計画">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — サンプル計画</div><h2>実例：自治体の税軽減・住宅支援AIアシスタント</h2><table><tr><th>段</th><th>人数</th><th>役割</th></tr><tr><td><b>共設計</b></td><td class="num">10人</td><td>地域パネルがAIに決めさせてよい範囲、ルーブリック、レッドラインを合意</td></tr><tr><td><b>テスト</b></td><td class="num">30人</td><td>失敗発見と基準の磨き上げ</td></tr><tr><td><b>頻度測定</b></td><td class="num">住民100人＋ケースワーカー3人</td><td>評価者がgo/no-goの証拠を作る。判断は見出しの数字でなく範囲の下端で行う</td></tr><tr><td><b>運用監視</b></td><td class="num">全会話＋週50件監査</td><td>LLM判定者が全会話を見張り、人間が週50件を監査</td></tr></table><div class="small">技術チームは純技術的なLLM evals（判定エージェント含む）を好むが、初期段階で専門家レビュアーと組み合わせるのが「黄金」と講師は主張。</div><div class="judge">QuestPMの判断：計画書の型としてそのまま使える：10／30／100＋専門家3人＋週50件監査。go/no-go基準は下端で事前に決める。</div></div>
+<div class="chrome-section">結 — サンプル計画</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:80.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="問いから設計する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — サンプル計画</div><h2>手法でなく問いから：必要な人数は問いごとに違う</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">「良い」の定義は深さ</div><div class="rd">数字でなく文脈。big dataでなくthick data、さらにNora Batesonのwarm data（文脈同士の関係＝システム思考）。</div></div><div class="row"><div class="n">2</div><div class="rt">失敗発見は10回に1回級</div><div class="rd">1/10で起きる問題を見つけるには十分な人数が要る。頻度測定は100人、または数百の出力。</div></div><div class="row"><div class="n">3</div><div class="rt">グループ比較は割高</div><div class="rd">1グループ30人では約30ポイントの差しか見えず、15〜20ポイントの差には1グループ約100人が要る。</div></div><div class="row"><div class="n">4</div><div class="rt">安全主張は数百件</div><div class="rd">英国GovChatbotチームは2年間ユーザー調査を続け、100人規模（通常は非モデレート）をエンジニアへ供給。初期100件、総計200〜300件（約250件と推定）、大幅更新後に30人のモデレートへ戻り、再び100人へ。</div></div><div class="row"><div class="n">5</div><div class="rt">QAから観測へ</div><div class="rd">ローンチ後の品質保証は従来型QAでなくobservability。確率的システムでは評価が常時走り続ける。</div></div></div><div class="judge">QuestPMの判断：「何人必要か」に単一の答えはない。定義・発見・頻度・比較・安全の5つの問いに分け、各々に人数と分母を付ける。</div></div>
+<div class="chrome-section">結 — サンプル計画</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:84.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="チームスポーツとして">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 組織</div><h2>調査はチームスポーツ：金曜13:40の20分が入口になった</h2><div class="lead">高圧・高注目の音声LLM案件で、講師は金曜13:40に「lightning chat」を置いた。データサイエンス・エンジニアリングが発見フェーズに参加しない問題への対処。</div><div class="cards c3"><div class="card hl"><div class="ct">20分が全体会議に育った</div><div class="cb">AIエンジニアが進捗を、講師がプロトタイプと利用者の声を、リサーチャーが調査を共有。やがてチーム全員が来る学習の場になった。</div></div><div class="card"><div class="ct">文脈的知性（3D思考）</div><div class="cb">過去（振り返り）・現在（制約と組織文化）・未来（変えたいこと、避けたい害）を同時に見る。Matthew Kutzの著書として紹介（綴りはASRのため未確認）。</div></div><div class="card"><div class="ct">関係性が前提</div><div class="cb">共設計は出入り自由の場ではない。3セッション通して同じメンバーが参加する。途中参加を希望した上級マネージャーは、同意の上でカメラ担当として入れた。</div></div></div><div class="small">背景の危機感：講師の見立てでは、過去の製品で信頼を損なった利用者から設計を始める謙虚さが要る。「あなたが私たちの核心の顧客です。問題の考え方を教えてください」まで行ければ良い状態。</div><div class="judge">QuestPMの判断：調査結果の共有は報告書でなく定例の場で。エンジニアが利用者の声を直接聞く20分が、組織の意思決定を変える。</div></div>
+<div class="chrome-section">結 — 組織</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:88.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="全数字一覧">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字一覧（条件付き）</h2><table><tr><th>数字</th><th>意味・条件</th></tr>
+<tr><td class="num">31% ／ 85% ／ 12〜15回</td><td>Nielsen–Landauer前提：問題の発生率／5人の発見率／本来の反復回数（1990年代初頭）</td></tr>
+<tr><td class="num">40人以上</td><td>NN/gの定量サンプル推奨下限</td></tr>
+<tr><td class="num">1/20 → 約1/4・約4/5・ほぼ確実</td><td>20回に1回の失敗を5人・30人・100人で少なくとも1回見る確率。1/100の失敗は100人でも2〜3回程度</td></tr>
+<tr><td class="num">0/30 → 最大約10% ／ 約300回 → 1%未満</td><td>rule of three（上限≒3÷試行回数）</td></tr>
+<tr><td class="num">8/10：約半分〜ほぼ全員 ／ 62〜91% ／ 71〜87%</td><td>10人・30人・100人での割合の範囲。誤差半分にはサンプル4倍</td></tr>
+<tr><td class="num">10〜12 ／ 50〜60 ／ 1,000</td><td>参加パネル／Ada Lovelace Citizens Biometric Council／Anthropic×CIP原則策定</td></tr>
+<tr><td class="num">α 0.67以上・理想0.8 ／ 評価者3人 ／ ±約17pt</td><td>LLM判定移行条件／30人段の並行採点／30人段の失敗率の幅</td></tr>
+<tr><td class="num">30人/群→約30pt ／ 100人/群→15〜20pt</td><td>グループ間比較で見える差の大きさ</td></tr>
+<tr><td class="num">100＋3 ／ 週50件 ／ 2年・約250件</td><td>自治体計画の住民＋ケースワーカー／人間監査／英国GovChatbot調査規模（講師推定）</td></tr>
+<tr><td class="num">⚠ 97% ／ 95%</td><td>Anthropic研究とされる素通り率／参加者のLLM生成申告。いずれも未検証、引用不可</td></tr></table><div class="judge">QuestPMの判断：使える数字と使えない数字を分けて持つ。未検証の97%・95%は、原典確認までトーク素材に入れない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:92.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と一文</h2><div class="cards c3"><div class="card hl"><div class="ct">🎤 0/30でも最大10%</div><div class="cb">「有害回答ゼロ／30回は、真の率10%と両立する」。1%未満には約300回。rule of threeで暗算可能。</div></div><div class="card hl"><div class="ct">🎤 5人では1/4しか見えない</div><div class="cb">20回に1回の失敗は5人で約1/4、30人で約4/5、100人でほぼ確実。n=5の限界を確率で言える。</div></div><div class="card hl"><div class="ct">🎤 10→30→100の梯子</div><div class="cb">定義（共設計）・発見（30人）・頻度（100人）は別の問い。人数論争を問いの設計に変える。</div></div><div class="card"><div class="ct">満足度でなく較正された信頼</div><div class="cb">エラー検出率＋次の行動の正しさ。間違った答えで満足する人を数えない。</div></div><div class="card"><div class="ct">失敗しやすい人を多めに</div><div class="cb">オーバーサンプリングと仕込んだ誤答。平均的ユーザーでの合格は安全証明にならない。</div></div><div class="card"><div class="ct">α 0.67／理想0.8</div><div class="cb">LLM判定への委任条件。全サブグループで満たすこと。</div></div></div><div class="judge">QuestPMの判断：KPI本・発信では「n=5の限界」をUX側の統計からも言える。ただし講師の英国政府案件は自己申告、97%等は未検証として切り分ける。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:96.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">AIでは「5人ルール」は効かない</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">「良い」を決めるのは、<br>影響を受ける人。</div>
+<div class="rule"></div>
+<div class="support">“Zero bad answers in 30 tries is still consistent with a true rate of up to 10%.”<br>10人で定義し、30人で失敗を見つけ、100人で頻度を測る。分母のない安全主張は受け取らない。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-10、Planning User Research for AI）Real Wisdom要約＋Transcript（英語CC・ASR）</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:16.00%"></div><div class="tick" style="left:40.00%"></div><div class="tick" style="left:68.00%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">5人で足りるのか</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">AIで3つ変わる</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">5人ルールの前提</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">数字1：稀な失敗の発見確率</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">数字2：ゼロ件の意味</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">数字3：割合の誤差幅</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">人と出力の2軸</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">参加型AIとArnstein</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">参加の規模例と形骸化</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">Harms modeling</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">トラウマ配慮</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">梯子の全体像</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">10人：共設計</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">30人：失敗発見</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">100人とLLM判定</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">7つのテストのコツ</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">較正された信頼</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">人間レビュー自体のバイアス</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">自治体AIのサンプル計画</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">問いから設計する</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">チームスポーツとして</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">全数字一覧</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

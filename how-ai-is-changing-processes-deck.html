@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>作るのは安くなった。判断が本当の仕事になった — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>作るのは安くなった。<br>判断が本当の仕事になった</h1>
+<div class="sub-en">How AI is Changing Processes: What You Need to Know</div>
+<div class="speaker">Erin Essex（YouTube／YouTube AdsでAIとクリエイター領域を担当するUXデザイナー。元Shutterstock等）<br>2026-12-15 09:00–09:30 PT Mavenセッション（約30分）要約・全数字版<br>※数字・社内事例はすべて登壇者の発言で未検証。91%の出典は不明</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:4.35%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="2年が2か月、91%が毎日使う">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 大企業で約2年かかった機能が、約2か月で出る</h2><div class="lead">登壇者の発言（未検証）。変化は「この1年」、とくに「直近3か月」で大きいと述べた。仕事の範囲そのものが変わり、Figmaで作るだけではなくなった。</div>
+<div class="funnel"><div class="fstep"><div class="num">約2年</div><div class="lab">以前の大企業</div><div class="sub">機能を出すまで</div></div><div class="farrow"><div class="a">→</div><div class="t">約12分の1</div></div><div class="fstep"><div class="num">約2か月</div><div class="lab">現在</div><div class="sub">登壇者の体感・未検証</div></div><div class="farrow"><div class="a">→</div><div class="t">普及</div></div><div class="fstep last"><div class="num">91%</div><div class="lab">AIを使うデザイナー</div><div class="sub">2025年 約半数 → 2026年 91%（出典不明）</div></div></div>
+<div class="small">自分の職場ではデザイナーの100%が毎日AIを使うと述べた（未検証）。「足を踏み合っているが、速く進んでいる」。</div>
+<div class="judge">QuestPMの判断：顧問先では速さ自体を売らない。作れる案が増えた分、「何を作り、何を止めるか」の判断を商品にする。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:8.70%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="従来は直線で6か月〜1年">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 従来工程</div><h2>従来工程：調査を終えてから次へ。全体で6か月〜1年</h2><div class="lead">登壇者が何年もUX授業で教えてきた工程。各段階の重みはほぼ均等だったと述べた。</div>
+<div class="timeline">
+<div class="tstep"><div class="dot">1</div><div class="tt">調査</div><div class="td">まず調べる</div></div>
+<div class="tstep"><div class="dot">2</div><div class="tt">課題定義</div><div class="td">問題を決める</div></div>
+<div class="tstep"><div class="dot">3</div><div class="tt">反復・発想</div><div class="td">案を出す</div></div>
+<div class="tstep"><div class="dot">4</div><div class="tt">試作・開発</div><div class="td">作る</div></div>
+<div class="tstep end"><div class="dot">5</div><div class="tt">発売・テスト</div><div class="td">6か月〜1年で一巡</div></div></div>
+<div class="judge">QuestPMの判断：日本企業の「調査が終わるまで試作できない」は、この直線工程の残り。並行化できる部分と、順序を守るべき部分を分けて提案する。</div></div>
+<div class="chrome-section">起 — 従来工程</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:13.04%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="Shutterstockは実働1年・全体2年">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 事例（従来）</div><h2>Shutterstock：モバイルで動画を買える機能に実働約1年、全体2年</h2><div class="lead">TikTok／Instagram Reelsでスマホ編集が増え、外出先で素材動画を入手する必要が出た。数字は登壇者の発言・未検証。</div>
+<div class="bars">
+<div class="bar-row"><div class="bar-lab">調査・課題定義</div><div class="bar-track"><div class="bar-fill soft" style="width:80%"></div></div><div class="bar-val">約4か月</div></div>
+<div class="bar-row"><div class="bar-lab">反復・試作</div><div class="bar-track"><div class="bar-fill mid" style="width:60%"></div></div><div class="bar-val">約3か月</div></div>
+<div class="bar-row"><div class="bar-lab">エンジニアの開発</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">約5か月</div></div>
+<div class="bar-row"><div class="bar-lab">合計（実働／全体）</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val">約1年／2年</div></div></div>
+<div class="small">1年が2年になった理由は、途中で人員・資源が他へ引かれたこと。直線工程は割り込みでそのまま止まる。</div>
+<div class="judge">QuestPMの判断：遅れの主因は作業量より「資源の割り込みと待ち」。期間短縮の提案では、工程表より先に待ち時間と割り込みを数える。</div></div>
+<div class="chrome-section">起 — 従来工程</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:17.39%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="重心は試作と改善の反復へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 新しい工程</div><h2>新しい工程：重心は試作と改善の反復。全体1〜2か月</h2><div class="lead">登壇者は当日の朝に図を更新したほど変化が速いと述べた。調査と課題定義は消えていない。試作と並行して続ける。</div>
+<div class="cards c3"><div class="card"><div class="ct">前に置く（短く）</div><div class="cb">調査は先に行い、課題も定義する。ただし完了を待ってから作るのではない。</div></div><div class="card hl"><div class="ct">中心に置く（大半）</div><div class="cb">反復と試作。UXデザイナーの仕事の大半はここに移った。</div></div><div class="card"><div class="ct">後ろも残る</div><div class="cb">開発とテストは依然として重要。速くなっても省けるわけではない。</div></div></div>
+<div class="judge">QuestPMの判断：「調査をやめる」ではない。「調査の完了を試作の開始条件にしない」。この一文が日本企業への対案になる。</div></div>
+<div class="chrome-section">承 — 新しい工程</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:21.74%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="YouTube Labsは2か月未満">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 事例（新工程）</div><h2>🎤 YouTube Labs：課題定義1時間、試作5日、開発30日</h2><div class="lead">動画をアップロードすると、背景音など複数の観点で「どう伸びそうか」をAIが評価する機能。開始から発売まで2か月未満（登壇者の発言・未検証）。</div>
+<div class="funnel"><div class="fstep"><div class="num">約1時間</div><div class="lab">共感・課題定義</div><div class="sub">既存調査があり、文書に書いて開始</div></div><div class="farrow"><div class="a">→</div><div class="t">すぐ作る</div></div><div class="fstep"><div class="num">約5日</div><div class="lab">試作とテスト</div><div class="sub">ユーザーで試す時間も含む</div></div><div class="farrow"><div class="a">→</div><div class="t">往復しながら</div></div><div class="fstep last"><div class="num">約30日</div><div class="lab">開発</div><div class="sub">コードや版の問題もあったが発売</div></div></div>
+<div class="judge">QuestPMの判断：速さの前提は「既に調査があった」こと。1時間で定義できたのは準備があったから。顧問では調査資産の有無を先に確認する。</div></div>
+<div class="chrome-section">承 — 新しい工程</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:26.09%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="2人・文書なし・30日未満で数百万ドル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 事例（新工程）</div><h2>🎤 YouTube Ads：2人、文書なし、30日未満で数百万ドル</h2><div class="lead">提案カードの小さな改善を、エンジニア1人と登壇者の2人で、文書も手続きもなしに発売し、数百万ドルの売上を生んだと述べた。金額・期間とも自己申告で未検証。引用時は必ずその旨を添える。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">2人</div><div class="cb">エンジニア＋デザイナー。会議体を増やさず、その場で決めて作る。</div></div><div class="card"><div class="ct">文書なし</div><div class="cb">長いPRDも手続きもなし。小さな変更だから成り立った面もある。</div></div><div class="card"><div class="ct">30日未満／数百万ドル</div><div class="cb">発売までの期間と売上。検証できないため、一般論の根拠にはしない。</div></div></div>
+<div class="judge">QuestPMの判断：この事例の使い方は「文書をなくせ」ではない。「変更の大きさに合わせて文書の量を変える」。小さな変更に17ページを要求しない。</div></div>
+<div class="chrome-section">承 — 新しい工程</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:30.43%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="PRD 17〜50ページから箇条書きへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 文書と試作</div><h2>PRDは17〜50ページから箇条書きへ。代わりに動く試作品</h2><div class="lead">登壇者は読み書きに困難があり（本人の発言）、長いPRDを最後まで読めなかった。今は要点の箇条書きで考えをそろえ、すぐクリックできるコード試作品を作る。それが会話を速くする。</div>
+<div class="cards c3"><div class="card"><div class="ct">17〜50ページ</div><div class="cb">以前のPRD。文書の中で議論が止まりやすい。</div></div><div class="card hl"><div class="ct">箇条書き＋試作品</div><div class="cb">要点だけ書いて、触れるものを見ながら話す。</div></div><div class="card"><div class="ct">直近30日の実験</div><div class="cb">サミットで出た案を、休暇前までにAI工程で形にした。実験回数が増える。</div></div></div>
+<div class="judge">QuestPMの判断：提案の型：長いPRDを「箇条書き1枚＋動く試作品＋止める基準」に置き換える。文書を減らす分、判断基準は文書に残す。</div></div>
+<div class="chrome-section">承 — 文書と試作</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:34.78%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="デザイナーの次の仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 役割（デザイナー）</div><h2>デザイナー：画面を作る人から、AIを指揮する人へ</h2>
+<table><tr><th>区分</th><th>中身</th></tr><tr><td><b>従来</b></td><td class="num">ユーザーの代弁、体験の設計、エンジニアとの連携</td></tr><tr><td><b>今</b></td><td class="num">AIを使うのでなく指揮する。数時間で試作。画面でなく仕組み全体で考える。実装への関与が増えた</td></tr><tr><td><b>次に要る力</b></td><td class="num">基礎的なコード理解、要件を短く定義する力、AIツールで作る力</td></tr></table>
+<div class="judge">QuestPMの判断：採用・育成の相談では「Figmaが上手いか」より「試作品を出して要件を言えるか」を見る。職種名でなく、できる作業で定義する。</div></div>
+<div class="chrome-section">承 — 役割の重なり</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:39.13%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="PMの次の仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 役割（PM）</div><h2>PM：案が大量に出る分、優先順位を厳しく決める</h2>
+<table><tr><th>区分</th><th>中身</th></tr><tr><td><b>従来</b></td><td class="num">ロードマップと要件を持ち、チームと関係者をつなぐ</td></tr><tr><td><b>今</b></td><td class="num">エンジニアと近く働く。案が山ほど出るので優先順位付けが重い。実験と実行も増えた</td></tr><tr><td><b>次に要る力</b></td><td class="num">使いやすさの原則（操作の手がかり、頭の負担を減らす等）、AIツールとコードへの慣れ、技術制約の見極め</td></tr></table>
+<div class="small">小さい会社・スタートアップでは基盤の制約は軽い場合がある。大企業では「作れても基盤が支えられない」案の見極めが要る。</div>
+<div class="judge">QuestPMの判断：PMの価値は案出しから「捨てる判断」へ移る。KPI本の「測る・止める」と直結する。優先順位の理由を言えるPMが残る。</div></div>
+<div class="chrome-section">承 — 役割の重なり</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:43.48%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="エンジニアの次の仕事">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 役割（エンジニア）</div><h2>エンジニア：作る人から、課題発見と事業理解へ</h2>
+<table><tr><th>区分</th><th>中身</th></tr><tr><td><b>従来</b></td><td class="num">構想の実行、品質確認と実装、制約の指摘</td></tr><tr><td><b>今</b></td><td class="num">デザイナーと小さな設計案を一緒に試す。AIで速く出し、作りながら直し、結果に責任を持つ</td></tr><tr><td><b>次に要る力</b></td><td class="num">初期の課題発見への参加（自分で試作品を作って見せる）、製品戦略と事業の理解（なぜPMが頼むのか）</td></tr></table>
+<div class="judge">QuestPMの判断：エンジニアに事業理解を求めるなら、売上や解約など結果の数字を見せることが前提。見せていない会社で「事業感覚がない」と言うのは順序が逆。</div></div>
+<div class="chrome-section">承 — 役割の重なり</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:47.83%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="役割は消えず互いへ広がる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 役割の重なり</div><h2>🎤 役割は消えない。互いの領域へ広がっている</h2><div class="lead">“Roles aren't disappearing. They're expanding into each other.” デザイナーはPMとエンジニアの仕事を、PMは使いやすさと技術制約を、エンジニアは課題発見と戦略を学び始めている。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">境界は薄くなる</div><div class="cb">以前も少しは越えていた。今は越えることが避けられない。</div></div><div class="card"><div class="ct">約6か月前はうまくいかなかった</div><div class="cb">登壇者のチームでも、半年前は重なりを扱えなかった。学習の時間があった。</div></div><div class="card"><div class="ct">先に話し合う</div><div class="cb">誰がどこまでやるかを最初に話す成熟さが要る。足を踏み合わない工夫。</div></div></div>
+<div class="judge">QuestPMの判断：組織設計の相談では、職種の壁を守る案より「重なりの決め方」を先に設計する。半年かかる前提で移行期間を置く。</div></div>
+<div class="chrome-section">転 — 役割の重なり</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:52.17%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="AIの回答が新しい画面">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 設計対象の変化</div><h2>🎤 画面ではなく、AIの回答そのものを設計する</h2><div class="lead">“AI's answer is the new interface.” 登壇者は画面のデザイナーから、AIの出力のデザイナーへ移りつつあると述べた。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">回答の見せ方</div><div class="cb">AIの回答、言葉づかい、横に出る図表などの表示部品（ウィジェット）を設計する。</div></div><div class="card"><div class="ct">AI経由の発見</div><div class="cb">AI向けの見つけられ方（AI SEO）。本人は自分のサイトよりAI経由で見つけられることが増えたと述べた（体感・未検証）。</div></div><div class="card"><div class="ct">サイトが置き換わるか</div><div class="cb">AIの出力がウェブサイト自体を置き換える可能性。怖いが、起き始めていると述べた。</div></div></div>
+<div class="judge">QuestPMの判断：顧問先のWeb・資料も「人が読む画面」だけでなく「AIが答えに使う材料」として点検する。QuestPM自身の発信にも同じ点検が要る。</div></div>
+<div class="chrome-section">転 — AIの回答を設計する</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:56.52%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="評価（eval）とコード変更">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 新しい技能</div><h2>評価（eval）を書き、コード変更まで自分で出す</h2><div class="lead">画面がない分、AIの振る舞いを測る評価で体験を制御する。登壇者は今、Figmaより文書の中で評価を書く時間が多いと述べた。</div>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">評価を書く</div><div class="rd">AIにどう振る舞ってほしいかを教え、回答の出し方と言葉を決める。YouTubeの動画評価機能のようなものは自分でも作れる</div></div><div class="row"><div class="n">2</div><div class="rt">コード変更を出す</div><div class="rd">「評価を書いた。これで直る」と変更（CL）を出し、エンジニアが確認して本番に入れる</div></div><div class="row"><div class="n">3</div><div class="rt">直近1週間で学んだ</div><div class="rd">評価作成とコード変更提出は直近1週間で学び、2週間前はできなかったと述べた</div></div></div>
+<div class="judge">QuestPMの判断：evalは「AI出力のKPIを先に決める」実例。KPI本でも顧問でも、AI導入の前に合格条件と測り方を決める提案に使える。</div></div>
+<div class="chrome-section">転 — AIの回答を設計する</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:60.87%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="道具・エージェント・費用の節約">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 道具と進め方</div><h2>道具は複数使い分ける。描いてから頼むと費用が下がる</h2>
+<div class="cards c3"><div class="card"><div class="ct">仕事／仕事外</div><div class="cb">仕事はAntigravity（Googleの道具）とGemini。仕事外は主にClaude。Lovableにも良さがあった。参加者からはCursorの声も。</div></div><div class="card hl"><div class="ct">エージェント3つ＋1つ</div><div class="cb">最近仕事外で3つ作り、当日も仕事用に1つ作ったと述べた。Q&amp;AではGoogle Docs更新のスクリプトも当日作成。</div></div><div class="card"><div class="ct">Figmaで粗く描いてから</div><div class="cb">プロンプトの前に粗い画面を描くと、費用とトークンを大きく節約できる。</div></div><div class="card"><div class="ct">今週1つ試す</div><div class="cb">道具を1つ選び、既に作った画面を作り直して比べる。実験は1〜2個に絞る。</div></div><div class="card"><div class="ct">複数に慣れる意味</div><div class="cb">採用では、相手の道具（例：Cursor）を少しでも語れると有利。1つだけに閉じない。</div></div><div class="card"><div class="ct">注意</div><div class="cb">後半に登壇者のコース案内があった（ごく一部）。道具の推奨はその分を差し引いて聞く。</div></div></div>
+<div class="judge">QuestPMの判断：道具選びで止まらない。1〜2個を実際に触って意見を持ち、粗く描いてから頼んで費用を抑える。QuestPM自身の運用にも同じ。</div></div>
+<div class="chrome-section">転 — ツールと進め方</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:65.22%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="調査は死んでいない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&amp;A（調査）</div><h2>調査は死んでいない。むしろ重要になった</h2><div class="lead">質の低い案が大量に出るからこそ、調査が要る。進め方は「前段で全部」から「試作と並行」へ変わった。</div>
+<div class="cards c3"><div class="card hl"><div class="ct">並行して進める</div><div class="cb">試作と同時期に調査・テストを進める。今の案件では試作品が未完成でも、翌週のユーザーテストが決まっている。</div></div><div class="card"><div class="ct">動く試作品で試す</div><div class="cb">研究者は完成前の試作品をそのままユーザーに触らせる。文言の小さな修正はAIで速い。</div></div><div class="card"><div class="ct">版の作り方が変わった</div><div class="cb">以前は複数版を手で作った。今は頼めば作れる。比べる実験が安くなった。</div></div></div>
+<div class="judge">QuestPMの判断：「調査を削って速く」は誤読。正しくは調査を並行化し、試作品で早く当てる。調査費の削減提案にはこの反証を使う。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:69.57%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="採用と学び直し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — Q&amp;A（採用・学習）</div><h2>見せるのは前と後。学ぶのは今の作業に直結するもの</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">前と後を見せる</div><div class="cb">社内で「以前の工程／今の工程」を示す。小さく始めるならPRDや要件文書の簡素化から。Figmaを一度も触らない案件もある。</div></div><div class="card"><div class="ct">過去案件の作り直し</div><div class="cb">古い案件をAIで良くして見せる手もある。ただし作り直しであることを開示する。</div></div><div class="card"><div class="ct">採用側が見ているもの</div><div class="cb">道具に習熟し語れること、作品集とLinkedInに載っていること。面接では相手のAI活用を聞く。仕事で機会がなかった、は通らない。</div></div><div class="card"><div class="ct">他職種の訓練は古くなる</div><div class="cb">内容の変化が速く、体系的な訓練はすぐ古くなる。登壇者はPM講座を受けたが、本やその職種の人への聞き取りで十分な面もあると述べた。</div></div><div class="card"><div class="ct">Pythonより評価と変更提出</div><div class="cb">今の自分にはPython講座より、評価の書き方・コード変更の出し方・エンジニアとの話し方が要ると述べた。AIと他者の講座で学んだ。</div></div><div class="card"><div class="ct">分からなくてよい部分</div><div class="cb">全部は分からなくてよい。入ってから学ぶ面もある、というのが登壇者の見方。</div></div></div>
+<div class="judge">QuestPMの判断：育成計画は職種の教科書順でなく、今の案件で詰まっている作業から逆算する。成果は前後比較で見せる。</div></div>
+<div class="chrome-section">転 — Q&A</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:73.91%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="今日からやること">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 実行</div><h2>今日から：工程を点検し、1〜2個試し、肩書きを外す</h2>
+<div class="rows"><div class="row"><div class="n">1</div><div class="rt">工程を点検する</div><div class="rd">今の仕事の流れを見て、AIで置き換えられる所を探す。例：パートナーのメール確認と画面撮影の繰り返しはAIに任せられる</div></div><div class="row"><div class="n">2</div><div class="rt">1〜2個の道具を試す</div><div class="rd">新しい道具は常に出る。まず1つ、今週。既存画面の作り直しで比べる</div></div><div class="row"><div class="n">3</div><div class="rt">考え方を変える</div><div class="rd">「デザイナー」「PM」という枠でなく、AIをてこに結果を出す課題解決者と捉える</div></div><div class="row"><div class="n">4</div><div class="rt">判断と好みを磨く</div><div class="rd">実行は圧縮される。質の低いものが増える分、判断・好み・戦略の価値が上がる</div></div></div>
+<div class="small">“The best time to adapt was a year ago, the second best time is today.”（約1年使ってきた言葉で、更新が要るかもしれないと述べた）</div>
+<div class="judge">QuestPMの判断：顧問先への宿題はこの順序で出す。工程点検→小さな実験→役割の再定義。道具の購入から始めない。</div></div>
+<div class="chrome-section">結 — 実行</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:78.26%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（1）期間と普及">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字（1）</div><h2>全数字（1）：期間と普及（すべて登壇者発言・未検証）</h2>
+<table><tr><th>項目</th><th>数字</th><th>条件・文脈</th></tr><tr><td>セッション</td><td class="num">2026-12-15 09:00–09:30 PT／約30分</td><td>Erin Essex、YouTube／YouTube AdsのUX</td></tr><tr><td>変化の速さ</td><td class="num">直近3か月／この1年</td><td>仕事の範囲自体が変わった</td></tr><tr><td>大企業の機能開発</td><td class="num">約2年 → 約2か月</td><td>登壇者の体感</td></tr><tr><td>AIを使うデザイナー</td><td class="num">2025年 約半数 → 2026年 91%</td><td>出典不明</td></tr><tr><td>自分の職場</td><td class="num">デザイナーの100%が毎日</td><td>大手ITは導入が早かったと述べた</td></tr><tr><td>従来工程全体</td><td class="num">6か月〜1年</td><td>各段階ほぼ均等</td></tr></table>
+<div class="judge">QuestPMの判断：数字は方向の材料として使い、根拠としては使わない。引用時は「登壇者の自己申告」と必ず添える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:82.61%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（2）事例の期間">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字（2）</div><h2>全数字（2）：事例の期間（すべて登壇者発言・未検証）</h2>
+<table><tr><th>項目</th><th>数字</th><th>条件・文脈</th></tr><tr><td>Shutterstock</td><td class="num">実働約1年／全体2年</td><td>調査約4か月、試作約3か月、開発約5か月。資源が引かれて延びた</td></tr><tr><td>新しい工程全体</td><td class="num">1〜2か月</td><td>重心は反復と試作</td></tr><tr><td>YouTube Labs</td><td class="num">2か月未満</td><td>定義約1時間、試作・テスト約5日、開発約30日</td></tr><tr><td>YouTube Ads</td><td class="num">2人／30日未満／数百万ドル</td><td>提案カード改善、文書なし。金額未検証</td></tr><tr><td>PRD</td><td class="num">17〜50ページ → 箇条書き</td><td>代わりにクリックできるコード試作品</td></tr><tr><td>実験の例</td><td class="num">直近30日</td><td>サミットの案を休暇前に形にした</td></tr></table>
+<div class="judge">QuestPMの判断：期間の対比がこのセッション一番の材料。ただし事例ごとに前提（既存調査の有無、変更の小ささ）を添える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:86.96%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（3）役割・学習">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字（3）</div><h2>全数字（3）：役割・学習（すべて登壇者発言・未検証）</h2>
+<table><tr><th>項目</th><th>数字</th><th>条件・文脈</th></tr><tr><td>役割の重なり</td><td class="num">約6か月前は不調</td><td>チームで扱えるようになるまで学習期間</td></tr><tr><td>エージェント</td><td class="num">仕事外で3つ＋当日仕事用1つ</td><td>当日はGoogle Docs更新スクリプトも作成</td></tr><tr><td>評価・コード変更</td><td class="num">直近1週間で習得</td><td>2週間前はできなかった</td></tr><tr><td>試す道具</td><td class="num">今週1つ／実験1〜2個</td><td>既存画面の作り直しで比べる</td></tr><tr><td>翌週のテスト</td><td class="num">試作品未完成でも実施予定</td><td>調査と試作の並行の例</td></tr><tr><td>言葉の使用期間</td><td class="num">約1年</td><td>「適応の最善は1年前、次善は今日」</td></tr><tr><td>コース案内</td><td class="num">後半のごく一部</td><td>推奨は割り引いて聞く</td></tr></table>
+<div class="judge">QuestPMの判断：検証済みの数字はこのセッションにはない。強みは数字の正確さでなく、現場の工程変化の具体例にある。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:91.30%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える材料</h2>
+<div class="cards c3"><div class="card hl"><div class="ct">🎤 約2年 → 約2か月</div><div class="cb">大企業の機能開発。ただし登壇者の体感・未検証と添える。</div></div><div class="card hl"><div class="ct">🎤 定義1時間・試作5日・開発30日</div><div class="cb">YouTube Labsの動画評価機能。既存調査があった前提も一緒に言う。</div></div><div class="card hl"><div class="ct">🎤 2人・文書なし・30日未満</div><div class="cb">YouTube Adsの提案カード。数百万ドルは未検証のため金額は主役にしない。</div></div><div class="card"><div class="ct">PRD 17〜50ページ → 箇条書き</div><div class="cb">代わりは動く試作品。文書削減でなく判断基準の移し替えとして話す。</div></div><div class="card"><div class="ct">役割は互いへ広がる</div><div class="cb">消えるのではなく広がる。約6か月の学習期間も添えると現実的。</div></div><div class="card"><div class="ct">AIの回答が新しい画面</div><div class="cb">評価（eval）で振る舞いを設計する。KPIを先に決める話につながる。</div></div></div>
+<div class="judge">QuestPMの判断：一番強いのは期間の対比と役割の話。金額と91%は出典・検証がないため、主役にしない。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:95.65%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">作るのは安くなった。判断が本当の仕事</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">作る速さが上がるほど、<br>何を止めるかの判断が仕事になる。</div>
+<div class="rule"></div>
+<div class="support">“Building is cheap now, but judgment is the true job.”<br>調査と試作を並行させ、箇条書きと動く試作品で話し、AIの回答を評価で測る。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Maven 2026-12-15 Erin Essex／YouTube｜数字・社内事例は登壇者発言・未検証</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:17.39%"></div><div class="tick" style="left:47.83%"></div><div class="tick" style="left:73.91%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">2年が2か月、91%が毎日使う</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">従来は直線で6か月〜1年</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">Shutterstockは実働1年・全体2年</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">重心は試作と改善の反復へ</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">YouTube Labsは2か月未満</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">2人・文書なし・30日未満で数百万ドル</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">PRD 17〜50ページから箇条書きへ</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">デザイナーの次の仕事</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">PMの次の仕事</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">エンジニアの次の仕事</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">役割は消えず互いへ広がる</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">AIの回答が新しい画面</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">評価（eval）とコード変更</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">道具・エージェント・費用の節約</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">調査は死んでいない</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">採用と学び直し</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">今日からやること</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">全数字（1）期間と普及</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">全数字（2）事例の期間</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">全数字（3）役割・学習</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

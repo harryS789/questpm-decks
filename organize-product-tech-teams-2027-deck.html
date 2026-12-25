@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>チームは3〜4人。問題は方向だ — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ LEADERSHIP</div>
+<h1>チームは3〜4人。<br>問題は方向だ</h1>
+<div class="sub-en">Organize your product &amp; tech teams for 2027</div>
+<div class="speaker">Aditya Vithaldas（Founder, DecisionAxis／ex-Flipkart・Zalando・eBay）<br>2026-12-22 Mavenセッション（約53分・録画視聴）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:3.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="トークンは月給の4倍">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 実験の年</div><h2>🎤 個人のトークン支出が、月給の4倍に達した</h2><div class="lead">2026年は実験と混乱のメッセージの年。Uberなどは「上限なし、使え」と始め、行き過ぎて引き戻した。登壇者が関わった会社では、個人のトークン支出が月給の4倍＝4人分の給与相当／月になり、会社は一度立ち止まって価値を見直した。</div><div class="cards c3"><div class="card hl"><div class="ct">上限なし → 見直し</div><div class="cb">「多く使えば能力が上がる」という前提で開放し、実態を見て引き締める往復が各社で起きた。</div></div><div class="card"><div class="ct">全員ビルダー実験</div><div class="cb">Atlassianは「全員がビルダー、全員が出荷する」と宣言。小さなクロスファンクショナルチームで全員がshipする形を試した。</div></div><div class="card"><div class="ct">肩書きの融合</div><div class="cb">Anthropic／OpenAIでは多くが肩書き上「member of technical staff」。エンジニア／デザイナーと分けること自体が難しくなっている。</div></div></div><div class="judge">QuestPMの判断：トークン予算は「使わせる／絞る」の二択ではない。誰の・どの仕事に・いくらの価値が出たかで見る。月給の4倍は、その物差しがなかった証拠として使える。</div></div>
+<div class="chrome-section">起 — 実験の年</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:7.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="定着する4つの変化">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 定着する4つ</div><h2>定着しつつあるのは4つ。＋中央のharness</h2><div class="lead">公開情報と関係者ヒアリングから登壇者が形成した見立て。先行企業で実際に起きていることとして提示された。</div><div class="cards c3"><div class="card hl"><div class="ct">① 小さなチーム</div><div class="cb">3〜4人が軸。中核2〜3人＋エージェント群という描写も。</div></div><div class="card"><div class="ct">② 少ない階層</div><div class="cb">純粋なピープルマネージャーは中長期で厳しい。全員がプレイヤーコーチ兼ICへ。</div></div><div class="card"><div class="ct">③ 短い計画サイクル</div><div class="cb">アジャイル／Jiraよりさらに短く。週3回のイテレーション、1日30〜40回リリースの例。</div></div><div class="card"><div class="ct">④ 役割の部分的融合</div><div class="cb">融合はするが、語られるほどではない。本業の深さは残る（Atlassianの逆戻りが証拠）。</div></div><div class="card hl"><div class="ct">＋ org harness</div><div class="cb">時速100kmで走るチームはセキュリティまで見られない。中央の会社OSが前提条件になる。</div></div><div class="card"><div class="ct">説明責任は不変</div><div class="cb">小さくなっても100%の説明責任は残る。セキュリティインシデントは急増している、とされた。</div></div></div><div class="judge">QuestPMの判断：組織図の書き換えではなく、4つの数字（人数・階層・計画期間・役割の重なり）で現状を測る。harnessなき小チーム化は、速さと事故を同時に買う。</div></div>
+<div class="chrome-section">起 — 定着する4つ</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:11.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="機能別組織から目標別へ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 旧構造</div><h2>出発点はもうPRDではない。プロトタイプと顧客の反応だ</h2><div class="lead">2025〜2026年、多くの会社は機能別：コードは開発者、アナリストは基盤と深掘り、UXとPMは顧客接点。専門性は重要であり続ける。変わるのは、その置き場所だ。</div><div class="cards c3"><div class="card"><div class="ct">旧：機能で報告</div><div class="cb">現場はクロスファンクショナルでも、報告線は機能別。コーチングと専門性の育成が理由だった。</div></div><div class="card hl"><div class="ct">今：全員がコードを書く</div><div class="cb">デザイナーがコードを書き、PoCが先に出る。Googleや登壇者の関与先でも、開始点は顧客価値と商業条件＋試作＋実顧客フィードバック。</div></div><div class="card hl"><div class="ct">新：専門性がコード化される</div><div class="cb">コンバージョン低下のRCA、標準に沿うデザイン等がエージェント・標準・メタデータ・スキルとしてコード化され、目標単位で組めるようになる。</div></div></div><div class="judge">QuestPMの判断：「機能別を壊せ」ではない。専門性を標準とスキルに落として中央に置き、現場は目標で組む——この順序を間違えると、専門性だけが消える。</div></div>
+<div class="chrome-section">起 — 旧構造</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:15.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="チーム規模の全事例">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — チーム規模</div><h2>🎤 15〜20人から、3〜4人。場合により1人</h2><div class="lead">2025年〜2026年初め、大規模プロジェクトは15〜20人規模が多かった。以下は登壇者紹介・スライド表示の事例。</div><table><tr><th>事例</th><th>数字</th><th>中身</th></tr><tr><td class="num">AWS</td><td>30〜40人 → 6〜8人</td><td>チームを縮小したと紹介</td></tr><tr><td class="num">Google</td><td>5〜7人 → 2〜3人（場合により4人）</td><td>スライド表示。場合により2〜3人チームを語っている</td></tr><tr><td class="num">Meta</td><td>2〜4人</td><td>特定ケイパビリティのスイートスポット。スライドではエンジニア2〜3人＋デザイナー</td></tr><tr><td class="num">Salesforce</td><td>1人ユニット／3人ユニット</td><td>スクラムチームから移行とスライド表示</td></tr><tr><td class="num">Coinbase／Every</td><td>1人チーム／1人GM</td><td>Everyは製品ごとに単独GM＋デザイン・GTMの支援体制</td></tr><tr><td class="num">先行企業の軸</td><td>3〜4人（中核2〜3人＋エージェント群）</td><td>定着しつつある小さなチームの規模</td></tr><tr><td class="num">two-pizza → two-slice</td><td>1〜2人</td><td>Amazonの旧格言「2枚のピザで足りなければ大きすぎる」から「2切れ」へ、Lenny's Podcast引用として紹介</td></tr></table><div class="judge">QuestPMの判断：人数そのものが目的ではない。調整コストが実行速度を上回った瞬間に、人数が負債になる。顧問先ではまず「1チーム何人か」を聞く。</div></div>
+<div class="chrome-section">承 — チーム規模</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:19.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="製品の定義を小さく切る">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — チーム規模</div><h2>大きな製品を2〜3人でやるのではない。切り方が変わる</h2><div class="lead">認証、チェックアウト、オンボーディング、エンゲージメント——コンポーネントを「製品」と定義し、小さなチームに持たせる。</div><div class="cards c3"><div class="card hl"><div class="ct">切る単位＝製品</div><div class="cb">認証が製品、チェックアウトが製品。その単位なら2〜4人で所有できる。</div></div><div class="card"><div class="ct">1人製品の代償</div><div class="cb">病気・離脱のコンティンジェンシーリスクは別問題として残る。支援体制（デザイン・GTM・harness）が前提。</div></div><div class="card"><div class="ct">50の仕事は1人でできない</div><div class="cb">1人が全部を担う形は、エージェントの支援システムなしには成立しない。</div></div></div><div class="judge">QuestPMの判断：日本企業への翻訳は「人を減らせ」ではなく「製品の定義を小さく切れ」。切れない大きな塊のまま人数だけ減らすと、単に疲弊する。</div></div>
+<div class="chrome-section">承 — チーム規模</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:23.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="承認が実行より遅い">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 意思決定</div><h2>🎤 意思決定のリードタイムが実行より長いと、承認の摩擦がそのまま損失になる</h2><div class="lead">“So when decision making has a longer lead time as compared to execution, any friction that you actually add in approvals is going to take a hit.”</div><div class="cards c3"><div class="card"><div class="ct">15〜20人の周囲</div><div class="cb">プロジェクトマネージャー、ステークホルダー、ステアリングコミッティ、意思決定者、月次ステアリング会議——調整コストが積み上がる。</div></div><div class="card hl"><div class="ct">2日待つ会議</div><div class="cb">技術選択の会議が2日後。その間に両案に対応できる柔軟な作りにしておけば、会議では選ぶだけで済む。なぜ2日待つのか、が登壇者の実例。</div></div><div class="card hl"><div class="ct">摩擦の正体</div><div class="cb">コードと機能は高速に反復できる。遅いのは承認と調整の側。</div></div></div><div class="judge">QuestPMの判断：組織診断の最強の質問は「承認に何日かかるか」と「実行に何日かかるか」の対比。承認＞実行なら、組織がボトルネックだと数字で言える。</div></div>
+<div class="chrome-section">承 — 意思決定</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:26.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="outcome teamの形">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — outcome team</div><h2>予測：6〜12か月で、商業担当まで含めた3〜4人のoutcome teamが増える</h2><div class="lead">本当にクロスファンクショナルな2〜3人が、エージェント群と目標を持って集まる形。Coinbase、Every、Amazonが移行中と紹介された。</div><div class="cards c3"><div class="card hl"><div class="ct">腰を据えて全決定を自分たちで</div><div class="cb">高い権限と責任を持ち、チーム内で全ての決定ができる状態が狙い。</div></div><div class="card"><div class="ct">正しい人が正しいシステムを持つ</div><div class="cb">成果を継続的に出せる編成が「正しい組織」の定義。スキルは中央グループが補う。</div></div><div class="card hl"><div class="ct">商業担当の合流</div><div class="cb">GTM・商業の担当まで中核3〜4人に入る動きが今後6〜12か月の予測。既に始まっている、とされた。</div></div></div><div class="judge">QuestPMの判断：権限なき小チームは、ただの人手不足。人数を減らす議論と、決定権を渡す議論はセットでなければ意味がない。</div></div>
+<div class="chrome-section">承 — outcome team</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:30.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="org harnessとは">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — harness</div><h2>harness＝組織のチーフ・オブ・スタッフ</h2><div class="lead">ShopifyとBlock（Jack Dorsey）が進める会社harness。Slack型の窓口から、数字・エンジニアリング・マーケティングの何でも操作できる。</div><div class="cards c3"><div class="card hl"><div class="ct">聞けば答える</div><div class="cb">エンジニアリング、アナリティクス、市場、顧客——全データソースに接続し、解釈まで返す。</div></div><div class="card hl"><div class="ct">先回りして知らせる</div><div class="cb">「昨日からこの話題の顧客フィードバックが変わっている。問題が起きているようだ」と能動的に通知する。</div></div><div class="card"><div class="ct">同じ窓口でコード生成</div><div class="cb">中央知能と会話し、フィードバックを受け、変更を依頼すると、それが製品に入る。</div></div></div><div class="judge">QuestPMの判断：harnessは「AIツール導入」ではない。データ・顧客の声・コード生成を1つの窓口に集める組織設計。Fractional CPO＝人間の判断の中央知能、という位置づけの補助線になる。</div></div>
+<div class="chrome-section">転 — harness</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:34.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="Shopifyの50〜60%">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — harness</div><h2>🎤 Shopifyのコードの約50〜60%が、harness経由で生成されている</h2><div class="lead">Shopify CEOが述べたとして登壇者が紹介。正確な数字は忘れた、と登壇者自身が断った上での紹介である点は引用時に添える。</div><div class="cards c3"><div class="card hl"><div class="ct">会話が開発になる</div><div class="cb">エージェント／中央知能との会話でフィードバックを理解し、変更を依頼する。それがコードの過半を占めるという紹介。</div></div><div class="card"><div class="ct">ガードレールと人間</div><div class="cb">強いhuman-in-the-loopの仕組みが要る箇所は残る。全部を自動化する話ではない。</div></div><div class="card"><div class="ct">マルチプレイヤーの難しさ</div><div class="cb">登壇者の関与先でもSlack型で共同構築を試し、前進はしたがまだ道半ば。会議の要件をエージェントが引き継ぎ、戦略目標との不整合を先回りで指摘する——そこが未到達点。</div></div></div><div class="judge">QuestPMの判断：50〜60%は「AIがコードを書く」話ではなく「窓口が1つに集約された」話。数字を引くときは、集約の仕組みとセットで引く。</div></div>
+<div class="chrome-section">転 — harness</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:38.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="company intelligenceの中身">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — harness</div><h2>🎤 結局は、20のデータソースへのRAG＋予測知能＋自己学習するプロトコル群</h2><div class="lead">Blockのcompany intelligenceは、全員の真実の源泉でありチーフ・オブ・スタッフ。RampとBlockの長い投稿が詳細な統合として推奨された。</div><div class="cards c3"><div class="card"><div class="ct">急進的な前提</div><div class="cb">全情報は公開情報。個人のメールまで索引化する会社もある、と紹介。会話を公開しharnessに読ませるほど、システムの理解が深まる。</div></div><div class="card hl"><div class="ct">次の行動を予測する</div><div class="cb">会社の知識から次に取るべき行動を予測し、実行するかは人間が決める。戦略と矛盾する決定を指摘させる使い方も。</div></div><div class="card hl"><div class="ct">プログラムでなく存在</div><div class="cb">Ramp／Blockは会社OSをプログラムとして語らない。「company intelligenceが私に間違いを指摘し、計画にコミットし、顧客と話す」という語り方。</div></div></div><div class="judge">QuestPMの判断：20ソースへのRAGという分解は、経営層の「結局何を作るのか」に答える。ただし全情報公開の前提は日本企業ではそのまま通らない。公開範囲の設計が顧問の仕事になる。</div></div>
+<div class="chrome-section">転 — harness</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:42.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="12〜13階層から">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 階層</div><h2>CEOから最下層まで12〜13階層。それが崩れる</h2><div class="lead">2〜3年前、FacebookやAmazonでは12〜13階層の組織もあった。チームが大きく、スパン・オブ・コントロールの原則で深くなった結果だ。</div><div class="cards c3"><div class="card hl"><div class="ct">全員がマネージャーになる</div><div class="cb">人を管理しなくても、エージェントを管理する。部下ゼロのシニアが、マーケティング・GTM・セキュリティ監査のエージェントを持つ。</div></div><div class="card hl"><div class="ct">階層削減は副産物</div><div class="cb">目標ではなく結果。小さなチーム＋エージェントで働けば、階層は自然に減る。</div></div><div class="card"><div class="ct">定常はエージェント、複雑は人間</div><div class="cb">定常・低影響・低分散の仕事はエージェントへ。複雑・高影響・高分散はエージェント＋human-in-the-loop。</div></div></div><div class="judge">QuestPMの判断：「階層を減らせ」を目標にすると、調整役だけが消えて混乱が残る。仕事の振り分け（定常／複雑）を先に決め、階層は結果として見る。</div></div>
+<div class="chrome-section">転 — 階層</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:46.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="純粋なマネージャーは消える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — マネージャー</div><h2>🎤「純粋なマネージャーは置かない。全員プレイヤーコーチ」</h2><div class="lead">Coinbaseが公言。Airbnbも同じ判断、Meta・Amazonも同様の発信をしたと紹介された。</div><div class="cards c3"><div class="card hl"><div class="ct">Whatnot：90%以上がIC業務</div><div class="cb">スライド表示。PMマネージャーの時間の90%以上がIC業務。</div></div><div class="card hl"><div class="ct">手を動かさないとコーチできない</div><div class="cb">事業を知らなければプレイヤーコーチになれない。「人を管理することが私の仕事」は通らなくなる。</div></div><div class="card"><div class="ct">ドメインを知ることが条件</div><div class="cb">純粋なピープルマネジメントではなく、領域と実務を知り、手を汚すことが求められる。</div></div></div><div class="judge">QuestPMの判断：日本企業の部長・課長層への提言は「人を減らせ」ではない。「判断と、手を動かす責任を持て」。90%という数字が、その言い換えに重みを与える。</div></div>
+<div class="chrome-section">転 — マネージャー</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="計画サイクルの短縮">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 計画サイクル</div><h2>6〜12か月 → 1〜2か月 → 週3回、1日30〜40回</h2><table><tr><th>時代・事例</th><th>期間・頻度</th><th>中身</th></tr><tr><td class="num">ウォーターフォール</td><td>6〜12か月</td><td>計画を変更しない期間</td></tr><tr><td class="num">アジャイル／Jira</td><td>方向性＋1〜2か月</td><td>広い方向と、集中した計画の組み合わせ</td></tr><tr><td class="num">登壇者の関与先</td><td>週3回程度</td><td>イテレーション／リリースの頻度</td></tr><tr><td class="num">定常変更（CI/CD）</td><td>1日30〜40回</td><td>エージェントの振る舞いの増分変更など、定常サイクルのリリース</td></tr><tr><td class="num">大きな体験変更</td><td>頻繁にはしない</td><td>消費者体験を大きく変える変更は、定常リリースとは分ける</td></tr></table><div class="judge">QuestPMの判断：アジャイルの原則は残り、期間と強度が変わる。計画の約束は「守るもの」から「成果で測るもの」へ移る（次スライド）。</div></div>
+<div class="chrome-section">転 — 計画サイクル</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:53.85%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="deliveryからoutcomeへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 評価</div><h2>数百万行のコードは、もう生産性ではない</h2><div class="lead">エージェントは数百万行のコードを問題なく生む。行数という旧来の生産性指標は意味を失った。代替は商業成果だが、まだ見つかっていない——それが現在地だとされた。</div><div class="cards c3"><div class="card hl"><div class="ct">機能リリースはプロンプト1つ</div><div class="cb">出すこと自体は会話とテストharnessで済む。問われるのは賭けが当たっているか、外れたらどう反復するか。</div></div><div class="card"><div class="ct">商業ドライバーの理解が追いつかない</div><div class="cb">全員が行数思考に慣れ、自社の商業ドライバーを理解していない。移行の「温め期間」にある。</div></div><div class="card hl"><div class="ct">計画へのコミットが変わる</div><div class="cb">約束した計画を守ることではなく、成果に説明責任を持つことへ。</div></div></div><div class="judge">QuestPMの判断：KPI経営の主張と直結する。「何を測るか」が組織の形を決める。行数・リリース回数を測り続ける会社は、エージェント時代に最も損をする。</div></div>
+<div class="chrome-section">転 — 評価</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:57.69%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="3つのチーム類型と指標">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 3チーム</div><h2>outcome／core／frontier——指標を分ける</h2><table><tr><th>類型</th><th>役割</th><th>指標</th></tr><tr><td class="num"><b>outcome team</b></td><td>チェックアウト、検索など顧客・商業の成果を持つ小さなチーム</td><td>商業目標。例：チェックアウトのコンバージョン60%（例示）、訪問当たりページ数</td></tr><tr><td class="num"><b>core／platform team</b></td><td>データ基盤、ポータル基盤、harnessなど全チームが使う部品を作る（Zalandoの例）</td><td>採用率と効率。使われているか、現場を速く・楽にしているか</td></tr><tr><td class="num"><b>frontier team</b></td><td>新技術の見極め役。社内ラボとして、追う価値があるかを判定し全社へ広める</td><td>（明示なし）全員が新リリースに圧倒されないことが目的</td></tr></table><div class="lead">outcome teamはcore teamの技術的準備に依存する。harnessから商業指標・能動的提案・顧客フィードバック・NPSをサービスとして受けられなければ、小さなチームは商業成果にコミットできない。100のことを小さなチームで見るのは不可能だからだ。</div><div class="judge">QuestPMの判断：プラットフォーム投資のKPIフレームとしてそのまま使える。coreを商業目標で測る／outcomeを採用率で測る、という取り違えが投資判断を壊す。</div></div>
+<div class="chrome-section">転 — 3チーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:61.54%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="frontier teamの理由">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — frontier</div><h2>モデル更新は3〜4か月に1回から、2〜3週間に1回へ</h2><div class="lead">前日に新リリース、当日にまた新リリース——どれだけ張り付いていても全員は追えない。登壇者は当日の具体例を挙げた。</div><div class="cards c3"><div class="card hl"><div class="ct">見極め役を置く</div><div class="cb">新能力が自社の要件を従来より満たすかを判定する専門チーム。</div></div><div class="card hl"><div class="ct">広める役も担う</div><div class="cb">重要なものだけを全社へ伝播し、全員がリリースの洪水に圧倒されるのを防ぐ。</div></div><div class="card"><div class="ct">向いている会社</div><div class="cb">高技術企業、曲線の先を行きたい会社。万人の必須装備ではない、とされた。</div></div></div><div class="judge">QuestPMの判断：「全員がAIツールを追え」は組織の無駄。見極め役を置き、残りは本業に集中させる——日本企業に最も移植しやすい具体策。</div></div>
+<div class="chrome-section">転 — frontier</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:65.38%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="Atlassianの逆戻り">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — Atlassian</div><h2>🎤「全員がビルダー」は、約1か月で逆戻りした</h2><div class="timeline"><div class="tstep"><div class="dot">宣言</div><div class="tt">全員がビルダー</div><div class="td">PMもデザイナーもいない。全員がAIビルダーとして出荷する</div></div><div class="tstep"><div class="dot">数週</div><div class="tt">「信じられない速さ」</div><div class="td">PMの初期反応。人々はこれまでになく速く動いた</div></div><div class="tstep"><div class="dot">約1か月</div><div class="tt">従来の仕事へ回帰</div><div class="td">全員が本来の職務に戻っていた</div></div><div class="tstep end"><div class="dot">約2か月</div><div class="tt">ビジョンの一部修正を公表</div><div class="td">実験全体は2〜3か月で一巡。広い哲学は維持し、一部を変更</div></div></div><div class="lead">“We realize throughput's not our problem. Direction is our problem. I need more people to steer the ship.”（Atlassian PMの言葉として登壇者が引用）</div><div class="judge">QuestPMの判断：ボトルネックはスループットではなく方向。KPI本・発信の具体例として最も強い。失敗を公表したAtlassianの姿勢自体も、登壇者は評価した。</div></div>
+<div class="chrome-section">結 — Atlassian</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:69.23%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="融合には限界がある">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 役割融合</div><h2>技術作業はエージェントへ。残るのは「どの問題を解くか」</h2><div class="lead">最初の1か月は、非技術者がコーディングエージェントで何でもやりたくなる。慣れるほど、自分の本業のレバレッジが見えてくる。</div><div class="cards c3"><div class="card hl"><div class="ct">PMの本業</div><div class="cb">コードを書くより、正しい顧客問題に集中する方が価値が高い（eコマースの例）。</div></div><div class="card hl"><div class="ct">デザイナーの本業</div><div class="cb">チェックアウトのコードを出すより、ユーザーと話し、理解と混乱の所在を知ること。</div></div><div class="card"><div class="ct">アナリストの本業</div><div class="cb">予測：6か月もすれば求人票からSQL等のツール要件は消える。価値は「なぜこの顧客層に響かないか」というレンズの提示になる。</div></div><div class="card hl"><div class="ct">人間に残る問い</div><div class="cb">「なぜ自社が選ばれるか」「顧客は本当に理解しているか、もっと良い方法はないか」——経験から来る問い。</div></div><div class="card"><div class="ct">コモディティ化する側</div><div class="cb">コーディング、パターンからのデザイン生成、顧客フィードバックの統合、単純な根本原因分析はエージェントへ。</div></div><div class="card"><div class="ct">融合の正しい形</div><div class="cb">深さは1か所に持ち、必要なら横断できる。それが求められるクロスファンクショナル。</div></div></div><div class="judge">QuestPMの判断：役割融合の議論は「全員が全部やる」から「技術作業は共通化し、判断は専門化する」へ。ここを取り違えるとAtlassianの1か月を繰り返す。</div></div>
+<div class="chrome-section">結 — 役割融合</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:73.08%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="ツールではなく、増幅する技能">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 人物像</div><h2>肩書きではなく、従業員ペルソナで考える</h2><div class="lead">Anthropicでは、Claude Codeの作者Borisらが従業員ペルソナを語り始めていると紹介された。</div><div class="cards c3"><div class="card hl"><div class="ct">創造的な天才型</div><div class="cb">新しいアイデアを考え、人々が何を欲しがるかの脈を掴む。売り方は得意でなくてよい。</div></div><div class="card"><div class="ct">グロース型</div><div class="cb">伸ばす側の技能。アイデア型と対になる。</div></div><div class="card hl"><div class="ct">増幅の技能</div><div class="cb">問いは「ツールを使えるか」ではない。何を増幅できるか。ツールは方程式から消えていく。</div></div></div><div class="judge">QuestPMの判断：採用要件からツール名を消し、「何を増幅する人か」で書く。求人票の書き換えは、組織設計の最も安い一手。</div></div>
+<div class="chrome-section">結 — 人物像</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:76.92%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="採用の軸は判断力">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 採用</div><h2>🎤 マネージャーに20の質問をするなら、エージェントの20の質問に答える方が安い</h2><div class="lead">ジュニア対シニアの問題ではない、というのが登壇者の見立て。職場に入る全員に、決断力と判断力（judgment）、主体性（agency）が要る。</div><div class="cards c3"><div class="card hl"><div class="ct">決めて進める</div><div class="cb">判断して走れること。間違えたら反復して学び、正しい解に近づけること。それでよい。</div></div><div class="card hl"><div class="ct">事実上の標準</div><div class="cb">判断力で採用することは、既に多くの会社でde factoの基準になっているとされた。</div></div><div class="card"><div class="ct">未達の項目も正直に</div><div class="cb">登壇者の挙げた変化のうち、成功例がまだ少ないものもある、と留保が付いた。</div></div></div><div class="judge">QuestPMの判断：「判断を実行に移す」というQuestPMの主題と一致する。判断力は採用基準であると同時に、評価基準（賭けと反復）でもある。</div></div>
+<div class="chrome-section">結 — 採用</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:80.77%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="普及には勾配がある">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 普及の勾配</div><h2>🎤 フロンティアラボはシリコンバレーの6か月先、SVは他社の6か月〜1年先</h2><div class="lead">登壇者が見た投稿の引用として紹介。全社が一斉に同じ向きになるわけではない。ウォーターフォール計画の会社もまだ多い。</div><div class="cards c3"><div class="card hl"><div class="ct">大企業でも変化</div><div class="cb">Amazon、Microsoft、Zalando、Flipkartでも大きな変化が起きていると紹介。中・大企業ほど構造の遅れが大きい。</div></div><div class="card"><div class="ct">小さいほど変えやすい</div><div class="cb">小規模な会社は混乱少なく移行できる。</div></div><div class="card hl"><div class="ct">組織設計は誰も好きではない</div><div class="cb">再編成は誰も愛さない。それでも今は、構造が働き方に追いついていない分、見直しの重要性が高い。</div></div></div><div class="judge">QuestPMの判断：勾配の数字は「様子見のコスト」を語る材料。ただし事例は公開情報＋知人ヒアリング中心。日本企業への適用は規制・雇用慣行・セキュリティを差し引いて語る。</div></div>
+<div class="chrome-section">結 — 普及の勾配</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:84.62%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="組織診断の物差し">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問の物差し</div><h2>聞くのは7つ。数字で遅れを示す</h2><div class="rows"><div class="row"><div class="n">1</div><div class="rt">チーム人数</div><div class="rd">1チーム何人か。15〜20人か、3〜4人か。製品の定義は小さく切れているか</div></div><div class="row"><div class="n">2</div><div class="rt">階層数</div><div class="rd">CEO／社長から最下層まで何階層か。12〜13階層に近いか</div></div><div class="row"><div class="n">3</div><div class="rt">承認 対 実行</div><div class="rd">承認リードタイムと実行速度の対比。承認が長ければ組織がボトルネック</div></div><div class="row"><div class="n">4</div><div class="rt">トークンの価値</div><div class="rd">個人・チームのトークン支出と、その価値を見直す仕組みがあるか（月給の4倍の轍）</div></div><div class="row"><div class="n">5</div><div class="rt">harnessの有無</div><div class="rd">データ・顧客の声・コード生成の中央窓口があるか。公開範囲の設計は済んでいるか</div></div><div class="row"><div class="n">6</div><div class="rt">指標の分離</div><div class="rd">outcomeは商業目標、coreは採用率・効率で測れているか。行数・リリース回数で測っていないか</div></div><div class="row"><div class="n">7</div><div class="rt">frontierと採用</div><div class="rd">新技術の見極め役がいるか。採用はツール名でなく判断力で書かれているか</div></div></div><div class="judge">QuestPMの判断：この7つはそのまま診断シートになる。答えが数字で返ってこない会社は、測っていないこと自体が最初の発見。</div></div>
+<div class="chrome-section">結 — 顧問の物差し</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:88.46%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字</h2><div class="cards c3"><div class="card hl"><div class="ct">月給の4倍</div><div class="cb">個人のトークン支出が月給の4倍に達し、会社が立ち止まった</div></div><div class="card hl"><div class="ct">30〜40人 → 6〜8人</div><div class="cb">AWSのチーム縮小。15〜20人から3〜4人、場合により1人</div></div><div class="card hl"><div class="ct">約1か月で逆戻り</div><div class="cb">Atlassian「全員がビルダー」。方向が問題だった</div></div><div class="card"><div class="ct">50〜60%</div><div class="cb">Shopifyのコードがharness経由で生成（CEO発言として紹介、登壇者は正確な数字を忘れたと断った）</div></div><div class="card"><div class="ct">12〜13階層／90%以上</div><div class="cb">旧来の大企業の階層数／WhatnotのPMマネージャーのIC業務比率</div></div><div class="card"><div class="ct">1日30〜40回／2〜3週間</div><div class="cb">定常リリース頻度／モデル更新間隔（旧3〜4か月）</div></div></div><div class="judge">QuestPMの判断：数字はすべて登壇者紹介・スライド表示。引用時は「先行企業の事例として紹介された」と出典の性格を添える。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:92.31%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide content" data-title="全数字リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>このセッションの全数字（要約＋Transcript）</h2><table><tr><th>数字</th><th>文脈</th></tr><tr><td class="num">月給の4倍</td><td>関与先で個人のトークン支出が到達。会社は価値を見直した</td></tr><tr><td class="num">15〜20人 → 3〜4人</td><td>2025〜2026年初めの大規模プロジェクト／定着しつつある小チーム（中核2〜3人＋エージェント群）</td></tr><tr><td class="num">30〜40→6〜8／5〜7→2〜3（4）</td><td>AWS／Google（スライド表示）のチーム規模</td></tr><tr><td class="num">2〜4人／1人・3人／1人</td><td>Metaのスイートスポット（エンジニア2〜3人＋デザイナー）／Salesforceのユニット／Coinbase・Every</td></tr><tr><td class="num">約50〜60%</td><td>Shopifyのコードがharness経由で生成とCEO発言を紹介（登壇者は正確な数字を忘れたと断った）</td></tr><tr><td class="num">12〜13階層／90%以上</td><td>2〜3年前のFacebook・Amazon等の階層／WhatnotのPMマネージャーのIC業務比率（スライド）</td></tr><tr><td class="num">6〜12か月／1〜2か月</td><td>ウォーターフォールの計画期間／アジャイルの集中計画</td></tr><tr><td class="num">週3回／1日30〜40回</td><td>関与先のイテレーション頻度／CI/CDの定常リリース</td></tr><tr><td class="num">3〜4か月→2〜3週間</td><td>AIモデルのリリース間隔の短縮</td></tr><tr><td class="num">約1か月／2〜3か月／約2か月</td><td>Atlassianの逆戻り／実験の一巡／ビジョン一部修正の公表</td></tr><tr><td class="num">6〜12か月／6か月</td><td>商業担当入りoutcome team増加の予測期間／求人票からSQL等が消える予測期間</td></tr><tr><td class="num">60%（例示）／20ソース</td><td>チェックアウトのコンバージョン例／company intelligence＝20データソースへのRAG＋予測＋自己学習</td></tr><tr><td class="num">6か月／6か月〜1年／約53分</td><td>フロンティアラボとSV、SVと他社の先行幅（投稿引用）／セッション長</td></tr></table><div class="judge">QuestPMの判断：全数字は登壇者紹介・スライド表示・例示・予測を含む。引用時はそれぞれの性格（事例／例示／予測）を添える。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:96.15%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">チームは3〜4人。問題は方向だ</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">スループットではなく、<br>方向を測る。</div>
+<div class="rule"></div>
+<div class="support">“Throughput's not our problem. Direction is our problem.”<br>チームを3〜4人に切り、中央にharnessを置き、成果で測る。残る人間の価値は判断だ。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-22、Aditya Vithaldas／DecisionAxis）Real Wisdom要約＋Transcript／数字は登壇者紹介・スライド表示</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:15.38%"></div><div class="tick" style="left:30.77%"></div><div class="tick" style="left:65.38%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">トークンは月給の4倍</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">定着する4つの変化</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">機能別組織から目標別へ</div></button><button class="item" data-i="4"><div class="no">5 ／ 承</div><div class="ti">チーム規模の全事例</div></button><button class="item" data-i="5"><div class="no">6 ／ 承</div><div class="ti">製品の定義を小さく切る</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">承認が実行より遅い</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">outcome teamの形</div></button><button class="item" data-i="8"><div class="no">9 ／ 転</div><div class="ti">org harnessとは</div></button><button class="item" data-i="9"><div class="no">10 ／ 転</div><div class="ti">Shopifyの50〜60%</div></button><button class="item" data-i="10"><div class="no">11 ／ 転</div><div class="ti">company intelligenceの中身</div></button><button class="item" data-i="11"><div class="no">12 ／ 転</div><div class="ti">12〜13階層から</div></button><button class="item" data-i="12"><div class="no">13 ／ 転</div><div class="ti">純粋なマネージャーは消える</div></button><button class="item" data-i="13"><div class="no">14 ／ 転</div><div class="ti">計画サイクルの短縮</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">deliveryからoutcomeへ</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">3つのチーム類型と指標</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">frontier teamの理由</div></button><button class="item" data-i="17"><div class="no">18 ／ 結</div><div class="ti">Atlassianの逆戻り</div></button><button class="item" data-i="18"><div class="no">19 ／ 結</div><div class="ti">融合には限界がある</div></button><button class="item" data-i="19"><div class="no">20 ／ 結</div><div class="ti">ツールではなく、増幅する技能</div></button><button class="item" data-i="20"><div class="no">21 ／ 結</div><div class="ti">採用の軸は判断力</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">普及には勾配がある</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">組織診断の物差し</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">全数字リスト</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>

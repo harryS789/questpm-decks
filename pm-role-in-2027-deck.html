@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>「作る」が安い時代、PMは編集者になる — QuestPM Real Wisdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12336E; --navy-deep:#0B2450; --navy-mid:#3E63A8; --navy-soft:#EAF0F8;
+  --ink:#111111; --gray:#5A5A5A; --line:#E3E3E3; --bg:#FFFFFF; --bg-soft:#F7F8FA;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#E9EBEF;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink)}
+#wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--bg);
+  container-type:inline-size;overflow:hidden;box-shadow:0 1.2cqw 4cqw rgba(11,36,80,.18)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateX(1.2cqw);
+  transition:opacity .45s ease,transform .45s ease}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+/* faint scanline texture, echoing the reference deck */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(18,51,110,.028) 0 1px,transparent 1px 4px)}
+.slide.statement{background:radial-gradient(ellipse 90% 75% at 50% 42%,#1B4488 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff}
+.slide.statement::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+/* chrome */
+.corner{position:absolute;width:1.6cqw;height:1.6cqw;border:0 solid var(--navy);opacity:.55;z-index:5}
+.statement .corner{border-color:#fff;opacity:.5}
+.corner.tl{top:2cqw;left:2cqw;border-top-width:.14cqw;border-left-width:.14cqw}
+.corner.tr{top:2cqw;right:2cqw;border-top-width:.14cqw;border-right-width:.14cqw}
+.corner.bl{bottom:2cqw;left:2cqw;border-bottom-width:.14cqw;border-left-width:.14cqw}
+.corner.br{bottom:2cqw;right:2cqw;border-bottom-width:.14cqw;border-right-width:.14cqw}
+.chrome-title{position:absolute;top:2.6cqw;left:4.6cqw;font-size:.92cqw;font-weight:500;color:var(--gray);z-index:5;letter-spacing:.04em}
+.statement .chrome-title{color:rgba(255,255,255,.65)}
+.chrome-chapter{position:absolute;top:2.1cqw;right:4.6cqw;font-size:1.7cqw;font-weight:900;color:var(--navy);z-index:5}
+.statement .chrome-chapter{color:#fff}
+.chrome-section{position:absolute;left:4.6cqw;bottom:3.4cqw;font-size:.92cqw;font-weight:700;color:var(--gray);letter-spacing:.14em;z-index:5}
+.statement .chrome-section{color:rgba(255,255,255,.65)}
+.chrome-note{position:absolute;right:4.6cqw;bottom:3.4cqw;font-size:.85cqw;color:#9AA3B2;z-index:5}
+.statement .chrome-note{color:rgba(255,255,255,.5)}
+.progress{position:absolute;left:4.6cqw;right:4.6cqw;bottom:2.5cqw;height:.16cqw;background:var(--line);z-index:5}
+.statement .progress{background:rgba(255,255,255,.25)}
+.progress .fill{height:100%;background:var(--navy)}
+.statement .progress .fill{background:#fff}
+.progress .tick{position:absolute;top:-.22cqw;width:.16cqw;height:.6cqw;background:var(--navy-mid)}
+.statement .progress .tick{background:#fff;opacity:.8}
+/* statement layout */
+.statement .body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12cqw}
+.eyebrow{font-size:1.05cqw;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:var(--navy);margin-bottom:2.2cqw}
+.statement .eyebrow{color:#B9CBE8}
+.statement h1{font-size:5.4cqw;font-weight:900;line-height:1.28;letter-spacing:.01em}
+.statement .stmt{font-size:4.1cqw;font-weight:900;line-height:1.4}
+.rule{width:5.5cqw;height:.28cqw;background:#fff;margin:2.8cqw auto;border-radius:.2cqw}
+.statement .support{font-size:1.55cqw;font-weight:500;line-height:1.75;color:#D7E2F2;max-width:62cqw}
+.statement .sub-en{margin-top:2.6cqw;font-size:1.35cqw;font-weight:500;color:#B9CBE8;letter-spacing:.03em}
+.statement .speaker{margin-top:1.1cqw;font-size:1.15cqw;color:rgba(255,255,255,.75);line-height:1.8}
+.statement .brand{position:absolute;bottom:5.2cqw;left:0;right:0;font-size:1.05cqw;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:rgba(255,255,255,.55)}
+/* content layout */
+.content .body{position:absolute;inset:0;padding:8.5cqw 10cqw 7cqw}
+.content .eyebrow{margin-bottom:1.1cqw}
+.content h2{font-size:3.15cqw;font-weight:900;line-height:1.35;letter-spacing:.01em}
+.content .lead{margin-top:1.2cqw;font-size:1.45cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.cards{display:grid;gap:1.4cqw;margin-top:2.6cqw}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:.9cqw;padding:1.7cqw 1.8cqw}
+.card.hl{border-color:var(--navy);background:var(--navy-soft)}
+.card .ct{font-size:1.5cqw;font-weight:900;color:var(--navy);margin-bottom:.7cqw;line-height:1.45}
+.card .cb{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.7}
+.summary-bar{margin-top:2.2cqw;border:1px solid var(--navy);border-radius:.9cqw;padding:1.35cqw 1.8cqw;
+  font-size:1.4cqw;font-weight:700;color:var(--navy);text-align:center;line-height:1.6;background:var(--navy-soft)}
+/* funnel */
+.funnel{display:flex;align-items:stretch;gap:0;margin-top:3.4cqw}
+.fstep{flex:1;text-align:center;border:1px solid var(--line);border-radius:.9cqw;padding:2.2cqw 1cqw;background:var(--bg)}
+.fstep.last{border-color:var(--navy);background:var(--navy);color:#fff}
+.fstep .num{font-size:4.6cqw;font-weight:900;color:var(--navy);line-height:1.1}
+.fstep.last .num{color:#fff}
+.fstep .lab{margin-top:.6cqw;font-size:1.3cqw;font-weight:700}
+.fstep .sub{margin-top:.35cqw;font-size:1.05cqw;color:var(--gray);font-weight:500}
+.fstep.last .sub{color:#C9D8EF}
+.farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:5.6cqw;color:var(--navy-mid)}
+.farrow .a{font-size:2cqw;font-weight:900;line-height:1}
+.farrow .t{font-size:.95cqw;font-weight:700;margin-top:.4cqw;color:var(--gray);white-space:nowrap}
+/* numbered rows */
+.rows{margin-top:2.6cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;border:1px solid var(--line);border-radius:.9cqw;padding:1.45cqw 2cqw}
+.row .n{flex:none;width:2.9cqw;height:2.9cqw;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.45cqw;font-weight:900}
+.row .rt{font-size:1.55cqw;font-weight:900;white-space:nowrap}
+.row .rd{font-size:1.22cqw;font-weight:500;color:var(--gray);line-height:1.65;border-left:1px solid var(--line);padding-left:1.8cqw}
+/* timeline */
+.timeline{display:flex;margin-top:4.2cqw;position:relative}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:1.45cqw;height:.16cqw;background:var(--line)}
+.tstep{flex:1;text-align:center;position:relative;padding:0 1cqw}
+.tstep .dot{width:2.9cqw;height:2.9cqw;margin:0 auto;border-radius:50%;background:#fff;border:.22cqw solid var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:1.05cqw;font-weight:900;color:var(--navy);position:relative;z-index:1}
+.tstep.end .dot{background:var(--navy);color:#fff}
+.tstep .tt{margin-top:1.3cqw;font-size:1.45cqw;font-weight:900;line-height:1.5}
+.tstep .td{margin-top:.5cqw;font-size:1.15cqw;font-weight:500;color:var(--gray);line-height:1.65}
+/* message structure */
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3cqw}
+.fbox{flex:1;text-align:center;border:1px solid var(--navy);border-radius:2cqw;padding:1.5cqw .8cqw;
+  font-size:1.45cqw;font-weight:900;color:var(--navy);background:var(--navy-soft)}
+.fbox small{display:block;margin-top:.45cqw;font-size:1.02cqw;font-weight:500;color:var(--gray)}
+.flow .plus{font-size:1.8cqw;font-weight:900;color:var(--navy-mid)}
+.pills{display:flex;gap:1cqw;margin-top:2.4cqw;flex-wrap:wrap}
+.pill{border:1px solid var(--navy);color:var(--navy);border-radius:2cqw;padding:.55cqw 1.5cqw;font-size:1.15cqw;font-weight:700}
+.pill.fill{background:var(--navy);color:#fff}
+.big-quote{font-size:2.5cqw;font-weight:900;line-height:1.55;color:var(--navy)}
+/* nav bar + overview */
+#nav{position:fixed;left:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px;
+  background:rgba(11,36,80,.88);color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+#nav.show{opacity:1;pointer-events:auto}
+#nav button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;
+  padding:4px 12px;font-size:14px;cursor:pointer;font-family:inherit}
+#nav button:hover{background:rgba(255,255,255,.15)}
+#nav .counter{font-weight:700;min-width:52px;text-align:center}
+#nav .ntitle{color:#C9D8EF;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(11,36,80,.94);display:none;padding:5vh 6vw;overflow:auto}
+#overview.open{display:block}
+#overview h3{color:#fff;font-size:20px;margin-bottom:22px;letter-spacing:.1em}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+#overview .item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+  padding:16px;color:#fff;cursor:pointer;text-align:left;font-family:inherit}
+#overview .item:hover{background:rgba(255,255,255,.16)}
+#overview .item .no{color:#9FB8DE;font-weight:700;font-size:13px;margin-bottom:6px}
+#overview .item .ti{font-size:16px;font-weight:700;line-height:1.5}
+@media print{
+  html,body{background:#fff}#nav,#overview{display:none!important}
+  #stage{width:100vw;box-shadow:none}
+  .slide{position:relative;opacity:1;pointer-events:auto;transform:none;page-break-after:always;aspect-ratio:16/9}
+}
+
+.bars{margin-top:2.4cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.bar-row{display:flex;align-items:center;gap:1.4cqw}
+.bar-lab{flex:none;width:24cqw;font-size:1.2cqw;font-weight:700;text-align:right;line-height:1.5}
+.bar-track{flex:1;height:2.6cqw;background:var(--bg-soft);border:1px solid var(--line);border-radius:.5cqw;position:relative}
+.bar-fill{height:100%;background:var(--navy);border-radius:.5cqw}
+.bar-fill.mid{background:var(--navy-mid)} .bar-fill.soft{background:#B9CBE8}
+.bar-val{flex:none;width:15cqw;font-size:1.35cqw;font-weight:900;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:2.4cqw;font-size:1.22cqw}
+th{background:var(--navy);color:#fff;padding:.9cqw 1.2cqw;text-align:left;font-weight:900}
+td{border-bottom:1px solid var(--line);padding:.85cqw 1.2cqw;font-weight:500;color:var(--gray);line-height:1.55}
+td b{color:var(--ink)} td.num{font-weight:900;color:var(--navy);white-space:nowrap}
+.judge{margin-top:2cqw;border-left:.45cqw solid var(--navy);background:var(--navy-soft);padding:1.2cqw 1.8cqw;font-size:1.35cqw;font-weight:700;color:var(--navy);line-height:1.65}
+.small{font-size:1.05cqw;color:#9AA3B2;font-weight:500;margin-top:1.2cqw;line-height:1.6}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<section class="slide statement" data-title="タイトル">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">REAL WISDOM ／ PRODUCT</div>
+<h1>「作る」が安い時代、<br>PMは編集者になる</h1>
+<div class="sub-en">The PM Role in 2027: What Changes in the Next 12 Months</div>
+<div class="speaker">Anshumani ／ Satyajit（いずれもGoogle、姓は文字起こしで確認できず）<br>2026-12-16 Mavenセッション（約60分）要約・全数字版</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">TITLE</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:3.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="42日ごとにモデル、予測は12か月">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 前提</div><h2>🎤 最先端モデルは42日ごと。だから予測は12か月だけ</h2><div class="lead">5年・10年先は読めない。2027年の12か月に絞った予測である。年末には大手ラボから新モデルが相次ぐ、という前提で語られた。</div><div class="cards c3"><div class="card hl"><div class="ct">42日</div><div class="cb">最先端の大規模言語モデルが新しくなる間隔（登壇者の発言）</div></div><div class="card"><div class="ct">12か月</div><div class="cb">今回の予測の射程。5年・10年予測はしない</div></div><div class="card"><div class="ct">2027年</div><div class="cb">PMの仕事の何が変わるか。変わらない核も最後に置く</div></div></div><div class="judge">QuestPMの判断：顧問先のAI計画も「5年計画」でなく12か月で切る。モデル更新42日周期なら、年1回の見直しでは遅い。</div></div>
+<div class="chrome-section">起 — 前提</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:6.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="登壇者と3回シリーズ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 前提</div><h2>Googleの2人、3週連続の3回目。今年23回目のレッスン</h2><div class="lead">第1週はAI時代の製品センス、第2週は「何でも作れるなら何を作るか」。今回はその先、2027年のPM像である。</div><div class="cards c3"><div class="card hl"><div class="ct">Anshumani</div><div class="cb">ゲーム、メッセージング、医療、教育、動画配信を経てGoogleで決済。直近3年はAIを使う利用者向け製品、直近1年はAIで製品を作る仕事</div></div><div class="card"><div class="ct">Satyajit</div><div class="cb">GoogleでPMの学習・育成を担当。チームの在り方を1年考えてきた</div></div><div class="card"><div class="ct">姓は不明</div><div class="cb">文字起こしで確認できず。両名ともGoogle所属と自己紹介</div></div></div><div class="judge">QuestPMの判断：作る側（Anshumani）と育てる側（Satyajit）の両視点がある。採用・育成の相談でも使える組み合わせ。</div></div>
+<div class="chrome-section">起 — 前提</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:9.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="PMの仕事は希少資源で決まってきた">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 歴史</div><h2>洗剤を売る仕事から、エンジニアを配分する仕事へ</h2><div class="lead">消費財では「洗剤やキャンディを他社より売る」指標・成長・マーケティングの仕事。テックでは希少なエンジニア時間の優先順位付けになった。</div><div class="cards c3"><div class="card"><div class="ct">消費財PM</div><div class="cb">どの指標を見るか、ブランドをどう広げるか</div></div><div class="card hl"><div class="ct">テックPM</div><div class="cb">希少資源はエンジニア。何を作るかの決定が競われた</div></div><div class="card"><div class="ct">大企業PM</div><div class="cb">調整と障害除去が目立ち、外からは「プレゼンして幹部を揃える人」に見える</div></div><div class="card"><div class="ct">共通の核</div><div class="cb">優先順位付け、製品判断、物事を明確に考える力。広告・消費者向け・企業向けで姿は違う</div></div><div class="card hl"><div class="ct">いま</div><div class="cb">その希少資源が崩れた。PM職最大の変化の最中、という認識</div></div><div class="card"><div class="ct">新しい筋肉</div><div class="cb">作る技能の次に、決め方の枠組みを変える段階に入った</div></div></div><div class="judge">QuestPMの判断：職務定義は「何が希少か」で書き直す。エンジニア時間が希少でなくなった組織で、旧来のPM像を守る理由はない。</div></div>
+<div class="chrome-section">起 — 歴史</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:12.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="作ることが安くなった">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 問い</div><h2>🎤 作ることが安い。何を作り、何を出すかが重くなる</h2><div class="lead">“Building has gotten cheap. Deciding what to build and deciding what to ship has become even more important.”</div><div class="flow"><div class="fbox">作る<small>エージェントが量産</small></div><div class="plus">→</div><div class="fbox">選ぶ<small>候補が並ぶ</small></div><div class="plus">→</div><div class="fbox">捨てる<small>多くを出さない</small></div><div class="plus">→</div><div class="fbox">責任を持つ<small>成功まで1人が負う</small></div></div><div class="judge">QuestPMの判断：KPI本の主張そのもの。何を測り、何を止めるかを決める人が要る時代の裏付けとして使える。</div></div>
+<div class="chrome-section">起 — 問い</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:15.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="6つの予測">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">起</div>
+<div class="body"><div class="eyebrow">起 — 全体像</div><h2>2027年の予測は6つ。最後に「変わらない核」</h2><div class="lead">製品の仕事をする人は増える／試作品が標準になる／面接で作らせる／評価が中心になる／エージェントが案を出す／役割は広がる。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">1 増える</div><div class="rd">製品判断をする人は増える。肩書きはPMとは限らない</div></div><div class="row"><div class="n">2</div><div class="rt">2 試作品</div><div class="rd">PRDより先に、実データに近い動く試作品で議論する</div></div><div class="row"><div class="n">3</div><div class="rt">3 面接</div><div class="rd">職務記述と面接が「作れること」を要求する</div></div><div class="row"><div class="n">4</div><div class="rt">4 評価</div><div class="rd">evalsと品質基準の設定がPMの中心になる</div></div><div class="row"><div class="n">5</div><div class="rt">5 提案</div><div class="rd">エージェントが機能案を出し、PMは出すものを決める</div></div><div class="row"><div class="n">6</div><div class="rt">6 広がる</div><div class="rd">専門化より役割が広がる。レビュー量を超えて作り、捨てる</div></div></div><div class="judge">QuestPMの判断：6つとも「作る側」ではなく「決める側」の変化。顧問の入口はこの一覧を自社に当てはめる点検から。</div></div>
+<div class="chrome-section">起 — 全体像</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:18.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="製品の仕事をする人は増える">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測1</div><h2>製品判断をする人は増える。全員がPMの肩書きではない</h2><div class="lead">エージェントがPMの仕事の一部を担っても、製品センスで決める人はむしろ多く要る。デザイナーやエンジニアがその役に移る。</div><div class="cards c3"><div class="card hl"><div class="ct">増える</div><div class="cb">製品の仕事をする人。ただし肩書きは開かれた問い</div></div><div class="card"><div class="ct">比率が変わる</div><div class="cb">エンジニア対PMの比率は大きく変わる</div></div><div class="card"><div class="ct">境界は薄れる</div><div class="cb">デザイナーとPMの線を気にするな、と自チームに言っている</div></div></div><div class="judge">QuestPMの判断：採用計画は肩書きの数でなく「決める人の数」で立てる。日本企業ではまず決裁者の棚卸しから。</div></div>
+<div class="chrome-section">承 — 人数とチーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:21.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="PM1人がボトルネック">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測1</div><h2>🎤 PM1人で15〜20人。速い10〜15人に判断が追いつかない</h2><div class="lead">現在の大組織の例。エンジニアとデザイナー10〜15人が速く動くと、PM1人が全体のボトルネックになる。</div><div class="cards c3"><div class="card hl"><div class="ct">15〜20人</div><div class="cb">PM1人が支えるチームの規模（説明用の例）</div></div><div class="card"><div class="ct">10〜15人</div><div class="cb">速く動くエンジニアとデザイナー。決定の供給が足りない</div></div><div class="card"><div class="ct">小さく、多く</div><div class="cb">チームは小さくなり、数は増える。決める人を増やす</div></div></div><div class="judge">QuestPMの判断：開発速度を上げる前に、判断の供給量を見る。ボトルネックはコードではなく決定待ちの列。</div></div>
+<div class="chrome-section">承 — 人数とチーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:25.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="全員がPMならPMはいない、は逆">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測1</div><h2>🎤「全員が技術者でも、製品判断をする人は要る」</h2><div class="lead">“When everyone is a member of the technical staff, somebody still needs to make the product decision.” 小さいチームほど、誰が決めるかを知りたがる。</div><div class="cards c3"><div class="card hl"><div class="ct">AIに任せた実験</div><div class="cb">機能決定をAIに任せた友人のチームも、結局は明確な決定者が要ると結論</div></div><div class="card"><div class="ct">創業者がPM役</div><div class="cb">スタートアップにPMがいなくても、創業者がその役を担っている</div></div><div class="card"><div class="ct">5人の初期チーム</div><div class="cb">同じ大学出身の5人でも、数週間で自然な製品リーダーが現れる</div></div></div><div class="judge">QuestPMの判断：肩書きの境界が溶ける前に「誰が決めるか」を意図的に決める。組織設計の助言の入口になる。</div></div>
+<div class="chrome-section">承 — 人数とチーム</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:28.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="PRDより試作品">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測2</div><h2>PRDを書く意欲は下がり、試作品を持ち寄る議論が標準に</h2><div class="lead">実データに近い動く試作品を持って来ることが期待される。紹介動画やマーケティング素材まで作ってくる人も既にいる。</div><div class="cards c3"><div class="card"><div class="ct">6か月前より楽</div><div class="cb">試作品作りへの不安は和らいだ。モデルと道具の改善が理由</div></div><div class="card"><div class="ct">先行例は古い</div><div class="cb">Amazonのプレスリリース先行、試作品での合意形成は従来からあった</div></div><div class="card hl"><div class="ct">変わった点</div><div class="cb">高忠実度の試作品を自社コードベース近くで作れるようになった</div></div></div><div class="judge">QuestPMの判断：クライアント会議はPRDの厚さでなく、動く試作品で議論する進め方を提案する。Harry自身の発信も図・試作品先行が合う。</div></div>
+<div class="chrome-section">承 — 試作品と仕様</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:31.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="仕様は消えない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測2</div><h2>🎤 コードが安い分、仕様が開発の中心になる</h2><div class="lead">利用者体験・利用者の流れを明確に定義し、エージェントへ的確に指示する仕様が製品の質を決める。</div><div class="cards c3"><div class="card hl"><div class="ct">仕様＝指示</div><div class="cb">明確な仕様が、良い製品を作らせる</div></div><div class="card"><div class="ct">AIが書く仕様</div><div class="cb">詳細仕様自体をAIが書き、人間がレビューして舵を取る</div></div><div class="card"><div class="ct">プロンプトの輪</div><div class="cb">AIに良いプロンプトを作らせ、それが仕様に積み上がる</div></div></div><div class="judge">QuestPMの判断：「仕様書をなくす」ではなく「仕様の書き手を変える」。人間は体験の定義とレビューに集中する。</div></div>
+<div class="chrome-section">承 — 試作品と仕様</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:34.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="順序が逆転する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測2</div><h2>まず作って見せ、合意を取り、試作品から仕様を起こす</h2><div class="lead">旧工程：1〜2ページの戦略文書→承認→数週間かけてPRD→デザイン→コメント往復で更に数週間→エンジニアの実現性確認→着手。</div><div class="flow"><div class="fbox">試作品<small>コードベース内で作る</small></div><div class="plus">→</div><div class="fbox">合意<small>見せて決める</small></div><div class="plus">→</div><div class="fbox">仕様化<small>試作品から起こす</small></div><div class="plus">→</div><div class="fbox">作り直す<small>出荷・拡張できる形へ</small></div></div><div class="judge">QuestPMの判断：2日かけた試作品でも「出さない」と決めたら捨ててよい。3〜4通りの改良案も作れる。捨てる前提が速度を生む。</div></div>
+<div class="chrome-section">承 — 試作品と仕様</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:37.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="試作品が効く場面">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測2</div><h2>0→1でも、1→n、n→n+1でも試作品で方向を決める</h2><div class="lead">Google規模では数百万人の利用に耐える必要があり、試作品がそのまま拡張できるとは限らない。RPCやバックエンドの設計は後段で詰める。</div><div class="cards c3"><div class="card hl"><div class="ct">発見段階</div><div class="cb">「良い考えか、動くか、作るべきか、どう感じるか」を見る場面で最も使われる</div></div><div class="card"><div class="ct">成熟製品</div><div class="cb">将来像を示す試作品。3方向の試作品を作って次を決める</div></div><div class="card"><div class="ct">デザイナーは最後</div><div class="cb">「まず作れ、仕上げは後で私がやる」という順序も起きている</div></div></div><div class="judge">QuestPMの判断：試作品は合意形成の道具、仕様と再構築は出荷の道具。役割を混ぜると「試作品のまま出す」事故になる。</div></div>
+<div class="chrome-section">承 — 試作品と仕様</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:40.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="30人と3人の対比">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">承</div>
+<div class="body"><div class="eyebrow">承 — 予測2</div><h2>🎤 30人チームは小変更に1か月、3人チームは何でも出す</h2><div class="lead">30人側は仕様と5人のレビュアーを経る。相転移の最中で、やがて全員が3人型に近づく、という見立て。</div><div class="cards c3"><div class="card hl"><div class="ct">1か月</div><div class="cb">30人チームで小さな変更が出るまで</div></div><div class="card"><div class="ct">3人</div><div class="cb">何でも出すチーム。対比として提示された</div></div><div class="card"><div class="ct">PRDの誇り</div><div class="cb">1か月かけたPRDは誇りだったが、初読の後は無駄になることが多い</div></div></div><div class="judge">QuestPMの判断：道具は1か月ごとに易しくなる。「まだ準備できていない」チームも圧力で変わる。移行の遅れ自体が競争力の差になる。</div></div>
+<div class="chrome-section">承 — 試作品と仕様</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:43.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="面接で作らせる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測3</div><h2>面接は思考15〜20分、その後ツールを開いて実際に作る</h2><div class="lead">大企業のPM面接で増えている形式。職務記述も「作れること」を要求するようになる、という予測。</div><div class="cards c3"><div class="card hl"><div class="ct">15〜20分</div><div class="cb">まず問題を考え、面接官と往復する</div></div><div class="card"><div class="ct">作り方を見る</div><div class="cb">道具の組み合わせ、Markdownファイルの型、思考の流し込みか構造化か</div></div><div class="card"><div class="ct">正解はない</div><div class="cb">自分の作り方を守れるかが問われる。思考と作業の実演になる</div></div><div class="card"><div class="ct">昔はGoogle Doc</div><div class="cb">面接官と候補者が同じ文書に書いて議論した</div></div><div class="card hl"><div class="ct">今は作る場で議論</div><div class="cb">Claude Code、Artifact、Replit等。会社指定の道具の場合もある</div></div><div class="card"><div class="ct">採用への含意</div><div class="cb">作り方の型を見る観点が、PM採用・育成の相談で使える</div></div></div><div class="judge">QuestPMの判断：PM採用では経歴の説明より、目の前で作る実演を見る。型の有無が再現性を示す。</div></div>
+<div class="chrome-section">転 — 面接と評価</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:46.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="評価が中心になる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測4</div><h2>🎤 99%はガードレール内、1%で大きく間違える</h2><div class="lead">非決定的な出力では「何が良く、何が絶対に起きてはいけないか」の定義が仕様に近づく。評価をQAと呼ぶのは矮小化である。</div><div class="cards c3"><div class="card hl"><div class="ct">99%／1%</div><div class="cb">大半は範囲内でも、1%のときに大きく間違えることがある（説明用の例）</div></div><div class="card"><div class="ct">ゴールデンセット</div><div class="cb">質問と答えの組で「良い」を定義する</div></div><div class="card"><div class="ct">測り方</div><div class="cb">正確さ等の定量指標か、定性評価か。自動化の輪まで作る</div></div><div class="card hl"><div class="ct">品質基準</div><div class="cb">どこまで出来たら世に出せるか。その線引きがPMの仕事</div></div><div class="card"><div class="ct">テスト計画の復活</div><div class="cb">企業ソフトで一度薄れたテスト計画が、確率的な製品で重みを取り戻した</div></div><div class="card"><div class="ct">誰より気にする人</div><div class="cb">製品を誰より愛し、誰より試す。ハードウェアでは触って確かめる執着も同じ</div></div></div><div class="judge">QuestPMの判断：KPI本では評価基準とゴールデンセットを「測る指標」の具体例にできる。「起きてはいけないこと」まで定義する点が新しい。</div></div>
+<div class="chrome-section">転 — 面接と評価</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:50.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="2週間スプリントが2日単位に">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 進め方</div><h2>1週間スプリント、問題は2日単位。5人で週10〜12件</h2><div class="lead">Anshumaniのチームの実例。金曜に人員を決め、2日で「何を作るか」から出荷・QA引き渡しまで通す。</div><table><tr><th>項目</th><th>数字</th><th>中身</th></tr><tr><td class="num">スプリント</td><td>2週間→1週間</td><td>毎週金曜に体制を決める週次列車</td></tr><tr><td class="num">問題の切り方</td><td>2日単位</td><td>技術設計・PRD・試作品・構築・出荷まで</td></tr><tr><td class="num">産出</td><td>1人 週2〜3件</td><td>5人チームで週10〜12件</td></tr><tr><td class="num">大きい仕事</td><td>2日×複数</td><td>Google規模の出荷が要る分はXLとして積む</td></tr><tr><td class="num">レビュー容量</td><td>全PRを確認</td><td>誰にどれだけ余力があるかまで数える</td></tr><tr><td class="num">エージェント</td><td>約1時間</td><td>エンジニアが離れて作業していた部分を担う</td></tr></table><div class="judge">QuestPMの判断：アジャイルの形は残り、単位だけが縮んだ。分析と見極めが新たな律速になる点を見落とさない。</div></div>
+<div class="chrome-section">転 — 進め方</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:53.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="エージェントが案を量産する">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測5</div><h2>🎤 候補が8〜9個並ぶ。PMはどれを出すか決める</h2><div class="lead">エージェントが3つのブランチ、4〜6通りの機能案を作り、シミュレータで動かす。判断の場所が後工程へ移る。</div><div class="cards c3"><div class="card"><div class="ct">3ブランチ</div><div class="cb">自動システムが案を分岐させて作る</div></div><div class="card"><div class="ct">4〜6通り</div><div class="cb">機能の変種、あるいは別機能そのもの</div></div><div class="card hl"><div class="ct">8〜9個</div><div class="cb">PMの前に並ぶ候補の数。既に起きている</div></div><div class="card"><div class="ct">2案をA/Bテスト</div><div class="cb">利用者の5%に出して採用を見る方法も</div></div><div class="card hl"><div class="ct">2026年12月時点</div><div class="cb">既に一部で発生。トークン費用の低下で2027年に大きく増える予測</div></div><div class="card"><div class="ct">局所最適を避ける</div><div class="cb">案の取捨と全体のつながりを見る製品センスが人間に残る</div></div></div><div class="judge">QuestPMの判断：「作ってから決める（build to decide）」が標準になる。決める基準を先に持たないと、候補の山に埋もれる。</div></div>
+<div class="chrome-section">転 — 提案と選択</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:56.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="役割は広がる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測6</div><h2>専門化より広がる。ただし際立つ人は深い強みを持つ</h2><div class="lead">かつてPM1人が担った仕事はプログラムマネージャー、データサイエンティスト、UXリサーチへ分かれた。今は学びが速くなり、1人が多くを担う方向へ戻る。</div><div class="cards c3"><div class="card hl"><div class="ct">広がる</div><div class="cb">領域も速く学べる。T型より「広く、どこかで際立つ」</div></div><div class="card"><div class="ct">際立つ強み</div><div class="cb">ハードウェア理解、市場力学、道具の使いこなし等の深い領域知識</div></div><div class="card"><div class="ct">営業へ広がる</div><div class="cb">「作れるなら売りにも行ける」PM兼営業の型。GTM・マーケティングも</div></div><div class="card"><div class="ct">専門化も速い</div><div class="cb">成長・収益化PMは配属待ちでなく、必要になってから速く学んで専門化できる</div></div><div class="card hl"><div class="ct">門は開く</div><div class="cb">技術背景等の門が薄れ、PM肩書きのない人が入りやすくなる</div></div><div class="card"><div class="ct">市場の遅れ</div><div class="cb">雇用側が広いPM像に未対応でも、それは会社の良い兆候ではない、という警告</div></div></div><div class="judge">QuestPMの判断：育成は「広さ＋際立つ1点」で設計する。肩書きの境界より、強みの置き場所を決める。</div></div>
+<div class="chrome-section">転 — 役割の広がり</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:59.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="映画の比喩：編集者になる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測6</div><h2>🎤 70mm時代は撮り直せない。今は18テイク撮って捨てる</h2><div class="lead">“You are an editor, you are a taste maker, you have judgment.” レビューできる量より多く作り、多くが捨てられる。</div><div class="cards c3"><div class="card"><div class="ct">70mmフィルム</div><div class="cb">素材に限りがあり、稽古して1回で決める。捨てる分は少なかった</div></div><div class="card hl"><div class="ct">デジタル撮影</div><div class="cb">同じ場面を18テイク撮り、編集台に多くを残す</div></div><div class="card"><div class="ct">Dune 3</div><div class="cb">撮影素材約5時間を2時間半に編集したという話（登壇者の発言）</div></div><div class="card"><div class="ct">Oppenheimer</div><div class="cb">Christopher Nolanは3時間10分の撮影分がそのまま作品になったという対比</div></div><div class="card hl"><div class="ct">製品の形</div><div class="cb">場面が良くても映画に合わなければ切る。境界を与えるのがPM</div></div><div class="card"><div class="ct">2つの作り方</div><div class="cb">撮ってから編集する型と、頭の中で編集してから撮る型。どちらもあり得る</div></div></div><div class="judge">QuestPMの判断：限定クラブやnoteでも、量産でなく捨てる判断を見せることが価値になる。編集の基準を言語化しておく。</div></div>
+<div class="chrome-section">転 — 編集者</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:62.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="要件を渡す仕事はエージェントへ">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">転</div>
+<div class="body"><div class="eyebrow">転 — 予測6</div><h2>聞いて渡すだけの仕事は寄る。残るのは洞察と判断</h2><div class="lead">ビジネスアナリストの行方への回答。店舗レビューやCRMの声をエージェントが読み、機能案と出荷可能なコードに変える。</div><div class="cards c3"><div class="card"><div class="ct">声の取り込み</div><div class="cb">Google Play／App Storeのコメント、CRMの顧客の声を常時読む</div></div><div class="card hl"><div class="ct">営業の場で作る</div><div class="cb">前線エンジニアや営業が、商談中に相手の要望を作って見せる例</div></div><div class="card"><div class="ct">分析の先</div><div class="cb">分析→推論→洞察→構築。分析実行は易しくなり、洞察への変換が問われる</div></div></div><div class="judge">QuestPMの判断：職種の存廃より「その仕事のうち何が残るか」を問う。移行は今後1〜2年、多くの職種で起きる。</div></div>
+<div class="chrome-section">転 — 役割の広がり</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:65.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="変わらない核">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 変わらない核</div><h2>顧客への共感、指標の定義、成功への責任は変わらない</h2><div class="lead">知性が民主化されても、所有権をエージェントに委ねるまでには長い時間がかかる。 “It’ll be a long time before we’re able to delegate ownership of things to agents.”</div><div class="cards c3"><div class="card hl"><div class="ct">誰より顧客を思う</div><div class="cb">チームの方向を決める共感の深さ</div></div><div class="card hl"><div class="ct">ゲームと指標を定義</div><div class="cb">どのゲームを遊び、何を見て測るかを決める</div></div><div class="card"><div class="ct">成功に責任を持つ</div><div class="cb">道具は自由に使ってよい。ただし成功の責任は人にある</div></div></div><div class="judge">QuestPMの判断：QuestPMの売り文句に直結する。作ることが安い時代に、何を測り何を止めるかを決める人が要る。</div></div>
+<div class="chrome-section">結 — 変わらない核</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:68.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="備えは「作る」こと">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 備え</div><h2>🎤 21〜22歳も40歳も、月20ドルで自分で作る</h2><div class="lead">新人PMの指導者が消え、APMとして育つ型が崩れる恐れはある。だが作るのに他人の許可は要らなくなった。</div><div class="cards c3"><div class="card hl"><div class="ct">月20ドル程度</div><div class="cb">道具の契約をして、機能を作って実験する</div></div><div class="card"><div class="ct">次の2週間</div><div class="cb">休暇にエージェントを立ち上げ、温めていた企画を作る</div></div><div class="card"><div class="ct">機能でなく製品を</div><div class="cb">週末に、テストと評価まで含めた完成品を端から端まで作る</div></div><div class="card"><div class="ct">分解して学ぶ</div><div class="cb">他社のAI製品を試し、何が良く、なぜ効き、どう直すかを考える</div></div><div class="card hl"><div class="ct">指導の消失</div><div class="cb">年長PMが皆作り手になると、新人の育成経路が痩せる問題は残る</div></div><div class="card"><div class="ct">言い訳が消えた</div><div class="cb">エンジニアやデザイナー待ちは、もう止まる理由にならない</div></div></div><div class="judge">QuestPMの判断：研修の提案は講義より「1製品を作り切る課題」。評価（evals）まで含めると仕事の全体像が見える。</div></div>
+<div class="chrome-section">結 — 備え</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:71.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="捨てる学び（unlearning）">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 備え</div><h2>エージェントが自分の80〜90パーセンタイルに届く</h2><div class="lead">PRD、戦略メモ、分析を上手く書く誇りへの愛着を手放す。自分の仕事のどこをエージェントが上回るかを見極める。</div><div class="cards c3"><div class="card hl"><div class="ct">80〜90</div><div class="cb">PRDや分析でエージェントが到達する水準（パーセンタイル）</div></div><div class="card"><div class="ct">自尊心を抑える</div><div class="cb">「ある部分はエージェントの方が上手い」と認める局面が来る</div></div><div class="card"><div class="ct">残る仕事へ移る</div><div class="cb">製品判断の腕が要る部分へ自分の時間を寄せる</div></div></div><div class="judge">QuestPMの判断：学び直しの前に「何をやめるか」を決める。役割への愛着が、移行の最大の抵抗になる。</div></div>
+<div class="chrome-section">結 — 備え</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:75.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="作るだけではセンスは育たない">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 製品センス</div><h2>🎤 6か月前の決定を振り返り、覆す割合を見る</h2><div class="lead">利用者のいない製品は、子どもの写真を見せるようなもの。興行収入がなければ映画の良し悪しは分からない。</div><div class="cards c3"><div class="card hl"><div class="ct">6か月前</div><div class="cb">自分の決定を見直し、大半を覆すならまだ上手くない。覆す割合が減れば上達</div></div><div class="card"><div class="ct">意図的に検証</div><div class="cb">自分の決定、エージェントの決定、他チームの決定を研究する</div></div><div class="card"><div class="ct">量産≠直感</div><div class="cb">多く作る人の製品直感が良いとは限らない。経験任せの育成は通用しない</div></div><div class="card"><div class="ct">決定の複利</div><div class="cb">小さな決定と大きな決定の数が劇的に増え、積み重なる</div></div><div class="card hl"><div class="ct">最も大変な仕事</div><div class="cb">AIで作る時代は、考える量が増えて最も大変になる、という締め</div></div><div class="card"><div class="ct">判断の記録</div><div class="cb">決定と理由を残すことが差になる。振り返りの材料になる</div></div></div><div class="judge">QuestPMの判断：KPI経営でも「判断の質」を6か月前の決定の覆し率で測れる。記録のない組織では測れない。</div></div>
+<div class="chrome-section">結 — 製品センス</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:78.12%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="肩書きの境界が溶けると信頼が揺れる">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 組織</div><h2>🎤 良いPMは、チームに製品の文化を作る</h2><div class="lead">“The best PMs ensure that there’s a culture of product on the team.” 全てのアイデアがPM発である必要はない。最良の決定がなされる状態を作るのが仕事。</div><div class="cards c3"><div class="card"><div class="ct">越境が双方向に</div><div class="cb">エンジニアがPRDを書き、PMがコードを書く。昇進の影響力争いも起きる</div></div><div class="card"><div class="ct">新しい職務体系</div><div class="cb">「作り手」型のラダーを試す会社が増えている</div></div><div class="card hl"><div class="ct">誰が決めるか明示</div><div class="cb">デザインの決定はデザイナー、技術の決定は技術側、と意図的に割り当てる</div></div><div class="card"><div class="ct">不安への配慮</div><div class="cb">エンジニアの方がPMより強い圧力を感じている場面もある。全員で探る姿勢が要る</div></div><div class="card"><div class="ct">組織問題の増加</div><div class="cb">不安が広がる来年、こうした摩擦は増えるという見立て</div></div><div class="card hl"><div class="ct">文化が答え</div><div class="cb">決定権の独占でなく、良い決定が起きる文化の維持</div></div></div><div class="judge">QuestPMの判断：日本企業向け助言では、境界が溶ける前に決定権の割り当て表を作ることが入口になる。</div></div>
+<div class="chrome-section">結 — 組織</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:81.25%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="QuestPMの現場でどう使うか">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 顧問での使い方</div><h2>試作品と評価基準で議論し、誰が決めるかを先に決める</h2><div class="lead">本セッションの材料を、顧問・執筆・発信のどこに置くか。</div><div class="rows"><div class="row"><div class="n">1</div><div class="rt">顧問会議</div><div class="rd">PRDの厚さでなく、動く試作品＋評価基準で議論する進め方を提案</div></div><div class="row"><div class="n">2</div><div class="rt">KPI本</div><div class="rd">ゴールデンセットと「絶対に起きてはいけないこと」を測る指標の具体例に</div></div><div class="row"><div class="n">3</div><div class="rt">組織設計</div><div class="rd">肩書きが溶ける前に「誰が決めるか」を決める。決定の供給量を数える</div></div><div class="row"><div class="n">4</div><div class="rt">採用・育成</div><div class="rd">面接で作らせ、作り方の型を見る。研修は1製品を作り切る課題に</div></div><div class="row"><div class="n">5</div><div class="rt">発信・クラブ</div><div class="rd">量産でなく捨てる判断を見せる。編集者としての取捨選択が価値</div></div></div><div class="judge">QuestPMの判断：作ることが安い時代に、何を測り何を止めるかを決める人が要る——本の主張の裏付けとして束ねる。</div></div>
+<div class="chrome-section">結 — 顧問での使い方</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:84.38%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="トーク素材リスト">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — トーク素材</div><h2>🎤 他のトークで使える数字と比喩</h2><div class="lead">いずれも登壇者の発言・予測・説明用の例。引用時はその条件を添える。</div><div class="cards c3"><div class="card hl"><div class="ct">42日／12か月</div><div class="cb">モデル更新42日周期だから、予測は12か月だけ</div></div><div class="card hl"><div class="ct">PM1人で15〜20人</div><div class="cb">速い10〜15人に判断が追いつかず、PMがボトルネック</div></div><div class="card hl"><div class="ct">30人で1か月、3人で即出荷</div><div class="cb">相転移の対比。レビュアーは5人</div></div><div class="card"><div class="ct">99%と1%</div><div class="cb">ガードレール内の99%より、大きく間違える1%の定義が仕事</div></div><div class="card"><div class="ct">5人で週10〜12件</div><div class="cb">2日単位に切る運用。エージェントは約1時間で一部を担う</div></div><div class="card"><div class="ct">候補8〜9個、月20ドル</div><div class="cb">エージェントの量産と、個人の備えの安さ</div></div></div><div class="judge">QuestPMの判断：数字は予測と実例の混在。事実として断定せず、「GoogleのPM2人の見立て」として語る。</div></div>
+<div class="chrome-section">結 — トーク素材</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:87.50%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（1/3）前提とチーム">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字 1/3 — 前提・登壇者・チーム</h2><div class="lead">要約とTranscriptに出る数字を、文脈付きで集めた。登壇者の発言・予測・説明用の例を含む。</div><table><tr><th>数字</th><th>何の数字か</th></tr><tr><td class="num">2026-12-16 15:00–16:00 PT</td><td>開催枠。約60分、3回シリーズの3回目、今年23回目のレッスン</td></tr><tr><td class="num">12か月／5年／10年</td><td>予測の射程は12か月。5年・10年先は読めない</td></tr><tr><td class="num">42日ごと</td><td>最先端の大規模言語モデルの更新間隔（登壇者の発言）</td></tr><tr><td class="num">直近3年／直近1年</td><td>Anshumani：AIを使う製品3年、AIで作る仕事1年。Satyajitは1年思考</td></tr><tr><td class="num">6領域</td><td>ゲーム、メッセージング、医療、教育、動画配信、決済</td></tr><tr><td class="num">15〜20人／10〜15人</td><td>PM1人が支えるチーム／速く動くエンジニアとデザイナー</td></tr><tr><td class="num">5人／数週間</td><td>同じ大学出身の初期チームで自然な製品リーダーが現れるまで</td></tr><tr><td class="num">6つの予測</td><td>増える、試作品、面接、評価、提案、広がる</td></tr></table><div class="judge">QuestPMの判断：前提の数字（42日、12か月）を添えると、予測の射程と限界が同時に伝わる。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:90.62%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（2/3）試作品・評価・提案">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字 2/3 — 試作品・面接・評価・スプリント・提案</h2><div class="lead">実例の数字と説明用の例が混在する。条件を添えて使う。</div><table><tr><th>数字</th><th>何の数字か</th></tr><tr><td class="num">6か月前／3方向</td><td>試作品の不安が和らいだ期間／成熟製品で作る試作品の方向数。0→1、1→n、n→n+1</td></tr><tr><td class="num">1〜2ページ／数週間</td><td>旧工程の戦略文書の長さ／PRD作成とコメント往復にかかる期間</td></tr><tr><td class="num">2日／3〜4通り</td><td>捨ててよい試作品の工数／改良案の数。数百万人の利用規模では作り直す</td></tr><tr><td class="num">30人・1か月／3人／5人</td><td>小変更に1か月かかるチーム／何でも出すチーム／レビュアーの人数</td></tr><tr><td class="num">15〜20分</td><td>面接で問題を考える時間。その後ツールで作る</td></tr><tr><td class="num">99%／1%</td><td>ガードレール内／大きく間違える場合（説明用の例）</td></tr><tr><td class="num">2週間→1週間／2日単位</td><td>スプリントの短縮／問題の切り方。1人週2〜3件、5人週10〜12件、エージェント約1時間</td></tr><tr><td class="num">3／4〜6／8〜9／2案・5%</td><td>ブランチ数／機能案の変種／並ぶ候補／A/Bテストの案数と利用者の割合</td></tr></table><div class="judge">QuestPMの判断：産出の数字（週10〜12件）はレビュー容量込みの実例。切り取って目標値にしない。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:93.75%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide content" data-title="全数字（3/3）編集・備え・検証">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">結 — 全数字</div><h2>全数字 3/3 — 映画の比喩・備え・判断の検証</h2><div class="lead">比喩の数字は登壇者の発言。勧誘はほぼ無く、過去2回の動画リンク共有のみ。</div><table><tr><th>数字</th><th>何の数字か</th></tr><tr><td class="num">70mm／18テイク</td><td>フィルム時代の制約／デジタル撮影で同じ場面を撮る回数</td></tr><tr><td class="num">約5時間→2時間半</td><td>Dune 3の撮影素材と完成尺（登壇者の発言）</td></tr><tr><td class="num">3時間10分</td><td>Oppenheimerの撮影分がそのまま作品になったという対比</td></tr><tr><td class="num">21〜22歳／40歳／月20ドル</td><td>新人PM／ベテラン／自分で作るための道具契約の目安</td></tr><tr><td class="num">次の2週間／週末</td><td>休暇に製品を作り切る提案の期間</td></tr><tr><td class="num">80〜90パーセンタイル</td><td>PRD・分析でエージェントが到達する水準</td></tr><tr><td class="num">6か月前</td><td>自分の決定を振り返り、覆す割合で上達を測る起点</td></tr><tr><td class="num">1〜2年／ほぼ0%</td><td>役割再編の移行期間の見立て／有料勧誘の割合（概算）</td></tr></table><div class="judge">QuestPMの判断：比喩の数字は印象に残るが事実確認は別。語る時は「登壇者の例え話」と明示する。</div></div>
+<div class="chrome-section">結 — 全数字</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:96.88%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+<section class="slide statement" data-title="締め">
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<div class="chrome-title">「作る」が安い時代、PMは編集者になる</div><div class="chrome-chapter">結</div>
+<div class="body"><div class="eyebrow">CLOSING</div>
+<div class="stmt">作る量ではなく、<br>捨てる判断で差がつく。</div>
+<div class="rule"></div>
+<div class="support">顧客を誰より思い、遊ぶゲームと見る指標を定義し、成功に責任を持つ人。<br>その核は変わらない。変わるのは、候補の量と、決める場所である。</div>
+<div class="brand">QUESTPM CONSULTING</div></div>
+<div class="chrome-section">CLOSING</div><div class="chrome-note">出典：Mavenセッション（2026-12-16、Anshumani／Satyajit・Google）Real Wisdom要約＋Transcript。数字・予測は登壇者の発言</div>
+<div class="progress"><div class="fill" style="width:100.00%"></div><div class="tick" style="left:18.75%"></div><div class="tick" style="left:43.75%"></div><div class="tick" style="left:65.62%"></div></div>
+</section>
+</div></div>
+<div id="nav"><button id="prev">◀</button><span class="counter" id="counter"></span><button id="next">▶</button><span class="ntitle" id="ntitle"></span><button id="list">一覧</button></div>
+<div id="overview"><h3>スライド一覧</h3><div class="grid"><button class="item" data-i="0"><div class="no">1 ／ 起</div><div class="ti">タイトル</div></button><button class="item" data-i="1"><div class="no">2 ／ 起</div><div class="ti">42日ごとにモデル、予測は12か月</div></button><button class="item" data-i="2"><div class="no">3 ／ 起</div><div class="ti">登壇者と3回シリーズ</div></button><button class="item" data-i="3"><div class="no">4 ／ 起</div><div class="ti">PMの仕事は希少資源で決まってきた</div></button><button class="item" data-i="4"><div class="no">5 ／ 起</div><div class="ti">作ることが安くなった</div></button><button class="item" data-i="5"><div class="no">6 ／ 起</div><div class="ti">6つの予測</div></button><button class="item" data-i="6"><div class="no">7 ／ 承</div><div class="ti">製品の仕事をする人は増える</div></button><button class="item" data-i="7"><div class="no">8 ／ 承</div><div class="ti">PM1人がボトルネック</div></button><button class="item" data-i="8"><div class="no">9 ／ 承</div><div class="ti">全員がPMならPMはいない、は逆</div></button><button class="item" data-i="9"><div class="no">10 ／ 承</div><div class="ti">PRDより試作品</div></button><button class="item" data-i="10"><div class="no">11 ／ 承</div><div class="ti">仕様は消えない</div></button><button class="item" data-i="11"><div class="no">12 ／ 承</div><div class="ti">順序が逆転する</div></button><button class="item" data-i="12"><div class="no">13 ／ 承</div><div class="ti">試作品が効く場面</div></button><button class="item" data-i="13"><div class="no">14 ／ 承</div><div class="ti">30人と3人の対比</div></button><button class="item" data-i="14"><div class="no">15 ／ 転</div><div class="ti">面接で作らせる</div></button><button class="item" data-i="15"><div class="no">16 ／ 転</div><div class="ti">評価が中心になる</div></button><button class="item" data-i="16"><div class="no">17 ／ 転</div><div class="ti">2週間スプリントが2日単位に</div></button><button class="item" data-i="17"><div class="no">18 ／ 転</div><div class="ti">エージェントが案を量産する</div></button><button class="item" data-i="18"><div class="no">19 ／ 転</div><div class="ti">役割は広がる</div></button><button class="item" data-i="19"><div class="no">20 ／ 転</div><div class="ti">映画の比喩：編集者になる</div></button><button class="item" data-i="20"><div class="no">21 ／ 転</div><div class="ti">要件を渡す仕事はエージェントへ</div></button><button class="item" data-i="21"><div class="no">22 ／ 結</div><div class="ti">変わらない核</div></button><button class="item" data-i="22"><div class="no">23 ／ 結</div><div class="ti">備えは「作る」こと</div></button><button class="item" data-i="23"><div class="no">24 ／ 結</div><div class="ti">捨てる学び（unlearning）</div></button><button class="item" data-i="24"><div class="no">25 ／ 結</div><div class="ti">作るだけではセンスは育たない</div></button><button class="item" data-i="25"><div class="no">26 ／ 結</div><div class="ti">肩書きの境界が溶けると信頼が揺れる</div></button><button class="item" data-i="26"><div class="no">27 ／ 結</div><div class="ti">QuestPMの現場でどう使うか</div></button><button class="item" data-i="27"><div class="no">28 ／ 結</div><div class="ti">トーク素材リスト</div></button><button class="item" data-i="28"><div class="no">29 ／ 結</div><div class="ti">全数字（1/3）前提とチーム</div></button><button class="item" data-i="29"><div class="no">30 ／ 結</div><div class="ti">全数字（2/3）試作品・評価・提案</div></button><button class="item" data-i="30"><div class="no">31 ／ 結</div><div class="ti">全数字（3/3）編集・備え・検証</div></button><button class="item" data-i="31"><div class="no">32 ／ 結</div><div class="ti">締め</div></button></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;
+let cur=0;
+const nav=document.getElementById('nav');
+const counter=document.getElementById('counter');
+const ntitle=document.getElementById('ntitle');
+const overview=document.getElementById('overview');
+function show(i){
+  cur=Math.max(0,Math.min(total-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  counter.textContent=(cur+1)+' / '+total;
+  ntitle.textContent=slides[cur].dataset.title;
+  history.replaceState(null,'','#'+(cur+1));
+}
+function fromHash(){
+  const n=parseInt(location.hash.slice(1),10);
+  show(isNaN(n)?0:n-1);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(total-1);}
+  else if(e.key==='Escape'){overview.classList.remove('open');}
+});
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('#nav')||e.target.closest('#overview'))return;
+  show(cur+1);
+});
+document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+document.getElementById('list').addEventListener('click',e=>{e.stopPropagation();overview.classList.toggle('open');});
+overview.querySelectorAll('.item').forEach(it=>{
+  it.addEventListener('click',()=>{overview.classList.remove('open');show(parseInt(it.dataset.i,10));});
+});
+let idle;
+document.addEventListener('mousemove',()=>{
+  nav.classList.add('show');
+  clearTimeout(idle);
+  idle=setTimeout(()=>nav.classList.remove('show'),2600);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script></body></html>
