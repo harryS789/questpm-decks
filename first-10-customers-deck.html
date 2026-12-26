@@ -566,16 +566,25 @@ fromHash();
 (function(){
 var tags=["Xに使う","有料コンテンツ","クライアントワーク","講演資料","llm_wiki","捨てる"];
 var sel={};
+var RKEY='questpm-deck-review-v2';
+var deckFile=location.pathname.split('/').pop();
+function rLoad(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}');}catch(e){return{};}}
+function rSave(){var d=rLoad();d[deckFile]={title:document.title||deckFile,tags:tags.filter(function(t){return sel[t];}),note:document.getElementById('capText').value};try{localStorage.setItem(RKEY,JSON.stringify(d));}catch(e){}}
+var saved=rLoad()[deckFile]||{tags:[],note:''};
+(saved.tags||[]).forEach(function(t){sel[t]=true;});
 var wrap=document.getElementById('capTags');
 tags.forEach(function(t){
   var b=document.createElement('button');b.textContent=t;
   b.style.cssText="border:1px solid #12336e;background:#fff;color:#12336e;border-radius:999px;padding:5px 10px;font:600 12px 'Noto Sans JP',sans-serif;cursor:pointer";
-  b.onclick=function(ev){ev.stopPropagation();sel[t]=!sel[t];b.style.background=sel[t]?"#12336e":"#fff";b.style.color=sel[t]?"#fff":"#12336e";};
+  if(sel[t]){b.style.background="#12336e";b.style.color="#fff";}
+  b.onclick=function(ev){ev.stopPropagation();sel[t]=!sel[t];b.style.background=sel[t]?"#12336e":"#fff";b.style.color=sel[t]?"#fff":"#12336e";rSave();};
   wrap.appendChild(b);
 });
 var panel=document.getElementById('capPanel');
 document.getElementById('capBtn').onclick=function(ev){ev.stopPropagation();panel.style.display=panel.style.display==="none"?"block":"none";};
 panel.onclick=function(ev){ev.stopPropagation();};
+var capTextEl=document.getElementById('capText');capTextEl.value=saved.note||'';
+capTextEl.addEventListener('input',rSave);
 document.getElementById('capCopy').onclick=function(ev){
   ev.stopPropagation();
   var chosen=tags.filter(function(t){return sel[t];});
