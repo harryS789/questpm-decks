@@ -463,7 +463,7 @@
 })();
 </script>
 
-<!-- deck-review-input v2 (2026-12-25) -->
+<!-- deck-review-input v4 (2026-12-25 tab-sync + per-slide memo log display) -->
 <style>
 .deck-row{display:flex;gap:18px;align-items:stretch;margin-bottom:16px}
 .deck-row>a.deck{flex:0 1 520px;margin-bottom:0}
@@ -474,6 +474,7 @@
 .review-box .rb-tags button.on{background:#12336E;color:#fff}
 .review-box textarea{width:100%;box-sizing:border-box;border:1px solid #CCD3E0;border-radius:9px;padding:11px;font:inherit;font-size:14px;line-height:1.7;min-height:150px;resize:vertical}
 .review-box .rb-state{font-size:12px;color:#2a7;margin-top:6px;min-height:15px}
+.review-box .rb-log{font-size:12px;color:#12336E;margin-top:4px;line-height:1.7}
 #reviewBar{position:sticky;bottom:14px;z-index:9000;display:flex;gap:10px;align-items:center;background:#12336E;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;box-shadow:0 8px 26px rgba(11,36,80,.35);font:600 13px 'Noto Sans JP',sans-serif;max-width:760px;margin:22px auto}
 #reviewBar button{background:#fff;color:#12336E;border:0;border-radius:999px;padding:9px 16px;font:700 13px 'Noto Sans JP',sans-serif;cursor:pointer}
 @media(max-width:900px){.deck-row{flex-direction:column}}
@@ -490,21 +491,24 @@ function updateCount(){
   document.getElementById('reviewCount').textContent='判断 '+n+'件';
 }
 var boxes={};
-function syncBoxes(href,src){(boxes[href]||[]).forEach(function(o){if(o===src)return;var d=load()[href]||{tags:[],note:''};o.ta.value=d.note||'';o.wrap.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',d.tags.indexOf(b.textContent)>=0);});o.state.textContent=(d.note||d.tags.length)?'保存済み':'';});}
+function logEntries(d){return ((d&&d.log)||[]).filter(function(e){return e&&(e.note||(e.tags&&e.tags.length));});}
+function fmtDate(ts){if(!ts)return'';var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate();}
+function renderLog(o,d){if(!o.log)return;var es=logEntries(d);o.log.textContent=es.length?('メモしたページ: '+es.map(function(e){return 'p.'+e.page+(e.heading?'「'+e.heading+'」':'')+'でメモ'+(e.ts?'（'+fmtDate(e.ts)+'）':'');}).join(' / ')):'';}
+function syncBoxes(href,src){(boxes[href]||[]).forEach(function(o){if(o===src)return;var d=load()[href]||{tags:[],note:''};o.ta.value=d.note||'';o.wrap.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',d.tags.indexOf(b.textContent)>=0);});o.state.textContent=(d.note||d.tags.length)?'保存済み':'';renderLog(o,d);});}
 document.querySelectorAll('a.deck').forEach(function(a){
   var href=a.getAttribute('href');
   var title=((a.querySelector('.t')||{}).textContent||href).trim();
   var row=document.createElement('div');row.className='deck-row';
   a.parentNode.insertBefore(row,a);row.appendChild(a);
   var box=document.createElement('div');box.className='review-box';
-  box.innerHTML='<div class="rb-h">判断インプット</div><div class="rb-tags"></div><textarea placeholder="考えたこと・判断を自由に。書くと自動保存"></textarea><div class="rb-state"></div>';
+  box.innerHTML='<div class="rb-h">判断インプット</div><div class="rb-tags"></div><textarea placeholder="考えたこと・判断を自由に。書くと自動保存"></textarea><div class="rb-log"></div><div class="rb-state"></div>';
   row.appendChild(box);
   var data=load()[href]||{tags:[],note:''};
   var ta=box.querySelector('textarea');ta.value=data.note||'';
   var state=box.querySelector('.rb-state');
   if(data.note||data.tags.length)state.textContent='保存済み';
   var wrap=box.querySelector('.rb-tags');
-  var self={ta:ta,wrap:wrap,state:state};(boxes[href]=boxes[href]||[]).push(self);
+  var self={ta:ta,wrap:wrap,state:state,log:box.querySelector('.rb-log')};renderLog(self,data);(boxes[href]=boxes[href]||[]).push(self);
   tags.forEach(function(t){
     var b=document.createElement('button');b.textContent=t;
     if(data.tags.indexOf(t)>=0)b.classList.add('on');
@@ -512,7 +516,7 @@ document.querySelectorAll('a.deck').forEach(function(a){
       var d=load();var cur=d[href]||{title:title,tags:[],note:ta.value};
       var i=cur.tags.indexOf(t);
       if(i>=0)cur.tags.splice(i,1);else cur.tags.push(t);
-      cur.title=title;cur.note=ta.value;d[href]=cur;saveAll(d);
+      cur.title=title;cur.note=ta.value||cur.note||'';d[href]=cur;saveAll(d);
       b.classList.toggle('on');state.textContent='保存済み';syncBoxes(href,self);
     };
     wrap.appendChild(b);
@@ -527,12 +531,17 @@ document.getElementById('reviewExport').onclick=function(){
   var d=load();
   var keys=Object.keys(d).filter(function(k){return d[k].note||d[k].tags.length;});
   if(!keys.length){alert('判断がまだありません');return;}
-  var text='deck reviewed\n'+keys.map(function(k,n){var i=d[k];return (n+1)+'. 【'+i.title+'】('+k+') タグ: '+(i.tags.join(' / ')||'未選択')+'\n判断: '+i.note;}).join('\n');
+  var text='deck reviewed\n'+keys.map(function(k,n){var i=d[k];var es=logEntries(i);var logLine=es.length?'\nメモログ: '+es.map(function(e){return 'p.'+e.page+(e.heading?'「'+e.heading+'」':'')+(e.ts?'（'+fmtDate(e.ts)+'）':'')+' タグ: '+((e.tags||[]).join(' / ')||'未選択')+' 判断: '+(e.note||'');}).join(' / '):'';return (n+1)+'. 【'+i.title+'】('+k+') タグ: '+(i.tags.join(' / ')||'未選択')+'\n判断: '+i.note+logLine;}).join('\n');
   function done(){alert('全件コピーしました。Main Chatに貼ってください。');}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done);}else{
     var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();
   }
 };
+function refreshAll(){Object.keys(boxes).forEach(function(href){var d=load()[href]||{tags:[],note:''};boxes[href].forEach(function(o){if(document.activeElement!==o.ta)o.ta.value=d.note||'';o.wrap.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',(d.tags||[]).indexOf(b.textContent)>=0);});o.state.textContent=(d.note||(d.tags||[]).length)?'保存済み':'';renderLog(o,d);});});updateCount();}
+window.addEventListener('storage',function(e){if(!e.key||e.key===KEY)refreshAll();});
+window.addEventListener('focus',refreshAll);
+window.addEventListener('pageshow',refreshAll);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshAll();});
 updateCount();
 })();
 </script>

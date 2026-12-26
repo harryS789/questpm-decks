@@ -496,7 +496,7 @@ window.addEventListener('hashchange',fromHash);
 fromHash();
 </script><a class="cat-back" href="index.html#cat=GTM&deck=gtm-ai-year-in-review-deck.html" title="GTMカテゴリ一覧へ戻る" style="position:fixed;top:10px;left:10px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:rgba(18,51,110,.88);color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px 7px 10px;font:700 13px/1 'Noto Sans JP',sans-serif;box-shadow:0 2px 10px rgba(11,36,80,.35)" onclick="event.stopPropagation()"><span style="font-size:15px;line-height:1">&#8962;</span>GTM</a>
 
-<!-- capture-judgment v1 (2026-12-25) -->
+<!-- capture-judgment v3 (2026-12-25 tab-sync + per-slide memo log) -->
 <div id="capFab" style="position:fixed;bottom:14px;right:14px;z-index:10000">
 <button id="capBtn" style="background:#12336e;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 13px 'Noto Sans JP',sans-serif;box-shadow:0 2px 10px rgba(11,36,80,.4);cursor:pointer">判断を残す</button>
 <div id="capPanel" style="display:none;position:absolute;bottom:48px;right:0;width:300px;background:#fff;color:#16233a;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:14px;font:400 13px 'Noto Sans JP',sans-serif">
@@ -509,11 +509,12 @@ fromHash();
 <script>
 (function(){
 var tags=["Xに使う","有料コンテンツ","クライアントワーク","講演資料","llm_wiki","捨てる"];
-var sel={};
+var sel={};var btns={};
 var RKEY='questpm-deck-review-v2';
 var deckFile=location.pathname.split('/').pop();
 function rLoad(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}');}catch(e){return{};}}
-function rSave(){var d=rLoad();d[deckFile]={title:document.title||deckFile,tags:tags.filter(function(t){return sel[t];}),note:document.getElementById('capText').value};try{localStorage.setItem(RKEY,JSON.stringify(d));}catch(e){}}
+function curPage(){var all=document.querySelectorAll('.slide');var s=document.querySelector('.slide.active');var i=s?Array.prototype.indexOf.call(all,s):-1;if(i<0){var n=parseInt((location.hash||'').replace('#',''),10);i=isNaN(n)?0:n-1;}return{page:i+1,heading:(s&&s.dataset&&s.dataset.title)||''};}
+function rSave(){var d=rLoad();var prev=d[deckFile]||{};var tagsArr=tags.filter(function(t){return sel[t];});var note=document.getElementById('capText').value;var log=Array.isArray(prev.log)?prev.log.slice():[];var cp=curPage();var last=log[log.length-1];if(last&&last.page===cp.page){last.heading=cp.heading;last.tags=tagsArr;last.note=note;last.ts=Date.now();}else{log.push({page:cp.page,heading:cp.heading,tags:tagsArr,note:note,ts:Date.now()});}d[deckFile]={title:document.title||deckFile,tags:tagsArr,note:note,log:log};try{localStorage.setItem(RKEY,JSON.stringify(d));}catch(e){var m=document.getElementById('capMsg');if(m)m.textContent='保存できませんでした。ブラウザの保存設定を確認してください。';}}
 var saved=rLoad()[deckFile]||{tags:[],note:''};
 (saved.tags||[]).forEach(function(t){sel[t]=true;});
 var wrap=document.getElementById('capTags');
@@ -522,10 +523,10 @@ tags.forEach(function(t){
   b.style.cssText="border:1px solid #12336e;background:#fff;color:#12336e;border-radius:999px;padding:5px 10px;font:600 12px 'Noto Sans JP',sans-serif;cursor:pointer";
   if(sel[t]){b.style.background="#12336e";b.style.color="#fff";}
   b.onclick=function(ev){ev.stopPropagation();sel[t]=!sel[t];b.style.background=sel[t]?"#12336e":"#fff";b.style.color=sel[t]?"#fff":"#12336e";rSave();};
-  wrap.appendChild(b);
+  wrap.appendChild(b);btns[t]=b;
 });
 var panel=document.getElementById('capPanel');
-document.getElementById('capBtn').onclick=function(ev){ev.stopPropagation();panel.style.display=panel.style.display==="none"?"block":"none";};
+document.getElementById('capBtn').onclick=function(ev){ev.stopPropagation();var opening=panel.style.display==="none";if(opening)refreshFromStore();panel.style.display=opening?"block":"none";};
 panel.onclick=function(ev){ev.stopPropagation();};
 var capTextEl=document.getElementById('capText');capTextEl.value=saved.note||'';
 capTextEl.addEventListener('input',rSave);
@@ -533,12 +534,17 @@ document.getElementById('capCopy').onclick=function(ev){
   ev.stopPropagation();
   var chosen=tags.filter(function(t){return sel[t];});
   var deck=document.title||location.pathname.split('/').pop();
-  var slide=(location.hash||'').replace('#','');
-  var text="【デッキ判断】"+deck+(slide?" ("+slide+")":"")+"\nタグ: "+(chosen.join(' / ')||'未選択')+"\n判断: "+document.getElementById('capText').value;
+  var cp=curPage();
+  var text="【デッキ判断】"+deck+" (p."+cp.page+(cp.heading?"「"+cp.heading+"」":"")+")\nタグ: "+(chosen.join(' / ')||'未選択')+"\n判断: "+document.getElementById('capText').value;
   function done(){document.getElementById('capMsg').textContent="コピーしました。Main Chatに貼ってください。";}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
   function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){document.getElementById('capMsg').textContent="コピー失敗。長押しで選択してください。";}document.body.removeChild(ta);}
 };
+function refreshFromStore(){var s=rLoad()[deckFile]||{tags:[],note:''};sel={};(s.tags||[]).forEach(function(t){sel[t]=true;});tags.forEach(function(t){var b=btns[t];if(b){b.style.background=sel[t]?"#12336e":"#fff";b.style.color=sel[t]?"#fff":"#12336e";}});var el=document.getElementById('capText');if(document.activeElement!==el)el.value=s.note||'';}
+window.addEventListener('storage',function(e){if(!e.key||e.key===RKEY)refreshFromStore();});
+window.addEventListener('focus',refreshFromStore);
+window.addEventListener('pageshow',refreshFromStore);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshFromStore();});
 })();
 </script>
 </body></html>
